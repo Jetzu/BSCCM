@@ -1,0 +1,9 @@
+arm,seed,value
+E8 (N085 record),b10,0.7066
+E8 (N085 record),b01,0.6869
+E8 + student (PRIMARY),b10,0.7069
+E8 + student (PRIMARY),b01,0.6864
+student alone,b10,0.6953
+student alone,b01,0.6678
+n051_v10_base (control),b10,0.6867
+n051_v10_base (control),b01,0.6592
