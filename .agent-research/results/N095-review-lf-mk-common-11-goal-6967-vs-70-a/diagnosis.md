@@ -37,3 +37,15 @@ mean + SD), (b) how much of the b01 deficit closes if HLA-DR / grp:CD45 / grp:CD
   > .0054, the bottleneck was in how training labels are used, not in the test labels.
 - If training-free per-slide standardisation of predictions (uses only test inputs; label definition is per-slide z for
   multi-slide targets) moves GOAL by << .005, slide-level offsets in predictions are not the issue.
+
+## Revision after the red-team (Codex codex/diag_redteam.md) and the assumption breaker (agents/assumption_breaker.md)
+Reproduced/accepted (numbers recomputed by both agents independently from the archived E8 predictions):
+- Slide-level label offsets are NOT the ceiling: labels standardised per slide -> GOAL .7020; best per-slide affine prediction
+  oracle -> .6996; per-slide standardised predictions .6971. Censoring is not it either (censoring-consistent oracle .6976).
+- The grp:CD45 rep0 gap (.579 vs .884) is WITHIN-slide association (affine oracle .6616 -> .6626), i.e. rep0 labels/cells, not offsets.
+- Simpler competing account that fits the attempts equally: SOURCE COVERAGE. b01 trains on 127,946 rows / fewer fields vs 269,283;
+  N082: doubling distinct source rows at matched steps +.018 b01 / +.013 b10 (1 seed). Draw-1 information is learnable only from
+  draw-1 labels (a weaker model that saw draw 1 scores b01 .6963 vs E8 .6869).
+- Measurement limit: FOV-bootstrap SD of GOAL .0092 (3.4 x seed SD); 38 % of resampled test sets put E8 at >= .70.
+Revised bottleneck: b01 source coverage (fewer cells AND fewer independent fields per target) + a rep0 label artefact on grp:CD45
+that caps every inductive model; the .70 target sits inside the test-set noise.
