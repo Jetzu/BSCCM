@@ -50,6 +50,8 @@ ap.add_argument('--dense-w', type=float, default=0.5)
 ap.add_argument('--dense-width', type=int, default=64)
 ap.add_argument('--aux-label', default='')   # N075: targets npz (same rows/columns) of an ALTERNATIVE label version -> separate auxiliary head; eval uses the main head
 ap.add_argument('--aux-w', type=float, default=1.0)
+ap.add_argument('--morph-aux', default='', help='N101 training-draw Wright descriptors (G, Z, names)')
+ap.add_argument('--morph-w', type=float, default=0.0, help='weight of the morphology loss (0 disables it)')
 ap.add_argument('--init-full', default='')   # N076: ckpt.pt of a trained run -> load the FULL model state (encoder + heads) before training
 ap.add_argument('--train-panel', default='')   # N076: comma-separated antibody conditions (bsccm_index 'antibodies'), e.g. all -> train only on those slides' cells
 # N081: optional second source; every addition is inert when --ext-ifc is empty.
@@ -60,6 +62,10 @@ ap.add_argument('--ext-test-donor', default='sample2')
 ap.add_argument('--panel-head', action='store_true')
 ap.add_argument('--device', choices=['cuda', 'cpu'], default='cuda')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
+if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
+MORPH = a.morph_w > 0
+if MORPH and (not a.morph_aux or a.protocol not in ('b1to0', 'b0to1') or a.include_gs):
+    ap.error('--morph-w > 0 requires --morph-aux FILE, a single training draw and --include-gs 0')
 if not np.isfinite(a.phys_aug) or not 0 <= a.phys_aug <= 1: ap.error('--phys-aug must be in [0,1]')
 if not np.isfinite(a.consist) or a.consist < 0: ap.error('--consist must be nonnegative')
 if a.consist > 0 and a.phys_aug == 0: ap.error('--consist requires --phys-aug > 0')
@@ -246,6 +252,37 @@ def prep(raw, ph, g, train, dense_target=None):   # raw int16 records -> normali
         return x, target, weights
     return x
 dtr, dev = mk(tr, True), mk(ev, False)
+def load_morph_aux(path, hist_row, batch, draw, tr, ev):
+    import hashlib, io
+    with open(path, 'rb') as f: content = f.read()
+    with np.load(io.BytesIO(content), allow_pickle=False) as z:
+        rows, values = z['G'], z['Z']
+        if z['names'].tolist() != ['nucleus_area_um2', 'nucleus_cell_ratio', 'nuclear_solidity', 'cyto_texture_energy']:
+            raise ValueError('unexpected morphology descriptor schema')
+    expected = np.flatnonzero((hist_row >= 0) & (batch == draw))
+    if not len(expected) or rows.dtype.kind not in 'iu' or not np.array_equal(np.sort(rows), expected):
+        raise ValueError('morphology rows must cover exactly the Wright-paired cells of the training draw')
+    if np.intersect1d(rows, tr).size or np.intersect1d(rows, ev).size:
+        raise ValueError('morphology rows overlap marker training or evaluation')
+    if values.shape != (len(rows), 4) or values.dtype.kind != 'f' or np.isinf(values).any():
+        raise ValueError('expected four float morphology descriptors per row, with NaN for missing values')
+    # RawSet indexes every label array by global cell ID, including when shuffled.
+    targets = np.full((len(batch), 4), np.nan, dtype=np.float32)
+    targets[rows] = values
+    return rows, targets, hashlib.sha256(content).hexdigest()
+
+def morph_mse(pred, target):
+    return masked_mean((pred - torch.nan_to_num(target)).square(), torch.isfinite(target), 1., 1.)
+
+if MORPH:
+    morph_rows, morph_z, morph_sha256 = load_morph_aux(a.morph_aux, T['hist_row'], b, int(a.protocol == 'b1to0'), tr, ev)
+    morph_gen = torch.Generator()
+    morph_loader = torch.utils.data.DataLoader(RawSet(morph_rows, {'Z': morph_z}), batch_size=64,
+        shuffle=True, drop_last=len(morph_rows) >= 64, generator=morph_gen, num_workers=min(2, a.workers),
+        pin_memory=DEVICE == 'cuda')
+    def morph_batches():
+        while True:
+            yield from morph_loader
 if a.dann > 0:
     assert a.protocol in ('b1to0', 'b0to1'), 'dann: batch hold-out protocols only'
     tb = 0 if a.protocol == 'b1to0' else 1; tgt = np.where((b == tb) & (sp == 0))[0]      # unlabelled target images, training FOVs only
@@ -374,6 +411,7 @@ model = nn.ModuleDict({'enc': net, 'reg': nn.Linear(NF, K), 'c3': nn.Linear(NF, 
                       'dom': nn.Sequential(nn.Linear(NF, 256), nn.ReLU(), nn.Linear(256, 1))}).to(DEVICE)
 if DENSE: model['dense'] = DenseDecoder(net.num_features, a.dense_width).to(DEVICE)
 if AUX: model['reg2'] = nn.Linear(NF, K).to(DEVICE)   # N075: alternative-label head (training only)
+if MORPH: model['morph'] = nn.Linear(NF, 4).to(DEVICE)
 if EXT:
     # Constructors use a private CPU RNG state. IFC loaders and augmentation also
     # have private generators, preserving BSCCM shuffle and GPUNorm shift draws.
@@ -461,7 +499,7 @@ class _GRL(torch.autograd.Function):
     def forward(ctx, x, l): ctx.l = l; return x.view_as(x)
     @staticmethod
     def backward(ctx, g): return -ctx.l * g, None
-def fwd(x, dense_features=None):
+def encode(x, dense_features=None):
     pres = torch.ones_like(x)
     if DROP is not None: x = x.index_fill(1, DROP, 0.0); pres = pres.index_fill(1, DROP, 0.0)
     if SSL: x = torch.cat([x, pres], 1)
@@ -474,7 +512,10 @@ def fwd(x, dense_features=None):
         if a.dual_zoom > 1:   # second view through the SAME encoder: centre crop 128/dual_zoom upsampled to 128
             s_ = 128 // a.dual_zoom; o = (128 - s_) // 2; xz = F.interpolate(x[..., o:o + s_, o:o + s_], size=(128, 128), mode='bilinear', align_corners=False)
             h = torch.cat([h, model['enc'](xz.contiguous(memory_format=torch.channels_last))], 1)
-    h = h.float(); return model['reg'](h), model['c3'](h), model['c10'](h), h
+    return h.float()
+def fwd(x, dense_features=None):
+    h = encode(x, dense_features)
+    return model['reg'](h), model['c3'](h), model['c10'](h), h
 if EXT:
     def prep_ifc(x, train):
         x = x.to(DEVICE, non_blocking=True) / torch.as_tensor(ifc.scale, device=DEVICE)[None, :, None, None]
@@ -604,6 +645,8 @@ def evaluate(save=False, tag=''):
     model.train(); return r
 def _run_args():
     args = vars(a).copy()
+    if not MORPH:
+        for key in ('morph_aux', 'morph_w'): args.pop(key)
     if not EXT:
         for key in ('ext_ifc', 'ext_w', 'ext_train_donors', 'ext_test_donor'): args.pop(key)
     if not DENSE:
@@ -626,9 +669,11 @@ _NEW_DEFAULTS.update(init_full='', train_panel='')
 _NEW_DEFAULTS.update(ext_ifc='', ext_w=0.5, ext_train_donors='sample0,sample1,sample2', ext_test_donor='sample2')
 _NEW_DEFAULTS.update(bottleneck=0, bottleneck_init='')
 _NEW_DEFAULTS.update(field_balance=0)
+_NEW_DEFAULTS.update(morph_aux='', morph_w=0.0)
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
+    if MORPH: cfg['morph_sha256'] = morph_sha256
     if DENSE: cfg['dense_setup'] = dense_targets.identity
     if PHYS: cfg['phys_calibration'] = phys_calibration   # pin source row IDs, fitted gain/offsets and method on resume
     if PSEUDO_ID is not None: cfg['pseudo_id'] = PSEUDO_ID   # N040 F3
@@ -664,6 +709,9 @@ if a.dump_features:   # N087: frozen pooled features of the finished model (deco
 t0 = time.time(); step = ep0 * len(dtr)
 for ep in range(ep0, a.epochs):
     tl = n = 0; dl = 0.0
+    if MORPH:
+        morph_gen.manual_seed(a.seed + 10100 + ep)
+        morph_it = morph_batches()
     if EXT:
         el = gb_sum = gi_sum = gj_sum = 0.0; clip_count = 0
         ext_it = None; _ext_gen.manual_seed(a.seed + 8100 + ep)
@@ -720,6 +768,10 @@ for ep in range(ep0, a.epochs):
             p2, _, _, _ = fwd(prep(raw, ph, g, True))
             consistency = F.mse_loss(p, p2)   # all K regression predictions; symmetric gradients, no labels or target-draw images
         loss = reg + a.w_cls * ce
+        if MORPH:
+            mr, mph, mg, mz = next(morph_it)
+            mh = encode(prep(mr, mph, mg, True))
+            loss = loss + a.morph_w * morph_mse(model['morph'](mh), mz.to(DEVICE))
         if DENSE: loss = loss + a.dense_w * dense_loss
         if AUX:   # N075: masked MSE of the alternative-label head on the shared features
             y2, m2 = pz[-2].to(DEVICE), pz[-1].to(DEVICE).float(); p2a = model['reg2'](_last_h[3])
