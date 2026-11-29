@@ -1,0 +1,11 @@
+{
+  "decision": "continue",
+  "passed": 4,
+  "required": 2,
+  "delta_threshold": 0.1,
+  "folds": 5,
+  "shuffles": 20,
+  "seed": 101,
+  "ridge_lambda": 0.1,
+  "aggregation": "equal weight to each draw and fold"
+}

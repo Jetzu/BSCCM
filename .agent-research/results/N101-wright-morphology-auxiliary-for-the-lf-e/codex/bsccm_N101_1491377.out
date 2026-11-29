@@ -1,0 +1,49 @@
+### Starting TaskPrologue of job 1491377 on h11-01 at Sun Nov 29 08:55:48 AM CET 2026
+Running on cores 32-63 with governor performance
+Sun Nov 29 08:55:48 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    On  |   00000000:26:00.0 Off |                    0 |
+| N/A   36C    P0             69W /  500W |       0MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+### Finished TaskPrologue
+
+1 GPU for batched ResNet-50 inference; 16 host CPUs for parallel raw-LF reads. Budget 0.5 GPU-h.
+/hnvme/workspace/v181bb10-bsccm/runs/n101_gs_features/n051_v10_base_b10_gs.npz (10015, 2048)
+/hnvme/workspace/v181bb10-bsccm/runs/n101_gs_features/n051_v10_base_b01_gs.npz (5697, 2048)
+=== JOB_STATISTICS ===
+=== current date     : Sun Nov 29 08:56:08 CET 2026
+= Job-ID             : 1491377 on helma
+= Job-Name           : bsccm_N101
+= Job-Command        : /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N101-wright-morphology-auxiliary-for-the-lf-e/codex/n101_extract.sbatch
+= Initial workdir    : /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N101-wright-morphology-auxiliary-for-the-lf-e/codex
+= Queue/Partition    : preempt
+= Slurm account      : v181bb with QOS=normal
+= Requested resources: cpu=32,mem=175G,node=1,billing=32,gres/gpu=1,gres/gpu:h100=1 for 00:30:00
+= Elapsed runtime    : 00:00:32
+= Total RAM usage    : 28.6 GiB of assigned 175 GiB (16.3%)
+= Node list          : h11-01
+= Subm/Elig/Start/End: 2026-11-29T08:55:10 / 2026-11-29T08:55:10 / 2026-11-29T08:55:36 / 2026-11-29T08:56:08
+======================
+=== Quota infos ======
+    Path                 Used     SoftQ    HardQ    Gracetime  Filec    FileQ    FiHaQ    FileGrace    
+    /home/hpc              97.7G   104.9G   209.7G        N/A     434K     443K     543K        N/A    
+    /hnvme                 16.9T     0.0K     0.0K        N/A      59K      61K      81K        N/A    
+======================
+=== GPU utilization ==
+gpu_name, gpu_bus_id, pid, gpu_utilization [%], mem_utilization [%], max_memory_usage [MiB], time [ms]
+NVIDIA H100, 00000000:26:00.0, 1222145, 11 %, 5 %, 2256 MiB, 12377 ms
