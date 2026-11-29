@@ -1,0 +1,5 @@
+arm,seed,value
+control n051_v10_base,b10,0.6867459664036649
+control n051_v10_base,b01,0.659189709387077
+field-balanced,b10,0.6853842933932235
+field-balanced,b01,0.6497696814053143

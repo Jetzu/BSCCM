@@ -1,7 +1,7 @@
 # N100 · Field-balanced supervision: equal loss weight per (slide, FOV) per target vs cell-uniform, ResNet-50 both directions (N095 portfolio, module)
 
-type: exp · date: 2026-11-29 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-11-29 · status: done
+goal_effect: worse · scale: module · value: 0.6676
 
 ## Goal
 N095 portfolio (module): more independent fields per unit of label budget (b01 has fewer fields per target).
@@ -22,10 +22,14 @@ members and an E8 re-score (separately registered).
 ## Changes
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+Jobs 1491373 (b10), 1491374 (b01) (first submission 1491343/4 cancelled for the red-team fix), runs
+/hnvme/workspace/v181bb10-bsccm/runs/n100_fb_<b10|b01>; scorer n100_score.py -> n100_scores.csv (per-target r).
+GOAL: control n051_v10_base .6730 (b10 .6867, b01 .6592) vs field-balanced .6676 (b10 .6854, b01 .6498): delta -.0054.
+Largest losses: CD19 -.047 (b01) / -.032 (b10), CD123 -.045 (b01); largest gain grp:CD45 b10 +.031, CD56 b01 +.010. Plot: /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-11-29_0929.png
 
 ## Outcome
-<!-- on close: bin/effect.sh N100 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+KILLED (delta -.0054 < kill +.0027). Equal weight per field hurts the rare dim markers (CD19, CD123): their informative positives sit
+in dense fields that the reweighting down-weights; the coverage deficit of b01 is not about field diversity of the labels.
 <!-- then (registered projects with paper/): paper.sh si-add N100  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
 
 ## Outputs
