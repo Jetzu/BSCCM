@@ -1,0 +1,92 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-11-29_0942-2.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-11-29_0942-2.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-11-29_0942-2.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-11-29_0942-2.md",
+ "created": "2026-11-29T09:42:37",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "GOAL",
+  "--csv",
+  ".agent-research/results/N101-wright-morphology-auxiliary-for-the-lf-e/plot_goal.csv",
+  "--item",
+  "N101",
+  "--baseline",
+  "control n051_v10_base",
+  "--noise",
+  "0.0027"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N101-wright-morphology-auxiliary-for-the-lf-e/plot_goal.csv",
+ "notes": {
+  "item": "N101",
+  "metric": "GOAL",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "control n051_v10_base",
+    "morphology aux"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    2,
+    2
+   ],
+   "mean": [
+    0.6729678378953708,
+    0.6656773092569301
+   ],
+   "sd": [
+    0.019485216200549018,
+    0.002438675972223108
+   ],
+   "median": [
+    0.6729678378953708,
+    0.6656773092569301
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.6536992552433696,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.4276837728236593,
+     "p_holm": 0.6536992552433696,
+     "stars": "ns",
+     "a": "control n051_v10_base",
+     "b": "morphology aux",
+     "reference": "control n051_v10_base"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "GOAL",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

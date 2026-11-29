@@ -1,7 +1,7 @@
 # N101 · Wright-morphology auxiliary for the LF encoder: falsifier (true vs within-field shuffled LF<->Wright descriptor pairs) then auxiliary heads (N095 portfolio, paradigm)
 
-type: exp · date: 2026-11-29 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-11-29 · status: done
+goal_effect: worse · scale: paradigm · value: 0.6657
 
 ## Goal
 N095 portfolio (paradigm): a new training signal - Wright-stain morphology of the same cells - for the LF encoder.
@@ -28,9 +28,16 @@ STEP 1 (jobs 1491377 extraction, 1491379 probe; Codex-written, Claude-reviewed: 
 excluded each draw, field-disjoint folds, within-field shuffles on both sides): PASSED 4/4 (bar: >= 2 with true - shuffle >= .10).
 CV r true vs within-field shuffle (mean of draws): nucleus area .861 vs .256; nucleus/cell ratio .509 vs .160; solidity .526 vs .150;
 cytoplasm texture .605 vs .201 (draw 0 / draw 1 similar; 31 % of shuffled pairs stay paired -> conservative). results/N101-*/probe/.
+STEP 2 (jobs 1491438/1491439; --morph-aux Codex-written, Claude red-team passed; runs /hnvme/.../runs/n101_morph_<d>; n101_score.py):
+GOAL control .6730 (b10 .6867, b01 .6592) vs morphology aux .6657 (b10 .6674, b01 .6640): delta -.0073 -> KILL.
+Direction split: b01 (aux = 10,015 draw-0 Wright cells, 2 slides) +.0048 with the rare markers up (CD123 +.056, CD19 +.039);
+b10 (aux = 5,697 draw-1 Wright cells over 19 slides) -.0193 (grp:CD45 -.083, CD56 -.050, HLA-DR -.028). Plot: /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-11-29_0942-2.png
 
 ## Outcome
-<!-- on close: bin/effect.sh N101 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+Step 1 PASSED (LF carries same-cell Wright morphology), step 2 KILLED (-.0073). Morphology supervision helps the rare markers where
+the Wright cohort is large and homogeneous (b01) but hurts strongly in b10; the frozen features already encode the descriptors
+(r .51-.86), so the head mostly redirects capacity. Open lead (not a claim): the b01 rare-marker gain; a weight/cohort ablation
+(morph_w .1, draw-0 cohort only) would be the cheapest follow-up.
 <!-- then (registered projects with paper/): paper.sh si-add N101  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
 
 ## Outputs

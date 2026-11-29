@@ -1,0 +1,5 @@
+arm,seed,value
+control n051_v10_base,b10,0.686745966403665
+control n051_v10_base,b01,0.6591897093870767
+morphology aux,b10,0.6674017135740058
+morphology aux,b01,0.6639529049398545
