@@ -1,7 +1,7 @@
 # N098 · Lineage classification heads for larger T/B (all-lineage) separation (user 11-27): per-marker positive-vs-negative heads trained within each source slide vs the regression-output score
 
-type: exp · date: 2026-11-27 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-11-27 · status: done
+goal_effect: flat · scale: module · value: void
 
 ## Goal
 User 11-27 (after fig14/fig15): "make like larger separations here it looks like CD3 and CD19 are not that well separable".
@@ -25,12 +25,22 @@ If it succeeds: add the heads to fine-tuning (GPU, needs its own item) and re-sc
 ## Changes
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+Jobs (jobs.txt): 1472266 per-marker heads on n051 (CPU); 1472310 multiclass head (CPU); 1472486 20 feature dumps of the E8 members'
+single-marker models (GPU; every rebuilt model reproduces its archived eval preds: 19 exact, Cytoland r .99999 / mean |dP| .0008 bf16
+noise; dumps at /hnvme/workspace/v181bb10-bsccm/runs/<run>/features.npz); 1473174 E8 heads (CPU; 1472487 stopped on the over-strict
+Cytoland tolerance, check changed to mean|dP|<.01 & r>.9999).
+T vs B AUROC (b01 / b10 / mean): n051 regression .711/.928/.819, n051 heads .728/.921/.824, n051 multiclass .678/.877/.778,
+E8 regression .695/.947/.821, E8 heads .640/.946/.793. All-pair mean (b01 / b10): n051 regression .882/.916, heads .888/.924,
+multiclass .873/.849; E8 regression .894/.929, E8 heads .884/.942. Slide control: heads/regression .35-.69; multiclass up to .726
+(source CV macro AUROC .97/.95 but worse on test -> partly learned slide identity). Source within-slide CV AUROC of the CD19 head
+.85/.81 (B cells only partly visible in the features). Plot: .agent-research/plots/t-vs-b-auroc_2026-11-29_0839.png
 
 ## Outcome
-<!-- on close: bin/effect.sh N098 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+FLAT on every arm (none reaches T vs B +.05 or all-pair +.02; E8 heads T vs B -.028). Classification heads do not add lineage
+separation beyond the regression outputs: the outputs already carry what the frozen features contain about B vs T; a larger
+separation needs better features (encoder/training signal), not a different head. Secondary metric; GOAL not measured (--void).
 
 ## Outputs
-<!-- files in .agent-research/results/N098-slug/ + external absolute paths -->
+n098_*.py, n098_pairs.csv, n098_heads.csv, n098_multiclass_pairs.csv, n098_ensemble_pairs.csv, plot_tb_auroc.csv, dump_runs.txt; feature dumps (20 x features.npz, ~20 GB) in the run dirs on /hnvme, regenerable with n098_dump.sbatch.
 
 ## Next

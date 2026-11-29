@@ -35,14 +35,15 @@ def run_logits(run, Gt_ref):
     z = np.load(W + run + '/features.npz'); Hh, G, ev, P = z['H'], z['G'], z['is_eval'].astype(bool), z['P']
     ep = np.load(W + run + '/eval_preds.npz')
     assert np.array_equal(G[ev], ep['G']) and np.array_equal(G[ev], Gt_ref), run
-    dev = float(np.abs(P[ev] - ep['P']).max()); assert dev < 1e-2, (run, dev)   # same model rebuilt (bf16/fp32 tolerance)
+    dev = float(np.abs(P[ev] - ep['P']).mean()); rmin = min(np.corrcoef(P[ev][:, j], ep['P'][:, j])[0, 1] for j in range(12))
+    assert dev < 1e-2 and rmin > .9999, (run, dev, rmin)   # same model rebuilt; Cytoland differs by GPU rounding (max .073, mean .0008, r .99999)
     Xs, Gs, Xt = Hh[~ev].astype(np.float32), G[~ev], Hh[ev].astype(np.float32)
     mu, sd = Xs.mean(0), Xs.std(0) + 1e-6; Xs = (Xs - mu) / sd; Xt = (Xt - mu) / sd
     jobs = []
     for _, x in LIN:
         s, ypos = H.gate(Gs, x); jobs.append((x, s, ypos))
     out = Parallel(n_jobs=len(jobs))(delayed(fit)(Xs[s], yp, Xt) for _, s, yp in jobs)
-    print(run, 'max |P - archived|', round(dev, 5), flush=True)
+    print(run, 'mean |P - archived|', round(dev, 5), 'min r', round(rmin, 6), flush=True)
     return {x: zs(o) for (x, _, _), o in zip(jobs, out)}
 
 

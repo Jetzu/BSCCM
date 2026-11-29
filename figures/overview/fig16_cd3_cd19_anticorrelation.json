@@ -1,7 +1,7 @@
 {
  "png": "/home/hpc/v181bb/v181bb10/BSCCM/figures/overview/fig16_cd3_cd19_anticorrelation.png",
  "svg": "/home/hpc/v181bb/v181bb10/BSCCM/figures/overview/fig16_cd3_cd19_anticorrelation.svg",
- "created": "2026-11-27T17:15:03",
+ "created": "2026-11-27T17:34:04",
  "command": [
   "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
   "figures/overview/make_lineage2.py"

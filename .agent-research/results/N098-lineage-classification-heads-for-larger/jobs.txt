@@ -1,2 +1,5 @@
 1472266 n098_heads n098.sbatch (CPU 48)
 1472310 n098_mc n098_mc.sbatch (CPU 48)
+1472486 n098_dump n098_dump.sbatch (1 GPU, 20 feature dumps)
+1472487 n098_ens n098_ens.sbatch (CPU 48, after 1472486)
+1473174 n098_ens n098_ens.sbatch (resubmit: sanity tolerance mean|dP|<.01 & r>.9999; 1472487 stopped on Cytoland bf16 noise)

@@ -46,3 +46,4 @@
 - Leave-one-marker-out transfer test of the shared representation (lit D).
 - Joint-correctness card on BSCCM 'all' cells (lit A): 4x4 pooled correlation matrix, within-gate r, gating F-score.
 - OMIP-069 40-colour PBMC flow panel as a joint-distribution reference (N077 scout).
+- Migrate figures/overview (fig1-fig18) to pfig.deliver (paper + slide folders, .md captions; user rules 2026-11-28); make_*.py still call pfig.save, which now refuses. Add N096 corr-loss arms to fig12/fig13 then (CSVs already contain them). (N097/N096, 2026-11-29)

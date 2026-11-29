@@ -1,0 +1,19 @@
+arm,seed,value
+all markers + corr 10,0,0.326206575925052
+all markers + corr 10,1,0.1858692383496877
+all markers + corr 10,2,0.2342779704982456
+one marker + corr 100,0,0.1565797155487554
+one marker + corr 100,1,0.2060268372612258
+one marker + corr 100,2,0.149387762058961
+one marker + corr 10 (primary),0,0.1921456764589922
+one marker + corr 10 (primary),1,0.2718652487206923
+one marker + corr 10 (primary),2,0.1787248172412095
+one marker + corr 1,0,0.1890751798437306
+one marker + corr 1,1,0.2756774522952192
+one marker + corr 1,2,0.1936869747619836
+one marker (control),0,0.2705853876565491
+one marker (control),1,0.2104983622340387
+one marker (control),2,0.2073734408082989
+all markers,0,0.1979689089309264
+all markers,1,0.1997779096324543
+all markers,2,0.1694787277884047

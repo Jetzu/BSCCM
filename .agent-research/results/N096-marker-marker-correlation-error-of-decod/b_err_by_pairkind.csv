@@ -1,0 +1,30 @@
+model,direction,kind2,mean_abs_err
+control (MSE),b01,"pooled, shared",0.16219290176562076
+control (MSE),b01,single~autofl,0.4136170988820829
+control (MSE),b10,"pooled, no fit labels",0.8880822638506879
+control (MSE),b10,"pooled, shared",0.1654710922863212
+control (MSE),b10,single~autofl,0.2267311800530865
+corr lambda 1,b01,"pooled, shared",0.11650302407115787
+corr lambda 1,b01,single~autofl,0.30448389265456216
+corr lambda 1,b10,"pooled, no fit labels",0.8447071084408605
+corr lambda 1,b10,"pooled, shared",0.15419433112246558
+corr lambda 1,b10,single~autofl,0.20828762341349483
+corr lambda 10,b01,"pooled, shared",0.12757843364491425
+corr lambda 10,b01,single~autofl,0.3368305238990735
+corr lambda 10,b10,"pooled, no fit labels",0.8395766181612464
+corr lambda 10,b10,"pooled, shared",0.13739282552918594
+corr lambda 10,b10,single~autofl,0.23079572625737765
+corr lambda 100,b01,"pooled, shared",0.10793972669101426
+corr lambda 100,b01,single~autofl,0.3548289831397731
+corr lambda 100,b10,"pooled, no fit labels",0.8418230694085419
+corr lambda 100,b10,"pooled, shared",0.1234627425146218
+corr lambda 100,b10,single~autofl,0.2516492095298244
+recolour (post hoc),b01,"pooled, shared",0.13978997299751983
+recolour (post hoc),b01,single~autofl,0.318808940296477
+recolour (post hoc),b10,"pooled, no fit labels",0.8375694637521901
+recolour (post hoc),b10,"pooled, shared",0.14273194082249221
+recolour (post hoc),b10,single~autofl,0.20492562239992115
+source-draw labels,b01,"pooled, shared",0.1129923467310543
+source-draw labels,b01,single~autofl,0.3426113527898529
+source-draw labels,b10,"pooled, shared",0.11058071204560203
+source-draw labels,b10,single~autofl,0.3211431623923505

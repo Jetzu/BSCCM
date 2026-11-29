@@ -1,0 +1,149 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/t-vs-b-auroc_2026-11-29_0839.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/t-vs-b-auroc_2026-11-29_0839.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/t-vs-b-auroc_2026-11-29_0839.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/t-vs-b-auroc_2026-11-29_0839.md",
+ "created": "2026-11-29T08:39:25",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "T_vs_B_AUROC",
+  "--csv",
+  ".agent-research/results/N098-lineage-classification-heads-for-larger/plot_tb_auroc.csv",
+  "--item",
+  "N098",
+  "--baseline",
+  "E8 regression",
+  "--direction",
+  "higher"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N098-lineage-classification-heads-for-larger/plot_tb_auroc.csv",
+ "notes": {
+  "item": "N098",
+  "metric": "T_vs_B_AUROC",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E8 regression",
+    "heads",
+    "regression",
+    "E8 heads",
+    "multiclass"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.8209662263544513,
+    0.8244029389674645,
+    0.8194786530176542,
+    0.7929333761322136,
+    0.7775794860137589
+   ],
+   "sd": [
+    0.17781615991665575,
+    0.13669402811465942,
+    0.15343650626013924,
+    0.2158308491978757,
+    0.14098197790731484
+   ],
+   "median": [
+    0.8209662263544513,
+    0.8244029389674645,
+    0.8194786530176542,
+    0.7929333761322136,
+    0.7775794860137589
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.9251050328208608,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 0.08357330863976317,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8 regression",
+     "b": "heads",
+     "reference": "E8 regression"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.9452011434334419,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.06101700039530679,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8 regression",
+     "b": "regression",
+     "reference": "E8 regression"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.48664191339053203,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.7374215271065371,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8 regression",
+     "b": "E8 heads",
+     "reference": "E8 regression"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.3441890508698396,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -1.1778934124202838,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8 regression",
+     "b": "multiclass",
+     "reference": "E8 regression"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "T_vs_B_AUROC",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}
