@@ -1,0 +1,12 @@
+ROLE: red-team reviewer (read-only hat). Do NOT fix; report to /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N100-field-balanced-supervision-equal-loss-we/codex_rt/redteam.md (<= 1200 words). Scratch only /tmp/n100_rt.
+TASK: find bugs/leakage in Claude-written code for N099 and N100 BEFORE their results are used. Jobs are already running with it.
+Pre-registrations: /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/notebook/items/N099-e8-teacher-noisy-student-on-v10-dense-ps.md and /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/notebook/items/N100-field-balanced-supervision-equal-loss-we.md (Plan sections).
+Files: (1) /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N100-field-balanced-supervision-equal-loss-we/codex_rt/train_lf_field_balance.diff (new --field-balance option in /home/hpc/v181bb/v181bb10/BSCCM/scripts/train_lf.py; check weights =
+N_j/(F_j n_fj) on training rows only, mean 1 per target, that the legacy loss path really uses them, that eval/other options are
+unaffected and that resume/config fingerprints stay valid for archived runs); (2) /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N099-e8-teacher-noisy-student-on-v10-dense-ps/n099_cmd.py (rebuilds a run's command from its
+result.json with overrides: check that the student/field-balance runs reproduce the n051_v10_base recipe exactly except the
+intended change); (3) /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N099-e8-teacher-noisy-student-on-v10-dense-ps/n099_build_teacher.py (E8 teacher on source train rows: member definition must equal
+/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N085-stronger-members-convnext-s-with-120-ep/n085_score.py members(); rows aligned; no test-draw rows); (4) /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N099-e8-teacher-noisy-student-on-v10-dense-ps/n099_teacher.sbatch,
+/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N099-e8-teacher-noisy-student-on-v10-dense-ps/n099_train.sbatch, /home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N100-field-balanced-supervision-equal-loss-we/n100_train.sbatch. Also check how --pseudo in train_lf.py consumes the teacher (columns, masking).
+You may run read-only python: apptainer exec -B /hnvme,/home/hpc /hnvme/workspace/v181bb10-bsccm/env/bsccm.sif python3 -I.
+Per finding: severity (blocker/major/minor), file:line, failure scenario, how verified. "NOTHING BREAKS" if none.

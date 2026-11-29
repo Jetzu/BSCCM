@@ -1,0 +1,3 @@
+1491340 n099_teacher (GPU dumps + teacher)
+1491341 n099_student_b10 (after 1491340)
+1491342 n099_student_b01 (after 1491340)

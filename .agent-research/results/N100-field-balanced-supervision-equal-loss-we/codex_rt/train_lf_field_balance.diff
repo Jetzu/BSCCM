@@ -1,0 +1,36 @@
+diff --git a/scripts/train_lf.py b/scripts/train_lf.py
+index 2b9eb1a..ed2f22f 100644
+--- a/scripts/train_lf.py
++++ b/scripts/train_lf.py
+@@ -22,6 +22,7 @@ ap.add_argument('--pseudo-w', type=float, default=0.3)   # N040: weight of the p
+ ap.add_argument('--dump-train-preds', type=int, default=0)   # N040: load the finished checkpoint, predict all training rows -> <out>/train_preds.npz, exit
+ ap.add_argument('--bottleneck', type=int, default=0)   # N087 D2: Linear(NF, k) + LayerNorm projection between the pooled features and all heads (0 = off)
+ ap.add_argument('--bottleneck-init', default='', choices=['', 'projector'])   # N087 D2: keep the pretrained SSL projector MLP (from <init-ssl dir>/ckpt.pt) as the projection
++ap.add_argument('--field-balance', type=int, default=0)   # N100: equal total loss weight per (slide, FOV) per target on the training rows (mean weight 1 per target)
+ ap.add_argument('--dump-features', type=int, default=0)   # N087: load the finished checkpoint, write pooled features H (fp16) + P for train AND eval rows -> <out>/features.npz, exit
+ ap.add_argument('--lowpass', type=float, default=0.0)   # N042 probe: Gaussian low-pass (sigma px) on the normalised LF input, train AND eval (0 = off)
+ ap.add_argument('--dual-zoom', type=int, default=1)   # N026: shared encoder sees full view AND centre-zoom view; features concatenated
+@@ -138,6 +139,15 @@ if a.tail_weight > 0:   # fine-grained: up-weight rare marker values (density^-a
+             h, _ = np.histogram(np.clip(Y[sel, j], -4, 4), edges); dens = (h + 1) / (h.sum() + len(h))
+             allsel = Mk[:, j] & (b == bb); idx = np.clip(np.digitize(np.clip(Y[allsel, j], -4, 4), edges) - 1, 0, 59)
+             w = np.clip(dens[idx] ** (-a.tail_weight), 0.2, 10.0); w = w / w[m_tr[allsel]].mean(); Wt_[allsel, j] = w
++if a.field_balance:   # N100: w = N_j / (F_j * n_fj) for measured training cells (n_fj = measured cells of target j in the cell's field)
++    if a.tail_weight > 0: ap.error('--field-balance is not combinable with --tail-weight')
++    _fkey = T['slide'][tr].astype(np.int64) * 1_000_000 + T['fov'][tr].astype(np.int64)
++    for j in range(K):
++        _sel = Mk[tr, j]
++        if not _sel.any(): continue
++        _, _inv, _cnt = np.unique(_fkey[_sel], return_inverse=True, return_counts=True)
++        _w = 1.0 / _cnt[_inv]; Wt_[tr[_sel], j] = (_w / _w.mean()).astype(np.float32)
++    print('N100 field balance: weight range per target', [(names[j], round(float(Wt_[tr[Mk[tr, j]], j].min()), 3), round(float(Wt_[tr[Mk[tr, j]], j].max()), 3)) for j in range(K) if Mk[tr, j].any()], flush=True)
+ LAB = {'Y': Y, 'M': Mk, 'c3': c3.astype(np.int64), 'c10': c10.astype(np.int64), 'W': Wt_}
+ if a.censor_loss:   # N073: carried as the first extra batch element (pz[0]); --pseudo also uses pz -> not combinable
+     if a.pseudo: ap.error('--censor-loss is not combinable with --pseudo')
+@@ -615,6 +625,7 @@ _NEW_DEFAULTS.update(aux_label='', aux_w=1.0)
+ _NEW_DEFAULTS.update(init_full='', train_panel='')
+ _NEW_DEFAULTS.update(ext_ifc='', ext_w=0.5, ext_train_donors='sample0,sample1,sample2', ext_test_donor='sample2')
+ _NEW_DEFAULTS.update(bottleneck=0, bottleneck_init='')
++_NEW_DEFAULTS.update(field_balance=0)
+ def _cfg():
+     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
+     if EXT: cfg['ifc_setup'] = ifc.identity
