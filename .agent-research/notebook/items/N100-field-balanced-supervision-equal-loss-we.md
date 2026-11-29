@@ -11,6 +11,11 @@ PRE-REGISTERED 2026-11-29 before any N100 run. New train_lf.py option --field-ba
 weighted by N_j / (F_j * n_fj), where n_fj = measured cells of target j in the cell's (slide, FOV), F_j = number of such fields and
 N_j = measured cells of j in the training rows (mean weight 1 per target; each field contributes equal total weight). Training rows
 only. Same recipe as n051_v10_base (seed 0); control = archived n051_v10_base (same seed, rows, steps). Both directions.
+AMENDMENT 2026-11-29 (Codex red-team codex_rt/redteam.md #1, reproduced first-hand before any result: with the legacy per-batch
+sum(w e^2)/sum(w) reduction singleton fields got .47 of an equal share vs 1.09 for fields >= 9 cells, b10 CD19, 20 simulated epochs;
+dividing by the number of measured cells instead gives 1.006 / 1.000): the loss under --field-balance now divides by the measured count;
+jobs 1491343/4 cancelled 6 min in, run dirs deleted, resubmitted 1491373/4. Minor findings noted: field map not in the resume
+fingerprint (#4, targets file unchanged), restarts reseed the loader in both arms (#5).
 PRIMARY: single-model GOAL >= control + .0054 (.6730 -> .6784). Kill: < control + .0027. If it passes: field-balanced composite
 members and an E8 re-score (separately registered).
 

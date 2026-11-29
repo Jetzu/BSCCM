@@ -1,2 +1,5 @@
 1491343 n100_fb_b10
 1491344 n100_fb_b01
+1491343/1491344 cancelled after red-team finding #1 (per-batch weight-sum normalisation; reproduced: singleton fields .47 vs 1.09); run dirs deleted
+1491373 n100_fb_b10 (fixed loss: divide by measured count)
+1491374 n100_fb_b01 (fixed loss)

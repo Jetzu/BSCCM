@@ -1,0 +1,5 @@
+**N100 does not achieve the registered equal-field loss.** The stored weights are correct, but the loss renormalizes them within each minibatch. Across 50 shuffles of the real b10 rows, singleton CD19 fields received **47%** of an equal field’s contribution. A flat result would therefore leave exact field balancing untested. [Loss calculation](/home/hpc/v181bb/v181bb10/BSCCM/scripts/train_lf.py:688)
+
+**N099 passed the E8 composition and pseudo-label masking checks.** All 20 feature caches had the correct ordered source rows. The final teacher files were still pending, and teacher-job preemption could strand both students. Both experiments’ launch commands matched the archived N051 recipe except for the intended changes and output paths.
+
+The read-only review used host NumPy/PyTorch. The report records six findings, their verification, and the remaining artifact check. [Red-team report](/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N100-field-balanced-supervision-equal-loss-we/codex_rt/redteam.md)
