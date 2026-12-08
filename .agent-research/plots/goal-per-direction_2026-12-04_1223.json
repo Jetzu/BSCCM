@@ -1,0 +1,90 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-per-direction_2026-12-04_1223.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-per-direction_2026-12-04_1223.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-per-direction_2026-12-04_1223.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-per-direction_2026-12-04_1223.md",
+ "created": "2026-12-04T12:23:03",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "GOAL_per_direction",
+  "--csv",
+  ".agent-research/results/N107-normalisation-caveat-gate-xf1-re-score-n/plot_goal_dir.csv",
+  "--item",
+  "N107",
+  "--baseline",
+  "original (per-slide test calibration)"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N107-normalisation-caveat-gate-xf1-re-score-n/plot_goal_dir.csv",
+ "notes": {
+  "item": "N107",
+  "metric": "GOAL_per_direction",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "original (per-slide test calibration)",
+    "source-only normalisation"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    2,
+    2
+   ],
+   "mean": [
+    0.6729678378953708,
+    0.6662215641018021
+   ],
+   "sd": [
+    0.019485216200549018,
+    0.021004538293167955
+   ],
+   "median": [
+    0.6729678378953708,
+    0.6662215641018021
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.10053552945652618,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -4.440318367213249,
+     "p_holm": 0.10053552945652618,
+     "stars": "ns",
+     "a": "original (per-slide test calibration)",
+     "b": "source-only normalisation",
+     "reference": "original (per-slide test calibration)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "GOAL_per_direction",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

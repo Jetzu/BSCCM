@@ -1,0 +1,14 @@
+pool,weighting,b10,b01,GOAL
+E8 members,equal (E8 record),0.70657,0.68689,0.69673
+E8 members,nnls,0.70413,0.68463,0.69438
+E8 members,nnls_shrink50,0.70672,0.68796,0.69734
+E8 members,best1,0.69156,0.66235,0.67696
+E8 members,top3,0.70161,0.68594,0.69378
+E8 members,nnls_shared,0.70277,0.68591,0.69434
+E8+4 new,nnls,0.70455,0.68486,0.69470
+E8+4 new,nnls_shrink50,0.70692,0.68796,0.69744
+E8+4 new,best1,0.69223,0.66445,0.67834
+E8+4 new,top3,0.70220,0.67735,0.68977
+E8+4 new,nnls_shared,0.70292,0.68578,0.69435
+E8 members,"nnls IN-SAMPLE oracle (test labels, not a result)",0.71924,0.69824,0.70874
+E8+4 new,"nnls IN-SAMPLE oracle (test labels, not a result)",0.72003,0.69879,0.70941

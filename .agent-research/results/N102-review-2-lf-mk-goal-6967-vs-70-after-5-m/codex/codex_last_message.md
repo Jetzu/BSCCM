@@ -1,0 +1,7 @@
+**Verdict.** The tested additions leave E8 effectively flat at **.69673**. The evidence does not establish a two-draw label ceiling.
+
+The .00327 gap to .70 is smaller than E8’s field-bootstrap SD of .00902. But the paired SD for adding N099 is only .00036, with a 95% interval of **−.00076 to +.00059**. That comparison resolves how little the student adds. N101 raised b01 by .00034 and lowered b10 by .00105. [Diagnosis red-team](/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N102-review-2-lf-mk-goal-6967-vs-70-after-5-m/codex/diag_redteam.md:17)
+
+I ranked five experiments. The first tests whether LF can distinguish rare bright cells from look-alikes that receive the same baseline prediction. One six-cell CD123 field moves the two-direction score by .00427 when omitted, making this a concrete place to investigate. The report ranks prospective evaluation on new isolations separately for a user ruling. [Ideas and falsifiers](/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N102-review-2-lf-mk-goal-6967-vs-70-after-5-m/codex/ideas.md:7)
+
+The audit used saved predictions. N100 and N101 ensemble comparisons were retrospective. I did not train models, replicate seeds, or test an independent assay or new isolation.

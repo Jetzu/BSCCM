@@ -108,3 +108,11 @@
 {"ts":"2026-11-29T09:29:38+01:00","event":"goal_effect","item":"N100","effect":"worse","value":"0.6676","scale":"module","why":""}
 {"ts":"2026-11-29T09:42:08+01:00","event":"goal_effect","item":"N099","effect":"flat","value":"0.6966","scale":"knob","why":""}
 {"ts":"2026-11-29T09:42:37+01:00","event":"goal_effect","item":"N101","effect":"worse","value":"0.6657","scale":"paradigm","why":""}
+{"ts":"2026-12-04T09:58:36+01:00","event":"review_closed","item":"N102"}
+{"ts":"2026-12-04T10:38:01+01:00","event":"goal_effect","item":"N105","effect":"worse","value":"0.6712","scale":"knob","why":""}
+{"ts":"2026-12-04T10:38:02+01:00","event":"goal_effect","item":"N106","effect":"n/a","value":"-","scale":"?","why":"measurement"}
+{"ts":"2026-12-04T11:51:05+01:00","event":"goal_effect","item":"N104","effect":"flat","value":"0.6967","scale":"paradigm","why":""}
+{"ts":"2026-12-04T12:23:04+01:00","event":"goal_effect","item":"N107","effect":"n/a","value":"-","scale":"?","why":"measurement"}
+{"ts":"2026-12-04T13:00:07+01:00","event":"goal_effect","item":"N108","effect":"flat","value":"void","scale":"knob","why":""}
+{"ts":"2026-12-04T14:30:03+01:00","event":"goal_effect","item":"N109","effect":"n/a","value":"-","scale":"?","why":"measurement"}
+{"ts":"2026-12-07T09:07:10+01:00","event":"goal_effect","item":"N103","effect":"flat","value":"0.6993","scale":"module","why":""}

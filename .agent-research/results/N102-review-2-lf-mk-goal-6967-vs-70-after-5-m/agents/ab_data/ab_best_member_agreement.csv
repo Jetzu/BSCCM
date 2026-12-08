@@ -1,0 +1,12 @@
+target,best_b10,best_b01,same
+single:CD45,cnxs_plain,n099_student,False
+single:CD123,n048_v9_base,comp_base,False
+single:CD19,cnxs_plain,cnxs_plain,True
+single:CD56,n048_v9_base,comp_z2,False
+single:CD14,cnxs_comp,comp_z2,False
+single:CD16,cnxs_plain,comp_base,False
+single:HLA-DR,n051_ctrl,comp_base,False
+single:CD3,cnxs_comp,comp_base,False
+grp:CD3/CD19/CD56,cnxs_comp,comp_base,False
+grp:CD45,comp_z2,cnxs_comp,False
+grp:CD16,cnxs_comp,n048_v9_zoom2,False

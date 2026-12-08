@@ -1,0 +1,9 @@
+scenario,sum_gain,GOAL
+CD19 both dirs at cnxs_plain level (.382/.403; best single member in BOTH directions),0.0620,0.6995
+CD19 both dirs +.036 (alone reaches .70),0.0720,0.7000
+b01 HLA-DR to in-distribution n039 level .580 (N095 ab_indist_vs_e8.csv),0.1325,0.7027
+b01 HLA-DR to b10 E8 level .520,0.0719,0.7000
+"b01 grp:CD45 scored on rep1 only (.884; re-base, N095)",0.2225,0.7068
+b01 grp:CD45 to in-distribution .708,0.0459,0.6988
+all 22 cells +.0033 (uniform),0.0726,0.7000
+rare-marker trio CD19/CD123/CD56 +.03 in both directions,0.1800,0.7049

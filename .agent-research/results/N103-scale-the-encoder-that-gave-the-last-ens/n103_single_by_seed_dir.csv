@@ -1,0 +1,9 @@
+arm,seed,direction,value
+cnxs plain (ConvNeXt-S 120-ep SSL),0,b10,0.6787713451389341
+cnxb plain (ConvNeXt-B 200-ep SSL),0,b10,0.6906976714819267
+cnxs plain (ConvNeXt-S 120-ep SSL),1,b10,0.6776630078529773
+cnxb plain (ConvNeXt-B 200-ep SSL),1,b10,0.6894259752778055
+cnxs plain (ConvNeXt-S 120-ep SSL),0,b01,0.6565920218374794
+cnxb plain (ConvNeXt-B 200-ep SSL),0,b01,0.6640633752248276
+cnxs plain (ConvNeXt-S 120-ep SSL),1,b01,0.6626770699159305
+cnxb plain (ConvNeXt-B 200-ep SSL),1,b01,0.6531967865612603

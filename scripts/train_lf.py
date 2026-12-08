@@ -221,7 +221,9 @@ if a.diag_aug > 0 or a.diag_tta:   # N068: the only exact symmetry of the acquir
 DROP = None
 if a.drop_led:   # N068: absent channels = zero data + zero presence (the SSL encoders were pretrained with random channel dropout this way)
     from bsccm.data import LED as _LED2
-    DROP = torch.tensor([CH.index(_LED2.index(n)) for n in a.drop_led.split(',')], device=DEVICE)
+    if 'PHASE' in a.drop_led.split(',') and not a.phase: ap.error('--drop-led PHASE needs --phase 1')
+    # N104 (gate XF3/AF1): token PHASE masks the computed phase plane (input channel len(CH)) the same way as an absent LED
+    DROP = torch.tensor([len(CH) if n == 'PHASE' else CH.index(_LED2.index(n)) for n in a.drop_led.split(',')], device=DEVICE)
 def diag(x):   # anti-diagonal reflection x'[i,j] = x[W-1-j, H-1-i] (= np.rot90(x, 2).T), then channel k <- partner(k)
     return x.flip(-1).flip(-2).transpose(-1, -2)[:, DIAG]
 _cnt = np.bincount(c10[tr][c10[tr] >= 0], minlength=10).astype(np.float32); C10W = torch.tensor(1 / np.sqrt(np.maximum(_cnt, 1)), device=DEVICE); C10W = C10W / C10W[_cnt > 0].mean()

@@ -1,0 +1,19 @@
+arm,seed,value
+E8,b10,0.7066
+E8,b01,0.6869
+E8 + V_bf + V_df (PRIMARY),b10,0.7068
+E8 + V_bf + V_df (PRIMARY),b01,0.6865
+E8 + V_bf + V_dfn (co-primary),b10,0.7073
+E8 + V_bf + V_dfn (co-primary),b01,0.6861
+E8 + V_bf,b10,0.707
+E8 + V_bf,b01,0.6867
+E8 + V_df,b10,0.7066
+E8 + V_df,b01,0.6868
+E8 + V_dfn,b10,0.707
+E8 + V_dfn,b01,0.6864
+V_bf alone,b10,0.666
+V_bf alone,b01,0.6217
+V_df alone,b10,0.6789
+V_df alone,b01,0.6506
+V_dfn alone,b10,0.6806
+V_dfn alone,b01,0.647

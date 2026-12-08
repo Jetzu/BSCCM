@@ -1,0 +1,5 @@
+variant,b10,b01,GOAL,CD19_b10,CD19_b01
+E8,0.70657,0.68689,0.69673,0.36386,0.35921
+"singles from 4 plain, pooled from 8",0.70821,0.67943,0.69382,0.36086,0.36925
+"singles from 4 composite, pooled from 8",0.69965,0.68622,0.69293,0.35822,0.32652
+"singles from 4 plain + n099, pooled from 8",0.70883,0.67957,0.69420,0.36191,0.37266

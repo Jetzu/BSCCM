@@ -1,0 +1,4 @@
+1545956 n108_r50_student_s1_b10 (from n051_v10_base_b10) OVR=pseudo=/hnvme/workspace/v181bb10-bsccm/runs/n099/teacher_b10.npz pseudo_w=0.3 seed=1
+1545957 n108_r50_student_s1_b01 (from n051_v10_base_b01) OVR=pseudo=/hnvme/workspace/v181bb10-bsccm/runs/n099/teacher_b01.npz pseudo_w=0.3 seed=1
+1545958 n108_cnxs_student_b10 (from n085_cnxs120_plain_s0_b10) OVR=pseudo=/hnvme/workspace/v181bb10-bsccm/runs/n099/teacher_b10.npz pseudo_w=0.3
+1545959 n108_cnxs_student_b01 (from n083_cnxs120_s0_b01) OVR=pseudo=/hnvme/workspace/v181bb10-bsccm/runs/n099/teacher_b01.npz pseudo_w=0.3

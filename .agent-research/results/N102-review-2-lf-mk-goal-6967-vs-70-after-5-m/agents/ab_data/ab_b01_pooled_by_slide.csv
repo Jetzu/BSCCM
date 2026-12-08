@@ -1,0 +1,7 @@
+target,slide,r,n
+grp:CD3/CD19/CD56,antibodies_all/batch_1/slide_replicate_1,0.8344,1242
+grp:CD3/CD19/CD56,antibodies_all/batch_1/slide_replicate_0,0.8100,1565
+grp:CD45,antibodies_all/batch_1/slide_replicate_1,0.8841,1242
+grp:CD45,antibodies_all/batch_1/slide_replicate_0,0.5791,1565
+grp:CD16,antibodies_all/batch_1/slide_replicate_1,0.7922,1242
+grp:CD16,antibodies_all/batch_1/slide_replicate_0,0.8501,1565

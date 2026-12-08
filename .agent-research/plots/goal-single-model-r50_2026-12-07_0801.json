@@ -1,0 +1,90 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-model-r50_2026-12-07_0801.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-model-r50_2026-12-07_0801.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-model-r50_2026-12-07_0801.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-model-r50_2026-12-07_0801.md",
+ "created": "2026-12-07T08:01:45",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "GOAL_single_model_r50",
+  "--csv",
+  ".agent-research/results/N108-replicate-the-n099-pseudo-label-student/plot_goal_seeds.csv",
+  "--item",
+  "N108",
+  "--baseline",
+  "control r50 (n051_v10_base)"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N108-replicate-the-n099-pseudo-label-student/plot_goal_seeds.csv",
+ "notes": {
+  "item": "N108",
+  "metric": "GOAL_single_model_r50",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "control r50 (n051_v10_base)",
+    "student r50"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    2,
+    2
+   ],
+   "mean": [
+    0.6706138554618835,
+    0.6804310160361344
+   ],
+   "sd": [
+    0.003329033883025967,
+    0.001621444930230971
+   ],
+   "median": [
+    0.6706138554618835,
+    0.6804310160361344
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.07790886406787989,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 5.749135679392993,
+     "p_holm": 0.07790886406787989,
+     "stars": "ns",
+     "a": "control r50 (n051_v10_base)",
+     "b": "student r50",
+     "reference": "control r50 (n051_v10_base)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "GOAL_single_model_r50",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

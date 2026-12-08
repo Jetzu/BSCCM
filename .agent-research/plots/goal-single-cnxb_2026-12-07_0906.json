@@ -1,0 +1,90 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxb_2026-12-07_0906.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxb_2026-12-07_0906.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxb_2026-12-07_0906.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxb_2026-12-07_0906.md",
+ "created": "2026-12-07T09:06:49",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "GOAL_single_cnxb",
+  "--csv",
+  ".agent-research/results/N103-scale-the-encoder-that-gave-the-last-ens/plot_single_seeds.csv",
+  "--item",
+  "N103",
+  "--baseline",
+  "cnxs plain (ConvNeXt-S 120-ep SSL)"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N103-scale-the-encoder-that-gave-the-last-ens/plot_single_seeds.csv",
+ "notes": {
+  "item": "N103",
+  "metric": "GOAL_single_cnxb",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "cnxs plain (ConvNeXt-S 120-ep SSL)",
+    "cnxb plain (ConvNeXt-B 200-ep SSL)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    2,
+    2
+   ],
+   "mean": [
+    0.6689258611863302,
+    0.674345952136455
+   ],
+   "sd": [
+    0.0017595329746884153,
+    0.004291531770958308
+   ],
+   "median": [
+    0.6689258611863302,
+    0.674345952136455
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.4254267021800654,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 0.8957251620921896,
+     "p_holm": 0.4254267021800654,
+     "stars": "ns",
+     "a": "cnxs plain (ConvNeXt-S 120-ep SSL)",
+     "b": "cnxb plain (ConvNeXt-B 200-ep SSL)",
+     "reference": "cnxs plain (ConvNeXt-S 120-ep SSL)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "GOAL_single_cnxb",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

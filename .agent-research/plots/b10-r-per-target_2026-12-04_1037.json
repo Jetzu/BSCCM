@@ -1,0 +1,90 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/b10-r-per-target_2026-12-04_1037.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/b10-r-per-target_2026-12-04_1037.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/b10-r-per-target_2026-12-04_1037.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/b10-r-per-target_2026-12-04_1037.md",
+ "created": "2026-12-04T10:37:59",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "b10_r_per_target",
+  "--csv",
+  ".agent-research/results/N105-drop-the-rep0-all-slide-pooled-labels-of/plot_b10_per_target.csv",
+  "--item",
+  "N105",
+  "--baseline",
+  "control n051_v10_base"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N105-drop-the-rep0-all-slide-pooled-labels-of/plot_b10_per_target.csv",
+ "notes": {
+  "item": "N105",
+  "metric": "b10_r_per_target",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "control n051_v10_base",
+    "n105 norep0"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    11,
+    11
+   ],
+   "mean": [
+    0.686745966403665,
+    0.6832177589827834
+   ],
+   "sd": [
+    0.1723446227360288,
+    0.1797919880237545
+   ],
+   "median": [
+    0.7293477542653102,
+    0.7214658605922767
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.7553156658159909,
+     "n_i": 11,
+     "n_j": 11,
+     "effect_name": "Cohen d_z",
+     "effect": -0.09658132683338062,
+     "p_holm": 0.7553156658159909,
+     "stars": "ns",
+     "a": "control n051_v10_base",
+     "b": "n105 norep0",
+     "reference": "control n051_v10_base"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "b10_r_per_target",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

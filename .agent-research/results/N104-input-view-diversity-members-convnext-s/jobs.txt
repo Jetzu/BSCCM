@@ -1,0 +1,6 @@
+1545126 n104_vbf_b10 (from n085_cnxs120_plain_s0_b10)
+1545127 n104_vbf_b01 (from n083_cnxs120_s0_b01)
+1545128 n104_vdf_b10 (from n085_cnxs120_plain_s0_b10)
+1545129 n104_vdf_b01 (from n083_cnxs120_s0_b01)
+1545553 n104_vdfn_b10 (from n085_cnxs120_plain_s0_b10) DROP=Brightfield,DPC_Bottom,DPC_Left,DPC_Right,DPC_Top,LED119,PHASE
+1545554 n104_vdfn_b01 (from n083_cnxs120_s0_b01) DROP=Brightfield,DPC_Bottom,DPC_Left,DPC_Right,DPC_Top,LED119,PHASE

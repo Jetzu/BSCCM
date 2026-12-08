@@ -52,3 +52,10 @@
 - Source out-of-fold stacker: single outputs -> pooled residual (N095 #6; AB cross-direction stacker -.06)
 - Field-randomised background views (N095 #7)
 - Gradient-conflict projection for the gate head (N095 #8)
+- Same-init weight soups of E8 members (N102 #5)
+- Rare look-alike ranking pairs CD123/CD19 (N102 #6, codex)
+- Per-cell stability ensemble weighting (N102 #7)
+- Fluorescence-aperture mis-pairing audit (N102 #9)
+- External multi-donor WBC dataset as third domain (N102 #12; verify availability first)
+- Quantify the N005 input-normalisation caveat (gate XF1, 12-04): refit led_norm per-slide scale/s_c on source-draw cells only and re-score one member; per-slide background scaling uses test slides' own background pixels (no labels).
+- N103 SSL wandb runs live in runs/n103_ssl_cnxb_200_ex*/wandb (not synced by the cron): wandb sync them from helma2 after the jobs end (gate XF4).

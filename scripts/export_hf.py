@@ -3,7 +3,7 @@ For every fine-tuned run: weights.safetensors (model state dict, fp32), config.j
 path), eval_preds.npz + result.json (held-out predictions / metrics, so ensembles can be scored without re-running).
 For every SSL run: encoder.safetensors (+ projector.safetensors from ckpt.pt when present) and config.json.
 Optimizer/scheduler states, row lists and RNG states are NOT exported.
-usage: python3 -I export_hf.py STAGE_DIR [initial|n085]   (n085 = members added by the N085 E8 ensemble)"""
+usage: python3 -I export_hf.py STAGE_DIR [initial|n085|students]   (n085 = members added by the N085 E8 ensemble; students = N099/N108)"""
 import sys, os, json, shutil, torch
 from safetensors.torch import save_file
 RUNS = '/hnvme/workspace/v181bb10-bsccm/runs'; OUT = sys.argv[1]; GROUP = sys.argv[2] if len(sys.argv) > 2 else 'initial'
@@ -29,6 +29,10 @@ if GROUP == 'n085':   # N085 E8 members not in the initial release (composite z2
     SPECIAL = {'ensemble_N085_E8/convnext_s_plain/seed0/draw1_to_draw0': 'n085_cnxs120_plain_s0_b10', 'ensemble_N085_E8/convnext_s_plain/seed1/draw1_to_draw0': 'n085_cnxs120_plain_s1_b10',
                'ensemble_N085_E8/convnext_s_plain/seed0/draw0_to_draw1': 'n083_cnxs120_s0_b01', 'ensemble_N085_E8/convnext_s_plain/seed1/draw0_to_draw1': 'n084_cnxs120_s1_b01'}
     SSL = {'ssl_encoders/convnext_s_ssl120_trained_on_draw1': 'n085_ssl_cnxs_120_ex0'}
+if GROUP == 'students':   # N099/N108 E8-teacher pseudo-label students (best single models; SSL encoders already released)
+    FT = {'students_N099_N108/resnet50_student_seed0': 'n099_student', 'students_N099_N108/resnet50_student_seed1': 'n108_r50_student_s1',
+          'students_N099_N108/convnext_s_student': 'n108_cnxs_student'}
+    SPECIAL, SSL = {}, {}
 for name, run in FT.items():
     for d, lab in (('b10', 'draw1_to_draw0'), ('b01', 'draw0_to_draw1')): ft(f'{OUT}/{name}/{lab}', f'{run}_{d}'); print('ok', name, d, flush=True)
 for name, run in SPECIAL.items(): ft(f'{OUT}/{name}', run); print('ok', name, flush=True)

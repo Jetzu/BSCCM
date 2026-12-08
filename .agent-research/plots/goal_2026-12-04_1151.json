@@ -1,0 +1,168 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-12-04_1151.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-12-04_1151.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-12-04_1151.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal_2026-12-04_1151.md",
+ "created": "2026-12-04T11:51:04",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "GOAL",
+  "--csv",
+  ".agent-research/results/N104-input-view-diversity-members-convnext-s/plot_goal_ensembles.csv",
+  "--item",
+  "N104",
+  "--baseline",
+  "E8",
+  "--noise",
+  "0.0027"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N104-input-view-diversity-members-convnext-s/plot_goal_ensembles.csv",
+ "notes": {
+  "item": "N104",
+  "metric": "GOAL",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E8",
+    "E8 + V_bf",
+    "E8 + V_bf + V_dfn (co-primary)",
+    "E8 + V_df",
+    "E8 + V_dfn",
+    "E8 + V_bf + V_df (PRIMARY)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.69675,
+    0.69685,
+    0.6967000000000001,
+    0.6967,
+    0.6967,
+    0.69665
+   ],
+   "sd": [
+    0.013930003589375023,
+    0.014354267658086905,
+    0.014990663761154805,
+    0.014000714267493669,
+    0.014566399692442845,
+    0.014354267658086905
+   ],
+   "median": [
+    0.69675,
+    0.69685,
+    0.6967000000000001,
+    0.6967,
+    0.6967,
+    0.69665
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.7951672353008665,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 0.23570226039551587,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8",
+     "b": "E8 + V_bf",
+     "reference": "E8"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.9576213907301568,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.04714045207904734,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8",
+     "b": "E8 + V_bf + V_dfn (co-primary)",
+     "reference": "E8"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.5000000000000001,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.7071067811865476,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8",
+     "b": "E8 + V_df",
+     "reference": "E8"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.9295534250454455,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.07856742013183862,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8",
+     "b": "E8 + V_dfn",
+     "reference": "E8"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.7951672353008665,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.23570226039551587,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E8",
+     "b": "E8 + V_bf + V_df (PRIMARY)",
+     "reference": "E8"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "GOAL",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

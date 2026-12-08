@@ -1,0 +1,5 @@
+arm,seed,value
+original (per-slide test calibration),b10,0.686745966403665
+source-only normalisation,b10,0.6810740155645937
+original (per-slide test calibration),b01,0.6591897093870767
+source-only normalisation,b01,0.6513691126390105

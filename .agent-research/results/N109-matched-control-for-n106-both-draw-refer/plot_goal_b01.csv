@@ -1,0 +1,7 @@
+arm,seed,value
+inductive n051 (draw 0 only),0,0.659189709387077
+inductive n051 (draw 0 only),1,0.6613228273221808
+matched M (both draws),0,0.6745374286525216
+matched M (both draws),1,0.6753122298339734
+N106 reference (unmatched),0,0.711163144536509
+N106 reference (unmatched),1,0.7183248007058882

@@ -1,0 +1,111 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-ensembles-n103_2026-12-07_0906.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-ensembles-n103_2026-12-07_0906.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-ensembles-n103_2026-12-07_0906.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-ensembles-n103_2026-12-07_0906.md",
+ "created": "2026-12-07T09:06:47",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "GOAL_ensembles_n103",
+  "--csv",
+  ".agent-research/results/N103-scale-the-encoder-that-gave-the-last-ens/plot_goal_ensembles.csv",
+  "--item",
+  "N103",
+  "--baseline",
+  "E8 (record)"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N103-scale-the-encoder-that-gave-the-last-ens/plot_goal_ensembles.csv",
+ "notes": {
+  "item": "N103",
+  "metric": "GOAL_ensembles_n103",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E8 (record)",
+    "E10 = E8 + 2 ConvNeXt-B",
+    "E8 with ConvNeXt-S -> B"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2"
+   ],
+   "n": [
+    1,
+    1,
+    1
+   ],
+   "mean": [
+    0.6967299091253861,
+    0.6993094822625212,
+    0.6984836454136856
+   ],
+   "sd": [
+    null,
+    null,
+    null
+   ],
+   "median": [
+    0.6967299091253861,
+    0.6993094822625212,
+    0.6984836454136856
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "E8 (record)",
+     "b": "E10 = E8 + 2 ConvNeXt-B",
+     "reference": "E8 (record)"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "E8 (record)",
+     "b": "E8 with ConvNeXt-S -> B",
+     "reference": "E8 (record)"
+    }
+   ],
+   "no_stats_reason": "no testable comparison (n < 2 per group)",
+   "xlabel": "",
+   "ylabel": "GOAL_ensembles_n103",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

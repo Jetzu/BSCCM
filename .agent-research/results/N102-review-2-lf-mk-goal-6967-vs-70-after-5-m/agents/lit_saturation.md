@@ -1,0 +1,33 @@
+# N102 lit: raising a saturated ensemble ceiling under donor shift
+Web tools worked. Quotes verbatim. [calc] = computed here, not literature.
+
+## 1 Diversity that survives distillation
+- Distillation copies the ensemble, it adds nothing: ensemble accuracy "can also be provably distilled into a single model by training a single model to match the output of the ensemble" (arxiv.org/abs/2012.09816, ICLR'23). So N099's student sitting inside E8 is expected.
+- Diversity by itself is not the lever: "the performance benefits of diverse architectures/training procedures are easily dwarfed by the benefits of simply using higher-capacity models" (arxiv.org/abs/2302.00704, TMLR; >1000 ensembles). For regression: "we should not be maximising diversity ... we have a bias/variance/diversity trade-off to manage" (arxiv.org/abs/2301.03962, JMLR'23). NCL-style regularisers are a poor bet.
+- Ensemble OOD gain follows ID gain: "the OOD performance afforded by ensembles is strongly determined by their in-distribution (InD) performance" (arxiv.org/abs/2202.06985).
+- What does add is different data or a different training method: "with just 2 models (each with ImageNet accuracy ~76.5%), we can create ensembles with 83.4% (+7% boost)" when methodologies diverge (arxiv.org/abs/2110.12899, ICLR'22). Also "the more diverse training distribution is the main cause for the robustness gains" (5 candidate causes tested; arxiv.org/abs/2205.01397).
+- Ensembling and weight averaging (WA) only reduce variance: WA "succeeds when the variance term dominates, which we show occurs when the marginal distribution changes"; the bias term "increases under shift in label posterior distributions" (arxiv.org/abs/2205.09739, NeurIPS'22). A label artefact in the test draw (rep0 grp:CD45) is bias, and no ensemble removes it.
+- Soups vs ensembles: "Ensembles often perform slightly better than soups on ImageNet (left) while the reverse is true on the distribution shifts (right)". Table 4: uniform soup 51.45 on shifts vs ensemble 50.77; ID 79.97 vs 81.19; greedy soup 50.75 (arxiv.org/abs/2203.05482). This needs a shared init in one basin. EoA: "ensembling moving average models (EoA) from independent runs further boosts performance", 68.0% on DomainBed, "~4%" over ERM (arxiv.org/abs/2110.10832).
+
+## 2 Self-training saturation
+- Noisy Student's gains needed noise plus new data: "when the student is trained to be exactly the same as the teacher model ... the training signal would vanish". Across rounds: "87.6% in the first iteration and then to 88.1% in the second", using 300M unlabeled images. With 1/128 of the unlabeled data: 83.4% vs 84.0% (baseline 83.2%) (arxiv.org/abs/1911.04252, Table 10).
+- Confirmation bias causes "unwanted saturation in model performance after just a few iterations" (arxiv.org/abs/2301.07294). Under recursive training, "tails of the original content distribution disappear" (arxiv.org/abs/2305.17493), which puts the rare markers at risk. A second N099 round on the same two draws should therefore stay within noise.
+
+## 3 Evaluation with few domains
+- "clustered standard errors can be over 3X larger than" naive ones (DROP ratio 3.05). Also "paired differences represent a “free” reduction in estimator variance when comparing two models" (arxiv.org/abs/2411.00640).
+- Typical test sets are underpowered: MT test sets of 2000 sentences "have approximately 75% power to detect differences of 1 BLEU point" (arxiv.org/abs/2010.06595).
+- "only the leave-one-domain-out protocol is unreliable" (18 methods; arxiv.org/abs/2309.06142); "we should use multiple test domains" (arxiv.org/abs/2305.15253).
+- [calc] Δ=+.004 with SD(GOAL)=.0092: an unpaired test has z=.31 and power ≈6%. Pairing helps if FOV-level correlation between arms is high: ρ=.95 gives SD_diff .0029 and power ≈28%; ρ=.99 gives .0013 and ≈87%. At the donor level, b10−b01=.0197 implies a between-draw SD ≈.014, estimated with 1 df. So .6967 vs .70 cannot be resolved for a new donor with only two draws.
+
+## 4 Two training domains: how much of the gap is irreducible
+- Any learner "requires at least poly(1/ε) number of training domains, even though the number of training data sampled from each training domain is large", and on DomainBed OOD accuracy is "monotonically increasing as the number of training domains increases" (ojs.aaai.org/index.php/AAAI/article/view/29497, AAAI'24). A 2026 paper finds "an inverse linear scaling law between the number of training domains and the number of samples required per domain" (arxiv.org/abs/2609.39336).
+- Label noise caps correlation. Pearson r is "well-bounded by this limit", Cmax from target SNR, on 20 image pairs (pmc.ncbi.nlm.nih.gov/articles/PMC6212323). "a relatively low correlation coefficient of 0.5 might be due to an excellent model of a noisy dataset" (pmc.ncbi.nlm.nih.gov/articles/PMC4748266). Noisy test labels flip rankings: "ResNet-18 outperforms ResNet-50 if the prevalence of originally mislabeled test examples increases by just 6%" (arxiv.org/abs/2103.14749).
+- No paper gives an irreducible % for 2 domains; the measurable proxy is the per-draw label noise ceiling (idea 1).
+
+## Ideas
+| # | mechanism | why it moves the bottleneck | exp. gain | cheapest falsifier | build |
+|---|---|---|---|---|---|
+| 1 | Per-marker, per-draw noise ceiling CCmax from replicate or split-half fluorescence; report E8 r/CCmax | separates irreducible b01 label noise from model error and shows which markers have headroom | 0 on GOAL; may show .70 is unreachable | 0 GPU-h, CPU <1 h: if E8 ≥.95·CCmax on b01, stop modelling b01 | ½ day; needs replicate labels; using CCnorm as GOAL is a re-base (user OK) |
+| 2 | Paired FOV-cluster bootstrap of per-cell (arm−E8) differences as the accept rule | makes +.003–.005 testable (calc §3) | 0 on GOAL; stops false flats and false wins | 0 GPU-h, CPU minutes on saved N099/N101 predictions: paired SD ≥.003 means no effect of that size is claimable | 2–3 h |
+| 3 | Weight-space members: soup or EoA (EMA) of same-init fine-tunes, then ensemble the soups | soups beat output ensembles under marginal shift (51.45 vs 50.77) | +.001–.004 (variance part only) | eval only, ≤0.5 GPU-h: if the soup of existing same-init checkpoints < best member, drop | 2 h (EoA = EMA + E8 retrain) |
+| 4 | A third training domain from external paired WBC label-free/fluorescence data (allowed 11-23; never the held-out draw) as a new member's training set | the only lever the literature says raises the ceiling (#domains, data diversity) | +.005–.02 on b01, high variance | 1 member, 1 seed: paired gain ≥+.005 over E8 (1 member's GPU-h) | 2–5 days; data availability [unverified] |

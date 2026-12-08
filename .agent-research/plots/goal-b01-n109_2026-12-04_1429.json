@@ -1,0 +1,111 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-b01-n109_2026-12-04_1429.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-b01-n109_2026-12-04_1429.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-b01-n109_2026-12-04_1429.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-b01-n109_2026-12-04_1429.md",
+ "created": "2026-12-04T14:29:23",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "goal_b01_n109",
+  "--csv",
+  ".agent-research/results/N109-matched-control-for-n106-both-draw-refer/plot_goal_b01.csv",
+  "--item",
+  "N109",
+  "--baseline",
+  "inductive n051 (draw 0 only)",
+  "--direction",
+  "higher"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N109-matched-control-for-n106-both-draw-refer/plot_goal_b01.csv",
+ "notes": {
+  "item": "N109",
+  "metric": "goal_b01_n109",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "inductive n051 (draw 0 only)",
+    "N106 reference (unmatched)",
+    "matched M (both draws)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2"
+   ],
+   "n": [
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.6602562683546289,
+    0.7147439726211986,
+    0.6749248292432475
+   ],
+   "sd": [
+    0.001508342156982575,
+    0.005064055641894541,
+    0.0005478671694759092
+   ],
+   "median": [
+    0.6602562683546289,
+    0.7147439726211986,
+    0.6749248292432475
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.02935522526656155,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 15.323986169802069,
+     "p_holm": 0.0587104505331231,
+     "stars": "ns",
+     "a": "inductive n051 (draw 0 only)",
+     "b": "N106 reference (unmatched)",
+     "reference": "inductive n051 (draw 0 only)"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.029454633963828407,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 15.27219456979021,
+     "p_holm": 0.0587104505331231,
+     "stars": "ns",
+     "a": "inductive n051 (draw 0 only)",
+     "b": "matched M (both draws)",
+     "reference": "inductive n051 (draw 0 only)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "goal_b01_n109",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

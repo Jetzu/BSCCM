@@ -1,6 +1,6 @@
 # N102 · Review 2: LF->MK GOAL .6967 vs .70 after 5 more flat attempts (N096 N098 N099 N100 N101); single-model gains do not reach the ensemble
 
-type: review · date: 2026-11-29 · status: open
+type: review · date: 2026-11-29 · status: done
 goal_effect: pending · scale: ?
 
 ## Goal
@@ -21,3 +21,22 @@ goal_effect: pending · scale: ?
 <!-- files in .agent-research/results/N102-slug/ + external absolute paths -->
 
 ## Next
+
+## Shared assumption
+All 5 attempts (N096 N098 N099 N100 N101) assumed a new training signal or output structure learned from the same two draws can move
+the 8-member ensemble; the one clear single-model gain (N099 student +.0086) is a distillation of E8 and vanishes inside it.
+
+## Diagnosis (results/N102-*/diagnosis.md, revised)
+Same-family ensemble growth is not identified: two equally good fits to the 8 subset means give asymptotes .7000 and .7032
+(gate XF4/XF1), so more same-family members are neither ruled in nor out; 9th members from E8's own signal change GOAL by <= +-.0015 (paired SD .00036);
+the deficit is a shared bias on CD19/HLA-DR/CD56; absolute GOAL SD .009 vs paired changes resolvable.
+
+## Agents
+codex ideas + diagnosis red-team; Claude outsider, assumption breaker (ab_data/), literature (ensemble saturation, distillation, power).
+
+## Portfolio
+N103 module (ConvNeXt-B 200-ep SSL members, ~30 GPU-h, running), N104 paradigm (input-view members, running), N105 knob (rep0 pooled
+labels out of b10 training), N106 analysis (bias vs label-noise reference). Parked -> TODO.md.
+
+## Needs the user (review #2 without progress)
+Re-scopings R1-R4 in ideas.md: rep0 label-QC re-base, GOAL with CI + paired accept rule, noise-ceiling-normalised score, new isolations.
