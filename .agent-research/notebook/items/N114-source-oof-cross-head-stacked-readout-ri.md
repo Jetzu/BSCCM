@@ -1,7 +1,7 @@
 # N114 · Source-OOF cross-head stacked readout: ridge per target on all head outputs, fitted on held-out SOURCE split-2 predictions of an L plain model, applied to E12 / all-19 (B-vs-T and grp:CD45 borrowing)
 
-type: exp · date: 2026-12-08 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-08 · status: done
+goal_effect: flat · scale: module · value: 0.69303
 
 ## Goal
 
@@ -24,10 +24,15 @@ L SSL encoder saw these source-draw images unlabelled (inductive rule intact), s
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+Runs: 1583732 n114_cnxl_plain_s0_ho2_b10, 1583733 n114_cnxl_plain_s0_ho2_b01 (1 H200 each, 16-30 min; RAM peak 166/175 GiB).
+n114_score.py (pre-registered) -> n114_scores.csv: E12 .70084; E12 stacked (PRIMARY) .69303 (delta -.0078, 95% CI [-.0109, -.0047]);
+5-weak-target stacker .69468; all-19 .70169, all-19 stacked .69415; single ho2 raw .67751, stacked .67703 (-.0005) -> KILL.
 
 ## Outcome
-<!-- on close: bin/effect.sh N114 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): paper.sh si-add N114  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
+<!-- on close: bin/effect.sh -->
+KILL (pre-registered). A ridge over all heads fitted on held-out SOURCE cells lowers every set (E12 -.0078 [-.0109, -.0047]); the head
+relations learned on one draw do not hold on the other (K051: the B/NK <-> HLA-DR relation differs between draws). Plot
+plots/goal-n114-sets_2026-12-08_1921.png; data n114_scores.csv, n114_goal_long.csv.
 
 ## Outputs
 <!-- files in .agent-research/results/N114-slug/ + external absolute paths -->

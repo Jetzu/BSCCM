@@ -1,0 +1,17 @@
+batch,slide,status,n,area_median,annulus_median
+0,antibodies_CD19/batch_0/slide_replicate_0,0,1299,3780.0,2239.0
+0,antibodies_CD3/batch_0/slide_replicate_0,0,629,3600.0,2207.0
+0,antibodies_CD56/batch_0/slide_replicate_0,0,1500,3684.0,2223.0
+0,antibodies_HLA-DR/batch_0/slide_replicate_0,0,2271,3724.0,2227.0
+0,antibodies_HLA-DR/batch_0/slide_replicate_0,2,3,0.0,0.0
+0,antibodies_all/batch_0/slide_replicate_0,0,1190,3049.0,2070.0
+0,antibodies_all/batch_0/slide_replicate_0,2,1,0.0,0.0
+1,antibodies_CD19/batch_1/slide_replicate_0,0,722,3554.0,2191.5
+1,antibodies_CD3/batch_1/slide_replicate_0,0,2968,3349.0,2140.0
+1,antibodies_CD56/batch_1/slide_replicate_0,0,2107,3399.0,2159.0
+1,antibodies_CD56/batch_1/slide_replicate_0,2,5,0.0,0.0
+1,antibodies_HLA-DR/batch_1/slide_replicate_0,0,3416,3557.5,2193.0
+1,antibodies_HLA-DR/batch_1/slide_replicate_0,2,2,0.0,0.0
+1,antibodies_all/batch_1/slide_replicate_0,0,1565,3422.0,2161.0
+1,antibodies_all/batch_1/slide_replicate_1,0,1240,3513.0,2184.0
+1,antibodies_all/batch_1/slide_replicate_1,2,2,0.0,0.0

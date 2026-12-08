@@ -1,0 +1,8 @@
+1583737 n116_dump_b10 (n110_cnxl_plain_s0_b10 --dump-train-preds)
+1583738 n116_dump_b01 (n110_cnxl_plain_s0_b01 --dump-train-preds)
+1583761 n116_cnxl_spec_lymph_b10 (from n110_cnxl_plain_s0_b10) OVR=train_rows=/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/rows_lymph_b10.npy zoom=2 epochs=39
+1583762 n116_cnxl_spec_gran_b10 (from n110_cnxl_plain_s0_b10) OVR=train_rows=/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/rows_gran_b10.npy zoom=1 epochs=17
+1583763 n116_cnxl_spec_mono_b10 (from n110_cnxl_plain_s0_b10) OVR=train_rows=/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/rows_mono_b10.npy zoom=1 epochs=40
+1583764 n116_cnxl_spec_lymph_b01 (from n110_cnxl_plain_s0_b01) OVR=train_rows=/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/rows_lymph_b01.npy zoom=2 epochs=40
+1583765 n116_cnxl_spec_gran_b01 (from n110_cnxl_plain_s0_b01) OVR=train_rows=/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/rows_gran_b01.npy zoom=1 epochs=17
+1583766 n116_cnxl_spec_mono_b01 (from n110_cnxl_plain_s0_b01) OVR=train_rows=/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/rows_mono_b01.npy zoom=1 epochs=40

@@ -1,0 +1,13 @@
+arm,value,seed
+E12,0.71077,b10
+E12,0.69091,b01
+E12 lymph-stacked (PRIMARY),0.69404,b10
+E12 lymph-stacked (PRIMARY),0.68373,b01
+E12 all-lineage stacked,0.68219,b10
+E12 all-lineage stacked,0.66848,b01
+"E12 lymph-stacked, HLA-DR only",0.70636,b10
+"E12 lymph-stacked, HLA-DR only",0.69421,b01
+E12 0.5 blend PRIMARY,0.70511,b10
+E12 0.5 blend PRIMARY,0.691,b01
+"E12 all-cell stacked (N114 PRIMARY, reference)",0.7027,b10
+"E12 all-cell stacked (N114 PRIMARY, reference)",0.68337,b01

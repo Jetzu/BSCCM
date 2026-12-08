@@ -10,3 +10,7 @@
 1579081 n110_cnxl_panel_s0_b01 (from n085_cnxs120_panel_s0_b01) OVR=arch=convnext_large init_ssl=/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxl_200_ex1/encoder_final.pt
 1579971 n110_ssl_cnxb4_ex0 (SSL ConvNeXt-B continued 200->400 ep, excludes draw 0)
 1579972 n110_ssl_cnxb4_ex1 (SSL ConvNeXt-B continued 200->400 ep, excludes draw 1)
+1583739 n110_cnxb4_plain_s0_b01 (from n083_cnxs120_s0_b01) OVR=arch=convnext_base init_ssl=/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxb_400_ex1/encoder_final.pt seed=0
+1583740 n110_cnxb4_plain_s1_b01 (from n083_cnxs120_s0_b01) OVR=arch=convnext_base init_ssl=/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxb_400_ex1/encoder_final.pt seed=1
+1583741 n110_cnxb4_tpfov_s0_b01 (from n085_cnxs120_tpfov_s0_b01) OVR=arch=convnext_base init_ssl=/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxb_400_ex1/encoder_final.pt
+1583742 n110_cnxb4_panel_s0_b01 (from n085_cnxs120_panel_s0_b01) OVR=arch=convnext_base init_ssl=/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxb_400_ex1/encoder_final.pt

@@ -1,0 +1,85 @@
+path,hf_size,ok,check
+ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/weights.safetensors,351828100,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/config.json,3049,True,json == rebuilt config
+ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/result.json,30271,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/weights.safetensors,351828100,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/config.json,1440,True,json == rebuilt config
+ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/result.json,12275,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/weights.safetensors,351828100,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/config.json,3024,True,json == rebuilt config
+ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/result.json,29966,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/weights.safetensors,351828100,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/config.json,1441,True,json == rebuilt config
+ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/result.json,12254,True,sha256 == source
+ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/weights.safetensors,354187272,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/config.json,4134,True,json == rebuilt config
+ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/result.json,30159,True,sha256 == source
+ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/weights.safetensors,353414140,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/config.json,2512,True,json == rebuilt config
+ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/result.json,12297,True,sha256 == source
+ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/weights.safetensors,352120964,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/config.json,4003,True,json == rebuilt config
+ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/result.json,30077,True,sha256 == source
+ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/weights.safetensors,352017892,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/config.json,2414,True,json == rebuilt config
+ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/result.json,12255,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed0/draw1_to_draw0/weights.safetensors,787245620,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_plain/seed0/draw1_to_draw0/config.json,3023,True,json == rebuilt config
+ensemble_E12/convnext_l_plain/seed0/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed0/draw1_to_draw0/result.json,30137,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed0/draw0_to_draw1/weights.safetensors,787245620,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_plain/seed0/draw0_to_draw1/config.json,1442,True,json == rebuilt config
+ensemble_E12/convnext_l_plain/seed0/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed0/draw0_to_draw1/result.json,12259,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed1/draw1_to_draw0/weights.safetensors,787245620,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_plain/seed1/draw1_to_draw0/config.json,3053,True,json == rebuilt config
+ensemble_E12/convnext_l_plain/seed1/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed1/draw1_to_draw0/result.json,30371,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed1/draw0_to_draw1/weights.safetensors,787245620,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_plain/seed1/draw0_to_draw1/config.json,1443,True,json == rebuilt config
+ensemble_E12/convnext_l_plain/seed1/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_l_plain/seed1/draw0_to_draw1/result.json,12268,True,sha256 == source
+ensemble_E12/convnext_l_composite/twopart_fovre/draw1_to_draw0/weights.safetensors,789629368,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_composite/twopart_fovre/draw1_to_draw0/config.json,4158,True,json == rebuilt config
+ensemble_E12/convnext_l_composite/twopart_fovre/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_l_composite/twopart_fovre/draw1_to_draw0/result.json,30443,True,sha256 == source
+ensemble_E12/convnext_l_composite/twopart_fovre/draw0_to_draw1/weights.safetensors,788856236,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_composite/twopart_fovre/draw0_to_draw1/config.json,2514,True,json == rebuilt config
+ensemble_E12/convnext_l_composite/twopart_fovre/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_l_composite/twopart_fovre/draw0_to_draw1/result.json,12278,True,sha256 == source
+ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/weights.safetensors,787530284,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/config.json,3992,True,json == rebuilt config
+ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/eval_preds.npz,892410,True,sha256 == source
+ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/result.json,29898,True,sha256 == source
+ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/weights.safetensors,787427212,True,tensors == ckpt.pt[m]
+ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/config.json,2414,True,json == rebuilt config
+ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/eval_preds.npz,1790622,True,sha256 == source
+ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/result.json,12251,True,sha256 == source
+ssl_encoders/convnext_b_ssl200_trained_on_draw1/encoder.safetensors,350668704,True,tensors == encoder_final.pt
+ssl_encoders/convnext_b_ssl200_trained_on_draw1/projector.safetensors,27347184,True,tensors == ckpt.pt[projector]
+ssl_encoders/convnext_b_ssl200_trained_on_draw1/config.json,270,True,json == rebuilt config
+ssl_encoders/convnext_b_ssl200_trained_on_draw0/encoder.safetensors,350668704,True,tensors == encoder_final.pt
+ssl_encoders/convnext_b_ssl200_trained_on_draw0/projector.safetensors,27347184,True,tensors == ckpt.pt[projector]
+ssl_encoders/convnext_b_ssl200_trained_on_draw0/config.json,270,True,json == rebuilt config
+ssl_encoders/convnext_l_ssl200_trained_on_draw1/encoder.safetensors,785508688,True,tensors == encoder_final.pt
+ssl_encoders/convnext_l_ssl200_trained_on_draw1/projector.safetensors,31541504,True,tensors == ckpt.pt[projector]
+ssl_encoders/convnext_l_ssl200_trained_on_draw1/config.json,271,True,json == rebuilt config
+ssl_encoders/convnext_l_ssl200_trained_on_draw0/encoder.safetensors,785508688,True,tensors == encoder_final.pt
+ssl_encoders/convnext_l_ssl200_trained_on_draw0/projector.safetensors,31541504,True,tensors == ckpt.pt[projector]
+ssl_encoders/convnext_l_ssl200_trained_on_draw0/config.json,271,True,json == rebuilt config
+ssl_encoders/convnext_b_ssl400_trained_on_draw1/encoder.safetensors,350668704,True,tensors == encoder_final.pt
+ssl_encoders/convnext_b_ssl400_trained_on_draw1/projector.safetensors,27347184,True,tensors == ckpt.pt[projector]
+ssl_encoders/convnext_b_ssl400_trained_on_draw1/config.json,273,True,json == rebuilt config
+ssl_encoders/convnext_b_ssl400_trained_on_draw0/encoder.safetensors,350668704,True,tensors == encoder_final.pt
+ssl_encoders/convnext_b_ssl400_trained_on_draw0/projector.safetensors,27347184,True,tensors == ckpt.pt[projector]
+ssl_encoders/convnext_b_ssl400_trained_on_draw0/config.json,273,True,json == rebuilt config
+predictions/all_runs_predictions_2026-12-08.tar,1296711680,True,"members 871 == source 871, sha256 per member, 0 differ"
+ALL_NEW_PATHS,,True,83 new HF paths == 83 checked

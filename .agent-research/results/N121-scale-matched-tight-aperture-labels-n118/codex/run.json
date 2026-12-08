@@ -1,0 +1,26 @@
+{
+ "run_id": "codex-20261208-190714-e7a3",
+ "family": "codex",
+ "tag": "N121",
+ "parent": null,
+ "out": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N121-scale-matched-tight-aperture-labels-n118/codex",
+ "start": "2026-12-08T19:07:14",
+ "model": "gpt-6.2-sol",
+ "host": "helma6",
+ "session": "01a256d6-a15d-7620-acf2-33dc28c7d813",
+ "end": "2026-12-08T19:14:36",
+ "secs": 441,
+ "status": "OK",
+ "reason": "",
+ "tried": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "high",
+ "tokens": {
+  "in": 1765360,
+  "out": 19318,
+  "cached": 1687424
+ },
+ "handback": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N121-scale-matched-tight-aperture-labels-n118/codex/handback.md",
+ "handback_bytes": 4362
+}

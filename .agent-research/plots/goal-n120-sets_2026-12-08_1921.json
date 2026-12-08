@@ -1,0 +1,168 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n120-sets_2026-12-08_1921.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n120-sets_2026-12-08_1921.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n120-sets_2026-12-08_1921.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n120-sets_2026-12-08_1921.md",
+ "created": "2026-12-08T19:21:53",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "goal-n120-sets",
+  "--csv",
+  "results/N120-lineage-conditional-source-oof-stacked-r/n120_goal_long.csv",
+  "--item",
+  "N120",
+  "--baseline",
+  "E12",
+  "--seed",
+  "seed"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N120-lineage-conditional-source-oof-stacked-r/n120_goal_long.csv",
+ "notes": {
+  "item": "N120",
+  "metric": "goal-n120-sets",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E12",
+    "E12 lymph-stacked, HLA-DR only",
+    "E12 0.5 blend PRIMARY",
+    "E12 all-cell stacked (N114 PRIMARY, reference)",
+    "E12 lymph-stacked (PRIMARY)",
+    "E12 all-lineage stacked"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.70084,
+    0.700285,
+    0.698055,
+    0.6930350000000001,
+    0.688885,
+    0.675335
+   ],
+   "sd": [
+    0.014043140674364827,
+    0.00859134739141655,
+    0.009977276682542233,
+    0.013668374080335935,
+    0.007290270914033334,
+    0.009694433970067567
+   ],
+   "median": [
+    0.70084,
+    0.700285,
+    0.698055,
+    0.6930350000000001,
+    0.688885,
+    0.675335
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.9089720440817509,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.10180136538483885,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 lymph-stacked, HLA-DR only",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.5101220761989939,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.6849712645581176,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 0.5 blend PRIMARY",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.021606592986829463,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -20.826295951549778,
+     "p_holm": 0.10803296493414731,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 all-cell stacked (N114 PRIMARY, reference)",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.24191647401991442,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -1.7703584437874884,
+     "p_holm": 0.7257494220597432,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 lymph-stacked (PRIMARY)",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.07638512209520323,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -5.864962098914786,
+     "p_holm": 0.30554048838081294,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 all-lineage stacked",
+     "reference": "E12"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "goal-n120-sets",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

@@ -15,6 +15,8 @@ Kill: single b01 <= .6704 (8-seed b01 mean). Secondary: paired vs control n110_c
 CD19, CD56, CD123); E12 with the L plain s0 b01 member replaced. If the screen passes: rebuild every b01 member with --w-cls 0 (new item).
 
 ## Changes
+Job 1583736 (n117_submit.sh) CANCELLED 2026-12-08 ~19:26 CET before start (deliberate: cluster move; sacct Start=None).
+Not run; pre-registration stands. Resubmit with n117_submit.sh (HANDOFF_2026-12-08.md Part C).
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->

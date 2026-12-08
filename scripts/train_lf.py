@@ -61,6 +61,11 @@ ap.add_argument('--ext-train-donors', default='sample0,sample1,sample2')
 ap.add_argument('--ext-test-donor', default='sample2')
 ap.add_argument('--panel-head', action='store_true')
 ap.add_argument('--device', choices=['cuda', 'cpu'], default='cuda')
+ap.add_argument('--dsu', type=float, default=0.0, help='N115: DSU feature-statistic perturbation (bsccm/dsu.py): probability per hooked --dsu-stages stage call per training forward (independent coins); training only (0 = off)')
+ap.add_argument('--rnc', default='', help="N119: Rank-N-Contrast feature ordering (bsccm/rnc.py), 'w=W[,tau=T,dim=D,min_n=N]' (defaults tau 2, dim 128, min_n 8); training only ('' = off)")
+ap.add_argument('--dsu-stages', default='3', help='N115: comma-separated timm ConvNeXt stage indices for --dsu')
+ap.add_argument('--holdout-split', type=int, default=-1, help='N114: exclude SOURCE-draw rows of this split (0/1/2) from training and write their predictions to <out>/oof_preds.npz after training (-1 = off)')
+ap.add_argument('--train-rows', default='', help='N116: .npy of global row indices; training rows = source rows in this set (lineage-specialist cascade); evaluation rows unchanged')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -111,6 +116,39 @@ elif a.protocol == 'b1to0': tr = (b == 1) & has; ev = (b == 0) & (sp == 2) & has
 elif a.protocol == 'b0to1': tr = (b == 0) & has; ev = (b == 1) & (sp == 2) & has
 else: raise SystemExit('protocol?')
 tr, ev = np.where(tr)[0], np.where(ev)[0]
+if not (np.isfinite(a.dsu) and 0 <= a.dsu <= 1): ap.error('--dsu must be in [0, 1]')   # N114-N116 gate XF6
+RNC = dict(w=0.0, tau=2.0, dim=128, min_n=8)   # N119
+if a.rnc:
+    for _kv in a.rnc.split(','):
+        _k, _, _v = _kv.partition('=')
+        if _k not in RNC or not _v: ap.error(f'--rnc: bad item {_kv!r} (keys w, tau, dim, min_n)')
+        RNC[_k] = int(_v) if _k in ('dim', 'min_n') else float(_v)
+    if not (np.isfinite(RNC['w']) and RNC['w'] > 0 and np.isfinite(RNC['tau']) and RNC['tau'] > 0 and RNC['dim'] >= 1 and RNC['min_n'] >= 2):
+        ap.error(f'--rnc: need w > 0, tau > 0, dim >= 1, min_n >= 2 (got {RNC})')
+if a.dsu > 0 or a.holdout_split >= 0 or a.train_rows or a.rnc:   # N114-N116 (+ N119 --rnc): single-source, plain supervised fine-tunes only (gate r1 XF3, r2 XF1/XF2/XF6/XF7)
+    if a.protocol not in ('b1to0', 'b0to1'): ap.error('--dsu / --holdout-split / --train-rows require a single source draw: b1to0 or b0to1')
+    if a.include_gs or a.dann > 0 or a.adabn: ap.error('--dsu / --holdout-split / --train-rows are source-only: require --include-gs 0 --dann 0 --adabn 0')
+    if a.init_full or a.morph_aux or a.dense_aux or a.ext_ifc or a.pseudo or a.phys_aug > 0 or a.aux_label:
+        ap.error('--dsu / --holdout-split / --train-rows: no --init-full / --morph-aux / --dense-aux / --ext-ifc / --pseudo / --phys-aug / --aux-label')
+if a.holdout_split >= 0 and a.diag_tta: ap.error('--holdout-split: OOF dump does not apply --diag-tta (gate AF2)')
+if a.holdout_split not in (-1, 0, 1, 2): ap.error('--holdout-split must be -1 (off), 0, 1 or 2')
+if a.holdout_split >= 0 and a.train_rows: ap.error('--holdout-split and --train-rows cannot be combined (a row manifest may depend on held-out labels; gate r3 XF3)')
+if a.train_rows:   # N116: restrict training to a precomputed row subset (e.g. source cells gated as one predicted lineage)
+    if a.protocol not in ('b1to0', 'b0to1'): ap.error('--train-rows requires a single source draw: b1to0 or b0to1')
+    _keep = np.load(a.train_rows); assert _keep.ndim == 1 and np.issubdtype(_keep.dtype, np.integer), 'train-rows: 1-d integer array'
+    if np.isin(_keep, ev).any(): ap.error('--train-rows contains evaluation rows')
+    _src = np.isin(_keep, tr)
+    if not _src.all(): ap.error(f'--train-rows: {int((~_src).sum())} rows are not training-draw rows of this protocol')
+    TRAIN_ROWS_SHA = __import__('hashlib').sha256(np.sort(_keep).astype(np.int64).tobytes()).hexdigest()
+    tr = tr[np.isin(tr, _keep)]; print(f'N116 train rows {a.train_rows}: {len(tr)} training rows (sha {TRAIN_ROWS_SHA[:12]})', flush=True)
+OOF = None
+if a.holdout_split >= 0:   # N114: source-draw out-of-fold rows for a source-fitted stacked readout (target draw untouched)
+    if a.protocol not in ('b1to0', 'b0to1'): ap.error('--holdout-split requires a single source draw: b1to0 or b0to1')
+    if a.train_panel or a.max_train or a.dump_train_preds or a.dump_features: ap.error('--holdout-split: no --train-panel / --max-train / dumps')
+    OOF = tr[sp[tr] == a.holdout_split]; tr = tr[sp[tr] != a.holdout_split]
+    assert len(np.intersect1d(OOF, tr)) == 0 and len(np.intersect1d(OOF, ev)) == 0
+    if len(OOF) == 0 or len(tr) == 0: ap.error('--holdout-split leaves an empty OOF or training set (gate XF4)')
+    print(f'N114 holdout split {a.holdout_split}: {len(OOF)} source rows held out', flush=True)
 if a.train_panel:   # N076: multi-marker fine-tune = training-draw cells of the given antibody conditions only (evaluation rows unchanged)
     import pandas as _pd; _ab = _pd.read_parquet(os.path.join(W, 'bsccm_index.parquet'), columns=['antibodies']).antibodies.to_numpy()
     tr = tr[np.isin(_ab[tr], a.train_panel.split(','))]; print(f'N076 train panel {a.train_panel}: {len(tr)} training rows', flush=True)
@@ -413,6 +451,10 @@ model = nn.ModuleDict({'enc': net, 'reg': nn.Linear(NF, K), 'c3': nn.Linear(NF, 
                       'dom': nn.Sequential(nn.Linear(NF, 256), nn.ReLU(), nn.Linear(256, 1))}).to(DEVICE)
 if DENSE: model['dense'] = DenseDecoder(net.num_features, a.dense_width).to(DEVICE)
 if AUX: model['reg2'] = nn.Linear(NF, K).to(DEVICE)   # N075: alternative-label head (training only)
+if a.dsu > 0:   # N115: feature-statistic uncertainty hooks (training mode only; eval/dumps unaffected)
+    if a.arch in _N053 or a.bottleneck or a.bottleneck_init or EXT or DENSE: ap.error('--dsu: plain timm ConvNeXt encoders only (no N053 / bottleneck / ext / dense)')
+    from bsccm.dsu import attach_dsu
+    DSU_HOOK, _dsu_handles = attach_dsu(net, a.dsu, a.dsu_stages, a.seed + 115); print(f'N115 DSU p={a.dsu} stages {a.dsu_stages}', flush=True)
 if MORPH: model['morph'] = nn.Linear(NF, 4).to(DEVICE)
 if EXT:
     # Constructors use a private CPU RNG state. IFC loaders and augmentation also
@@ -476,6 +518,11 @@ if a.fov_re or a.panel_head:
     SLIDE_INDEX = torch.full((len(Y),), -1, dtype=torch.long, device=DEVICE)
     SLIDE_INDEX[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(model['readout'].si, device=DEVICE)
     assert np.array_equal(model['readout'].fi, _fi)
+if a.rnc:   # N119: per-target RNC projections (training-only); a forked CPU RNG keeps the global stream (data order, augmentation) = the control's
+    from bsccm.rnc import RNCHeads
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(a.seed + 119); model['rnc'] = RNCHeads(NF, K, RNC['dim'], RNC['tau'], RNC['min_n']).to(DEVICE)
+    print(f'N119 RNC {RNC} on {NF}-d pooled features, {K} targets', flush=True)
 if SETUP is not None:
     for _key in ('edges', 'thresholds', 'class_weight', 'gate_active', 'design'):
         if hasattr(model['reg'], _key): SETUP[_key] = getattr(model['reg'], _key).detach().cpu().tolist()
@@ -672,6 +719,8 @@ _NEW_DEFAULTS.update(ext_ifc='', ext_w=0.5, ext_train_donors='sample0,sample1,sa
 _NEW_DEFAULTS.update(bottleneck=0, bottleneck_init='')
 _NEW_DEFAULTS.update(field_balance=0)
 _NEW_DEFAULTS.update(morph_aux='', morph_w=0.0)
+_NEW_DEFAULTS.update(dsu=0.0, dsu_stages='3', holdout_split=-1, train_rows='')
+_NEW_DEFAULTS.update(rnc='')
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -680,6 +729,8 @@ def _cfg():
     if PHYS: cfg['phys_calibration'] = phys_calibration   # pin source row IDs, fitted gain/offsets and method on resume
     if PSEUDO_ID is not None: cfg['pseudo_id'] = PSEUDO_ID   # N040 F3
     if SETUP is not None: cfg['n060_062_setup'] = SETUP
+    if a.train_rows: cfg['train_rows_sha'] = TRAIN_ROWS_SHA   # N116 gate XF4: same path, different content -> refuse resume
+    if OOF is not None: cfg['oof_rows_sha'] = __import__('hashlib').sha256(np.asarray(OOF, np.int64).tobytes()).hexdigest()
     return cfg
 ck = a.out + '/ckpt.pt'; ep0 = 0; log = []
 if os.path.exists(ck):
@@ -710,7 +761,8 @@ if a.dump_features:   # N087: frozen pooled features of the finished model (deco
              names=np.array([str(n) for n in names])); print('N087: wrote', a.out + '/features.npz', len(tr), len(ev), flush=True); sys.exit(0)
 t0 = time.time(); step = ep0 * len(dtr)
 for ep in range(ep0, a.epochs):
-    tl = n = 0; dl = 0.0
+    if a.dsu > 0: DSU_HOOK.coin.manual_seed(a.seed + 115 + 100003 * ep)   # gate XF5: per-epoch coin stream, identical after resume
+    tl = n = 0; dl = 0.0; rl = 0.0; rk = 0
     if MORPH:
         morph_gen.manual_seed(a.seed + 10100 + ep)
         morph_it = morph_batches()
@@ -770,6 +822,8 @@ for ep in range(ep0, a.epochs):
             p2, _, _, _ = fwd(prep(raw, ph, g, True))
             consistency = F.mse_loss(p, p2)   # all K regression predictions; symmetric gradients, no labels or target-draw images
         loss = reg + a.w_cls * ce
+        if a.rnc:   # N119: per-target Rank-N-Contrast on the pooled feature (labelled cells of each target only)
+            rnc_l, rnc_k = model['rnc'](_last_h[3], y, m > 0); loss = loss + RNC['w'] * rnc_l; rl += float(rnc_l.detach()); rk += rnc_k
         if MORPH:
             mr, mph, mg, mz = next(morph_it)
             mh = encode(prep(mr, mph, mg, True))
@@ -811,6 +865,7 @@ for ep in range(ep0, a.epochs):
         r.update(grad_norm_bsccm=gb_sum / n, grad_norm_ifc_weighted=gi_sum / n,
                  grad_norm_joint=gj_sum / n, clip_count=clip_count, clip_fraction=clip_count / n)
     if DENSE: r['dense_loss'] = dl / max(n, 1)
+    if a.rnc: r.update(rnc_loss=rl / max(n, 1), rnc_targets_per_step=rk / max(n, 1))
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
     torch.save({'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev,
@@ -825,6 +880,13 @@ if a.adabn:   # unsupervised test-time BN recalibration on target-batch images f
         for raw, ph, g, *_ in mk(tgt, False): fwd(prep(raw, ph, g, False))
     ra = evaluate(save=True, tag='_adabn'); print('ADABN', json.dumps(ra, default=float), flush=True)
     json.dump({'args': _run_args(), 'n_adabn': len(tgt), 'final': ra}, open(a.out + '/result_adabn.json', 'w'), indent=1, default=float)
+if OOF is not None:   # N114: predictions for the held-out SOURCE rows (never trained on), written before result.json
+    model.eval(); _PP, _GG = [], []
+    with torch.no_grad():
+        for raw, ph, g, *_ in mk(OOF, False): _p = fwd(prep(raw, ph, g, False))[0]; _PP.append(_p.float().cpu().numpy()); _GG.append(g.numpy())
+    _GG = np.concatenate(_GG); assert np.array_equal(np.sort(_GG), np.sort(OOF))
+    np.savez(a.out + '/oof_preds.npz', P=np.concatenate(_PP), G=_GG, names=np.array([str(n) for n in names]), split=a.holdout_split); print('N114: wrote', a.out + '/oof_preds.npz', len(OOF), flush=True)
+if a.dsu > 0: print(f'N115 DSU applied {DSU_HOOK.applied}/{DSU_HOOK.calls} hook calls', flush=True)
 if run: run.finish()
 _extra = {'led_weights': model['enc'].led_weights(), 'led_channels': CH + (['phase'] if a.phase else [])} if a.arch in _N053 else {}   # N053
 json.dump({'args': _run_args(), 'final': log[-1], 'log': log, 'n_train': len(tr), 'n_eval': len(ev), 'targets': names, **_extra}, open(a.out + '/result.json', 'w'), indent=1, default=float)

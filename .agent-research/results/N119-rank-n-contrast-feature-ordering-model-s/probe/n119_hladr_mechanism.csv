@@ -1,0 +1,6 @@
+model,draw,n_lymph,r_label_vs_pred_HLA-DR,r_label_vs_pred_CD19,r_label_vs_pred_CD3,r_label_vs_pred_CD56,r_label_vs_pred_CD123,r_label_vs_pred_CD45,r_label_vs_pred_grp:CD3/CD19/CD56
+inductive L (train draw 0),1,835,0.1821,0.3685,-0.0437,-0.4169,0.1367,0.0723,0.0093
+inductive L (train draw 1),0,454,0.1823,0.2507,-0.169,-0.0465,0.013,-0.0078,-0.1082
+reference both draws,0,454,0.2206,0.1997,-0.2229,0.0277,0.119,-0.0562,-0.127
+reference both draws,1,835,0.6514,0.5386,-0.0184,-0.3599,0.3953,0.1203,-0.053
+held-out source L (train draw 0),0,454,0.3991,0.3578,-0.2422,0.0306,0.1125,-0.0683,-0.0631

@@ -1,0 +1,15 @@
+arm,value,seed
+E12,0.71077,b10
+E12,0.69091,b01
+E12 stacked (PRIMARY),0.7027,b10
+E12 stacked (PRIMARY),0.68337,b01
+"E12 stacked, 5 weak targets only",0.70256,b10
+"E12 stacked, 5 weak targets only",0.6868,b01
+all-19,0.70955,b10
+all-19,0.69383,b01
+all-19 stacked,0.70223,b10
+all-19 stacked,0.68607,b01
+single ho2 raw,0.69574,b10
+single ho2 raw,0.65927,b01
+single ho2 stacked,0.69637,b10
+single ho2 stacked,0.6577,b01

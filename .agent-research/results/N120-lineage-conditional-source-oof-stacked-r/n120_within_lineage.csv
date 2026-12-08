@@ -1,0 +1,397 @@
+set,direction,lineage,target,n,r
+E12,b10,lymph,single:CD45,182,0.3302886249662912
+E12,b10,gran,single:CD45,643,0.3978707912645834
+E12,b10,mono,single:CD45,162,0.4551315470254124
+E12,b10,lymph,single:CD123,382,0.3033516496210163
+E12,b10,gran,single:CD123,1071,0.8514735891425851
+E12,b10,mono,single:CD123,367,0.24265184572218862
+E12,b10,lymph,single:CD19,263,0.4793495721871588
+E12,b10,gran,single:CD19,757,0.017128767925289886
+E12,b10,mono,single:CD19,279,-0.018869869201518532
+E12,b10,lymph,single:CD56,327,0.5151603566655162
+E12,b10,gran,single:CD56,828,0.19790002894955094
+E12,b10,mono,single:CD56,345,0.18652862597894332
+E12,b10,lymph,single:CD14,341,0.1952371739637106
+E12,b10,gran,single:CD14,1088,0.30646873501272087
+E12,b10,mono,single:CD14,342,0.3993281207065349
+E12,b10,lymph,single:CD16,326,0.6533537250492926
+E12,b10,gran,single:CD16,416,0.5825737782429223
+E12,b10,mono,single:CD16,264,0.547374071479678
+E12,b10,lymph,single:HLA-DR,451,0.23983211742419855
+E12,b10,gran,single:HLA-DR,1515,0.5271561515959936
+E12,b10,mono,single:HLA-DR,308,0.4783062034403421
+E12,b10,lymph,single:CD3,132,0.611957922953896
+E12,b10,gran,single:CD3,399,0.03619294304011515
+E12,b10,mono,single:CD3,98,0.013006857158098007
+E12,b10,lymph,grp:CD3/CD19/CD56,464,0.546441198297702
+E12,b10,gran,grp:CD3/CD19/CD56,539,0.1855025067748769
+E12,b10,mono,grp:CD3/CD19/CD56,188,0.34342846921856346
+E12,b10,lymph,grp:CD45,464,0.4397804839689275
+E12,b10,gran,grp:CD45,539,0.17030928930069242
+E12,b10,mono,grp:CD45,188,0.7365396400319828
+E12,b10,lymph,grp:CD16,464,0.518877510583382
+E12,b10,gran,grp:CD16,539,0.43258305549384934
+E12,b10,mono,grp:CD16,188,0.3628298664558908
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD45,182,0.3196958019078541
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD45,643,0.3978707912645834
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD45,162,0.4551315470254124
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD123,382,0.2932475600752001
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD123,1071,0.8514735891425851
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD123,367,0.24265184572218862
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD19,263,0.37059111164813996
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD19,757,0.017128767925289886
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD19,279,-0.018869869201518532
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD56,327,0.5157744951085452
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD56,828,0.19790002894955094
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD56,345,0.18652862597894332
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD14,341,0.19489643762091688
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD14,1088,0.30646873501272087
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD14,342,0.3993281207065349
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD16,326,0.6271864776497984
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD16,416,0.5825737782429223
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD16,264,0.547374071479678
+E12 lymph-stacked (PRIMARY),b10,lymph,single:HLA-DR,451,0.14517372913871457
+E12 lymph-stacked (PRIMARY),b10,gran,single:HLA-DR,1515,0.5271561515959936
+E12 lymph-stacked (PRIMARY),b10,mono,single:HLA-DR,308,0.4783062034403421
+E12 lymph-stacked (PRIMARY),b10,lymph,single:CD3,132,0.6211245870069301
+E12 lymph-stacked (PRIMARY),b10,gran,single:CD3,399,0.03619294304011515
+E12 lymph-stacked (PRIMARY),b10,mono,single:CD3,98,0.013006857158098007
+E12 lymph-stacked (PRIMARY),b10,lymph,grp:CD3/CD19/CD56,464,0.4553180637230365
+E12 lymph-stacked (PRIMARY),b10,gran,grp:CD3/CD19/CD56,539,0.1855025067748769
+E12 lymph-stacked (PRIMARY),b10,mono,grp:CD3/CD19/CD56,188,0.34342846921856346
+E12 lymph-stacked (PRIMARY),b10,lymph,grp:CD45,464,0.4104921698527034
+E12 lymph-stacked (PRIMARY),b10,gran,grp:CD45,539,0.17030928930069242
+E12 lymph-stacked (PRIMARY),b10,mono,grp:CD45,188,0.7365396400319828
+E12 lymph-stacked (PRIMARY),b10,lymph,grp:CD16,464,0.5857993110789448
+E12 lymph-stacked (PRIMARY),b10,gran,grp:CD16,539,0.43258305549384934
+E12 lymph-stacked (PRIMARY),b10,mono,grp:CD16,188,0.3628298664558908
+E12 all-lineage stacked,b10,lymph,single:CD45,182,0.3196958019078541
+E12 all-lineage stacked,b10,gran,single:CD45,643,0.4014104483742864
+E12 all-lineage stacked,b10,mono,single:CD45,162,0.4429418587086166
+E12 all-lineage stacked,b10,lymph,single:CD123,382,0.2932475600752001
+E12 all-lineage stacked,b10,gran,single:CD123,1071,0.7615591697267867
+E12 all-lineage stacked,b10,mono,single:CD123,367,0.2648130181425131
+E12 all-lineage stacked,b10,lymph,single:CD19,263,0.37059111164813996
+E12 all-lineage stacked,b10,gran,single:CD19,757,0.0024259441781593126
+E12 all-lineage stacked,b10,mono,single:CD19,279,-0.06709330537635193
+E12 all-lineage stacked,b10,lymph,single:CD56,327,0.5157744951085452
+E12 all-lineage stacked,b10,gran,single:CD56,828,0.2024483459833882
+E12 all-lineage stacked,b10,mono,single:CD56,345,0.28720989067644803
+E12 all-lineage stacked,b10,lymph,single:CD14,341,0.19489643762091688
+E12 all-lineage stacked,b10,gran,single:CD14,1088,0.3725154702345255
+E12 all-lineage stacked,b10,mono,single:CD14,342,0.4033145721370116
+E12 all-lineage stacked,b10,lymph,single:CD16,326,0.6271864776497984
+E12 all-lineage stacked,b10,gran,single:CD16,416,0.5815686473045681
+E12 all-lineage stacked,b10,mono,single:CD16,264,0.5197304337054889
+E12 all-lineage stacked,b10,lymph,single:HLA-DR,451,0.14517372913871457
+E12 all-lineage stacked,b10,gran,single:HLA-DR,1515,0.5223997847711486
+E12 all-lineage stacked,b10,mono,single:HLA-DR,308,0.4599749470204983
+E12 all-lineage stacked,b10,lymph,single:CD3,132,0.6211245870069301
+E12 all-lineage stacked,b10,gran,single:CD3,399,-0.023454072528380752
+E12 all-lineage stacked,b10,mono,single:CD3,98,-0.044522100605172824
+E12 all-lineage stacked,b10,lymph,grp:CD3/CD19/CD56,464,0.4553180637230365
+E12 all-lineage stacked,b10,gran,grp:CD3/CD19/CD56,539,0.22127831865242
+E12 all-lineage stacked,b10,mono,grp:CD3/CD19/CD56,188,0.23359948160635502
+E12 all-lineage stacked,b10,lymph,grp:CD45,464,0.4104921698527034
+E12 all-lineage stacked,b10,gran,grp:CD45,539,0.11312406311176018
+E12 all-lineage stacked,b10,mono,grp:CD45,188,0.7056634719336772
+E12 all-lineage stacked,b10,lymph,grp:CD16,464,0.5857993110789448
+E12 all-lineage stacked,b10,gran,grp:CD16,539,0.43173146375510374
+E12 all-lineage stacked,b10,mono,grp:CD16,188,0.29494989103820374
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD45,182,0.3302886249662912
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD45,643,0.3978707912645834
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD45,162,0.4551315470254124
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD123,382,0.3033516496210163
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD123,1071,0.8514735891425851
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD123,367,0.24265184572218862
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD19,263,0.4793495721871588
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD19,757,0.017128767925289886
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD19,279,-0.018869869201518532
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD56,327,0.5151603566655162
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD56,828,0.19790002894955094
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD56,345,0.18652862597894332
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD14,341,0.1952371739637106
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD14,1088,0.30646873501272087
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD14,342,0.3993281207065349
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD16,326,0.6533537250492926
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD16,416,0.5825737782429223
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD16,264,0.547374071479678
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:HLA-DR,451,0.14517372913871457
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:HLA-DR,1515,0.5271561515959936
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:HLA-DR,308,0.4783062034403421
+"E12 lymph-stacked, HLA-DR only",b10,lymph,single:CD3,132,0.611957922953896
+"E12 lymph-stacked, HLA-DR only",b10,gran,single:CD3,399,0.03619294304011515
+"E12 lymph-stacked, HLA-DR only",b10,mono,single:CD3,98,0.013006857158098007
+"E12 lymph-stacked, HLA-DR only",b10,lymph,grp:CD3/CD19/CD56,464,0.546441198297702
+"E12 lymph-stacked, HLA-DR only",b10,gran,grp:CD3/CD19/CD56,539,0.1855025067748769
+"E12 lymph-stacked, HLA-DR only",b10,mono,grp:CD3/CD19/CD56,188,0.34342846921856346
+"E12 lymph-stacked, HLA-DR only",b10,lymph,grp:CD45,464,0.4397804839689275
+"E12 lymph-stacked, HLA-DR only",b10,gran,grp:CD45,539,0.17030928930069242
+"E12 lymph-stacked, HLA-DR only",b10,mono,grp:CD45,188,0.7365396400319828
+"E12 lymph-stacked, HLA-DR only",b10,lymph,grp:CD16,464,0.518877510583382
+"E12 lymph-stacked, HLA-DR only",b10,gran,grp:CD16,539,0.43258305549384934
+"E12 lymph-stacked, HLA-DR only",b10,mono,grp:CD16,188,0.3628298664558908
+E12 0.5 blend PRIMARY,b10,lymph,single:CD45,182,0.32802641525934007
+E12 0.5 blend PRIMARY,b10,gran,single:CD45,643,0.3978707912645834
+E12 0.5 blend PRIMARY,b10,mono,single:CD45,162,0.4551315470254124
+E12 0.5 blend PRIMARY,b10,lymph,single:CD123,382,0.3016804607349934
+E12 0.5 blend PRIMARY,b10,gran,single:CD123,1071,0.8514735891425851
+E12 0.5 blend PRIMARY,b10,mono,single:CD123,367,0.24265184572218862
+E12 0.5 blend PRIMARY,b10,lymph,single:CD19,263,0.43207798054398033
+E12 0.5 blend PRIMARY,b10,gran,single:CD19,757,0.017128767925289886
+E12 0.5 blend PRIMARY,b10,mono,single:CD19,279,-0.018869869201518532
+E12 0.5 blend PRIMARY,b10,lymph,single:CD56,327,0.5187666798372363
+E12 0.5 blend PRIMARY,b10,gran,single:CD56,828,0.19790002894955094
+E12 0.5 blend PRIMARY,b10,mono,single:CD56,345,0.18652862597894332
+E12 0.5 blend PRIMARY,b10,lymph,single:CD14,341,0.198550937769887
+E12 0.5 blend PRIMARY,b10,gran,single:CD14,1088,0.30646873501272087
+E12 0.5 blend PRIMARY,b10,mono,single:CD14,342,0.3993281207065349
+E12 0.5 blend PRIMARY,b10,lymph,single:CD16,326,0.6448789633311486
+E12 0.5 blend PRIMARY,b10,gran,single:CD16,416,0.5825737782429223
+E12 0.5 blend PRIMARY,b10,mono,single:CD16,264,0.547374071479678
+E12 0.5 blend PRIMARY,b10,lymph,single:HLA-DR,451,0.20023047650792286
+E12 0.5 blend PRIMARY,b10,gran,single:HLA-DR,1515,0.5271561515959936
+E12 0.5 blend PRIMARY,b10,mono,single:HLA-DR,308,0.4783062034403421
+E12 0.5 blend PRIMARY,b10,lymph,single:CD3,132,0.6177530270688024
+E12 0.5 blend PRIMARY,b10,gran,single:CD3,399,0.03619294304011515
+E12 0.5 blend PRIMARY,b10,mono,single:CD3,98,0.013006857158098007
+E12 0.5 blend PRIMARY,b10,lymph,grp:CD3/CD19/CD56,464,0.5181801694255528
+E12 0.5 blend PRIMARY,b10,gran,grp:CD3/CD19/CD56,539,0.1855025067748769
+E12 0.5 blend PRIMARY,b10,mono,grp:CD3/CD19/CD56,188,0.34342846921856346
+E12 0.5 blend PRIMARY,b10,lymph,grp:CD45,464,0.43032145188194515
+E12 0.5 blend PRIMARY,b10,gran,grp:CD45,539,0.17030928930069242
+E12 0.5 blend PRIMARY,b10,mono,grp:CD45,188,0.7365396400319828
+E12 0.5 blend PRIMARY,b10,lymph,grp:CD16,464,0.5632073560945361
+E12 0.5 blend PRIMARY,b10,gran,grp:CD16,539,0.43258305549384934
+E12 0.5 blend PRIMARY,b10,mono,grp:CD16,188,0.3628298664558908
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD45,182,0.32414402048103885
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD45,643,0.3867938572272445
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD45,162,0.45874006941803186
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD123,382,0.27357603532903424
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD123,1071,0.8273219778859195
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD123,367,0.2478461579366943
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD19,263,0.46555966959317907
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD19,757,0.015119866296073153
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD19,279,0.02703190792884806
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD56,327,0.525603560733557
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD56,828,0.1902433456007984
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD56,345,0.1472666085967337
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD14,341,0.24475064462842677
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD14,1088,0.34125634533033306
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD14,342,0.4012337511610273
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD16,326,0.6505578713856985
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD16,416,0.5835065953171442
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD16,264,0.5651296698691646
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:HLA-DR,451,0.2415752955210653
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:HLA-DR,1515,0.5270038184292855
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:HLA-DR,308,0.4844982688959132
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,single:CD3,132,0.6154941060912853
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,single:CD3,399,-0.012217556063448216
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,single:CD3,98,0.02637430656561889
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,grp:CD3/CD19/CD56,464,0.5170384358113659
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,grp:CD3/CD19/CD56,539,0.20094535589146234
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,grp:CD3/CD19/CD56,188,0.3518870902666074
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,grp:CD45,464,0.433928413245632
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,grp:CD45,539,0.16807635263901904
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,grp:CD45,188,0.7220970050351176
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,lymph,grp:CD16,464,0.5619397033869883
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,gran,grp:CD16,539,0.41903410538331487
+"E12 all-cell stacked (N114 PRIMARY, reference)",b10,mono,grp:CD16,188,0.3613613508297544
+E12,b01,lymph,single:CD45,558,0.4101214038917831
+E12,b01,gran,single:CD45,1311,0.6445410069423333
+E12,b01,mono,single:CD45,363,0.5540217092149978
+E12,b01,lymph,single:CD123,767,0.502119117580443
+E12,b01,gran,single:CD123,1707,0.6696481004402723
+E12,b01,mono,single:CD123,499,0.6533821367624896
+E12,b01,lymph,single:CD19,148,0.483001278477675
+E12,b01,gran,single:CD19,458,0.05546012254950045
+E12,b01,mono,single:CD19,116,0.11997369509249377
+E12,b01,lymph,single:CD56,530,0.5923111056411379
+E12,b01,gran,single:CD56,1268,0.5862003253169429
+E12,b01,mono,single:CD56,314,0.20797524785606333
+E12,b01,lymph,single:CD14,520,0.017658864023349805
+E12,b01,gran,single:CD14,1331,0.08704778253039236
+E12,b01,mono,single:CD14,317,0.5411456835181668
+E12,b01,lymph,single:CD16,810,0.6509418895729686
+E12,b01,gran,single:CD16,1510,0.580796023884289
+E12,b01,mono,single:CD16,591,0.5542870231165713
+E12,b01,lymph,single:HLA-DR,805,0.1602664269340142
+E12,b01,gran,single:HLA-DR,2074,0.34029498100445
+E12,b01,mono,single:HLA-DR,539,0.41523257934450686
+E12,b01,lymph,single:CD3,724,0.5069708678718584
+E12,b01,gran,single:CD3,1859,0.06146275365310485
+E12,b01,mono,single:CD3,385,0.2632352638914916
+E12,b01,lymph,grp:CD3/CD19/CD56,784,0.3941433455318773
+E12,b01,gran,grp:CD3/CD19/CD56,1571,0.3801665169236444
+E12,b01,mono,grp:CD3/CD19/CD56,452,0.3196703876043628
+E12,b01,lymph,grp:CD45,784,0.24883650712284608
+E12,b01,gran,grp:CD45,1571,0.30292330776109383
+E12,b01,mono,grp:CD45,452,0.3945452020699544
+E12,b01,lymph,grp:CD16,784,0.36635381685353485
+E12,b01,gran,grp:CD16,1571,0.3543324363007815
+E12,b01,mono,grp:CD16,452,0.17611559754752223
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD45,558,0.3029148596704939
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD45,1311,0.6445410069423333
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD45,363,0.5540217092149978
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD123,767,0.5295377452417112
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD123,1707,0.6696481004402723
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD123,499,0.6533821367624896
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD19,148,0.45188451008212704
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD19,458,0.05546012254950045
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD19,116,0.11997369509249377
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD56,530,0.5732281677866133
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD56,1268,0.5862003253169429
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD56,314,0.20797524785606333
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD14,520,0.1408633260170223
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD14,1331,0.08704778253039236
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD14,317,0.5411456835181668
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD16,810,0.6363405341290146
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD16,1510,0.580796023884289
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD16,591,0.5542870231165713
+E12 lymph-stacked (PRIMARY),b01,lymph,single:HLA-DR,805,0.3752857068635086
+E12 lymph-stacked (PRIMARY),b01,gran,single:HLA-DR,2074,0.34029498100445
+E12 lymph-stacked (PRIMARY),b01,mono,single:HLA-DR,539,0.41523257934450686
+E12 lymph-stacked (PRIMARY),b01,lymph,single:CD3,724,0.5035993016333785
+E12 lymph-stacked (PRIMARY),b01,gran,single:CD3,1859,0.06146275365310485
+E12 lymph-stacked (PRIMARY),b01,mono,single:CD3,385,0.2632352638914916
+E12 lymph-stacked (PRIMARY),b01,lymph,grp:CD3/CD19/CD56,784,0.34725414379340386
+E12 lymph-stacked (PRIMARY),b01,gran,grp:CD3/CD19/CD56,1571,0.3801665169236444
+E12 lymph-stacked (PRIMARY),b01,mono,grp:CD3/CD19/CD56,452,0.3196703876043628
+E12 lymph-stacked (PRIMARY),b01,lymph,grp:CD45,784,0.11545423665269182
+E12 lymph-stacked (PRIMARY),b01,gran,grp:CD45,1571,0.30292330776109383
+E12 lymph-stacked (PRIMARY),b01,mono,grp:CD45,452,0.3945452020699544
+E12 lymph-stacked (PRIMARY),b01,lymph,grp:CD16,784,0.35645304087699636
+E12 lymph-stacked (PRIMARY),b01,gran,grp:CD16,1571,0.3543324363007815
+E12 lymph-stacked (PRIMARY),b01,mono,grp:CD16,452,0.17611559754752223
+E12 all-lineage stacked,b01,lymph,single:CD45,558,0.3029148596704939
+E12 all-lineage stacked,b01,gran,single:CD45,1311,0.5704820707810804
+E12 all-lineage stacked,b01,mono,single:CD45,363,0.44356814497677244
+E12 all-lineage stacked,b01,lymph,single:CD123,767,0.5295377452417112
+E12 all-lineage stacked,b01,gran,single:CD123,1707,0.5686826297929778
+E12 all-lineage stacked,b01,mono,single:CD123,499,0.6366125368170674
+E12 all-lineage stacked,b01,lymph,single:CD19,148,0.45188451008212704
+E12 all-lineage stacked,b01,gran,single:CD19,458,0.14416364343953517
+E12 all-lineage stacked,b01,mono,single:CD19,116,0.1851390980400175
+E12 all-lineage stacked,b01,lymph,single:CD56,530,0.5732281677866133
+E12 all-lineage stacked,b01,gran,single:CD56,1268,0.5105597992007753
+E12 all-lineage stacked,b01,mono,single:CD56,314,0.12629267940349118
+E12 all-lineage stacked,b01,lymph,single:CD14,520,0.1408633260170223
+E12 all-lineage stacked,b01,gran,single:CD14,1331,0.08854852505221668
+E12 all-lineage stacked,b01,mono,single:CD14,317,0.5437005978392747
+E12 all-lineage stacked,b01,lymph,single:CD16,810,0.6363405341290146
+E12 all-lineage stacked,b01,gran,single:CD16,1510,0.5698633173191276
+E12 all-lineage stacked,b01,mono,single:CD16,591,0.5457752691704745
+E12 all-lineage stacked,b01,lymph,single:HLA-DR,805,0.3752857068635086
+E12 all-lineage stacked,b01,gran,single:HLA-DR,2074,0.3683052749305686
+E12 all-lineage stacked,b01,mono,single:HLA-DR,539,0.35958599585420986
+E12 all-lineage stacked,b01,lymph,single:CD3,724,0.5035993016333785
+E12 all-lineage stacked,b01,gran,single:CD3,1859,0.06473648669968937
+E12 all-lineage stacked,b01,mono,single:CD3,385,0.1452461176811091
+E12 all-lineage stacked,b01,lymph,grp:CD3/CD19/CD56,784,0.34725414379340386
+E12 all-lineage stacked,b01,gran,grp:CD3/CD19/CD56,1571,0.1909325957130323
+E12 all-lineage stacked,b01,mono,grp:CD3/CD19/CD56,452,0.3178167970174568
+E12 all-lineage stacked,b01,lymph,grp:CD45,784,0.11545423665269182
+E12 all-lineage stacked,b01,gran,grp:CD45,1571,0.24086491693531187
+E12 all-lineage stacked,b01,mono,grp:CD45,452,0.42287523164007024
+E12 all-lineage stacked,b01,lymph,grp:CD16,784,0.35645304087699636
+E12 all-lineage stacked,b01,gran,grp:CD16,1571,0.3112635369979409
+E12 all-lineage stacked,b01,mono,grp:CD16,452,0.236478154631426
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD45,558,0.4101214038917831
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD45,1311,0.6445410069423333
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD45,363,0.5540217092149978
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD123,767,0.502119117580443
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD123,1707,0.6696481004402723
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD123,499,0.6533821367624896
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD19,148,0.483001278477675
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD19,458,0.05546012254950045
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD19,116,0.11997369509249377
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD56,530,0.5923111056411379
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD56,1268,0.5862003253169429
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD56,314,0.20797524785606333
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD14,520,0.017658864023349805
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD14,1331,0.08704778253039236
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD14,317,0.5411456835181668
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD16,810,0.6509418895729686
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD16,1510,0.580796023884289
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD16,591,0.5542870231165713
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:HLA-DR,805,0.3752857068635086
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:HLA-DR,2074,0.34029498100445
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:HLA-DR,539,0.41523257934450686
+"E12 lymph-stacked, HLA-DR only",b01,lymph,single:CD3,724,0.5069708678718584
+"E12 lymph-stacked, HLA-DR only",b01,gran,single:CD3,1859,0.06146275365310485
+"E12 lymph-stacked, HLA-DR only",b01,mono,single:CD3,385,0.2632352638914916
+"E12 lymph-stacked, HLA-DR only",b01,lymph,grp:CD3/CD19/CD56,784,0.3941433455318773
+"E12 lymph-stacked, HLA-DR only",b01,gran,grp:CD3/CD19/CD56,1571,0.3801665169236444
+"E12 lymph-stacked, HLA-DR only",b01,mono,grp:CD3/CD19/CD56,452,0.3196703876043628
+"E12 lymph-stacked, HLA-DR only",b01,lymph,grp:CD45,784,0.24883650712284608
+"E12 lymph-stacked, HLA-DR only",b01,gran,grp:CD45,1571,0.30292330776109383
+"E12 lymph-stacked, HLA-DR only",b01,mono,grp:CD45,452,0.3945452020699544
+"E12 lymph-stacked, HLA-DR only",b01,lymph,grp:CD16,784,0.36635381685353485
+"E12 lymph-stacked, HLA-DR only",b01,gran,grp:CD16,1571,0.3543324363007815
+"E12 lymph-stacked, HLA-DR only",b01,mono,grp:CD16,452,0.17611559754752223
+E12 0.5 blend PRIMARY,b01,lymph,single:CD45,558,0.37585571588395794
+E12 0.5 blend PRIMARY,b01,gran,single:CD45,1311,0.6445410069423333
+E12 0.5 blend PRIMARY,b01,mono,single:CD45,363,0.5540217092149978
+E12 0.5 blend PRIMARY,b01,lymph,single:CD123,767,0.5315707745727781
+E12 0.5 blend PRIMARY,b01,gran,single:CD123,1707,0.6696481004402723
+E12 0.5 blend PRIMARY,b01,mono,single:CD123,499,0.6533821367624896
+E12 0.5 blend PRIMARY,b01,lymph,single:CD19,148,0.48199870638973075
+E12 0.5 blend PRIMARY,b01,gran,single:CD19,458,0.05546012254950045
+E12 0.5 blend PRIMARY,b01,mono,single:CD19,116,0.11997369509249377
+E12 0.5 blend PRIMARY,b01,lymph,single:CD56,530,0.5868916653241446
+E12 0.5 blend PRIMARY,b01,gran,single:CD56,1268,0.5862003253169429
+E12 0.5 blend PRIMARY,b01,mono,single:CD56,314,0.20797524785606333
+E12 0.5 blend PRIMARY,b01,lymph,single:CD14,520,0.018117936954673845
+E12 0.5 blend PRIMARY,b01,gran,single:CD14,1331,0.08704778253039236
+E12 0.5 blend PRIMARY,b01,mono,single:CD14,317,0.5411456835181668
+E12 0.5 blend PRIMARY,b01,lymph,single:CD16,810,0.6516133871630898
+E12 0.5 blend PRIMARY,b01,gran,single:CD16,1510,0.580796023884289
+E12 0.5 blend PRIMARY,b01,mono,single:CD16,591,0.5542870231165713
+E12 0.5 blend PRIMARY,b01,lymph,single:HLA-DR,805,0.2765373122431533
+E12 0.5 blend PRIMARY,b01,gran,single:HLA-DR,2074,0.34029498100445
+E12 0.5 blend PRIMARY,b01,mono,single:HLA-DR,539,0.41523257934450686
+E12 0.5 blend PRIMARY,b01,lymph,single:CD3,724,0.5131397128022998
+E12 0.5 blend PRIMARY,b01,gran,single:CD3,1859,0.06146275365310485
+E12 0.5 blend PRIMARY,b01,mono,single:CD3,385,0.2632352638914916
+E12 0.5 blend PRIMARY,b01,lymph,grp:CD3/CD19/CD56,784,0.3794609021294416
+E12 0.5 blend PRIMARY,b01,gran,grp:CD3/CD19/CD56,1571,0.3801665169236444
+E12 0.5 blend PRIMARY,b01,mono,grp:CD3/CD19/CD56,452,0.3196703876043628
+E12 0.5 blend PRIMARY,b01,lymph,grp:CD45,784,0.1948167247804525
+E12 0.5 blend PRIMARY,b01,gran,grp:CD45,1571,0.30292330776109383
+E12 0.5 blend PRIMARY,b01,mono,grp:CD45,452,0.3945452020699544
+E12 0.5 blend PRIMARY,b01,lymph,grp:CD16,784,0.3632099740880537
+E12 0.5 blend PRIMARY,b01,gran,grp:CD16,1571,0.3543324363007815
+E12 0.5 blend PRIMARY,b01,mono,grp:CD16,452,0.17611559754752223
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD45,558,0.322851455305669
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD45,1311,0.6055080232753691
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD45,363,0.5042215901985907
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD123,767,0.5319360525890038
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD123,1707,0.6749043872216014
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD123,499,0.6466686074495587
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD19,148,0.4873301946107935
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD19,458,0.10517192276244602
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD19,116,0.12999102726089742
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD56,530,0.570685114769615
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD56,1268,0.5629576772871807
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD56,314,0.21539924282031153
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD14,520,0.09468550034983321
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD14,1331,0.10242159862302122
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD14,317,0.5330907230267591
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD16,810,0.6542756890248068
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD16,1510,0.5783743618198831
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD16,591,0.5552240057149107
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:HLA-DR,805,0.14899271562395117
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:HLA-DR,2074,0.3558273332520678
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:HLA-DR,539,0.4059269761737056
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,single:CD3,724,0.5140005175458271
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,single:CD3,1859,0.12548610256257647
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,single:CD3,385,0.2522079945536227
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,grp:CD3/CD19/CD56,784,0.3240505850691143
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,grp:CD3/CD19/CD56,1571,0.35194561150972137
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,grp:CD3/CD19/CD56,452,0.1944855361323689
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,grp:CD45,784,0.24650935884855127
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,grp:CD45,1571,0.29172426902203125
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,grp:CD45,452,0.36175694803132535
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,lymph,grp:CD16,784,0.3585103626492055
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,gran,grp:CD16,1571,0.35107899482860194
+"E12 all-cell stacked (N114 PRIMARY, reference)",b01,mono,grp:CD16,452,0.12840658911908265

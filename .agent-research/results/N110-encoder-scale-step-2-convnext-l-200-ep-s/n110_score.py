@@ -40,7 +40,9 @@ def check(pre, part, d):
     if SRC[pre]:
         t = json.load(open(f'{R}{SRC[pre]}_{part}_{d}/result.json'))['args']
         diff = {k for k in set(a) | set(t) if a.get(k) != t.get(k)} - {'out', 'arch', 'init_ssl'}
-        assert not diff, (run, 'recipe differs from its N103 twin', sorted(diff))
+        extra = {k for k in diff if k not in t}   # options added to train_lf after the twin ran (N114-N119) must sit at their off-default
+        assert all(a.get(k) in (None, '', 0, 0.0, -1, '3') for k in extra), (run, 'new option not at default', sorted(extra))
+        assert not (diff - extra), (run, 'recipe differs from its N103 twin', sorted(diff - extra))
     return run
 
 

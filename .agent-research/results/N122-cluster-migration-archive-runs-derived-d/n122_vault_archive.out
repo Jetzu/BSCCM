@@ -1,0 +1,56 @@
+2026-12-08 19:29:37 start derived: 50 files, 24160844133 bytes
+2026-12-08 19:30:10 ok derived (50 files, 24160844133 bytes)
+2026-12-08 19:30:10 start runs_n11x: 90 files, 61462491403 bytes
+2026-12-08 19:31:06 FAIL verify runs_n11x: src 90/61462491403 tar 103/61462491403
+2026-12-08 19:31:06 start runs_n10x: 93 files, 21314137295 bytes
+2026-12-08 19:31:27 FAIL verify runs_n10x: src 93/21314137295 tar 101/21314137295
+2026-12-08 19:31:27 start runs_n09x: 154 files, 10056211915 bytes
+2026-12-08 19:31:36 FAIL verify runs_n09x: src 154/10056211915 tar 160/10056211915
+2026-12-08 19:31:37 start runs_n08x: 294 files, 28153274365 bytes
+2026-12-08 19:32:12 FAIL verify runs_n08x: src 294/28153274365 tar 300/28153274365
+2026-12-08 19:32:12 start runs_n07x: 68 files, 9147788564 bytes
+2026-12-08 19:32:21 FAIL verify runs_n07x: src 68/9147788564 tar 80/9147788564
+2026-12-08 19:32:21 start runs_n06x: 319 files, 27850842890 bytes
+2026-12-08 19:32:50 ok runs_n06x (319 files, 27850842890 bytes)
+2026-12-08 19:32:50 start runs_n05x: 303 files, 61009109450 bytes
+2026-12-08 19:33:51 ok runs_n05x (303 files, 61009109450 bytes)
+2026-12-08 19:33:51 start runs_n04x: 177 files, 13314922608 bytes
+2026-12-08 19:34:06 ok runs_n04x (177 files, 13314922608 bytes)
+2026-12-08 19:34:06 start runs_n03x: 186 files, 30203101068 bytes
+2026-12-08 19:34:38 FAIL verify runs_n03x: src 186/30203101068 tar 192/30203101068
+2026-12-08 19:34:39 start runs_n02x: 338 files, 32437346463 bytes
+2026-12-08 19:35:18 ok runs_n02x (338 files, 32437346463 bytes)
+2026-12-08 19:35:19 start runs_n01x: 123 files, 15545162115 bytes
+2026-12-08 19:35:36 ok runs_n01x (123 files, 15545162115 bytes)
+2026-12-08 19:35:36 start runs_n00x: 84 files, 6672652408 bytes
+2026-12-08 19:35:45 FAIL verify runs_n00x: src 84/6672652408 tar 90/6672652408
+2026-12-08 19:35:45 start runs_misc: 6 files, 22989130956 bytes
+2026-12-08 19:36:05 ok runs_misc (6 files, 22989130956 bytes)
+2026-12-08 19:36:05 start env: 18 files, 4581136757 bytes
+2026-12-08 19:36:09 ok env (18 files, 4581136757 bytes)
+2026-12-08 19:36:09 start external: 126 files, 47092254785 bytes
+2026-12-08 19:37:02 ok external (126 files, 47092254785 bytes)
+2026-12-08 19:37:02 start models: 61 files, 9256555074 bytes
+2026-12-08 19:37:10 FAIL verify models: src 61/9256555074 tar 77/9256555074
+2026-12-08 19:37:10 ALL DONE
+2026-12-08 19:56:05 skip derived (done)
+2026-12-08 19:56:05 start runs_n11x: 91 files, 61462491411 bytes
+2026-12-08 19:56:41 FAIL verify runs_n11x: src 91/61462491411 tar 104/61462491411
+2026-12-08 19:56:41 skip runs_n10x (done)
+2026-12-08 19:56:41 skip runs_n09x (done)
+2026-12-08 19:56:41 skip runs_n08x (done)
+2026-12-08 19:56:41 skip runs_n07x (done)
+2026-12-08 19:56:41 skip runs_n06x (done)
+2026-12-08 19:56:41 skip runs_n05x (done)
+2026-12-08 19:56:41 skip runs_n04x (done)
+2026-12-08 19:56:41 skip runs_n03x (done)
+2026-12-08 19:56:41 skip runs_n02x (done)
+2026-12-08 19:56:41 skip runs_n01x (done)
+2026-12-08 19:56:41 skip runs_n00x (done)
+2026-12-08 19:56:41 skip runs_misc (done)
+2026-12-08 19:56:41 skip env (done)
+2026-12-08 19:56:41 skip external (done)
+2026-12-08 19:56:41 skip models (done)
+2026-12-08 19:56:41 ALL DONE
+2026-12-08 19:56:41 start misc_dirs: 181 files, 1474093590 bytes
+2026-12-08 19:56:42 FAIL verify misc_dirs: src 181/1474093590 tar 194/1474093590

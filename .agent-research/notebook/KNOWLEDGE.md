@@ -16,6 +16,26 @@ K ids assigned at lint 2026-11-09; results paths are under `.agent-research/resu
   -> unlabelled test-draw image statistics enter every member's input scaling via s_c: ONE scalar per channel; recomputed from one draw only
   it differs by <= 4.4 % (draw 0) / 2.3 % (draw 1) per channel (results/N113-*/xf1/xf1_sc_by_draw.csv) -> negligible leak [verified 1 model] (N107;
   .agent-research/results/N107-normalisation-caveat-gate-xf1-re-score-n/n107_scores.csv) {cites:0}
+- K051: HLA-DR DRAW-1 GAP (b01) IS A ROUTING/SHIFT PROBLEM, NOT NOISE (N119 side diagnostics, 2026-12-08; like-for-like evidence is draw 1 only, gate bc525c50 CF3): on test draw 1, within
+  gated lymphocytes, inductive models reach r .10-.13 for HLA-DR while the both-draw reference (N106) reaches .65 (N109 matched .63);
+  held-out SOURCE cells of the same model give .44. The inductive model's CD19 head (.37) and CD56 head (-.42) track the draw-1 HLA-DR
+  label better than its HLA-DR head (.18); on draw 0 the CD56 relation is absent (.03). Caveat (gate 7e2f21a0 AF2): each model's
+  within-lymph r uses its OWN predicted lymphocyte gate (n_lymph 759-847 on draw 1), so .10-.13 vs .63-.65 is gate-sensitive, not on identical cells. Lever: route lineage identity into HLA-DR
+  (cross-head / lineage-conditional readout, N114/N120) [verified] (N119; .agent-research/results/N119-rank-n-contrast-feature-ordering-model-s/probe/n119_hladr_mechanism.csv) {cites:0}
+- K050: REGISTRATION IS NOT THE LEVER; TIGHT-APERTURE LABELS CLOSED BY PRE-REGISTERED RULE (N118/N121, 2026-12-08; corrected after gates c9232f67 AF1/CF1, 7e2f21a0 CF4):
+  LF<->fluorescence misregistration is -2..+1 px (y) / -1..+6 px (x) per slide x channel against a ~60-px cell aperture, and the
+  sign-reversed offset control matches the registered labels on every metric. The pre-registered Pearson QC of the tight-aperture
+  local-background labels failed (0/4), BUT the extraction applied v10's per-pixel-mean asinh cofactors to integrated aperture sums
+  (~3,500x larger; all cells in the log regime) and model-based comparisons favour v10 (members trained on v10). Rank (Spearman)
+  within-FOV r of the all-19 ensemble, transform-invariant: tight-aperture HIGHER in 5/8 marker x draw cases (CD19 b10 .231 -> .682,
+  HLA-DR .648 -> .679 / .560 -> .626, CD56 b01 .447 -> .572, CD3 b01 .636 -> .688), lower in 2 (CD56 b10 .601 -> .379, CD19 b01
+  .299 -> .074). N121 (scale-matched re-extraction, units fixed, reproduced): model-free QC FAIL 2/4 (CD56, CD3 pass; CD19/HLA-DR lose draw-1
+  positive separation; tight aperture keeps only ~6 % of the authors' CD19 signal) -> tight-aperture label line CLOSED by the pre-registered rule. This is NOT independent
+  evidence that the labels are worse: criterion (b) is circular (the positives are the authors' gate on their own unmixed values, from which
+  v10 is built; v10 AUROC 1.000 for HLA-DR), the two draw-1 failures rest on 15 positives each, and (c) split-half reliability was near-unity (>= .9996) and weakly informative here, since the checkerboard halves share crop-level signal (it can fail, e.g. on noise, but did not). No other EVALUATION cell (split-2 rows of the same FOV,
+  13,113 of 13,886 catalogued cells there) lies within 90 px of an evaluation cell (median nearest neighbour ~300 px); the other catalogued
+  cells and uncatalogued debris/touching objects were not checked [verified]
+  (N118; .agent-research/results/N118-lf-fluorescence-registration-audit-regis/n118_spearman_check.csv) {cites:0}
 - K049: MEMBER-SHARED ERROR, NOT VARIANCE (review N113, all 19 members): vs the E8 record +.0050 (paired field bootstrap 95 %
   [+.0011, +.0096]) yet .0004 below the absolute bar .7021; members share their errors (pairwise residual r median .90 b10 / .94 b01, range .86-.96; n113_resid_corr.txt). Model-side on HLA-DR: within
   predicted lymphocytes r .17/.15 (b10/b01) vs CD19 .50/.54 -> B-vs-T identity missing from the HLA-DR head; a TEST-fitted ridge on the

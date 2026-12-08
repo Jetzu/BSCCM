@@ -1,0 +1,7899 @@
+ok ensemble_E12/convnext_b_plain/seed0 b10
+ok ensemble_E12/convnext_b_plain/seed0 b01
+ok ensemble_E12/convnext_b_plain/seed1 b10
+ok ensemble_E12/convnext_b_plain/seed1 b01
+ok ensemble_E12/convnext_b_composite/twopart_fovre b10
+ok ensemble_E12/convnext_b_composite/twopart_fovre b01
+ok ensemble_E12/convnext_b_composite/panel b10
+ok ensemble_E12/convnext_b_composite/panel b01
+ok ensemble_E12/convnext_l_plain/seed0 b10
+ok ensemble_E12/convnext_l_plain/seed0 b01
+ok ensemble_E12/convnext_l_plain/seed1 b10
+ok ensemble_E12/convnext_l_plain/seed1 b01
+ok ensemble_E12/convnext_l_composite/twopart_fovre b10
+ok ensemble_E12/convnext_l_composite/twopart_fovre b01
+ok ensemble_E12/convnext_l_composite/panel b10
+ok ensemble_E12/convnext_l_composite/panel b01
+ok ssl_encoders/convnext_b_ssl200_trained_on_draw1
+ok ssl_encoders/convnext_b_ssl200_trained_on_draw0
+ok ssl_encoders/convnext_l_ssl200_trained_on_draw1
+ok ssl_encoders/convnext_l_ssl200_trained_on_draw0
+ok ssl_encoders/convnext_b_ssl400_trained_on_draw1
+ok ssl_encoders/convnext_b_ssl400_trained_on_draw0
+ok predictions tar 871 files 1296711680 bytes
+export exit 0
+secret scan clean
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[AProcessing Files (0 / 45)     :   0%|          |  262kB / 13.6GB,   ???B/s  
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[AProcessing Files (0 / 45)     :   0%|          |  393kB / 13.6GB, 38.0kB/s  
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          | 7.16kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  545kB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 8.22kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  546kB /  352MB            [A[A[A[A[A[A[A[A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          | 7.16kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  545kB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 8.22kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  546kB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   0%|          | 1.50MB / 13.6GB,  144kB/s  
+New Data Upload               :   0%|          | 1.09MB /  604MB,  106kB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          | 28.6kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   1%|          | 2.72MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 32.9kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   1%|          | 2.18MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   0%|          | 5.36MB / 13.6GB,  513kB/s  
+New Data Upload               :   1%|          | 4.91MB /  671MB,  471kB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          | 71.6kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   2%|▏         | 5.99MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 82.2kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   2%|▏         | 5.46MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   0%|          | 12.0MB / 13.6GB, 1.14MB/s  
+New Data Upload               :   2%|▏         | 11.5MB /  671MB, 1.09MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  186kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   4%|▍         | 15.3MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  214kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   4%|▍         | 14.2MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   0%|          | 30.2MB / 13.6GB, 2.84MB/s  
+New Data Upload               :   4%|▍         | 29.4MB /  671MB, 2.77MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  272kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   6%|▌         | 21.8MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  312kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   6%|▌         | 20.7MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   0%|          | 43.5MB / 13.6GB, 4.03MB/s  
+New Data Upload               :   6%|▋         | 42.5MB /  671MB, 3.94MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  401kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:   9%|▉         | 32.7MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  460kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   9%|▊         | 30.6MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   0%|          | 64.5MB / 13.6GB, 5.91MB/s  
+New Data Upload               :   9%|▉         | 63.3MB /  671MB, 5.79MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  494kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  11%|█         | 39.2MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  567kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  11%|█         | 37.7MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          | 78.3MB / 13.6GB, 7.06MB/s  
+New Data Upload               :  11%|█▏        | 76.9MB /  671MB, 6.93MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  637kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  14%|█▍        | 50.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  731kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  14%|█▍        | 48.6MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  100MB / 13.6GB, 8.94MB/s  
+New Data Upload               :  15%|█▍        | 98.7MB /  671MB, 8.79MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  730kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  17%|█▋        | 61.0MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  838kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  16%|█▌        | 55.7MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  119MB / 13.6GB, 10.4MB/s  
+New Data Upload               :  17%|█▋        |  117MB /  671MB, 10.2MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  845kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.0MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          |  969kB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  18%|█▊        | 64.4MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  134MB / 13.6GB, 11.5MB/s  
+New Data Upload               :  20%|█▉        |  131MB /  671MB, 11.4MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  874kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.0MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 1.00MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 66.6MB /  352MB            [A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  136MB / 13.6GB, 11.5MB/s  
+New Data Upload               :  20%|█▉        |  134MB /  671MB, 11.3MB/s  [A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   1%|          | 3.82MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  874kB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 1.00MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 66.6MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   1%|          | 3.82MB /  353MB            [A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  140MB / 13.6GB, 11.3MB/s  
+New Data Upload               :  21%|██        |  138MB /  671MB, 11.2MB/s  [A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  545kB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   2%|▏         | 6.87MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 1.01MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   2%|▏         | 8.19MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          |  545kB /  352MB            [A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  151MB / 13.6GB, 12.1MB/s  
+New Data Upload               :  17%|█▋        |  149MB /  872MB, 11.9MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   4%|▎         | 12.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 1.01MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   5%|▌         | 18.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   0%|          | 1.09MB /  352MB            [A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|          |  168MB / 13.6GB, 13.3MB/s  
+New Data Upload               :  19%|█▉        |  166MB /  872MB, 13.2MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   7%|▋         | 23.8MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   0%|          | 1.56MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   7%|▋         | 26.2MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   1%|▏         | 4.90MB /  352MB            [A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   1%|▏         |  191MB / 13.6GB, 15.1MB/s  
+New Data Upload               :  20%|██        |  189MB /  939MB, 14.9MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:   9%|▉         | 31.4MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   1%|          | 2.10MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  10%|█         | 36.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   3%|▎         | 9.81MB /  352MB            [A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   2%|▏         |  214MB / 13.6GB, 16.8MB/s  
+New Data Upload               :  23%|██▎       |  212MB /  939MB, 16.6MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  12%|█▏        | 42.8MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   2%|▏         | 5.92MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  13%|█▎        | 44.8MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   4%|▍         | 15.8MB /  352MB            [A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   2%|▏         |  244MB / 13.6GB, 19.0MB/s  
+New Data Upload               :  24%|██▍       |  242MB / 1.01GB, 18.9MB/s  [A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   0%|          |  544kB /  351MB            [A[A[A[A[A[A[A[A[A[A[A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  14%|█▍        | 49.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   3%|▎         | 11.4MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  16%|█▌        | 56.2MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   6%|▌         | 20.2MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   0%|          |  544kB /  351MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   2%|▏         |  273MB / 13.6GB, 21.1MB/s  
+New Data Upload               :  27%|██▋       |  270MB / 1.01GB, 21.0MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  17%|█▋        | 61.4MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   5%|▌         | 18.5MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  18%|█▊        | 63.3MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:   7%|▋         | 25.1MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   1%|          | 2.18MB /  351MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   2%|▏         |  305MB / 13.6GB, 23.5MB/s  
+New Data Upload               :  30%|███       |  303MB / 1.01GB, 23.3MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:   8%|▊         | 28.3MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.6MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 66.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  10%|▉         | 34.9MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   2%|▏         | 6.53MB /  351MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   2%|▏         |  339MB / 13.6GB, 25.9MB/s  
+New Data Upload               :  31%|███▏      |  337MB / 1.07GB, 25.8MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  11%|█         | 37.1MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  20%|█▉        | 69.8MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 66.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  12%|█▏        | 40.9MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   4%|▍         | 14.1MB /  351MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   3%|▎         |  364MB / 13.6GB, 27.5MB/s  
+New Data Upload               :  34%|███▎      |  362MB / 1.07GB, 27.3MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.1MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  13%|█▎        | 45.2MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  21%|██        | 74.7MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 66.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  13%|█▎        | 47.4MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :   3%|▎         | 22.3MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   3%|▎         |  392MB / 13.6GB, 29.3MB/s  
+New Data Upload               :  34%|███▍      |  389MB / 1.14GB, 29.1MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  21%|██▏       | 75.2MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  15%|█▌        | 52.9MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  23%|██▎       | 81.8MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.0MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  17%|█▋        | 60.5MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :   5%|▍         | 32.1MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   3%|▎         |  438MB / 13.6GB, 32.6MB/s  
+New Data Upload               :  38%|███▊      |  436MB / 1.14GB, 32.5MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  24%|██▎       | 83.4MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  18%|█▊        | 64.9MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  27%|██▋       | 94.3MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  20%|██        | 70.8MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :   7%|▋         | 46.8MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   4%|▎         |  496MB / 13.6GB, 36.9MB/s  
+New Data Upload               :  39%|███▉      |  494MB / 1.27GB, 36.7MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 67.9MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  27%|██▋       | 94.8MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.6MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  29%|██▉       |  102MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 68.1MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  25%|██▍       | 87.1MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :   9%|▉         | 63.2MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   4%|▍         |  551MB / 13.6GB, 40.8MB/s  
+New Data Upload               :  41%|████      |  549MB / 1.34GB, 40.6MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        | 68.5MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  29%|██▉       |  103MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.6MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  32%|███▏      |  114MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  20%|██        | 70.8MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  27%|██▋       | 95.2MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  11%|█         | 78.4MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   4%|▍         |  598MB / 13.6GB, 43.9MB/s  
+New Data Upload               :  42%|████▏     |  596MB / 1.41GB, 43.7MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  20%|█▉        | 69.0MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  32%|███▏      |  114MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 67.6MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  35%|███▍      |  122MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  22%|██▏       | 77.9MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  30%|███       |  107MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  14%|█▍        | 98.6MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   5%|▍         |  656MB / 13.6GB, 47.8MB/s  
+New Data Upload               :  46%|████▋     |  654MB / 1.41GB, 47.7MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  21%|██        | 72.8MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  35%|███▍      |  123MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 68.6MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  39%|███▉      |  137MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  25%|██▍       | 86.6MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  33%|███▎      |  115MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  16%|█▌        |  113MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   5%|▌         |  716MB / 13.6GB, 51.9MB/s  
+New Data Upload               :  51%|█████     |  714MB / 1.41GB, 51.7MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  22%|██▏       | 78.3MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  133MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        | 68.6MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  40%|███▉      |  140MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  27%|██▋       | 94.2MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  36%|███▌      |  127MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  18%|█▊        |  129MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   6%|▌         |  770MB / 13.6GB, 55.2MB/s  
+New Data Upload               :  48%|████▊     |  767MB / 1.61GB, 55.1MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  25%|██▍       | 86.4MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  134MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  21%|██        | 72.9MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  42%|████▏     |  148MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  29%|██▉       |  103MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  134MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  21%|██        |  150MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   6%|▌         |  829MB / 13.6GB, 59.0MB/s  
+New Data Upload               :  51%|█████▏    |  827MB / 1.61GB, 58.9MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  28%|██▊       | 97.8MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  134MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  21%|██        | 74.6MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  44%|████▍     |  155MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  32%|███▏      |  113MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  134MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  24%|██▎       |  166MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   6%|▋         |  875MB / 13.6GB, 61.6MB/s  
+New Data Upload               :  52%|█████▏    |  872MB / 1.68GB, 61.5MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  30%|██▉       |  105MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  135MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  24%|██▍       | 86.0MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  47%|████▋     |  165MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  36%|███▌      |  127MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  39%|███▉      |  138MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  25%|██▍       |  174MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   7%|▋         |  931MB / 13.6GB, 64.9MB/s  
+New Data Upload               :  51%|█████▏    |  929MB / 1.81GB, 64.8MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  33%|███▎      |  117MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  39%|███▉      |  136MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  27%|██▋       | 94.2MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  49%|████▊     |  171MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  41%|████      |  145MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  42%|████▏     |  147MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  26%|██▌       |  185MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   7%|▋         |  995MB / 13.6GB, 68.9MB/s  
+New Data Upload               :  53%|█████▎    |  993MB / 1.88GB, 68.8MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  36%|███▌      |  125MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  40%|████      |  142MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  30%|██▉       |  105MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  53%|█████▎    |  188MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  44%|████▍     |  157MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  44%|████▍     |  155MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  30%|██▉       |  210MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   8%|▊         | 1.08GB / 13.6GB, 74.7MB/s  
+New Data Upload               :  54%|█████▎    | 1.08GB / 2.01GB, 74.6MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  133MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  42%|████▏     |  149MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  32%|███▏      |  112MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  58%|█████▊    |  205MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  46%|████▋     |  164MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  47%|████▋     |  167MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  33%|███▎      |  236MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   9%|▊         | 1.16GB / 13.6GB, 79.9MB/s  
+New Data Upload               :  54%|█████▍    | 1.16GB / 2.15GB, 79.7MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  40%|███▉      |  140MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  45%|████▍     |  157MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  35%|███▌      |  124MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  63%|██████▎   |  223MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  49%|████▊     |  172MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  49%|████▉     |  174MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  36%|███▋      |  256MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :   9%|▉         | 1.25GB / 13.6GB, 84.9MB/s  
+New Data Upload               :  58%|█████▊    | 1.24GB / 2.15GB, 84.7MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  42%|████▏     |  149MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  49%|████▉     |  173MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  39%|███▉      |  137MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  67%|██████▋   |  236MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  51%|█████▏    |  182MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  53%|█████▎    |  186MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  41%|████      |  288MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  10%|▉         | 1.35GB / 13.6GB, 91.7MB/s  
+New Data Upload               :  59%|█████▉    | 1.35GB / 2.28GB, 91.6MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  45%|████▍     |  157MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  54%|█████▎    |  188MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  41%|████      |  145MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  70%|██████▉   |  245MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  54%|█████▍    |  191MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  55%|█████▍    |  193MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  44%|████▍     |  311MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  11%|█         | 1.43GB / 13.6GB, 96.3MB/s  
+New Data Upload               :  63%|██████▎   | 1.43GB / 2.28GB, 96.2MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  47%|████▋     |  165MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  59%|█████▉    |  207MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  43%|████▎     |  153MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  73%|███████▎  |  256MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  55%|█████▌    |  195MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  59%|█████▉    |  207MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  48%|████▊     |  342MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  11%|█         | 1.53GB / 13.6GB,  102MB/s  
+New Data Upload               :  65%|██████▍   | 1.52GB / 2.35GB,  102MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  53%|█████▎    |  186MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  63%|██████▎   |  223MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  47%|████▋     |  164MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  75%|███████▍  |  264MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  57%|█████▋    |  202MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  62%|██████▏   |  218MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  52%|█████▏    |  365MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  12%|█▏        | 1.62GB / 13.6GB,  108MB/s  
+New Data Upload               :  65%|██████▌   | 1.62GB / 2.48GB,  108MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  57%|█████▋    |  199MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  68%|██████▊   |  240MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  49%|████▉     |  174MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  76%|███████▋  |  269MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  58%|█████▊    |  206MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  64%|██████▍   |  226MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  54%|█████▍    |  384MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  12%|█▏        | 1.70GB / 13.6GB,  112MB/s  
+New Data Upload               :  67%|██████▋   | 1.70GB / 2.55GB,  111MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  61%|██████    |  214MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  71%|███████▏  |  251MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  52%|█████▏    |  182MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  77%|███████▋  |  271MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  60%|█████▉    |  211MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  67%|██████▋   |  234MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  56%|█████▋    |  397MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  13%|█▎        | 1.76GB / 13.6GB,  114MB/s  
+New Data Upload               :  66%|██████▌   | 1.76GB / 2.67GB,  114MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  66%|██████▌   |  233MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  75%|███████▌  |  265MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  56%|█████▋    |  198MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  78%|███████▊  |  273MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  63%|██████▎   |  224MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  70%|██████▉   |  246MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :  59%|█████▉    |  417MB /  705MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  14%|█▎        | 1.86GB / 13.6GB,  120MB/s  
+New Data Upload               :  66%|██████▌   | 1.85GB / 2.81GB,  120MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  71%|███████   |  249MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  80%|████████  |  283MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  60%|██████    |  212MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  79%|███████▉  |  279MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  67%|██████▋   |  236MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  72%|███████▏  |  253MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  62%|██████▏   |  435MB /  707MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  14%|█▍        | 1.95GB / 13.6GB,  125MB/s  
+New Data Upload               :  68%|██████▊   | 1.94GB / 2.86GB,  124MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  18%|█▊        |  316kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  18%|█▊        |  316kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  18%|█▊        |  316kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  74%|███████▎  |  259MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  84%|████████▎ |  294MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  65%|██████▌   |  229MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  83%|████████▎ |  292MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  72%|███████▏  |  255MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  75%|███████▌  |  265MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 8 files]                 :  62%|██████▏   |  464MB /  744MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  15%|█▌        | 2.06GB / 13.6GB,  131MB/s  
+New Data Upload               :  69%|██████▊   | 2.06GB / 2.99GB,  131MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  32%|███▏      |  569kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  32%|███▏      |  569kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  32%|███▏      |  569kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  77%|███████▋  |  272MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  86%|████████▌ |  301MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  70%|███████   |  247MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  86%|████████▌ |  303MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  78%|███████▊  |  275MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  77%|███████▋  |  271MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 9 files]                 :  24%|██▍       |  494MB / 2.04GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  16%|█▌        | 2.16GB / 13.6GB,  137MB/s  
+New Data Upload               :  68%|██████▊   | 2.16GB / 3.19GB,  136MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  45%|████▍     |  804kB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  45%|████▍     |  804kB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  45%|████▍     |  804kB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  82%|████████▏ |  290MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  89%|████████▉ |  314MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  76%|███████▋  |  269MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  89%|████████▉ |  313MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  83%|████████▎ |  293MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  78%|███████▊  |  273MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 13 files]                :  12%|█▏        |  542MB / 4.41GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  17%|█▋        | 2.30GB / 13.6GB,  144MB/s  
+New Data Upload               :  71%|███████   | 2.29GB / 3.24GB,  144MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  58%|█████▊    | 1.04MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  58%|█████▊    | 1.04MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  58%|█████▊    | 1.04MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  86%|████████▌ |  302MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  92%|█████████▏|  325MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  82%|████████▏ |  288MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  93%|█████████▎|  327MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  89%|████████▉ |  315MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  79%|███████▉  |  278MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 16 files]                :   9%|▊         |  590MB / 6.77GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  18%|█▊        | 2.43GB / 13.6GB,  152MB/s  
+New Data Upload               :  72%|███████▏  | 2.42GB / 3.38GB,  152MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  79%|███████▊  | 1.41MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  79%|███████▊  | 1.41MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  79%|███████▊  | 1.41MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  89%|████████▊ |  312MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  96%|█████████▌|  338MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  88%|████████▊ |  310MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  96%|█████████▌|  337MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  92%|█████████▏|  325MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  82%|████████▏ |  290MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 16 files]                :  10%|▉         |  659MB / 6.77GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  19%|█▉        | 2.58GB / 13.6GB,  161MB/s  
+New Data Upload               :  73%|███████▎  | 2.57GB / 3.51GB,  160MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  89%|████████▉ | 1.60MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  89%|████████▉ | 1.60MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  89%|████████▉ | 1.60MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  92%|█████████▏|  322MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  98%|█████████▊|  345MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  91%|█████████▏|  322MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  99%|█████████▊|  347MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  96%|█████████▌|  338MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  85%|████████▍ |  298MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 16 files]                :  11%|█         |  723MB / 6.77GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  20%|█▉        | 2.70GB / 13.6GB,  167MB/s  
+New Data Upload               :  75%|███████▌  | 2.69GB / 3.58GB,  167MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  95%|█████████▌|  335MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  348MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  94%|█████████▍|  330MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  351MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  349MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  87%|████████▋ |  307MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 19 files]                :  11%|█         |  793MB / 7.12GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  21%|██        | 2.82GB / 13.6GB,  173MB/s  
+New Data Upload               :  76%|███████▌  | 2.81GB / 3.71GB,  173MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  98%|█████████▊|  346MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  351MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  96%|█████████▌|  336MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  351MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  89%|████████▉ |  315MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 19 files]                :  12%|█▏        |  865MB / 7.12GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  22%|██▏       | 2.92GB / 13.6GB,  178MB/s  
+New Data Upload               :  76%|███████▌  | 2.91GB / 3.85GB,  177MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  96%|█████████▌|  338MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  351MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  353MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  93%|█████████▎|  328MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 19 files]                :  13%|█▎        |  954MB / 7.12GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (0 / 45)     :  22%|██▏       | 3.03GB / 13.6GB,  183MB/s  
+New Data Upload               :  73%|███████▎  | 3.02GB / 4.12GB,  183MB/s  [A
+
+  ...0_to_draw1/eval_preds.npz: 100%|██████████| 1.79MB / 1.79MB            [A[A
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|██████████| 1.79MB / 1.79MB            [A[A[A
+
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|██████████| 1.79MB / 1.79MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  97%|█████████▋|  340MB /  352MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  352MB /  352MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  353MB /  353MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  96%|█████████▌|  338MB /  352MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 19 files]                :  15%|█▌        | 1.07GB / 7.12GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (9 / 45)     :  23%|██▎       | 3.16GB / 13.6GB,  190MB/s  
+New Data Upload               :  74%|███████▍  | 3.15GB / 4.25GB,  189MB/s  [A
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  352MB /  352MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  97%|█████████▋|  343MB /  352MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  353MB /  353MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  97%|█████████▋|  342MB /  352MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  97%|█████████▋|  342MB /  351MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|██████████| 1.79MB / 1.79MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  46%|████▌     |  817kB / 1.79MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 10 files]                :   8%|▊         |  489MB / 6.38GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (12 / 45)    :  24%|██▍       | 3.30GB / 13.6GB,  197MB/s  
+New Data Upload               :  74%|███████▍  | 3.29GB / 4.45GB,  196MB/s  [A
+
+  ...draw1/weights.safetensors: 100%|██████████|  352MB /  352MB            [A[A
+
+
+  ...draw0/weights.safetensors:  98%|█████████▊|  346MB /  352MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  98%|█████████▊|  346MB /  352MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors:  98%|█████████▊|  345MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  67%|██████▋   | 1.21MB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...redictions_2026-12-08.tar:   7%|▋         | 87.1MB / 1.30GB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  16%|█▌        |  125MB /  790MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  11%|█         | 84.1MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 7 files]                 :   9%|▉         |  314MB / 3.50GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (13 / 45)    :  25%|██▌       | 3.44GB / 13.6GB,  203MB/s  
+New Data Upload               :  75%|███████▍  | 3.42GB / 4.59GB,  202MB/s  [A
+
+  ...draw0/weights.safetensors:  99%|█████████▉|  349MB /  352MB            [A[A
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  349MB /  352MB            [A[A[A
+
+
+
+  ...draw0/encoder.safetensors:  99%|█████████▉|  348MB /  351MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  83%|████████▎ | 1.48MB / 1.79MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...redictions_2026-12-08.tar:   8%|▊         |  106MB / 1.30GB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  19%|█▉        |  151MB /  790MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  14%|█▎        |  108MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  17%|█▋        |  133MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  10%|▉         |  259MB / 2.72GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (13 / 45)    :  26%|██▋       | 3.59GB / 13.6GB,  211MB/s  
+New Data Upload               :  76%|███████▌  | 3.58GB / 4.72GB,  210MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...redictions_2026-12-08.tar:   9%|▉         |  119MB / 1.30GB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  22%|██▏       |  176MB /  790MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  16%|█▌        |  125MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  19%|█▉        |  153MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  12%|█▏        |  329MB / 2.72GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (13 / 45)    :  28%|██▊       | 3.75GB / 13.6GB,  219MB/s  
+New Data Upload               :  77%|███████▋  | 3.73GB / 4.85GB,  218MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...redictions_2026-12-08.tar:  10%|█         |  132MB / 1.30GB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  25%|██▌       |  199MB /  790MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  18%|█▊        |  141MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  22%|██▏       |  173MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  15%|█▌        |  414MB / 2.72GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (13 / 45)    :  29%|██▊       | 3.90GB / 13.6GB,  227MB/s  
+New Data Upload               :  78%|███████▊  | 3.89GB / 4.99GB,  226MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  352MB /  352MB            [A[A[A
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  99%|█████████▉| 1.78MB / 1.79MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...redictions_2026-12-08.tar:  12%|█▏        |  155MB / 1.30GB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  27%|██▋       |  214MB /  790MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  21%|██        |  163MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  24%|██▍       |  189MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  19%|█▉        |  522MB / 2.72GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (13 / 45)    :  30%|███       | 4.09GB / 13.6GB,  237MB/s  
+New Data Upload               :  78%|███████▊  | 4.07GB / 5.19GB,  236MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|██████████|  352MB /  352MB            [A[A
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  352MB /  352MB            [A[A[A
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A[A[A[A
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|██████████| 1.79MB / 1.79MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...redictions_2026-12-08.tar:  13%|█▎        |  168MB / 1.30GB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  30%|██▉       |  234MB /  790MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  22%|██▏       |  175MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  26%|██▌       |  204MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  23%|██▎       |  618MB / 2.72GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  31%|███       | 4.24GB / 13.6GB,  244MB/s  
+New Data Upload               :  78%|███████▊  | 4.23GB / 5.39GB,  243MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  14%|█▍        |  179MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  31%|███▏      |  247MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  23%|██▎       |  183MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  27%|██▋       |  210MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  30%|██▉       |  235MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  25%|██▌       |  199MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  18%|█▊        |  145MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  34%|███▍      |  119MB /  352MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  32%|███▏      | 4.36GB / 13.6GB,  249MB/s  
+New Data Upload               :  80%|███████▉  | 4.35GB / 5.46GB,  248MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  16%|█▌        |  201MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  33%|███▎      |  258MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  25%|██▍       |  197MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  28%|██▊       |  218MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  31%|███       |  245MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  29%|██▉       |  230MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  20%|█▉        |  157MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  42%|████▏     |  146MB /  352MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  33%|███▎      | 4.50GB / 13.6GB,  254MB/s  
+New Data Upload               :  82%|████████▏ | 4.48GB / 5.46GB,  253MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  17%|█▋        |  220MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  35%|███▍      |  273MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  27%|██▋       |  213MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  29%|██▊       |  226MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  33%|███▎      |  261MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  32%|███▏      |  256MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  22%|██▏       |  169MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  52%|█████▏    |  181MB /  352MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  34%|███▍      | 4.65GB / 13.6GB,  261MB/s  
+New Data Upload               :  79%|███████▉  | 4.63GB / 5.86GB,  260MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  19%|█▉        |  245MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  37%|███▋      |  293MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  29%|██▊       |  226MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  31%|███▏      |  247MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  35%|███▍      |  275MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  36%|███▌      |  282MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  23%|██▎       |  183MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  57%|█████▋    |  201MB /  352MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  35%|███▌      | 4.80GB / 13.6GB,  267MB/s  
+New Data Upload               :  78%|███████▊  | 4.78GB / 6.13GB,  266MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  21%|██▏       |  276MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  40%|███▉      |  312MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  32%|███▏      |  250MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  34%|███▍      |  269MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  38%|███▊      |  297MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  39%|███▊      |  304MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  26%|██▋       |  208MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  62%|██████▏   |  217MB /  352MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  37%|███▋      | 4.98GB / 13.6GB,  276MB/s  
+New Data Upload               :  79%|███████▉  | 4.96GB / 6.26GB,  275MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  24%|██▎       |  306MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  42%|████▏     |  333MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  35%|███▌      |  276MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  37%|███▋      |  290MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  41%|████      |  321MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  42%|████▏     |  328MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  29%|██▊       |  226MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  22%|██▏       |  246MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  38%|███▊      | 5.17GB / 13.6GB,  285MB/s  
+New Data Upload               :  81%|████████▏ | 5.15GB / 6.33GB,  284MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  27%|██▋       |  344MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  44%|████▍     |  351MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  39%|███▉      |  306MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  41%|████      |  321MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  44%|████▎     |  344MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  44%|████▍     |  347MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  32%|███▏      |  252MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  23%|██▎       |  263MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  40%|███▉      | 5.37GB / 13.6GB,  295MB/s  
+New Data Upload               :  83%|████████▎ | 5.34GB / 6.46GB,  293MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  28%|██▊       |  364MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  48%|████▊     |  380MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  43%|████▎     |  340MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  46%|████▌     |  359MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  48%|████▊     |  375MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  47%|████▋     |  367MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  35%|███▌      |  276MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  25%|██▌       |  289MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  41%|████      | 5.60GB / 13.6GB,  306MB/s  
+New Data Upload               :  82%|████████▏ | 5.56GB / 6.80GB,  304MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  30%|██▉       |  385MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  51%|█████     |  401MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  48%|████▊     |  378MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  49%|████▉     |  387MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  52%|█████▏    |  408MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  49%|████▉     |  388MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  37%|███▋      |  291MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  28%|██▊       |  314MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  43%|████▎     | 5.80GB / 13.6GB,  316MB/s  
+New Data Upload               :  82%|████████▏ | 5.76GB / 7.00GB,  313MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  31%|███▏      |  407MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  54%|█████▍    |  426MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  52%|█████▏    |  408MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  53%|█████▎    |  418MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  56%|█████▌    |  440MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  52%|█████▏    |  406MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  39%|███▉      |  309MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  29%|██▉       |  335MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  44%|████▍     | 5.99GB / 13.6GB,  325MB/s  
+New Data Upload               :  83%|████████▎ | 5.95GB / 7.13GB,  322MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  32%|███▏      |  417MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  56%|█████▌    |  439MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  55%|█████▌    |  433MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  58%|█████▊    |  459MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  61%|██████    |  476MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  53%|█████▎    |  416MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  42%|████▏     |  330MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  31%|███▏      |  359MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  45%|████▌     | 6.18GB / 13.6GB,  332MB/s  
+New Data Upload               :  85%|████████▌ | 6.14GB / 7.20GB,  330MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  33%|███▎      |  433MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  57%|█████▋    |  451MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  57%|█████▋    |  451MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  61%|██████    |  481MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  63%|██████▎   |  496MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  54%|█████▍    |  425MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  45%|████▍     |  354MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  33%|███▎      |  381MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  47%|████▋     | 6.32GB / 13.6GB,  337MB/s  
+New Data Upload               :  85%|████████▍ | 6.28GB / 7.40GB,  334MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  37%|███▋      |  483MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  59%|█████▊    |  463MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  59%|█████▉    |  465MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  64%|██████▍   |  507MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  66%|██████▌   |  518MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  56%|█████▌    |  438MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  47%|████▋     |  371MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  34%|███▍      |  393MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  48%|████▊     | 6.48GB / 13.6GB,  342MB/s  
+New Data Upload               :  84%|████████▍ | 6.42GB / 7.67GB,  339MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  39%|███▉      |  511MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  61%|██████▏   |  484MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  62%|██████▏   |  485MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  67%|██████▋   |  530MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  68%|██████▊   |  538MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  58%|█████▊    |  456MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  50%|█████     |  395MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  37%|███▋      |  417MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  49%|████▉     | 6.66GB / 13.6GB,  349MB/s  
+New Data Upload               :  85%|████████▌ | 6.60GB / 7.74GB,  345MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  43%|████▎     |  554MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  63%|██████▎   |  499MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  65%|██████▌   |  514MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  71%|███████▏  |  562MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  70%|███████   |  554MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  61%|██████    |  481MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  53%|█████▎    |  420MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  39%|███▊      |  440MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  51%|█████     | 6.87GB / 13.6GB,  358MB/s  
+New Data Upload               :  84%|████████▍ | 6.79GB / 8.07GB,  354MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  45%|████▍     |  581MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  66%|██████▌   |  518MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  68%|██████▊   |  535MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  74%|███████▍  |  585MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  74%|███████▍  |  581MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  65%|██████▍   |  511MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  57%|█████▋    |  449MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  40%|████      |  458MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  52%|█████▏    | 7.07GB / 13.6GB,  366MB/s  
+New Data Upload               :  82%|████████▏ | 6.99GB / 8.52GB,  361MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  47%|████▋     |  612MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  68%|██████▊   |  538MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  72%|███████▏  |  566MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  77%|███████▋  |  606MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  76%|███████▌  |  600MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  68%|██████▊   |  532MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  62%|██████▏   |  488MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 3 files]                 :  42%|████▏     |  485MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  54%|█████▎    | 7.27GB / 13.6GB,  375MB/s  
+New Data Upload               :  83%|████████▎ | 7.20GB / 8.66GB,  370MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  50%|█████     |  651MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  70%|███████   |  554MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  76%|███████▋  |  601MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  80%|████████  |  632MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  79%|███████▉  |  623MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  71%|███████   |  556MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  66%|██████▌   |  520MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 3 files]                 :  44%|████▍     |  503MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  55%|█████▌    | 7.49GB / 13.6GB,  384MB/s  
+New Data Upload               :  83%|████████▎ | 7.40GB / 8.86GB,  378MB/s  [A
+
+  ...draw0/weights.safetensors:  95%|█████████▍|  336MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  53%|█████▎    |  683MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  73%|███████▎  |  577MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  80%|████████  |  633MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  84%|████████▍ |  660MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:   7%|▋         |  131kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  83%|████████▎ |  653MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  75%|███████▍  |  588MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  71%|███████▏  |  563MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 3 files]                 :  47%|████▋     |  539MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  57%|█████▋    | 7.74GB / 13.6GB,  396MB/s  
+New Data Upload               :  84%|████████▍ | 7.65GB / 9.09GB,  390MB/s  [A
+
+  ...draw0/weights.safetensors:  96%|█████████▌|  339MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  56%|█████▌    |  721MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  75%|███████▌  |  594MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  85%|████████▌ |  671MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  89%|████████▉ |  699MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  23%|██▎       |  403kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  86%|████████▌ |  677MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  79%|███████▊  |  618MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  76%|███████▌  |  595MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 5 files]                 :  50%|████▉     |  569MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  59%|█████▉    | 7.99GB / 13.6GB,  407MB/s  
+New Data Upload               :  87%|████████▋ | 7.90GB / 9.09GB,  401MB/s  [A
+
+  ...draw0/weights.safetensors:  97%|█████████▋|  343MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  59%|█████▉    |  763MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  77%|███████▋  |  609MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  88%|████████▊ |  692MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  92%|█████████▏|  722MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  42%|████▏     |  749kB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  90%|█████████ |  712MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  82%|████████▏ |  643MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  81%|████████  |  635MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 5 files]                 :  52%|█████▏    |  596MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  61%|██████    | 8.22GB / 13.6GB,  417MB/s  
+New Data Upload               :  87%|████████▋ | 8.12GB / 9.35GB,  410MB/s  [A
+
+  ...draw0/weights.safetensors:  98%|█████████▊|  349MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  62%|██████▏   |  806MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  79%|███████▉  |  622MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  91%|█████████ |  716MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▍|  742MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  72%|███████▏  | 1.29MB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▍|  740MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  84%|████████▍ |  664MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  85%|████████▍ |  668MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 5 files]                 :  55%|█████▍    |  626MB / 1.14GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  62%|██████▏   | 8.44GB / 13.6GB,  425MB/s  
+New Data Upload               :  89%|████████▉ | 8.33GB / 9.35GB,  418MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  353MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  65%|██████▍   |  839MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  81%|████████  |  638MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  93%|█████████▎|  732MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  97%|█████████▋|  767MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz:  93%|█████████▎| 1.66MB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  97%|█████████▋|  760MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  87%|████████▋ |  686MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  88%|████████▊ |  693MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 7 files]                 :  55%|█████▍    |  654MB / 1.20GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  64%|██████▎   | 8.63GB / 13.6GB,  431MB/s  
+New Data Upload               :  90%|████████▉ | 8.52GB / 9.47GB,  424MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  354MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  68%|██████▊   |  882MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  83%|████████▎ |  656MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  95%|█████████▌|  752MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  782MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|█████████▉| 1.79MB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▊|  777MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  92%|█████████▏|  722MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  91%|█████████ |  714MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 10 files]                :  25%|██▌       |  685MB / 2.69GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  65%|██████▌   | 8.84GB / 13.6GB,  438MB/s  
+New Data Upload               :  89%|████████▉ | 8.71GB / 9.74GB,  431MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  354MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  73%|███████▎  |  942MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  86%|████████▌ |  678MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  97%|█████████▋|  764MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|█████████▉| 1.79MB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  782MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  94%|█████████▍|  739MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▎|  737MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 13 files]                :  24%|██▍       |  746MB / 3.09GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (19 / 45)    :  67%|██████▋   | 9.04GB / 13.6GB,  445MB/s  
+New Data Upload               :  89%|████████▉ | 8.89GB / 9.99GB,  436MB/s  [A
+
+  ...draw0/weights.safetensors: 100%|██████████|  354MB /  354MB            [A[A
+
+
+  ...redictions_2026-12-08.tar:  76%|███████▋  |  991MB / 1.30GB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  90%|████████▉ |  709MB /  790MB            [A[A[A[A
+
+
+
+
+  ...draw0/weights.safetensors:  98%|█████████▊|  771MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...0_to_draw1/eval_preds.npz: 100%|██████████| 1.79MB / 1.79MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  786MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  96%|█████████▌|  757MB /  787MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  96%|█████████▌|  753MB /  787MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 13 files]                :  27%|██▋       |  841MB / 3.09GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (26 / 45)    :  68%|██████▊   | 9.26GB / 13.6GB,  453MB/s  
+New Data Upload               :  87%|████████▋ | 9.09GB / 10.4GB,  443MB/s  [A
+
+  ...redictions_2026-12-08.tar:  81%|████████  | 1.05GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  93%|█████████▎|  735MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  784MB /  787MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  99%|█████████▊|  777MB /  787MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  97%|█████████▋|  765MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  48%|████▊     |  379MB /  788MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  36%|███▌      | 9.91MB / 27.3MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  12%|█▏        |  233MB / 1.92GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (26 / 45)    :  70%|███████   | 9.53GB / 13.6GB,  465MB/s  
+New Data Upload               :  87%|████████▋ | 9.33GB / 10.7GB,  452MB/s  [A
+
+  ...redictions_2026-12-08.tar:  84%|████████▍ | 1.09GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  96%|█████████▋|  761MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  787MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  785MB /  787MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  98%|█████████▊|  773MB /  787MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  53%|█████▎    |  416MB /  788MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  58%|█████▊    | 16.0MB / 27.3MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  19%|█▉        |  365MB / 1.92GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (27 / 45)    :  72%|███████▏  | 9.79GB / 13.6GB,  475MB/s  
+New Data Upload               :  88%|████████▊ | 9.58GB / 10.9GB,  462MB/s  [A
+
+  ...redictions_2026-12-08.tar:  87%|████████▋ | 1.13GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  99%|█████████▊|  779MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  781MB /  787MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  56%|█████▌    |  439MB /  788MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  72%|███████▏  | 19.8MB / 27.3MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  72%|███████▏  | 19.8MB / 27.3MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  27%|██▋       |  514MB / 1.93GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (27 / 45)    :  74%|███████▍  | 10.1GB / 13.6GB,  486MB/s  
+New Data Upload               :  89%|████████▉ | 9.84GB / 11.1GB,  473MB/s  [A
+
+  ...redictions_2026-12-08.tar:  90%|█████████ | 1.17GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  788MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  787MB /  787MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  787MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/weights.safetensors:  61%|██████▏   |  483MB /  788MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  91%|█████████ | 24.8MB / 27.3MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  91%|█████████ | 24.8MB / 27.3MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 6 files]                 :  35%|███▌      |  676MB / 1.93GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (29 / 45)    :  76%|███████▌  | 10.3GB / 13.6GB,  497MB/s  
+New Data Upload               :  90%|████████▉ | 10.1GB / 11.3GB,  484MB/s  [A
+
+  ...redictions_2026-12-08.tar:  94%|█████████▎| 1.21GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  789MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  787MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw0/weights.safetensors:  67%|██████▋   |  530MB /  788MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 27.2MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 27.2MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  26%|██▌       |  204MB /  789MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  66%|██████▌   |  230MB /  351MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 4 files]                 :  55%|█████▌    |  434MB /  788MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (29 / 45)    :  78%|███████▊  | 10.6GB / 13.6GB,  509MB/s  
+New Data Upload               :  92%|█████████▏| 10.4GB / 11.3GB,  496MB/s  [A
+
+  ...redictions_2026-12-08.tar:  96%|█████████▌| 1.24GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  789MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  787MB /  787MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  787MB /  787MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw0/weights.safetensors:  74%|███████▍  |  583MB /  788MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 27.2MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 27.2MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  32%|███▏      |  255MB /  789MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  76%|███████▌  |  265MB /  351MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 4 files]                 :  67%|██████▋   |  525MB /  788MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (31 / 45)    :  80%|████████  | 10.9GB / 13.6GB,  519MB/s  
+New Data Upload               :  92%|█████████▏| 10.7GB / 11.5GB,  506MB/s  [A
+
+  ...redictions_2026-12-08.tar:  98%|█████████▊| 1.28GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  790MB /  790MB            [A[A[A
+
+
+
+  ...draw0/weights.safetensors:  80%|███████▉  |  626MB /  788MB            [A[A[A[A
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw1/weights.safetensors:  39%|███▊      |  304MB /  789MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  87%|████████▋ |  306MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  91%|█████████ |  318MB /  351MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|█████████▉| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 2 files]                 :  64%|██████▎   |  261MB /  410MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (34 / 45)    :  82%|████████▏ | 11.1GB / 13.6GB,  527MB/s  
+New Data Upload               :  94%|█████████▍| 10.9GB / 11.6GB,  515MB/s  [A
+
+  ...redictions_2026-12-08.tar:  99%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  84%|████████▎ |  658MB /  788MB            [A[A[A
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A
+
+
+
+
+  ...draw1/weights.safetensors:  47%|████▋     |  368MB /  789MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw0/encoder.safetensors:  93%|█████████▎|  325MB /  351MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  99%|█████████▊|  346MB /  351MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  68%|██████▊   |  237MB /  351MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :   3%|▎         | 23.4MB /  817MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (36 / 45)    :  83%|████████▎ | 11.3GB / 13.6GB,  531MB/s  
+New Data Upload               :  95%|█████████▌| 11.1GB / 11.7GB,  519MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  88%|████████▊ |  694MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  54%|█████▍    |  428MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors:  95%|█████████▌|  335MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/encoder.safetensors:  99%|█████████▉|  348MB /  351MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  76%|███████▌  |  267MB /  351MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors:  93%|█████████▎| 29.2MB / 31.5MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   0%|          | 8.20kB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (36 / 45)    :  84%|████████▍ | 11.5GB / 13.6GB,  532MB/s  
+New Data Upload               :  96%|█████████▋| 11.2GB / 11.7GB,  520MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  92%|█████████▏|  725MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  63%|██████▎   |  497MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors:  98%|█████████▊|  342MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  350MB /  351MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  85%|████████▍ |  296MB /  351MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 31.4MB / 31.5MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   0%|          | 3.81MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (36 / 45)    :  85%|████████▌ | 11.6GB / 13.6GB,  533MB/s  
+New Data Upload               :  96%|█████████▋| 11.4GB / 11.8GB,  521MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  94%|█████████▍|  740MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  70%|███████   |  554MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors:  98%|█████████▊|  344MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  350MB /  351MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  89%|████████▉ |  313MB /  351MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 31.4MB / 31.5MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   2%|▏         | 15.8MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (36 / 45)    :  86%|████████▌ | 11.7GB / 13.6GB,  531MB/s  
+New Data Upload               :  97%|█████████▋| 11.5GB / 11.9GB,  519MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  96%|█████████▌|  757MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  76%|███████▌  |  601MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors:  99%|█████████▉|  347MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  93%|█████████▎|  326MB /  351MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|█████████▉| 31.4MB / 31.5MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   4%|▍         | 33.2MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (36 / 45)    :  87%|████████▋ | 11.8GB / 13.6GB,  528MB/s  
+New Data Upload               :  98%|█████████▊| 11.6GB / 11.9GB,  517MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  98%|█████████▊|  769MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  82%|████████▏ |  644MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  349MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  95%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  [+ 1 files]                 :   4%|▎         | 55.4MB / 1.57GB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (38 / 45)    :  87%|████████▋ | 11.9GB / 13.6GB,  525MB/s  
+New Data Upload               :  98%|█████████▊| 11.7GB / 11.9GB,  514MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors:  99%|█████████▉|  778MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  87%|████████▋ |  686MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  95%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:   9%|▉         | 74.5MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:   0%|          | 8.20kB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (38 / 45)    :  88%|████████▊ | 12.0GB / 13.6GB,  521MB/s  
+New Data Upload               :  97%|█████████▋| 11.7GB / 12.1GB,  510MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  786MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  90%|█████████ |  713MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  95%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  13%|█▎        |  103MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:   0%|          | 3.80MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (38 / 45)    :  89%|████████▊ | 12.0GB / 13.6GB,  516MB/s  
+New Data Upload               :  97%|█████████▋| 11.8GB / 12.2GB,  505MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  787MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  92%|█████████▏|  726MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  17%|█▋        |  133MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:   2%|▏         | 14.6MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (38 / 45)    :  89%|████████▉ | 12.1GB / 13.6GB,  511MB/s  
+New Data Upload               :  96%|█████████▌| 11.9GB / 12.3GB,  500MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  93%|█████████▎|  734MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  24%|██▍       |  188MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:   4%|▍         | 31.4MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (39 / 45)    :  90%|████████▉ | 12.2GB / 13.6GB,  507MB/s  
+New Data Upload               :  97%|█████████▋| 11.9GB / 12.3GB,  497MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|█████████▉|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▎|  739MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  29%|██▉       |  231MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:   7%|▋         | 56.2MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (39 / 45)    :  90%|█████████ | 12.2GB / 13.6GB,  503MB/s  
+New Data Upload               :  96%|█████████▌| 12.0GB / 12.5GB,  493MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▎|  739MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  36%|███▌      |  282MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  12%|█▏        | 91.3MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  91%|█████████ | 12.3GB / 13.6GB,  501MB/s  
+New Data Upload               :  96%|█████████▌| 12.1GB / 12.7GB,  491MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▎|  739MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  43%|████▎     |  335MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  16%|█▋        |  129MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  91%|█████████▏| 12.4GB / 13.6GB,  498MB/s  
+New Data Upload               :  95%|█████████▌| 12.2GB / 12.8GB,  488MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▎|  739MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  51%|█████▏    |  403MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  23%|██▎       |  180MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  92%|█████████▏| 12.5GB / 13.6GB,  498MB/s  
+New Data Upload               :  96%|█████████▌| 12.3GB / 12.9GB,  488MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▎|  739MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  335MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  59%|█████▉    |  463MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  30%|██▉       |  235MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  93%|█████████▎| 12.6GB / 13.6GB,  497MB/s  
+New Data Upload               :  95%|█████████▌| 12.4GB / 13.1GB,  488MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▍|  742MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  336MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  67%|██████▋   |  527MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  37%|███▋      |  288MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  94%|█████████▍| 12.8GB / 13.6GB,  497MB/s  
+New Data Upload               :  96%|█████████▌| 12.6GB / 13.1GB,  488MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▍|  742MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  336MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  74%|███████▎  |  577MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  43%|████▎     |  339MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  95%|█████████▍| 12.9GB / 13.6GB,  495MB/s  
+New Data Upload               :  96%|█████████▌| 12.7GB / 13.2GB,  486MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  94%|█████████▍|  742MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▌|  336MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  80%|███████▉  |  626MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  50%|████▉     |  393MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  95%|█████████▌| 13.0GB / 13.6GB,  494MB/s  
+New Data Upload               :  96%|█████████▌| 12.8GB / 13.3GB,  485MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  95%|█████████▍|  749MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  96%|█████████▋|  338MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  85%|████████▍ |  664MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  56%|█████▋    |  443MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  96%|█████████▌| 13.1GB / 13.6GB,  492MB/s  
+New Data Upload               :  96%|█████████▌| 12.9GB / 13.4GB,  483MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  96%|█████████▌|  755MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  97%|█████████▋|  340MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  89%|████████▉ |  702MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  63%|██████▎   |  498MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  97%|█████████▋| 13.2GB / 13.6GB,  490MB/s  
+New Data Upload               :  97%|█████████▋| 13.0GB / 13.4GB,  482MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  96%|█████████▋|  760MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  97%|█████████▋|  342MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  94%|█████████▍|  740MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  72%|███████▏  |  567MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  98%|█████████▊| 13.3GB / 13.6GB,  490MB/s  
+New Data Upload               :  98%|█████████▊| 13.1GB / 13.4GB,  481MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  98%|█████████▊|  769MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  98%|█████████▊|  345MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  97%|█████████▋|  765MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  79%|███████▉  |  622MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  98%|█████████▊| 13.4GB / 13.6GB,  487MB/s  
+New Data Upload               :  98%|█████████▊| 13.2GB / 13.4GB,  479MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  98%|█████████▊|  775MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  99%|█████████▉|  346MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors:  99%|█████████▊|  774MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  85%|████████▍ |  667MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  99%|█████████▉| 13.4GB / 13.6GB,  483MB/s  
+New Data Upload               :  99%|█████████▉| 13.2GB / 13.4GB,  475MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors:  99%|█████████▉|  784MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  349MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  782MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  91%|█████████ |  711MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    :  99%|█████████▉| 13.5GB / 13.6GB,  479MB/s  
+New Data Upload               :  99%|█████████▉| 13.3GB / 13.4GB,  471MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  789MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  785MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  95%|█████████▍|  745MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    : 100%|█████████▉| 13.5GB / 13.6GB,  473MB/s  
+New Data Upload               : 100%|█████████▉| 13.3GB / 13.4GB,  466MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  789MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  785MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors:  98%|█████████▊|  769MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    : 100%|█████████▉| 13.6GB / 13.6GB,  467MB/s  
+New Data Upload               : 100%|█████████▉| 13.4GB / 13.4GB,  459MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors: 100%|█████████▉|  789MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  351MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|█████████▉|  785MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  784MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (40 / 45)    : 100%|█████████▉| 13.6GB / 13.6GB,  460MB/s  
+New Data Upload               : 100%|█████████▉| 13.4GB / 13.4GB,  452MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  789MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  786MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  785MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (43 / 45)    : 100%|█████████▉| 13.6GB / 13.6GB,  451MB/s  
+New Data Upload               : 100%|█████████▉| 13.4GB / 13.4GB,  444MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  789MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  786MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|█████████▉|  785MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (43 / 45)    : 100%|█████████▉| 13.6GB / 13.6GB,  443MB/s  
+New Data Upload               : 100%|█████████▉| 13.4GB / 13.4GB,  436MB/s  [A
+
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            [A[A
+
+
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            [A[A[A
+
+
+
+  ...draw1/weights.safetensors: 100%|██████████|  789MB /  789MB            [A[A[A[A
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|██████████|  351MB /  351MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+  ...draw0/encoder.safetensors: 100%|██████████|  786MB /  786MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...draw1/encoder.safetensors: 100%|██████████|  786MB /  786MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (44 / 45)    : 100%|█████████▉| 13.6GB / 13.6GB,  436MB/s  
+New Data Upload               : 100%|██████████| 13.4GB / 13.4GB,  428MB/s  [AProcessing Files (44 / 45)    : 100%|█████████▉| 13.6GB / 13.6GB,  436MB/s  
+New Data Upload               : 100%|██████████| 13.4GB / 13.4GB,  428MB/s  
+  ...redictions_2026-12-08.tar: 100%|█████████▉| 1.29GB / 1.30GB            
+  ...draw0/weights.safetensors: 100%|██████████|  788MB /  788MB            
+  ...draw1/weights.safetensors: 100%|██████████|  789MB /  789MB            
+  ...draw0/encoder.safetensors: 100%|██████████|  351MB /  351MB            
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            
+  ...aw1/projector.safetensors: 100%|██████████| 27.3MB / 27.3MB            
+  ...draw1/encoder.safetensors: 100%|██████████|  351MB /  351MB            
+  ...aw0/projector.safetensors: 100%|██████████| 31.5MB / 31.5MB            
+  ...draw0/encoder.safetensors: 100%|██████████|  786MB /  786MB            
+  ...draw1/encoder.safetensors: 100%|██████████|  786MB /  786MB            
+uploaded https://huggingface.co/Jetzu77/BSCCM/tree/main/
+261 files on HF
+['ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/config.json', 'ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/eval_preds.npz', 'ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/result.json', 'ensemble_E12/convnext_b_composite/panel/draw0_to_draw1/weights.safetensors', 'ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/config.json', 'ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/eval_preds.npz', 'ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/result.json', 'ensemble_E12/convnext_b_composite/panel/draw1_to_draw0/weights.safetensors', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/config.json', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/eval_preds.npz', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/result.json', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw0_to_draw1/weights.safetensors', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/config.json', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/eval_preds.npz', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/result.json', 'ensemble_E12/convnext_b_composite/twopart_fovre/draw1_to_draw0/weights.safetensors', 'ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/config.json', 'ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/eval_preds.npz', 'ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/result.json', 'ensemble_E12/convnext_b_plain/seed0/draw0_to_draw1/weights.safetensors', 'ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/config.json', 'ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/eval_preds.npz', 'ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/result.json', 'ensemble_E12/convnext_b_plain/seed0/draw1_to_draw0/weights.safetensors', 'ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/config.json', 'ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/eval_preds.npz', 'ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/result.json', 'ensemble_E12/convnext_b_plain/seed1/draw0_to_draw1/weights.safetensors', 'ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/config.json', 'ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/eval_preds.npz', 'ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/result.json', 'ensemble_E12/convnext_b_plain/seed1/draw1_to_draw0/weights.safetensors', 'ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/config.json', 'ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/eval_preds.npz', 'ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/result.json', 'ensemble_E12/convnext_l_composite/panel/draw0_to_draw1/weights.safetensors', 'ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/config.json', 'ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/eval_preds.npz', 'ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/result.json', 'ensemble_E12/convnext_l_composite/panel/draw1_to_draw0/weights.safetensors']
+upload exit 0

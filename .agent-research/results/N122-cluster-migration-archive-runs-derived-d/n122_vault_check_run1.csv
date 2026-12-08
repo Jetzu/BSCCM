@@ -1,0 +1,19 @@
+group,status,files,bytes,symlinks,missing_in_tar,extra_in_tar,differing,detail
+derived,PASS,50,24160844133,0,0,0,0,
+env,PASS,18,4581136757,0,0,0,0,
+external,PASS,126,47092254785,0,0,0,0,
+misc_dirs,FAIL,181,1474093590,13,0,0,18,wandb/wandb/offline-run-20261108_184040-n006_lf_sup_fov/files/config.yaml; wandb/wandb/offline-run-20261108_184040-n006_lf_sup_fov/files/wandb-metadata.json; wandb/wandb/offline-run-20261108_184044-n006_lf_sup_b1to0/files/config.yaml; wandb/wandb/offline-run-20261108_184044-n006_lf_sup_b1to0/files/wandb-metadata.json; wandb/wandb/offline-run-20261108_184833-n006_lf_sup_fov/files/config.yaml
+models,PASS,61,9256555074,16,0,0,0,
+runs_misc,PASS,6,22989130956,0,0,0,0,
+runs_n00x,PASS,84,6672652408,6,0,0,0,
+runs_n01x,PASS,123,15545162115,0,0,0,0,
+runs_n02x,PASS,338,32437346463,0,0,0,0,
+runs_n03x,PASS,186,30203101068,6,0,0,0,
+runs_n04x,PASS,177,13314922608,0,0,0,0,
+runs_n05x,PASS,303,61009109450,0,0,0,0,
+runs_n06x,PASS,319,27850842890,0,0,0,0,
+runs_n07x,PASS,68,9147788564,12,0,0,0,
+runs_n08x,PASS,294,28153274365,6,0,0,0,
+runs_n09x,PASS,154,10056211915,6,0,0,0,
+runs_n10x,PASS,93,21314137295,8,0,0,0,
+runs_n11x,FAIL,91,61462491411,13,1,0,4,runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/run-n110_ssl_cnxb_400_ex0.wandb.synced; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/config.yaml; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/output.log; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/wandb-metadata.json; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/wandb-summary.json

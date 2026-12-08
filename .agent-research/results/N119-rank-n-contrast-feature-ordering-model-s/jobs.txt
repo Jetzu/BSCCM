@@ -1,0 +1,4 @@
+1583840 n119_cnxl_plain_rnc02_s0_b10 (from n110_cnxl_plain_s0_b10) OVR=rnc=w=0.2
+1583841 n119_cnxl_plain_rnc10_s0_b10 (from n110_cnxl_plain_s0_b10) OVR=rnc=w=1.0
+1583842 n119_cnxl_plain_rnc02_s0_b01 (from n110_cnxl_plain_s0_b01) OVR=rnc=w=0.2
+1583843 n119_cnxl_plain_rnc10_s0_b01 (from n110_cnxl_plain_s0_b01) OVR=rnc=w=1.0

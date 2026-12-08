@@ -1,0 +1,5 @@
+target,draw0_pass,draw1_pass,passes_both_draws,n_passing_both,required,verdict
+single:CD19,True,False,False,2,3,NOT_MET
+single:CD56,True,True,True,2,3,NOT_MET
+single:HLA-DR,True,False,False,2,3,NOT_MET
+single:CD3,True,True,True,2,3,NOT_MET

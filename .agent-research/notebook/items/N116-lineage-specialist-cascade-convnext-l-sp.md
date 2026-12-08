@@ -20,6 +20,8 @@ Secondary: within-lineage r per target (specialist vs E12); lymph-only blend (gr
 descriptive only). Expected: P(success) ~ .15; payoff up to +.01-.03 if within-lymph r rises toward .6-.7.
 
 ## Changes
+Jobs 1583761-1583766 (n116_submit.sh) CANCELLED 2026-12-08 ~19:26 CET before start (deliberate: cluster move; sacct Start=None).
+Not run; pre-registration stands. Resubmit with n116_submit.sh (needs its rows_*.npy + gate_counts, HANDOFF Part C).
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->

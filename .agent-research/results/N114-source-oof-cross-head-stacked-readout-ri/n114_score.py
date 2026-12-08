@@ -43,6 +43,7 @@ def fit_ridge(X, y, groups, j):
         for k in range(5):
             tr, te = f != k, f == k; w, b = solve(Z[tr], y[tr], al * tr.sum()); pr[te] = Z[te] @ w + b
         cv.append(np.corrcoef(pr, y)[0, 1])
+    assert np.isfinite(cv).all(), ('non-finite CV r', cv)   # gate AF3
     al = ALPHAS[int(np.argmax(cv))]; w, b = solve(Z, y, al * n)
     return dict(mu=mu, sd=sd, w=w, b=b, alpha=al, cv_r=max(cv), own_r=np.corrcoef(X[:, j], y)[0, 1])
 
@@ -90,6 +91,7 @@ df = pd.DataFrame(rows); s = df.pivot_table(index='set', columns='direction', va
 assert np.isfinite(s.GOAL).all()
 s['delta_vs_E12'] = s.GOAL - s.loc['E12', 'GOAL']
 s['ci_lo_vs_E12'] = [np.quantile(boot[k], .025) for k in s.index]; s['ci_hi_vs_E12'] = [np.quantile(boot[k], .975) for k in s.index]
+assert np.isfinite(s.values).all(), 'non-finite score or CI'   # gate AF3
 s.round(5).to_csv(f'{HERE}/n114_scores.csv'); pd.DataFrame(coefs).to_csv(f'{HERE}/n114_stacker_coefs.csv', index=False)
 pd.DataFrame(per_t).to_csv(f'{HERE}/n114_per_target.csv', index=False); print(s.round(5).to_string())
 p, e12 = s.loc['E12 stacked (PRIMARY)', 'GOAL'], s.loc['E12', 'GOAL']; ds = s.loc['single ho2 stacked', 'GOAL'] - s.loc['single ho2 raw', 'GOAL']

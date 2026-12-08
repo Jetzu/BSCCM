@@ -1,0 +1,187 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n114-sets_2026-12-08_1921.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n114-sets_2026-12-08_1921.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n114-sets_2026-12-08_1921.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n114-sets_2026-12-08_1921.md",
+ "created": "2026-12-08T19:21:51",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "goal-n114-sets",
+  "--csv",
+  "results/N114-source-oof-cross-head-stacked-readout-ri/n114_goal_long.csv",
+  "--item",
+  "N114",
+  "--baseline",
+  "E12",
+  "--seed",
+  "seed"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N114-source-oof-cross-head-stacked-readout-ri/n114_goal_long.csv",
+ "notes": {
+  "item": "N114",
+  "metric": "goal-n114-sets",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E12",
+    "all-19",
+    "E12 stacked, 5 weak targets only",
+    "all-19 stacked",
+    "E12 stacked (PRIMARY)",
+    "single ho2 raw",
+    "single ho2 stacked"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58",
+    "#A584D9"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.70084,
+    0.7016899999999999,
+    0.69468,
+    0.69415,
+    0.6930350000000001,
+    0.677505,
+    0.677035
+   ],
+   "sd": [
+    0.014043140674364827,
+    0.011115718600252575,
+    0.011144002871499985,
+    0.011426845583974653,
+    0.013668374080335935,
+    0.02578818430987339,
+    0.02734381922848386
+   ],
+   "median": [
+    0.70084,
+    0.7016899999999999,
+    0.69468,
+    0.69415,
+    0.6930350000000001,
+    0.677505,
+    0.677035
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.7519508114354064,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 0.2903578570089613,
+     "p_holm": 0.8587684591894031,
+     "stars": "ns",
+     "a": "E12",
+     "b": "all-19",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.2045226722870419,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -2.1247696449313067,
+     "p_holm": 0.8587684591894031,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 stacked, 5 weak targets only",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.17175369183788064,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -2.557051008723308,
+     "p_holm": 0.8587684591894031,
+     "stars": "ns",
+     "a": "E12",
+     "b": "all-19 stacked",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.021606592986829463,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -20.826295951549778,
+     "p_holm": 0.12963955792097678,
+     "stars": "ns",
+     "a": "E12",
+     "b": "E12 stacked (PRIMARY)",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.21767560450614992,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -1.9867955134242106,
+     "p_holm": 0.8587684591894031,
+     "stars": "ns",
+     "a": "E12",
+     "b": "single ho2 raw",
+     "reference": "E12"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.2395359545664909,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -1.7897583121898655,
+     "p_holm": 0.8587684591894031,
+     "stars": "ns",
+     "a": "E12",
+     "b": "single ho2 stacked",
+     "reference": "E12"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "goal-n114-sets",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

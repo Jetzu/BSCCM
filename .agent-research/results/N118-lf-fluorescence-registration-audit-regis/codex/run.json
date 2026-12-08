@@ -1,0 +1,26 @@
+{
+ "run_id": "codex-20261208-182641-1ea0",
+ "family": "codex",
+ "tag": "N118",
+ "parent": null,
+ "out": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N118-lf-fluorescence-registration-audit-regis/codex",
+ "start": "2026-12-08T18:26:41",
+ "model": "gpt-6.2-sol",
+ "host": "helma6",
+ "session": "01a256b1-7e83-7372-bd14-e5b2b23f4f2c",
+ "end": "2026-12-08T18:38:13",
+ "secs": 692,
+ "status": "OK",
+ "reason": "",
+ "tried": [
+  "gpt-6.2-sol"
+ ],
+ "effort": "high",
+ "tokens": {
+  "in": 3021976,
+  "out": 30786,
+  "cached": 2928896
+ },
+ "handback": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N118-lf-fluorescence-registration-audit-regis/codex/handback.md",
+ "handback_bytes": 4785
+}

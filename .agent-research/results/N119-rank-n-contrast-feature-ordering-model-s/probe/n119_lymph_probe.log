@@ -1,0 +1,37 @@
+{'direction': 'b10', 'target': 'single:HLA-DR', 'n_src_lymph': 8181, 'n_test_lymph': 457, 'src_cv_r_lymph_probe': 0.7265690987860246, 'test_r_own_head': 0.1940875103671493, 'test_r_allcell_ridge': 0.16654468871681205, 'test_r_lymph_probe': 0.1587515989754908}
+{'direction': 'b10', 'target': 'single:CD19', 'n_src_lymph': 1739, 'n_test_lymph': 271, 'src_cv_r_lymph_probe': 0.6095157249787071, 'test_r_own_head': 0.4993433526308104, 'test_r_allcell_ridge': 0.4950211871214068, 'test_r_lymph_probe': 0.4858533815027561}
+{'direction': 'b10', 'target': 'single:CD3', 'n_src_lymph': 7631, 'n_test_lymph': 133, 'src_cv_r_lymph_probe': 0.6852586989468122, 'test_r_own_head': 0.5499904041192554, 'test_r_allcell_ridge': 0.5345153861716185, 'test_r_lymph_probe': 0.5326620240989852}
+{'direction': 'b10', 'target': 'single:CD56', 'n_src_lymph': 6381, 'n_test_lymph': 340, 'src_cv_r_lymph_probe': 0.6680838868001311, 'test_r_own_head': 0.4949597894461981, 'test_r_allcell_ridge': 0.4849865940845801, 'test_r_lymph_probe': 0.4762071202901061}
+{'direction': 'b10', 'target': 'single:CD45', 'n_src_lymph': 5381, 'n_test_lymph': 192, 'src_cv_r_lymph_probe': 0.569966898830733, 'test_r_own_head': 0.36882204389075846, 'test_r_allcell_ridge': 0.36214055905814324, 'test_r_lymph_probe': 0.3592347966580284}
+{'direction': 'b10', 'target': 'single:CD16', 'n_src_lymph': 7882, 'n_test_lymph': 329, 'src_cv_r_lymph_probe': 0.712675025299289, 'test_r_own_head': 0.5653801221704254, 'test_r_allcell_ridge': 0.5759535812253403, 'test_r_lymph_probe': 0.5761053086994774}
+{'direction': 'b10', 'target': 'single:CD123', 'n_src_lymph': 8010, 'n_test_lymph': 383, 'src_cv_r_lymph_probe': 0.7918038595664947, 'test_r_own_head': 0.2929393885999269, 'test_r_allcell_ridge': 0.23828720882361593, 'test_r_lymph_probe': 0.2789373809529248}
+{'direction': 'b10', 'target': 'grp:CD3/CD19/CD56', 'n_src_lymph': 8139, 'n_test_lymph': 465, 'src_cv_r_lymph_probe': 0.5782288029487539, 'test_r_own_head': 0.4272281036818343, 'test_r_allcell_ridge': 0.4404111069786205, 'test_r_lymph_probe': 0.45078024021339735}
+{'direction': 'b10', 'target': 'grp:CD45', 'n_src_lymph': 8139, 'n_test_lymph': 465, 'src_cv_r_lymph_probe': 0.5298537929028659, 'test_r_own_head': 0.2835554419505701, 'test_r_allcell_ridge': 0.2867418826074423, 'test_r_lymph_probe': 0.25771564159844296}
+{'direction': 'b01', 'target': 'single:HLA-DR', 'n_src_lymph': 3947, 'n_test_lymph': 800, 'src_cv_r_lymph_probe': 0.5489530267400298, 'test_r_own_head': 0.09971747401130886, 'test_r_allcell_ridge': 0.10607732976522238, 'test_r_lymph_probe': 0.11947158809867117}
+{'direction': 'b01', 'target': 'single:CD19', 'n_src_lymph': 2702, 'n_test_lymph': 144, 'src_cv_r_lymph_probe': 0.41191639318532214, 'test_r_own_head': 0.44495187696626026, 'test_r_allcell_ridge': 0.45145404558931335, 'test_r_lymph_probe': 0.43014743205498573}
+{'direction': 'b01', 'target': 'single:CD3', 'n_src_lymph': 1119, 'n_test_lymph': 729, 'src_cv_r_lymph_probe': 0.6203860826846808, 'test_r_own_head': 0.4686004024426407, 'test_r_allcell_ridge': 0.4741195536081585, 'test_r_lymph_probe': 0.47488661637223584}
+{'direction': 'b01', 'target': 'single:CD56', 'n_src_lymph': 2881, 'n_test_lymph': 527, 'src_cv_r_lymph_probe': 0.5027360643228433, 'test_r_own_head': 0.5293520148334709, 'test_r_allcell_ridge': 0.5378375870279106, 'test_r_lymph_probe': 0.5437810710740947}
+{'direction': 'b01', 'target': 'single:CD45', 'n_src_lymph': 2043, 'n_test_lymph': 538, 'src_cv_r_lymph_probe': 0.26668197990597503, 'test_r_own_head': 0.3623932972616059, 'test_r_allcell_ridge': 0.35455612365900285, 'test_r_lymph_probe': 0.3122195866769167}
+{'direction': 'b01', 'target': 'single:CD16', 'n_src_lymph': 2936, 'n_test_lymph': 794, 'src_cv_r_lymph_probe': 0.5683696117126934, 'test_r_own_head': 0.6079180738291706, 'test_r_allcell_ridge': 0.6127185080144192, 'test_r_lymph_probe': 0.5836142168033049}
+{'direction': 'b01', 'target': 'single:CD123', 'n_src_lymph': 3314, 'n_test_lymph': 759, 'src_cv_r_lymph_probe': 0.5791080180321019, 'test_r_own_head': 0.18897068501690775, 'test_r_allcell_ridge': 0.23146371350580872, 'test_r_lymph_probe': 0.13214830482335838}
+{'direction': 'b01', 'target': 'grp:CD3/CD19/CD56', 'n_src_lymph': 3466, 'n_test_lymph': 781, 'src_cv_r_lymph_probe': 0.5639413694583203, 'test_r_own_head': 0.34258967804053553, 'test_r_allcell_ridge': 0.3612486046679686, 'test_r_lymph_probe': 0.3559343241557746}
+{'direction': 'b01', 'target': 'grp:CD45', 'n_src_lymph': 3466, 'n_test_lymph': 781, 'src_cv_r_lymph_probe': 0.632763074086435, 'test_r_own_head': 0.21467324116443273, 'test_r_allcell_ridge': 0.2066263110313006, 'test_r_lymph_probe': 0.20706792886994144}
+direction            target  n_src_lymph  n_test_lymph  src_cv_r_lymph_probe  test_r_own_head  test_r_allcell_ridge  test_r_lymph_probe
+      b10     single:HLA-DR         8181           457                 0.727            0.194                 0.167               0.159
+      b10       single:CD19         1739           271                 0.610            0.499                 0.495               0.486
+      b10        single:CD3         7631           133                 0.685            0.550                 0.535               0.533
+      b10       single:CD56         6381           340                 0.668            0.495                 0.485               0.476
+      b10       single:CD45         5381           192                 0.570            0.369                 0.362               0.359
+      b10       single:CD16         7882           329                 0.713            0.565                 0.576               0.576
+      b10      single:CD123         8010           383                 0.792            0.293                 0.238               0.279
+      b10 grp:CD3/CD19/CD56         8139           465                 0.578            0.427                 0.440               0.451
+      b10          grp:CD45         8139           465                 0.530            0.284                 0.287               0.258
+      b01     single:HLA-DR         3947           800                 0.549            0.100                 0.106               0.119
+      b01       single:CD19         2702           144                 0.412            0.445                 0.451               0.430
+      b01        single:CD3         1119           729                 0.620            0.469                 0.474               0.475
+      b01       single:CD56         2881           527                 0.503            0.529                 0.538               0.544
+      b01       single:CD45         2043           538                 0.267            0.362                 0.355               0.312
+      b01       single:CD16         2936           794                 0.568            0.608                 0.613               0.584
+      b01      single:CD123         3314           759                 0.579            0.189                 0.231               0.132
+      b01 grp:CD3/CD19/CD56         3466           781                 0.564            0.343                 0.361               0.356
+      b01          grp:CD45         3466           781                 0.633            0.215                 0.207               0.207

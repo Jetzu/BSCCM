@@ -1,0 +1,19 @@
+{'group': 'derived', 'status': 'PASS', 'files': 50, 'bytes': 24160844133, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'env', 'status': 'PASS', 'files': 18, 'bytes': 4581136757, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'external', 'status': 'PASS', 'files': 126, 'bytes': 47092254785, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'misc_dirs', 'status': 'FAIL', 'files': 181, 'bytes': 1474093590, 'symlinks': 13, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 18, 'detail': 'wandb/wandb/offline-run-20261108_184040-n006_lf_sup_fov/files/config.yaml; wandb/wandb/offline-run-20261108_184040-n006_lf_sup_fov/files/wandb-metadata.json; wandb/wandb/offline-run-20261108_184044-n006_lf_sup_b1to0/files/config.yaml; wandb/wandb/offline-run-20261108_184044-n006_lf_sup_b1to0/files/wandb-metadata.json; wandb/wandb/offline-run-20261108_184833-n006_lf_sup_fov/files/config.yaml'}
+{'group': 'models', 'status': 'PASS', 'files': 61, 'bytes': 9256555074, 'symlinks': 16, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_misc', 'status': 'PASS', 'files': 6, 'bytes': 22989130956, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n00x', 'status': 'PASS', 'files': 84, 'bytes': 6672652408, 'symlinks': 6, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n01x', 'status': 'PASS', 'files': 123, 'bytes': 15545162115, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n02x', 'status': 'PASS', 'files': 338, 'bytes': 32437346463, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n03x', 'status': 'PASS', 'files': 186, 'bytes': 30203101068, 'symlinks': 6, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n04x', 'status': 'PASS', 'files': 177, 'bytes': 13314922608, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n05x', 'status': 'PASS', 'files': 303, 'bytes': 61009109450, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n06x', 'status': 'PASS', 'files': 319, 'bytes': 27850842890, 'symlinks': 0, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n07x', 'status': 'PASS', 'files': 68, 'bytes': 9147788564, 'symlinks': 12, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n08x', 'status': 'PASS', 'files': 294, 'bytes': 28153274365, 'symlinks': 6, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n09x', 'status': 'PASS', 'files': 154, 'bytes': 10056211915, 'symlinks': 6, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n10x', 'status': 'PASS', 'files': 93, 'bytes': 21314137295, 'symlinks': 8, 'missing_in_tar': 0, 'extra_in_tar': 0, 'differing': 0, 'detail': ''}
+{'group': 'runs_n11x', 'status': 'FAIL', 'files': 91, 'bytes': 61462491411, 'symlinks': 13, 'missing_in_tar': 1, 'extra_in_tar': 0, 'differing': 4, 'detail': 'runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/run-n110_ssl_cnxb_400_ex0.wandb.synced; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/config.yaml; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/output.log; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/wandb-metadata.json; runs/n110_ssl_cnxb_400_ex0/wandb/offline-run-20261208_093708-n110_ssl_cnxb_400_ex0/files/wandb-summary.json'}
+FAIL: ['misc_dirs', 'runs_n11x']

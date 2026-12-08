@@ -1,0 +1,37 @@
+{
+  "rows": "6a0e974dd2e591feb87866d36e4e4a6053477a56cf97af0a6be9a72841c36cc5",
+  "calibration": "29223825b4bd1bb2ad8d10f1bdad015d23adee867c5a24f64d9f67f9a0077829",
+  "chunk_size": 256,
+  "code": [
+    "104ea97f98e7075ccd6f2270560aa66e1e7767ee3307b877730423ed69b6ab14",
+    "c9ca46c177413554b8a306b5fae9964921d50b2e96d4c93668e9697831f510a6"
+  ],
+  "registration": "cf2c1b115dc00f55f1d6d2199e67093d83774f0008af3f3e9064914c0bb71c5e",
+  "inputs": [
+    [
+      "/hnvme/workspace/v181bb10-bsccm/pack/dpc.npy",
+      27062501504,
+      1794152865000000000
+    ],
+    [
+      "/hnvme/workspace/v181bb10-bsccm/pack/fluor.npy",
+      81187504256,
+      1794152864000000000
+    ],
+    [
+      "/hnvme/workspace/v181bb10-bsccm/bsccm_index.parquet",
+      4826840,
+      1794152348000000000
+    ],
+    [
+      "/hnvme/workspace/v181bb10-bsccm/bsccm_sm.parquet",
+      111332599,
+      1794152348000000000
+    ],
+    [
+      "/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz",
+      113982888,
+      1794944652000000000
+    ]
+  ]
+}

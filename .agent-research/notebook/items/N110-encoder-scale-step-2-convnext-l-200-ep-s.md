@@ -30,6 +30,9 @@ Budget: L SSL ~23 + ~11 H200-h, L fine-tunes ~18 GPU-h, B400 SSL ~15 h + fine-tu
   instruction "go on with as much compute as you need to progress fast".
 
 ## Changes
+B400 status 2026-12-08: SSL ex0 job 1579971 COMPLETED (runs/n110_ssl_cnxb_400_ex0/encoder_final.pt, 351 MB); the b01 fine-tunes
+1583739-1583742 were CANCELLED before start (deliberate: cluster move) and the b10 fine-tunes (n110_submit_ft_B4.sh lines 8-11) were
+never submitted. E12' is unscored; resubmit with n110_submit_ft_B4.sh on the new cluster (HANDOFF Part C).
 scripts/train_ssl_lf.py --init-from PATH: weights-only start (model + projector) from an SSL ckpt.pt with the same arch / proj-dim /
 excluded draws / rows policy AND identical saved training rows (leakage guard), SIGReg only (refused with --objective dino: the DINO
 teacher would stay random); fresh optimizer, 2-epoch warmup and cosine; ignored once out/ckpt.pt exists; kept out of the resume

@@ -1,0 +1,19 @@
+derived.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  50 - 
+env.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  18 -  6 d 
+external.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  126 -  45 d 
+misc_dirs.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  181 -  107 d  13 l 
+models.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  61 -  28 d  16 l 
+runs_misc.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  6 -  1 d 
+runs_n00x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  84 -  23 d  6 l 
+runs_n01x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  123 -  42 d 
+runs_n02x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  338 -  98 d 
+runs_n03x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  186 -  61 d  6 l 
+runs_n04x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  177 -  33 d 
+runs_n05x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  303 -  44 d 
+runs_n06x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  319 -  74 d 
+runs_n07x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  68 -  28 d  12 l 
+runs_n08x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  294 -  75 d  6 l 
+runs_n09x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  154 -  40 d  6 l 
+runs_n10x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  93 -  34 d  8 l 
+runs_n11x.tar PASS tar_exit=0 other_types=0 duplicates=0 types:  91 -  35 d  13 l 
+rc=0

@@ -1,0 +1,9 @@
+batch,target,cofactor,n_paired,frac_v10_lt1,frac_registered_lt1
+0,single:CD19,500.0,1299,1.0,1.0
+1,single:CD19,500.0,722,1.0,1.0
+0,single:CD56,500.0,1500,1.0,1.0
+1,single:CD56,500.0,2107,1.0,1.0
+0,single:HLA-DR,500.0,2271,1.0,1.0
+1,single:HLA-DR,500.0,3416,1.0,1.0
+0,single:CD3,500.0,629,1.0,1.0
+1,single:CD3,500.0,2968,1.0,1.0

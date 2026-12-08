@@ -1,0 +1,93 @@
+2026-12-08 19:37:13 ok misc_dirs (verified: 181 regular files, 1474093590 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:14 ok models (verified: 61 regular files, 9256555074 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:14 ok runs_n00x (verified: 84 regular files, 6672652408 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:14 ok runs_n03x (verified: 186 regular files, 30203101068 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:14 ok runs_n07x (verified: 68 regular files, 9147788564 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:17 ok runs_n08x (verified: 294 regular files, 28153274365 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:18 ok runs_n09x (verified: 154 regular files, 10056211915 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:19 ok runs_n10x (verified: 93 regular files, 21314137295 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:20 ok runs_n11x (verified: 90 regular files, 61462491403 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:37:20 verify pass done
+total 833445509
+drwxr-xr-x  2 v181bb10 v181bb        4096 Dec  8 19:37 .
+drwx------ 30 v181bb10 v181bb        4096 Dec  8 19:29 ..
+-rw-r--r--  1 v181bb10 v181bb        5824 Dec  8 19:37 archive.log
+-rw-r--r--  1 v181bb10 v181bb        1399 Dec  8 19:30 derived.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 24160890880 Dec  8 19:30 derived.tar
+-rw-r--r--  1 v181bb10 v181bb         972 Dec  8 19:36 env.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  4581160960 Dec  8 19:36 env.tar
+-rw-r--r--  1 v181bb10 v181bb        6795 Dec  8 19:37 external.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 47092377600 Dec  8 19:36 external.tar
+-rw-r--r--  1 v181bb10 v181bb       16502 Dec  8 19:37 misc_dirs.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  1474344960 Dec  8 19:33 misc_dirs.tar
+-rw-r--r--  1 v181bb10 v181bb        5288 Dec  8 19:37 models.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  9256673280 Dec  8 19:37 models.tar
+-rw-r--r--  1 v181bb10 v181bb         230 Dec  8 19:36 runs_misc.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 22989137920 Dec  8 19:36 runs_misc.tar
+-rw-r--r--  1 v181bb10 v181bb        4382 Dec  8 19:37 runs_n00x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  6672732160 Dec  8 19:35 runs_n00x.tar
+-rw-r--r--  1 v181bb10 v181bb        5599 Dec  8 19:35 runs_n01x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 15545272320 Dec  8 19:35 runs_n01x.tar
+-rw-r--r--  1 v181bb10 v181bb       14874 Dec  8 19:35 runs_n02x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 32437647360 Dec  8 19:35 runs_n02x.tar
+-rw-r--r--  1 v181bb10 v181bb        8419 Dec  8 19:37 runs_n03x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 30203279360 Dec  8 19:34 runs_n03x.tar
+-rw-r--r--  1 v181bb10 v181bb        8752 Dec  8 19:34 runs_n04x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 13315082240 Dec  8 19:34 runs_n04x.tar
+-rw-r--r--  1 v181bb10 v181bb       12294 Dec  8 19:33 runs_n05x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 61009356800 Dec  8 19:33 runs_n05x.tar
+-rw-r--r--  1 v181bb10 v181bb       14017 Dec  8 19:32 runs_n06x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 27851130880 Dec  8 19:32 runs_n06x.tar
+-rw-r--r--  1 v181bb10 v181bb        2982 Dec  8 19:37 runs_n07x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  9147863040 Dec  8 19:32 runs_n07x.tar
+-rw-r--r--  1 v181bb10 v181bb       13191 Dec  8 19:37 runs_n08x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 28153548800 Dec  8 19:32 runs_n08x.tar
+-rw-r--r--  1 v181bb10 v181bb        7446 Dec  8 19:37 runs_n09x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 10056355840 Dec  8 19:31 runs_n09x.tar
+-rw-r--r--  1 v181bb10 v181bb        4093 Dec  8 19:37 runs_n10x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 21314232320 Dec  8 19:31 runs_n10x.tar
+-rw-r--r--  1 v181bb10 v181bb        4872 Dec  8 19:37 runs_n11x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 61462599680 Dec  8 19:30 runs_n11x.tar
+2026-12-08 19:56:43 ok misc_dirs (verified: 181 regular files, 1474093590 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:56:43 ok runs_n11x (verified: 91 regular files, 61462491411 bytes, per-path sizes equal; symlinks kept as links)
+2026-12-08 19:56:43 verify pass done (rc=0)
+total 833449509
+drwxr-xr-x  2 v181bb10 v181bb        4096 Dec  8 19:56 .
+drwx------ 30 v181bb10 v181bb        4096 Dec  8 19:29 ..
+-rw-r--r--  1 v181bb10 v181bb       12698 Dec  8 19:56 archive.log
+-rw-r--r--  1 v181bb10 v181bb        1399 Dec  8 19:30 derived.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 24160890880 Dec  8 19:30 derived.tar
+-rw-r--r--  1 v181bb10 v181bb         972 Dec  8 19:36 env.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  4581160960 Dec  8 19:36 env.tar
+-rw-r--r--  1 v181bb10 v181bb        6795 Dec  8 19:37 external.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 47092377600 Dec  8 19:36 external.tar
+-rw-r--r--  1 v181bb10 v181bb       16502 Dec  8 19:56 misc_dirs.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  1474344960 Dec  8 19:56 misc_dirs.tar
+-rw-r--r--  1 v181bb10 v181bb        5288 Dec  8 19:37 models.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  9256673280 Dec  8 19:37 models.tar
+-rw-r--r--  1 v181bb10 v181bb         230 Dec  8 19:36 runs_misc.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 22989137920 Dec  8 19:36 runs_misc.tar
+-rw-r--r--  1 v181bb10 v181bb        4382 Dec  8 19:37 runs_n00x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  6672732160 Dec  8 19:35 runs_n00x.tar
+-rw-r--r--  1 v181bb10 v181bb        5599 Dec  8 19:35 runs_n01x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 15545272320 Dec  8 19:35 runs_n01x.tar
+-rw-r--r--  1 v181bb10 v181bb       14874 Dec  8 19:35 runs_n02x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 32437647360 Dec  8 19:35 runs_n02x.tar
+-rw-r--r--  1 v181bb10 v181bb        8419 Dec  8 19:37 runs_n03x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 30203279360 Dec  8 19:34 runs_n03x.tar
+-rw-r--r--  1 v181bb10 v181bb        8752 Dec  8 19:34 runs_n04x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 13315082240 Dec  8 19:34 runs_n04x.tar
+-rw-r--r--  1 v181bb10 v181bb       12294 Dec  8 19:33 runs_n05x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 61009356800 Dec  8 19:33 runs_n05x.tar
+-rw-r--r--  1 v181bb10 v181bb       14017 Dec  8 19:32 runs_n06x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 27851130880 Dec  8 19:32 runs_n06x.tar
+-rw-r--r--  1 v181bb10 v181bb        2982 Dec  8 19:37 runs_n07x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb  9147863040 Dec  8 19:32 runs_n07x.tar
+-rw-r--r--  1 v181bb10 v181bb       13191 Dec  8 19:37 runs_n08x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 28153548800 Dec  8 19:32 runs_n08x.tar
+-rw-r--r--  1 v181bb10 v181bb        7446 Dec  8 19:37 runs_n09x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 10056355840 Dec  8 19:31 runs_n09x.tar
+-rw-r--r--  1 v181bb10 v181bb        4093 Dec  8 19:37 runs_n10x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 21314232320 Dec  8 19:31 runs_n10x.tar
+-rw-r--r--  1 v181bb10 v181bb        4996 Dec  8 19:56 runs_n11x.manifest.txt
+-rw-r--r--  1 v181bb10 v181bb 61462599680 Dec  8 19:56 runs_n11x.tar

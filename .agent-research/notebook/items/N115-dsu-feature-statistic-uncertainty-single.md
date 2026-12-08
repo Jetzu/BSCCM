@@ -20,6 +20,8 @@ GOAL(E12 + DSU) > GOAL(E12 + fresh L plain s4 as the 13th member) (ordinary-memb
 (stages 2 and 3 at p .5); the coin is reseeded per epoch (resume-safe).
 
 ## Changes
+Jobs 1583734/1583735 (n115_submit.sh) CANCELLED 2026-12-08 ~19:26 CET before start (deliberate: cluster move; sacct Start=None).
+Not run; pre-registration stands. Resubmit with n115_submit.sh on the new cluster (HANDOFF_2026-12-08.md Part C).
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
