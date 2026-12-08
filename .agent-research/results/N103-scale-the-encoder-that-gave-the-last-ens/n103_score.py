@@ -46,6 +46,6 @@ s['GOAL'] = s[['b10', 'b01']].mean(axis=1, skipna=False); s['MM3'] = df.groupby(
 e8 = s.loc['E8', 'GOAL']; s['delta_vs_E8'] = s.GOAL - e8
 s['ci_lo'] = [np.quantile(boot[k], .025) if k in boot else np.nan for k in s.index]
 s['ci_hi'] = [np.quantile(boot[k], .975) if k in boot else np.nan for k in s.index]
-s.to_csv(HERE + '/n103_scores.csv'); print(s.round(5).to_string())
 p = s.loc['E10 = E8 + cnxb_plain + cnxb_comp (PRIMARY)', 'GOAL']; assert np.isfinite(p) and all(np.isfinite(boot[k]).all() for k in boot)
+s.to_csv(HERE + '/n103_scores.csv'); print(s.round(5).to_string())   # written only after the guards (gate 8f1d195b XF1)
 print(f'PRIMARY GOAL(E10) = {p:.4f} ->', 'IMPROVED (> .7021)' if p > .7021 else ('KILLED (<= .6967)' if p <= .6967 else 'FLAT (.6967 < E10 <= .7021)'))

@@ -190,6 +190,9 @@ def parse_args():
     p.add_argument('--exclude-batch', type=int, nargs='+', default=[])
     p.add_argument('--max-steps', type=int, default=0, help='global step limit; leaves resumable ckpt, no final encoder')
     p.add_argument('--resume', default='auto', help='auto (out/ckpt.pt), none, or checkpoint path')
+    p.add_argument('--init-from', default='', help='N110: weights-only start (model + projector) from a SIGReg SSL ckpt.pt with the same '
+                   'arch/proj-dim/rows policy and identical saved training rows; fresh optimizer, warmup and cosine schedule; '
+                   'ignored once out/ckpt.pt exists (resume); not part of the resume config')
     p.add_argument('--seed', type=int, default=0)
     a = p.parse_args()
     if (a.epochs < 1 or a.bs < 2 or a.views < 2 or a.workers < 0 or a.lr <= 0
@@ -284,7 +287,21 @@ def main():
     if not dino:  # Preserve the pre-DINO config for legacy checkpoints and W&B.
         for key in ('objective', 'local_crops', 'prototypes'):
             del options[key]
-    config = {k: v for k, v in options.items() if k not in ('out', 'resume', 'max_steps', 'workers')}
+    # init_from is a one-time start condition, not run identity: kept out of the resume config so legacy checkpoints and
+    # preempt-resumes of a warm-started run compare equal whatever --init-from says (gate 421323d0 XF3).
+    config = {k: v for k, v in options.items() if k not in ('out', 'resume', 'max_steps', 'workers', 'init_from')}
+    if a.init_from and dino and not (resume_path is not None and resume_path.exists()):
+        raise ValueError('--init-from supports SIGReg runs only (a DINO teacher would stay random)')
+    if a.init_from and not (resume_path is not None and resume_path.exists()):
+        s = torch.load(a.init_from, map_location='cpu', weights_only=False); c = s['config']
+        if (c.get('objective', 'sigreg') != 'sigreg' or c['arch'] != a.arch or c['proj_dim'] != a.proj_dim
+                or sorted(c['exclude_batch']) != sorted(a.exclude_batch) or c['rows'] != a.rows):
+            raise ValueError('--init-from checkpoint objective/arch/proj_dim/exclude_batch/rows differ')
+        if not np.array_equal(s['rows'], rows):   # leakage guard on the rows actually trained, not only the declared policy
+            raise ValueError('--init-from checkpoint was trained on different rows')
+        model.load_state_dict(s['model']); projector.load_state_dict(s['projector'])
+        print(f"N110 init-from {a.init_from}: weights of epoch {s['epoch']}, fresh optimizer and schedule", flush=True)
+        del s
     if resume_path is not None and resume_path.exists():
         s = torch.load(resume_path, map_location='cpu', weights_only=False)
         if s['config'] != config or not np.array_equal(s['rows'], rows):

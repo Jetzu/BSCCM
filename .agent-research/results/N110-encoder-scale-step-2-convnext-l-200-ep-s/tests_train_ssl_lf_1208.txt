@@ -1,0 +1,6 @@
+test_sigreg_identity_and_old_checkpoint (tests.test_train_ssl_lf.LegacyTest.test_sigreg_identity_and_old_checkpoint) ... ERROR
+Ran 6 tests in 613.584s
+FAILED (errors=1)
+rerun LegacyTest + InitFromTest with host git bound into bsccm.sif: Ran 2 tests, OK
+(first run: LegacyTest ERROR only because git is absent in the container; InitFromTest, ResumeTest, ExportTest, ObjectiveTest x2 ok)
+round 2 (2026-12-08, after gate 7713b3e7): InitFromTest (+projector/optimizer/schedule checks) and LegacyTest: Ran 2 tests, OK

@@ -96,11 +96,12 @@ class TrainingFixture(unittest.TestCase):
         np.savez(self.work / 'targets_v3.npz', batch=self.draw, split=np.arange(2058) % 3)
 
     def train(self, mod, name, *, exclude=0, epochs=1, steps=0, objective=None,
-              local=0, real=False, per_epoch=3, interrupt=False):
+              local=0, real=False, per_epoch=3, interrupt=False, extra=()):
         out = self.work / name
         args = ['trainer', '--arm', 'aug', '--out', str(out), '--bs', '2', '--workers', '0',
                 '--seed', '17', '--epochs', str(epochs), '--max-steps', str(steps),
                 '--rows', 'all', '--exclude-batch', str(exclude)]
+        args.extend(extra)
         if objective:
             args.extend(['--objective', objective])
         if local:
@@ -280,6 +281,43 @@ class ObjectiveTest(unittest.TestCase):
         before = teacher.weight.detach().clone()
         trainer.update_teacher(student, teacher, .996)
         torch.testing.assert_close(teacher.weight, .996 * before + .004 * student.weight)
+
+
+
+
+class InitFromTest(TrainingFixture):
+    """N110 --init-from: weights-only warm start, guards, and preempt-resume independence (gate 421323d0 XF2/XF3/XF4/XF11)."""
+    def test_warm_start_guards_and_resume(self):
+        self.train(trainer, 'src')
+        src = self.work / 'src/ckpt.pt'
+        fresh, _ = self.train(trainer, 'fresh')
+        warm, _ = self.train(trainer, 'warm', extra=('--init-from', str(src)))
+        self.assertNotEqual(fresh[0], warm[0])            # same seed and data: only the loaded weights differ
+        w = read_ckpt(self.work / 'warm'); self.assertNotIn('init_from', w['config'])
+        # optimizer and schedule start fresh: step counters count only the warm run's own 3 steps, not src's
+        self.assertEqual(w['sched']['last_epoch'], 3)
+        self.assertTrue(all(int(v['step']) == 3 for v in w['opt']['state'].values()))
+        # projector is restored: two sources that differ ONLY in projector weights give different first losses
+        ck = torch.load(src, map_location='cpu', weights_only=False)
+        ck['projector'] = {k: (v + 0.5 if v.is_floating_point() else v) for k, v in ck['projector'].items()}
+        torch.save(ck, self.work / 'proj_shift.pt')
+        shifted, _ = self.train(trainer, 'warm_proj', extra=('--init-from', str(self.work / 'proj_shift.pt')))
+        self.assertNotEqual(warm[0], shifted[0])
+        # preempt-resume of a warm-started run ignores the flag value (renamed source, or no flag at all)
+        first, _ = self.train(trainer, 'warm_int', interrupt=True, extra=('--init-from', str(src)))
+        rest, _ = self.train(trainer, 'warm_int', extra=('--init-from', '/does/not/exist.pt'))
+        self.assertEqual(first + rest, warm)
+        # declared exclusion differs -> refused
+        with self.assertRaisesRegex(ValueError, 'differ'):
+            self.train(trainer, 'bad_excl', exclude=1, extra=('--init-from', str(src)))
+        # same declared policy but different saved rows -> refused
+        ck = torch.load(src, map_location='cpu', weights_only=False); ck['rows'] = ck['rows'][::-1].copy()
+        torch.save(ck, self.work / 'tampered.pt')
+        with self.assertRaisesRegex(ValueError, 'different rows'):
+            self.train(trainer, 'bad_rows', extra=('--init-from', str(self.work / 'tampered.pt')))
+        # DINO warm start refused (teacher would stay random)
+        with self.assertRaisesRegex(ValueError, 'SIGReg runs only'):
+            self.train(trainer, 'bad_dino', objective='dino', extra=('--init-from', str(src)))
 
 
 if __name__ == '__main__':
