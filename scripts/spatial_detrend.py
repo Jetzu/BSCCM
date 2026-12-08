@@ -5,7 +5,8 @@ import numpy as np, pandas as pd, json, sys
 from sklearn.ensemble import HistGradientBoostingRegressor as HGB
 from sklearn.linear_model import RidgeCV; from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import GroupKFold, cross_val_predict
-W='/hnvme/workspace/v181bb10-bsccm'; OUT=sys.argv[1]; LFD=sys.argv[2]
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT=sys.argv[1]; LFD=sys.argv[2]
 T=np.load(W+'/targets_v3.npz'); idx=pd.read_parquet(W+'/bsccm_index.parquet'); names=list(T['names']); Y,Mk=T['Y'],T['mask']
 P=idx[['fov_center_x','fov_center_y','fov_center_z','position_in_fov_x_pix','position_in_fov_y_pix']].values.astype(float); slide=idx.data_path.values
 def region(Pm,k=4):

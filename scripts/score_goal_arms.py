@@ -3,7 +3,7 @@ usage: score_goal_arms.py OUTDIR control=run_s0,run_s1 armA=run_s0,run_s1 [armB=
   each run name is the prefix WITHOUT the _b10/_b01 suffix; seeds are paired by position.
 writes OUTDIR/goal_arms.csv (arm, seed, direction, target, r), OUTDIR/goal_summary.csv, OUTDIR/plot_goal.csv (arm,value,seed)."""
 import sys, os, numpy as np, pandas as pd
-W = '/hnvme/workspace/v181bb10-bsccm'; T = np.load(W + '/targets_v5cx_v10.npz', allow_pickle=True); Y, M = T['Y'], T['mask']
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); T = np.load(W + '/targets_v5cx_v10.npz', allow_pickle=True); Y, M = T['Y'], T['mask']
 names = [str(n) for n in T['names']]; c11 = [j for j, n in enumerate(names[:12]) if 'CD123/HLA' not in n]
 out = sys.argv[1]; arms = dict(a.split('=', 1) for a in sys.argv[2:]); arms = {k: v.split(',') for k, v in arms.items()}
 assert 'control' in arms, 'need control=...'

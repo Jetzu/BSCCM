@@ -4,7 +4,8 @@
 LF normalisation v2 (N005): ratio = (raw-30)/(bg_p50 crop at the cell's FOV position - 30); x = log(ratio / slide_scale[slide,c]) / s_c.
 Phase channel appended (optional): dpc / 1.0 rad."""
 import numpy as np, torch
-W = '/hnvme/workspace/v181bb10-bsccm'
+import os
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 LED = ["Brightfield","DF_50","DF_50_Bottom","DF_50_Right","DF_55","DF_60","DF_60_Bottom","DF_60_Right","DF_65","DF_70","DF_70_Bottom","DF_70_Right","DF_75","DF_80","DF_80_Bottom","DF_80_Right","DF_85","DF_90","DPC_Bottom","DPC_Left","DPC_Right","DPC_Top","LED119"]
 CHSETS = {'all': list(range(23)), 'bf': [0], 'dpc4': [18, 19, 20, 21], 'bf_dpc4': [0, 18, 19, 20, 21], 'df': list(range(1, 18)), 'no119': list(range(22)),
           'none': [], 'df_low': list(range(1, 9)), 'df_high': list(range(9, 18)), 'led119': [22]}

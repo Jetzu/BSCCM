@@ -11,7 +11,7 @@ import os; os.environ.setdefault('OMP_NUM_THREADS', '2')
 import json, sys, time
 import numpy as np, pandas as pd
 from multiprocessing import Pool
-W = '/hnvme/workspace/v181bb10-bsccm'
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 yy, xx = np.mgrid[:128, :128]; R = np.hypot(yy - 63.5, xx - 63.5)
 BORDER = (np.minimum(np.minimum(yy, 127 - yy), np.minimum(xx, 127 - xx)) < 6)
 MASKS = np.stack([R <= 56, R < 16, (R >= 16) & (R < 32), (R >= 32) & (R <= 56)]).astype(np.float32)   # (4,128,128)

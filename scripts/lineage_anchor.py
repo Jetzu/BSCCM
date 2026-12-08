@@ -10,7 +10,7 @@ from sklearn.model_selection import cross_val_predict, StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--lf-pred', default=''); ap.add_argument('--size', default='B')
-a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); W = '/hnvme/workspace/v181bb10-bsccm'
+a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 X = np.load(f'{W}/emb/pbc_dinobloom_{a.size}.npy'); y = np.load(f'{W}/emb/pbc_labels.npy'); cls = json.load(open(f'{W}/emb/pbc_classes.json'))
 G = np.load(f'{W}/emb/giemsa_dinobloom_{a.size}_scalematched.npy'); T = np.load(W + '/targets_v3.npz'); hrow, b, c3 = T['hist_row'], T['batch'], T['cls3']
 gidx = np.where(hrow >= 0)[0]; gidx = gidx[np.argsort(hrow[gidx])]          # global index of each histology row

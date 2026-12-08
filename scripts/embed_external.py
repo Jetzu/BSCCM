@@ -9,7 +9,7 @@ from PIL import Image
 from skimage.filters import threshold_otsu
 from skimage.measure import label
 ap = argparse.ArgumentParser(); ap.add_argument('--size', default='B'); a = ap.parse_args()
-W = '/hnvme/workspace/v181bb10-bsccm'; dev = 'cuda' if torch.cuda.is_available() else 'cpu'; torch.set_num_threads(48)
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); dev = 'cuda' if torch.cuda.is_available() else 'cpu'; torch.set_num_threads(48)
 cfg = {'S': 'vit_small_patch14_dinov2', 'B': 'vit_base_patch14_dinov2', 'L': 'vit_large_patch14_dinov2'}[a.size]
 m = timm.create_model(cfg, pretrained=False, num_classes=0, img_size=224)
 sd = torch.load(f'{W}/models/DinoBloom-{a.size}.pth', map_location='cpu', weights_only=True)['teacher']

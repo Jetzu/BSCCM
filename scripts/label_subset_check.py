@@ -3,7 +3,8 @@ expected-positive class above the 95th percentile of a negative class (null 0.05
 import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.linear_model import LogisticRegression
-W='/hnvme/workspace/v181bb10-bsccm'
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 T=np.load(W+'/targets_v5.npz',allow_pickle=True); Y,M,sl,sn,b,c3,sp=T['Y'],T['mask'],T['slide'],T['slide_names'].astype(str),T['batch'],T['cls3'],T['split']
 names=[str(n) for n in T['names']]
 rng=np.random.default_rng(0)

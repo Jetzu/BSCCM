@@ -3,7 +3,8 @@ estimate for autofl, r_est = r(student, teacher) * r(teacher, truth on the GS ce
 Markers: r_est = r(S,T) on the held-out GS slide * r(T,M) on held-out stained cells of that batch (bound/<m>.teacher_r)."""
 import argparse, json, csv
 ap = argparse.ArgumentParser(); ap.add_argument('--runs', nargs='+', required=True, help='label=runs_dir_name'); ap.add_argument('--out', required=True); a = ap.parse_args()
-W = '/hnvme/workspace/v181bb10-bsccm/runs'; rows = []
+import os
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/runs'; rows = []
 for spec in a.runs:
     lab, run = spec.split('=')
     d = json.load(open(f'{W}/{run}/result.json')); f = d['final']; h = d['args']['holdout']; direction = {'batch1': 'b0->b1', 'batch0': 'b1->b0'}[h]

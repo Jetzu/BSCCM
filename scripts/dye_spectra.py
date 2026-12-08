@@ -5,7 +5,8 @@ b1/b0 norm ratios are population-dependent estimates, NOT calibrated brightness.
 Crosstalk control: the released pooled CD123/HLA-DR/CD14 full-model unmixed value on slides WITHOUT that antibody group (CD16-only,
 CD45-only, unstained) vs on 'all' slides, per batch."""
 import sys, numpy as np, pandas as pd
-W = '/hnvme/workspace/v181bb10-bsccm'
+import os
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 sm = pd.read_parquet(W + '/bsccm_sm.parquet'); ix = pd.read_parquet(W + '/bsccm_index.parquet')
 raw = [c for c in sm.columns if c.endswith('_shading_corrected')]; R = sm[raw].values.astype(np.float64)
 ab = ix['antibodies'].values.astype(str); b = ix['batch'].values

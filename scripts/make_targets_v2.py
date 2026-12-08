@@ -8,7 +8,8 @@ Markers (masked; each cell only gets targets it actually measured):
 Classes: cls10 = 10 gates (batch-0 'all' only; 13 double-gated -> -1); cls3 = lymphocyte {0}, granulocyte {1,2,3}, monocyte {7,8,9}; RBC(4)/unknown(5,6) -> -1.
 Splits: split_fov (80/10/10 by FOV, seed 0, from v1); batch kept for batch-holdout protocols."""
 import numpy as np, pandas as pd, json
-W='/hnvme/workspace/v181bb10-bsccm'
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 idx=pd.read_parquet(f'{W}/bsccm_index.parquet'); sm=pd.read_parquet(f'{W}/bsccm_sm.parquet'); v1=np.load(f'{W}/targets.npz')
 N=len(idx); ab=idx.antibodies.values; b=idx.batch.values
 S8=['CD45','CD123','CD19','CD56','CD14','CD16','HLA-DR','CD3']; G4=['CD123/HLA-DR/CD14','CD3/CD19/CD56','CD45','CD16']

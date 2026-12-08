@@ -10,7 +10,7 @@ CF = _os.environ.get('BSCCM_COFACTOR', 'q10'); TAG = '' if CF == 'q10' else (_os
 DET = _os.environ.get('BSCCM_DETREND', 'hgb'); D_ = {'hgb': '', 'xfit': 'x'}[DET]   # N036: xfit = FOV-fold cross-fitted trend (out-of-fold for every cell)   # N029: CLEAN=1 -> no Giemsa (hist_row>=0) cell enters ANY fit/calibration; outputs targets_v*c
 import numpy as np, pandas as pd, json, sys
 from sklearn.ensemble import HistGradientBoostingRegressor as HGB
-W = '/hnvme/workspace/v181bb10-bsccm'; T = dict(np.load(W + f'/targets_v3{S_}{TAG}.npz', allow_pickle=True)); T['slide_names'] = T['slide_names'].astype(str);   # own file; object->str so v4 loads without pickle
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); T = dict(np.load(W + f'/targets_v3{S_}{TAG}.npz', allow_pickle=True)); T['slide_names'] = T['slide_names'].astype(str);   # own file; object->str so v4 loads without pickle
 idx = pd.read_parquet(W + '/bsccm_index.parquet')
 P = idx[['fov_center_x', 'fov_center_y', 'fov_center_z', 'position_in_fov_x_pix', 'position_in_fov_y_pix']].values.astype(float)
 slide = idx.data_path.values; Y, Mk, sp = T['Y'].copy(), T['mask'], T['split']; OKC = (T['hist_row'] < 0) if CLEAN else np.ones(len(sp), bool); names = list(T['names']); info = {}

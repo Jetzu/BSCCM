@@ -470,7 +470,7 @@ def predict(model, pack, rows, scale, args, should_stop=None):
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--pack', default='/hnvme/workspace/v181bb10-bsccm/external/sbiad452_pack')
+    ap.add_argument('--pack', default=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/external/sbiad452_pack')
     ap.add_argument('--out', required=True)
     ap.add_argument('--regime', choices=['full', 'single', 'single_pooled'], default='single')
     ap.add_argument('--test-donor', type=int, choices=[0, 1, 2], required=True)

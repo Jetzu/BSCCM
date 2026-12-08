@@ -5,7 +5,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 ap = argparse.ArgumentParser(); ap.add_argument('--thumbs', required=True); ap.add_argument('--out', required=True); a = ap.parse_args()
-RES = '/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/'
+RES = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/.agent-research/results/'
 # reference palette (light): blue, orange, aqua, yellow, magenta, green, violet, red; surface + ink
 BLUE, ORANGE, AQUA, GREEN, VIOLET = '#2a78d6', '#eb6834', '#1baf7a', '#008300', '#6250d6'
 SURF, INK, INK2, MUTED, GRID = '#fcfcfb', '#0b0b0b', '#52514e', '#8a8984', '#e4e3df'
@@ -140,9 +140,9 @@ print('wrote', a.out + '/fig1_architecture.{png,pdf}', a.out + '/fig2_capabiliti
 
 # ---------------------------------------------------------------- Figure 3: virtual Wright staining (held-out cells)
 def fig_virtual_stain(run_dir, out, n=6, seed=4):
-    import sys as _s; _s.path.insert(0, '/home/hpc/v181bb/v181bb10/BSCCM/scripts')
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from vs_common import registered_rgb
-    W = '/hnvme/workspace/v181bb10-bsccm'; G = np.load(run_dir + '/eval/generated.npz'); R = np.load(run_dir + '/register.npz')
+    W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); G = np.load(run_dir + '/eval/generated.npz'); R = np.load(run_dir + '/register.npz')
     H = np.load(W + '/pack/histology.npy', mmap_mode='r'); L = np.load(W + '/pack/led_array.npy', mmap_mode='r'); rs = float(G['rgb_scale'])
     D = json.load(open(run_dir + '/downstream/downstream.json')) if os.path.exists(run_dir + '/downstream/downstream.json') else json.load(open(run_dir + '/downstream_tt6s0/downstream.json'))
     idx = np.random.default_rng(seed).choice(len(G['hist_row']), n, replace=False)

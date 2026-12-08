@@ -5,7 +5,8 @@ encoder was FCMAE-pretrained on phase). Differences to stock timm fixed here: 2x
 frozen), LayerNorm eps 1e-5. The 1-channel stem is adapted to `in_chans` by repeating its weights / in_chans."""
 import torch, torch.nn as nn, timm
 
-CKPT = '/hnvme/workspace/v181bb10-bsccm/models/cytoland/converted/vscyto2d_encoder_timm_convnextv2_tiny_s2stem.pt'
+import os
+CKPT = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/models/cytoland/converted/vscyto2d_encoder_timm_convnextv2_tiny_s2stem.pt'
 
 
 def build_encoder(in_chans=24, drop_path=0.1):

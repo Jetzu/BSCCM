@@ -2,7 +2,8 @@
 (edge-padded). Per slide x channel scale = median of the ratio in the crop's outer 6-px ring (background). Final feature: log(ratio/slide_scale)/s_c.
 Check: spread of background-ring level across FOV positions before vs after flat-fielding."""
 import numpy as np, pandas as pd, json, sys
-W='/hnvme/workspace/v181bb10-bsccm'; OUT=sys.argv[1]
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT=sys.argv[1]
 idx=pd.read_parquet(W+'/bsccm_index.parquet'); led=np.load(W+'/pack/led_array.npy',mmap_mode='r'); bg=np.load(W+'/backgrounds_p50.npy',mmap_mode='r')
 py=idx.position_in_fov_y_pix.values.astype(int); px=idx.position_in_fov_x_pix.values.astype(int); slide,snames=pd.factorize(idx.data_path)
 np.savez(W+'/cellmeta.npz',pos_y=py,pos_x=px,slide=slide.astype(np.int16),slide_names=np.array(snames))

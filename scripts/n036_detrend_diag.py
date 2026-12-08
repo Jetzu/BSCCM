@@ -9,7 +9,7 @@ import os; os.environ.setdefault('OMP_NUM_THREADS', '3')
 import sys, json, numpy as np, pandas as pd
 from multiprocessing import Pool
 from sklearn.ensemble import HistGradientBoostingRegressor as HGB
-W = '/hnvme/workspace/v181bb10-bsccm'; OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 VERS = {'v3c': 'targets_v3c.npz', 'v5c': 'targets_v5c.npz', 'v5cx': 'targets_v5cx.npz'}
 TT = {k: {kk: f[kk] for kk in ('Y', 'mask')} for k, v in VERS.items() for f in [np.load(W + '/' + v, allow_pickle=True)]}   # materialised: lazy NpzFile handles break in forked workers
 T0 = np.load(W + '/targets_v5c.npz', allow_pickle=True); names = [str(n) for n in T0['names']]; fov, sl, sp, bt = (np.asarray(T0[k]) for k in ('fov', 'slide', 'split', 'batch')); clean = np.asarray(T0['hist_row']) < 0

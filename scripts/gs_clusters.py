@@ -2,7 +2,8 @@
 montage of 10 random members per cluster for visual morphology labelling (non-expert; to be confirmed by hematologists)."""
 import numpy as np, json, sys, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA; from sklearn.cluster import KMeans
-W='/hnvme/workspace/v181bb10-bsccm'; OUT=sys.argv[1]; K=int(sys.argv[2]) if len(sys.argv)>2 else 12
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT=sys.argv[1]; K=int(sys.argv[2]) if len(sys.argv)>2 else 12
 E=np.load(W+'/emb/giemsa_dinobloom_B.npy'); Z=PCA(50,whiten=True,random_state=0).fit_transform(E)
 km=KMeans(K,n_init=10,random_state=0).fit(Z); lab=km.labels_; np.save(OUT+f'/gs_kmeans{K}.npy',lab)
 h=np.load(W+'/pack/histology.npy',mmap_mode='r'); sc=json.load(open(W+'/emb/scale.json'))['scale_ref']; T=np.load(W+'/targets_v3.npz')

@@ -2,7 +2,8 @@
 (logistic regression on frozen supervised-LF features, trained on gated batch-0 'all' cells of the training split)."""
 import numpy as np, sys, json
 from sklearn.linear_model import LogisticRegression; from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
-W='/hnvme/workspace/v181bb10-bsccm'; OUT=sys.argv[1]; F=sys.argv[2]
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT=sys.argv[1]; F=sys.argv[2]
 T=np.load(W+'/targets_v3.npz'); X=np.load(F+'/lf_feats_all.npy').astype(np.float32); c3,sp,hrow=T['cls3'],T['split'],T['hist_row']
 tr=np.where((c3>=0)&(sp==0))[0]; te=np.where((c3>=0)&(sp==2))[0]
 clf=make_pipeline(StandardScaler(),LogisticRegression(C=0.1,max_iter=3000)).fit(X[tr],c3[tr]); acc=float((clf.predict(X[te])==c3[te]).mean())

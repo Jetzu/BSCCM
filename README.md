@@ -65,7 +65,7 @@ ImageStream supports a different question. The nine markers are CD15, Siglec8, C
 
 The raw BSCCM data are distributed through Dryad. The Git repository excludes cell images, packed arrays and training checkpoints. N001 describes how to verify and pack the data, and the cluster inventory below gives the expected filenames. The private GitHub release uses the `bsccm-data-model` branch of `Jetzu/BSCCM`. [Packing record][N001] · [Cluster files](#cluster-files) · [GitHub release](https://github.com/Jetzu/BSCCM/tree/bsccm-data-model)
 
-The private Hugging Face repository `Jetzu77/BSCCM` holds weights-only checkpoints. Fine-tuned models include configurations and held-out predictions. SSL folders contain the encoder and projector weights. Resuming training with optimizer state requires a cluster checkpoint. [Hugging Face release](https://huggingface.co/Jetzu77/BSCCM) · [Release record][N089]
+The gated Hugging Face repository `Jetzu77/BSCCM` (public listing, access by approval) holds weights-only checkpoints. Fine-tuned models include configurations and held-out predictions. SSL folders contain the encoder and projector weights. Resuming training with optimizer state requires a cluster checkpoint. [Hugging Face release](https://huggingface.co/Jetzu77/BSCCM) · [Release record][N089]
 
 | Folder | Contents |
 |---|---|
@@ -400,6 +400,22 @@ Compute nodes have no internet. The login-node cron syncs offline metrics. Compl
 
 For a lightweight code check in an environment with the project dependencies, run the CPU unit tests from the root with `python -m unittest discover -s tests`.
 In the round-one code check, 16 of 19 discovered tests passed. Three augmentation integration tests raised a name error because their isolated fixtures lack newer trainer globals (`DEVICE`, `_run_args` and `DENSE`). The saved-prediction commands above ran successfully and reproduced both GOAL ensembles. [SSL tests](tests/test_ssl.py) · [Acquisition augmentation tests](tests/test_phys_aug.py)
+
+### Running on JURECA-DC (FZJ)
+
+Code paths no longer hard-code the original workspace. Every script reads **`$BSCCM_WORK`** and falls back to `/hnvme/workspace/v181bb10-bsccm` when it is unset, so the original cluster keeps working unchanged. On JURECA-DC (project `hai_1421`) the workspace is `/p/scratch/hai_1421/bsccm`, shared by the group. Scratch is not backed up, and files unused for about 90 days are deleted. Keep anything irreplaceable in `/p/project1/hai_1421`.
+
+| Step | Command (from the repository root on a login node) |
+|---|---|
+| Environment | `source scripts/jureca/env.sh` loads `Stages/2026 GCC Python`, activates `$BSCCM_VENV` (default `/p/project1/hai_1421/$USER/venv`) and sets `BSCCM_WORK`, `HF_HOME`, `TORCH_HOME` and offline W&B. Inside jobs it also sets `HF_HUB_OFFLINE=1`. |
+| Build the venv once | Python 3.13 venv with `torch==2.9.1` and `torchvision==0.24.1` from the cu128 index, then the package list from [env/bsccm.def](env/bsccm.def) plus `huggingface_hub`, `safetensors` and `pytest`. The installed versions are frozen in `$BSCCM_VENV/requirements.lock`. |
+| Pretrained weights | DinoBloom-B links to `/p/project1/hai_1421/shared/bsccm/models/`. The DINOv3 timm snapshots are public and cached in `$BSCCM_WORK/models/hf`. Download Cytoland from the URL in [bsccm/cytoland.py](bsccm/cytoland.py) to `$BSCCM_WORK/models/cytoland/vscyto2d_epoch399.ckpt`, then run [scripts/convert_cytoland.py](scripts/convert_cytoland.py). |
+| Raw data | `scripts/fetch.py BSCCM.tar.gz_chunk $BSCCM_WORK/dryad` needs Dryad API credentials (`DRYAD_CLIENT_ID`/`DRYAD_CLIENT_SECRET` or `DRYAD_TOKEN`); anonymous downloads return 401. The v13 manifest is [scripts/dryad_v13_files.json](scripts/dryad_v13_files.json): 211 GB for `BSCCM.tar.gz`. |
+| Checkpoints | `Jetzu77/BSCCM` on Hugging Face is gated. Run `hf auth login` once on a login node with a read token from an approved account. |
+| GPU jobs | `CMDS=jobs.txt sbatch scripts/jureca/gpu_job.sbatch` runs up to four single-GPU commands (one `script.py args` per line) on one `dc-hwai` node (4 × H100). |
+| CPU jobs | [cpu_job.sbatch](scripts/jureca/cpu_job.sbatch) and [pack.sbatch](scripts/jureca/pack.sbatch). `hai_1421` has no CPU partition, so these also bill a whole GPU node. |
+
+`dc-hwai` allocates whole nodes: one node-hour costs 64 core-h whether one GPU or four are busy. Pack four single-GPU runs per job. Single jobs are limited to 24 h, and trainers resume from `<out>/ckpt.pt` on resubmission. Compute nodes have no internet, so download data and weights on a login node first. Create `logs/` in the checkout before submitting, because SLURM does not create the output directory.
 
 ## Experiment history
 

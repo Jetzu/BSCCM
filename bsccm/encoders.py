@@ -12,7 +12,7 @@ Weights are read from local files only (compute nodes have no internet)."""
 import glob, os, torch, torch.nn as nn, torch.nn.functional as F, timm
 from timm.models._manipulate import adapt_input_conv
 
-W = '/hnvme/workspace/v181bb10-bsccm'
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 HF = W + '/models/hf'
 ARCHS = ('dinov3_s', 'dinov3_b', 'dinobloom_b', 'cytoland')
 

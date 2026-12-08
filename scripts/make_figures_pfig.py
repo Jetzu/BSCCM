@@ -7,7 +7,7 @@ Usage: make_figures_pfig.py [fig1 fig2 ...]   (default: all) -> ~/BSCCM/figures/
 import os, sys, json, csv, collections
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.expanduser('~/.claude/skills/paper-figures')); import pfig
-ROOT = '/home/hpc/v181bb/v181bb10/BSCCM'; RES = ROOT + '/.agent-research/results/'; W = '/hnvme/workspace/v181bb10-bsccm'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = ROOT + '/.agent-research/results/'; W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 DELIV = '/home/hpc/v181bb/v181bb10/bsccm_deliverables'
 SKY, GREY = pfig.PALETTE[0], pfig.BASELINE
 T5 = np.load(W + '/targets_v5.npz', allow_pickle=True); Y5, M5, BT, FOV = T5['Y'], T5['mask'], T5['batch'], T5['fov']

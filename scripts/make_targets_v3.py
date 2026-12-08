@@ -14,7 +14,7 @@ import os as _os; CLEAN = _os.environ.get('BSCCM_CLEAN', '0') == '1'; S_ = 'c' i
 CF = _os.environ.get('BSCCM_COFACTOR', 'q10'); TAG = '' if CF == 'q10' else (_os.environ['BSCCM_TAG'] if CF.startswith('map:') else f'_cf{CF}')
 CFMAP = dict(kv.split('=') for kv in CF[4:].split(',')) if CF.startswith('map:') else None   # N051: per-marker cofactors   # N048: single-marker asinh cofactor (q10 = v3-v5 default; q50 | numeric fixed)   # N029: CLEAN=1 -> no Giemsa (hist_row>=0) cell enters ANY fit/calibration; outputs targets_v*c
 import numpy as np, pandas as pd, json
-W='/hnvme/workspace/v181bb10-bsccm'
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 idx=pd.read_parquet(f'{W}/bsccm_index.parquet'); sm=pd.read_parquet(f'{W}/bsccm_sm.parquet'); v1=np.load(f'{W}/targets.npz'); CAL=(v1['split']==0)&((v1['hist_row']<0) if CLEAN else True)
 N=len(idx); ab=idx.antibodies.values; b=idx.batch.values
 S8=['CD45','CD123','CD19','CD56','CD14','CD16','HLA-DR','CD3']; G4=['CD123/HLA-DR/CD14','CD3/CD19/CD56','CD45','CD16']

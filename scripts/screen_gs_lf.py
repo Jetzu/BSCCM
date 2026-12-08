@@ -11,7 +11,7 @@ from sklearn.neural_network import MLPRegressor
 ap = argparse.ArgumentParser(); ap.add_argument('--gs', required=True); ap.add_argument('--lf', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--k', type=int, default=128); ap.add_argument('--seeds', type=int, default=1)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-W = '/hnvme/workspace/v181bb10-bsccm'; T = np.load(W + '/targets_v3.npz'); hrow, batch, split = T['hist_row'], T['batch'], T['split']
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); T = np.load(W + '/targets_v3.npz'); hrow, batch, split = T['hist_row'], T['batch'], T['split']
 GS = np.load(a.gs).astype(np.float32)                                    # rows = hist_row order
 LFf = np.load(os.path.join(a.lf, 'lf_feats_hist.npy')).astype(np.float32); LFi = np.load(os.path.join(a.lf, 'lf_feats_hist_indices.npy'))
 assert (hrow[LFi] >= 0).all(); G = GS[hrow[LFi]]; L = LFf; gb = batch[LFi]; gs_ = split[LFi]

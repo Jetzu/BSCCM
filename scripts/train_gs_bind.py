@@ -19,7 +19,7 @@ ap.add_argument('--backbone', default='B', choices=['B', 'L'])
 ap.add_argument('--synth', default=''); ap.add_argument('--synth-targets', default='targets_v6c.npz'); ap.add_argument('--w-synth', type=float, default=0.0)   # N033 data engine: virtual Giemsa of marker-labelled cells + MEASURED labels   # N027: DinoBloom-B (ViT-B/14, 768) or DinoBloom-L (ViT-L/14, 1024)
 ap.add_argument('--aux-feats', default=''); ap.add_argument('--aux-targets', default=''); ap.add_argument('--aux-names', default='autofl')   # N025 two-teacher: these outputs come from a second LF teacher
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed); dev = 'cuda'
-W = '/hnvme/workspace/v181bb10-bsccm'; T = np.load(W + '/' + a.targets); names = list(T['names']); K = len(names)
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); T = np.load(W + '/' + a.targets); names = list(T['names']); K = len(names)
 Y, Mk, sp, b, hrow = T['Y'], T['mask'], T['split'], T['batch'], T['hist_row']
 gidx = np.where(hrow >= 0)[0]; gidx = gidx[np.argsort(hrow[gidx])]                      # histology row r <-> global gidx[r]
 if a.holdout == 'batch1': tr_r, te_r = np.where(b[gidx] == 0)[0], np.where(b[gidx] == 1)[0]

@@ -4,7 +4,7 @@ import numpy as np, pandas as pd, json, sys, os
 from multiprocessing import Pool
 from skimage.filters import threshold_otsu
 from skimage.measure import label
-W='/hnvme/workspace/v181bb10-bsccm'; P=W+'/pack'; OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); P=W+'/pack'; OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
 hc=np.load(P+'/hist_cells.npy')
 def central(mask):
     L=label(mask); c=L[L.shape[0]//2-5:L.shape[0]//2+5, L.shape[1]//2-5:L.shape[1]//2+5]
