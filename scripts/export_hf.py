@@ -6,7 +6,7 @@ Optimizer/scheduler states, row lists and RNG states are NOT exported.
 usage: python3 -I export_hf.py STAGE_DIR [initial|n085]   (n085 = members added by the N085 E8 ensemble)"""
 import sys, os, json, shutil, torch
 from safetensors.torch import save_file
-RUNS = '/hnvme/workspace/v181bb10-bsccm/runs'; OUT = sys.argv[1]; GROUP = sys.argv[2] if len(sys.argv) > 2 else 'initial'
+RUNS = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/runs'; OUT = sys.argv[1]; GROUP = sys.argv[2] if len(sys.argv) > 2 else 'initial'
 FT = {'ensemble_N053/resnet50_full_view': 'n048_v9_base', 'ensemble_N053/resnet50_zoom2': 'n048_v9_zoom2', 'ensemble_N053/cytoland_convnextv2_tiny': 'n053_cytoland',
       'control/resnet50_ssl_v10': 'n051_v10_base',
       'composite_N063/twopart_fovre_seed2': 'n063_tpfov_s2', 'composite_N063/twopart_fovre_seed3': 'n063_tpfov_s3',

@@ -1,5 +1,6 @@
 import pandas as pd, numpy as np, json, sys
-W='/hnvme/workspace/v181bb10-bsccm'
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 idx=pd.read_parquet(f'{W}/bsccm_index.parquet'); sm=pd.read_parquet(f'{W}/bsccm_sm.parquet')
 out={}
 gates=[c for c in sm.columns if c.startswith('selection_') and ('gated' in c or c=='selection_lymphocytes')]

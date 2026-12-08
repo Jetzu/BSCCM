@@ -3,7 +3,7 @@ contamination: LF-class relations of autofl reverse between co-stained slides (N
 same Giemsa cells correlate -.44 (N025 diagnosis). Unstained autofl is the Giemsa-chain truth. Marker targets unchanged (== v5)."""
 import os as _os; CLEAN = _os.environ.get('BSCCM_CLEAN', '0') == '1'; S_ = 'c' if CLEAN else ''   # N029: CLEAN=1 -> no Giemsa (hist_row>=0) cell enters ANY fit/calibration; outputs targets_v*c
 import numpy as np
-W = '/hnvme/workspace/v181bb10-bsccm'
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 T = dict(np.load(W + f'/targets_v5{S_}.npz', allow_pickle=True)); T['slide_names'] = T['slide_names'].astype(str)
 names = [str(n) for n in T['names']]; j = names.index('autofl'); Y = T['Y'].copy(); Mk = T['mask'].copy(); sl, b, sp = T['slide'], T['batch'], T['split']
 uns = np.char.startswith(T['slide_names'], 'antibodies_unstained/')[sl]

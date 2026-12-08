@@ -148,8 +148,8 @@ def open_part(zp, ref_meta):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--src', default='/hnvme/workspace/v181bb10-bsccm/external/sbiad452')
-    ap.add_argument('--out', default='/hnvme/workspace/v181bb10-bsccm/external/sbiad452_pack')
+    ap.add_argument('--src', default=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/external/sbiad452')
+    ap.add_argument('--out', default=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/external/sbiad452_pack')
     ap.add_argument('--scale', type=float, default=1.75)
     ap.add_argument('--stat-donors', default='sample0,sample1', help='DONOR names used to fit cofactors and chan_scale')
     ap.add_argument('--max-cells', type=int, default=0, help='smoke: cells per part')

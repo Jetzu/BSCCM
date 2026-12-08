@@ -1,7 +1,8 @@
 """Frozen DinoBloom embeddings (CLS) of Giemsa/Wright histology crops. usage: embed_giemsa.py <S|B|L> <out.npy>
 Images (398x398x3 uint16) -> float, scaled by the 99.9th percentile of the first 500 images, resized 224, ImageNet norm."""
 import sys, numpy as np, torch, torch.nn.functional as F
-W='/hnvme/workspace/v181bb10-bsccm'; size=sys.argv[1]; out=sys.argv[2]
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); size=sys.argv[1]; out=sys.argv[2]
 cfg={'S':('vit_small_patch14_dinov2',384),'B':('vit_base_patch14_dinov2',768),'L':('vit_large_patch14_dinov2',1024)}[size]
 import timm
 m=timm.create_model(cfg[0],pretrained=False,num_classes=0,img_size=224,dynamic_img_size=True)

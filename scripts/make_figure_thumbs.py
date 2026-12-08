@@ -4,7 +4,8 @@ import sys, glob, zipfile, io, numpy as np
 sys.path.insert(0, '/home/hpc/v181bb/v181bb10/BSCCM')
 from bsccm.data import chan_list
 from PIL import Image
-W = '/hnvme/workspace/v181bb10-bsccm'; out_path = sys.argv[1]
+import os
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); out_path = sys.argv[1]
 H = np.load(W + '/pack/histology.npy', mmap_mode='r'); hc = np.load(W + '/pack/hist_cells.npy'); L = np.load(W + '/pack/led_array.npy', mmap_mode='r'); D = np.load(W + '/pack/dpc.npy', mmap_mode='r')
 P = np.load(glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N008-*/gs_lf_cls3_pred.npz')[0])['P']
 def disp(x, lo=1, hi=99.5): a, b = np.percentile(x, [lo, hi]); return np.clip((x - a) / (b - a + 1e-9), 0, 1).astype(np.float32)

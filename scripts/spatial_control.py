@@ -5,7 +5,8 @@ import numpy as np, pandas as pd, json, sys
 from sklearn.linear_model import RidgeCV; from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import KFold, GroupKFold, cross_val_predict
 from sklearn.ensemble import HistGradientBoostingRegressor
-W='/hnvme/workspace/v181bb10-bsccm'; OUT=sys.argv[1]; LFD=sys.argv[2]
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT=sys.argv[1]; LFD=sys.argv[2]
 T=np.load(W+'/targets_v3.npz'); idx=pd.read_parquet(W+'/bsccm_index.parquet'); j=list(T['names']).index('autofl')
 hrow=T['hist_row']; gidx=np.where(hrow>=0)[0]; gidx=gidx[np.argsort(hrow[gidx])]; gb=T['batch'][gidx]; y=T['Y'][gidx,j]
 P=idx.loc[gidx,['fov_center_x','fov_center_y','fov_center_z','position_in_fov_x_pix','position_in_fov_y_pix']].values.astype(float)

@@ -1,6 +1,7 @@
 """Build targets.npz / cells.parquet: marker targets+masks, gate classes, FOV-level split ids, histology row map."""
 import pandas as pd, numpy as np, json
-W='/hnvme/workspace/v181bb10-bsccm'; COF=50.0
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); COF=50.0
 idx=pd.read_parquet(f'{W}/bsccm_index.parquet'); sm=pd.read_parquet(f'{W}/bsccm_sm.parquet'); N=len(idx)
 ab=idx.antibodies.values
 G4={'CD123/HLA-DR/CD14':{'CD123','HLA-DR','CD14'},'CD3/CD19/CD56':{'CD3','CD19','CD56'},'CD45':{'CD45'},'CD16':{'CD16'}}

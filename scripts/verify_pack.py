@@ -1,6 +1,7 @@
 """Independent verification: sample cells decoded by name via zipfile+numcodecs (no offset index) vs the pack; plus full zero-row scans."""
 import zipfile, json, numpy as np, numcodecs, pandas as pd
-W='/hnvme/workspace/v181bb10-bsccm'; P=W+'/pack'; idx=pd.read_parquet(W+'/bsccm_index.parquet'); N=len(idx)
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); P=W+'/pack'; idx=pd.read_parquet(W+'/bsccm_index.parquet'); N=len(idx)
 led=np.load(P+'/led_array.npy',mmap_mode='r'); fl=np.load(P+'/fluor.npy',mmap_mode='r'); dp=np.load(P+'/dpc.npy',mmap_mode='r'); hi=np.load(P+'/histology.npy',mmap_mode='r'); hc=np.load(P+'/hist_cells.npy')
 print('shapes',led.shape,fl.shape,dp.shape,hi.shape,led.dtype,dp.dtype,hi.dtype, flush=True)
 z=zipfile.ZipFile(W+'/BSCCM.zarr.zip'); meta=json.load(open(W+'/bsccm_zip_index_zarrmeta.json'))

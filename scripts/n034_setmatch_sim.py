@@ -19,7 +19,7 @@ import numpy as np, pandas as pd
 ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--n-train', type=int, default=20000)
 ap.add_argument('--sizes', default='1,4,16,64,256,2048'); ap.add_argument('--starts', type=int, default=8); ap.add_argument('--iters', type=int, default=30)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-W = '/hnvme/workspace/v181bb10-bsccm'
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 T = np.load(W + '/targets_v5c.npz', allow_pickle=True); names = [str(n) for n in T['names']]
 FE = np.load(W + '/runs/n007_ssl_aug/probe_fov/lf_feats_all.npy', mmap_mode='r')
 stain = np.load(W + '/fm_prep.npz')['stain'].astype(int); SN = [str(s) for s in np.load(W + '/fm_prep.npz')['stain_names']]

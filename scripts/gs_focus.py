@@ -2,7 +2,7 @@
 QC used summed gradients). Also mean optical density. Writes gs_qc.npz (hist-row order) into the workspace."""
 import numpy as np, os
 from multiprocessing import Pool
-W='/hnvme/workspace/v181bb10-bsccm'
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 def one(r):
     h=np.load(W+'/pack/histology.npy',mmap_mode='r')[r].astype(np.float32).sum(2); c=h[99:299,99:299]
     gy,gx=np.gradient(c); bg=np.percentile(h,90)

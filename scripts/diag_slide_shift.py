@@ -2,7 +2,8 @@
 import numpy as np, json, sys, pandas as pd
 from sklearn.linear_model import RidgeCV, LogisticRegression; from sklearn.model_selection import cross_val_score, KFold, cross_val_predict
 from sklearn.preprocessing import StandardScaler; from sklearn.pipeline import make_pipeline
-W='/hnvme/workspace/v181bb10-bsccm'; OUT=sys.argv[1]; LFD=sys.argv[2]
+import os
+W=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'); OUT=sys.argv[1]; LFD=sys.argv[2]
 T=np.load(W+'/targets_v3.npz'); idx=pd.read_parquet(W+'/bsccm_index.parquet'); sm=pd.read_parquet(W+'/bsccm_sm.parquet')
 hrow,b,sp,Y,Mk=T['hist_row'],T['batch'],T['split'],T['Y'],T['mask']; j=list(T['names']).index('autofl')
 gidx=np.where(hrow>=0)[0]; gidx=gidx[np.argsort(hrow[gidx])]; slide=idx.data_path.values

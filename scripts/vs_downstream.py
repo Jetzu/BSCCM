@@ -10,7 +10,7 @@ from vs_common import registered_rgb
 ap = argparse.ArgumentParser(); ap.add_argument('--ckpt', required=True); ap.add_argument('--generated', required=True); ap.add_argument('--registration', required=True)
 ap.add_argument('--targets', nargs='+', default=['targets_v4c.npz', 'targets_v4.npz']); ap.add_argument('--dim', type=int, default=256); ap.add_argument('--out', required=True)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-W = '/hnvme/workspace/v181bb10-bsccm'
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 H = np.load(W + '/pack/histology.npy', mmap_mode='r'); scale_student = float(np.percentile(H[:500:5], 99.9))   # == train_gs_bind.py normalisation
 names = [str(n) for n in np.load(W + '/' + a.targets[0], allow_pickle=True)['names']]; K = len(names)
 mlp = lambda i, o: nn.Sequential(nn.Linear(i, 1024), nn.GELU(), nn.LayerNorm(1024), nn.Linear(1024, o))

@@ -19,7 +19,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # repo root (scripts/ -> BSCCM/)
 from bsccm.dense_aux import CHANNELS, CONDITIONS, disk, pooled_crop, row_digest
 
-W = Path('/hnvme/workspace/v181bb10-bsccm')
+W = Path(os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'))
 STOP = False
 FLUOR = None
 PARAMS = None
