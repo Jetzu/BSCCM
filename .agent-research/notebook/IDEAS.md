@@ -54,3 +54,7 @@ idea · mechanism · cheapest test · status open|testing|promising|dead(why)
 - N088 portfolio still open: missing-marker completion from the measured marker (B-P1, sandbox gate first); field-of-view shortcut audit
   of LF<->Giemsa retrieval (C-P1, CPU); nested (Matryoshka) projection head (A-P2); cell-type mixture head with S-BIAD452 profiles (B-P2);
   DINO-style in-domain SSL and cross-slide positives as ensemble members (A-P3, C-P3). open
+- 2026-12-08 (N110 running): if E14 lands between .7008 and .7021, the cheapest next step is more seeds of the strongest family
+  (ConvNeXt-L plain s2/s3, ~35 min GPU each) as a separately pre-registered attempt; the L plain seed spread (.6768 vs .6835) is large
+  enough that seed averaging inside the member may help more than another architecture. Check first on saved predictions whether
+  E12 gains more from the L plain member or the L composite member (CPU, minutes).

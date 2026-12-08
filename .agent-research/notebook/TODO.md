@@ -59,3 +59,18 @@
 - External multi-donor WBC dataset as third domain (N102 #12; verify availability first)
 - Quantify the N005 input-normalisation caveat (gate XF1, 12-04): refit led_norm per-slide scale/s_c on source-draw cells only and re-score one member; per-slide background scaling uses test slides' own background pixels (no labels).
 - N103 SSL wandb runs live in runs/n103_ssl_cnxb_200_ex*/wandb (not synced by the cron): wandb sync them from helma2 after the jobs end (gate XF4).
+- [ ] N110 close block (gate 34dad8b0 XF1-XF3, rejected for launch, fix before scoring E14): n110_score.py copy check on labelled rows
+      only, completeness = result.json present (written last by train_lf), member copy criterion = mean |r| over targets (not max).
+- [ ] PR bsccm-work -> bsccm-data-model: gh not authenticated; PR text in logs/PR_bsccm-work.md (user opens + merges by hand).
+
+## Parked by review N113 (2026-12-08; results/N113-review-common-11-goal-after-6-flat-attem/ideas.md)
+- Early-layer invariance front-end (instance / local-contrast norm or augmentation-consistent stem) -- after N115 (same family, DSU first).
+- C-Mixup label-distance mixup for the dim targets (~1 GPU-h).
+- Auxiliary prediction of withheld high-angle darkfield energy from the other LEDs (Codex N113 idea 5; CD123 / lymphoid cues).
+- USER: joint-labelled, optics-matched specimens or same-cell reacquisitions (Codex N113 ideas 2, 6); external co-expression prior ruling.
+- USER RULINGS (review #3 without progress): paired field-bootstrap acceptance rule (all-19 vs E8 +.0050 [+.0011, +.0096]); replicate-QC
+  scoring (b01 grp targets rep1 only .7138); noise-ceiling / within-FOV normalised score.
+- Verified fact for KNOWLEDGE (BSCCM paper S1.5): draw-1 'all'-antibody slides used 35 % of the CD19 antibody amount; LED119 brightness
+  differs between batches -> label-side SNR on the pooled CD3/CD19/CD56 group of draw 1.
+- [done 2026-12-08, CPU] Gate XF1: source-only s_c differs from the stored both-draw s_c by <= 4.4 % per channel (N113 xf1/xf1_sc_by_draw.csv);
+  negligible; re-training with source-only s_c only if the user rules the K048 per-slide calibration out.

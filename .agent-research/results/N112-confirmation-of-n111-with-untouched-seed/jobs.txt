@@ -1,0 +1,9 @@
+1580543 n112_cnxl_plain_s4_b10 (from n085_cnxs120_plain_s0_b10) L-encoder ex0 seed=4
+1580544 n112_cnxl_plain_s5_b10 (from n085_cnxs120_plain_s0_b10) L-encoder ex0 seed=5
+1580545 n112_cnxl_plain_s6_b10 (from n085_cnxs120_plain_s0_b10) L-encoder ex0 seed=6
+1580546 n112_cnxl_plain_s7_b10 (from n085_cnxs120_plain_s0_b10) L-encoder ex0 seed=7
+1580547 n112_cnxl_plain_s4_b01 (from n083_cnxs120_s0_b01) L-encoder ex1 seed=4
+1580548 n112_cnxl_plain_s5_b01 (from n083_cnxs120_s0_b01) L-encoder ex1 seed=5
+1580549 n112_cnxl_plain_s6_b01 (from n083_cnxs120_s0_b01) L-encoder ex1 seed=6
+1580550 n112_cnxl_plain_s7_b01 (from n083_cnxs120_s0_b01) L-encoder ex1 seed=7
+1581047 n112_cnxl_plain_s4_b10 RESUBMIT after NODE_FAIL of 1580543 (no run dir was written; starts fresh)

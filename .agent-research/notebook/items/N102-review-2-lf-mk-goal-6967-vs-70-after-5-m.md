@@ -26,7 +26,7 @@ goal_effect: pending · scale: ?
 All 5 attempts (N096 N098 N099 N100 N101) assumed a new training signal or output structure learned from the same two draws can move
 the 8-member ensemble; the one clear single-model gain (N099 student +.0086) is a distillation of E8 and vanishes inside it.
 
-## Diagnosis (results/N102-*/diagnosis.md, revised)
+## Diagnosis (results/N102-review-2-lf-mk-goal-6967-vs-70-after-5-m/diagnosis.md, revised)
 Same-family ensemble growth is not identified: two equally good fits to the 8 subset means give asymptotes .7000 and .7032
 (gate XF4/XF1), so more same-family members are neither ruled in nor out; 9th members from E8's own signal change GOAL by <= +-.0015 (paired SD .00036);
 the deficit is a shared bias on CD19/HLA-DR/CD56; absolute GOAL SD .009 vs paired changes resolvable.

@@ -1,0 +1,2 @@
+b10 19 members; pairwise residual r: median 0.900, 5-95% [0.867, 0.956], min 0.857
+b01 19 members; pairwise residual r: median 0.936, 5-95% [0.917, 0.964], min 0.902

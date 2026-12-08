@@ -1,0 +1,63 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-vs-lplain-weight_2026-12-08_1201.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-vs-lplain-weight_2026-12-08_1201.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-vs-lplain-weight_2026-12-08_1201.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-vs-lplain-weight_2026-12-08_1201.md",
+ "created": "2026-12-08T12:01:02",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "goal-vs-lplain-weight",
+  "--csv",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N112-confirmation-of-n111-with-untouched-seed/plot_weight_curve.csv",
+  "--item",
+  "N112",
+  "--x",
+  "x",
+  "--noise",
+  "0.0027"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N112-confirmation-of-n111-with-untouched-seed/plot_weight_curve.csv",
+ "notes": {
+  "item": "N112",
+  "metric": "goal-vs-lplain-weight",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "lines",
+   "series": [
+    {
+     "label": "s0-s3 mean (N111)",
+     "color": "#3A6C9E",
+     "points": 13
+    },
+    {
+     "label": "s4-s7 mean (fresh, N112)",
+     "color": "#55BDB2",
+     "points": 13
+    }
+   ],
+   "xlabel": "x",
+   "ylabel": "goal-vs-lplain-weight",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

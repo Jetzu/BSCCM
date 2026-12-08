@@ -39,3 +39,8 @@
 - fixed 8: 7 "cited path missing" lines were glob/shorthand fragments in items N034, N086, N087, N094 (results/N0xx-*/..., <ssl run>/ckpt.pt, {a,b}/ckpt.pt, runs/n080_*_d*/metrics.json); rewrote as full existing paths (verified present on disk). INDEX had 72 rows -> N023-N034 (12 oldest) moved to INDEX_ARCHIVE.md (60 remain).
 - KNOWLEDGE: 0 [unverified] bullets, so 0 verified/stale/merged/superseded; Headline unchanged (still the 10 highest-impact verified bullets). No K bullet yet covers N087-N094/N097 (decoders, ensembles, lineage separation); left for the owning sessions, not invented here.
 - promoted 0 rules (RULES stays 5 lines, none dropped).
+
+## 2026-12-08 (through N118; N110, N115-N118 open, parallel-session work, left untouched)
+- fixed 5: 4 "cited path missing" fragments (globs results/N095-*, N102-*, N110-* and runs/<run>/features.npz in items N095, N102, N110, N098) rewritten to full existing paths; INDEX had 80 rows -> N035-N054 (20 oldest) moved to INDEX_ARCHIVE.md (60 remain).
+- KNOWLEDGE: 0 [unverified] bullets (0 verified/stale/merged/superseded). Headline had grown to 13 (K048/K049/K047 added by N107/N113 sessions); cut to 10 by moving K033, K036, K001 to a Topics subsection. Parallel-session K edits kept as written.
+- promoted 0 rules (RULES stays 5 lines, none dropped).

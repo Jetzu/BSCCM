@@ -26,7 +26,7 @@ All 5 attempts assumed the per-cell label is a fixed, correct target and that th
 (representation, decoder, fine-tuning, ensemble variance) - not in the draw-specific coverage/labels of the weaker direction, and not in
 how outputs relate to each other.
 
-## Diagnosis (results/N095-*/diagnosis.md, revised after the red-team)
+## Diagnosis (results/N095-review-lf-mk-common-11-goal-6967-vs-70-a/diagnosis.md, revised after the red-team)
 Gap .0033 to .70 (record bar .7021). b10 .7066 already > .70; the deficit is b01 (.6869). Slide offsets / censoring refuted as the
 ceiling (oracles .6971-.7020). Competing account that fits all attempts: b01 SOURCE COVERAGE (128k vs 269k rows, fewer fields per
 target; N082 +.018 from doubling rows) plus a rep0 within-slide label artefact on grp:CD45 (.579 vs .884) that caps every inductive

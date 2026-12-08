@@ -27,7 +27,7 @@ If it succeeds: add the heads to fine-tuning (GPU, needs its own item) and re-sc
 ## Evidence
 Jobs (jobs.txt): 1472266 per-marker heads on n051 (CPU); 1472310 multiclass head (CPU); 1472486 20 feature dumps of the E8 members'
 single-marker models (GPU; every rebuilt model reproduces its archived eval preds: 19 exact, Cytoland r .99999 / mean |dP| .0008 bf16
-noise; dumps at /hnvme/workspace/v181bb10-bsccm/runs/<run>/features.npz); 1473174 E8 heads (CPU; 1472487 stopped on the over-strict
+noise; dumps at each run dir under /hnvme/workspace/v181bb10-bsccm/runs (features dump, npz)); 1473174 E8 heads (CPU; 1472487 stopped on the over-strict
 Cytoland tolerance, check changed to mean|dP|<.01 & r>.9999).
 T vs B AUROC (b01 / b10 / mean): n051 regression .711/.928/.819, n051 heads .728/.921/.824, n051 multiclass .678/.877/.778,
 E8 regression .695/.947/.821, E8 heads .640/.946/.793. All-pair mean (b01 / b10): n051 regression .882/.916, heads .888/.924,

@@ -1,0 +1,26 @@
+{
+ "run_id": "claude-20261208-120528-94f4",
+ "family": "claude",
+ "tag": "N113-outsider",
+ "parent": null,
+ "out": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N113-review-common-11-goal-after-6-flat-attem/agents/outsider_run",
+ "start": "2026-12-08T12:05:28",
+ "model": "sonnet",
+ "host": "helma6",
+ "session": "cb24e469-bdfd-48e6-96a1-ecf14f0a378e",
+ "end": "2026-12-08T12:06:36",
+ "secs": 68,
+ "status": "OK",
+ "reason": "",
+ "tried": [
+  "sonnet"
+ ],
+ "effort": null,
+ "tokens": {
+  "in": 33313,
+  "out": 7184,
+  "cached": 197370
+ },
+ "handback": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N113-review-common-11-goal-after-6-flat-attem/agents/outsider_run/handback.md",
+ "handback_bytes": 2322
+}

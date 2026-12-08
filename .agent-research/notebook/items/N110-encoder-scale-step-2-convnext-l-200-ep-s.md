@@ -8,7 +8,7 @@ Push the SSL encoder recipe (the change behind the N085 and N103 ensemble gains;
 Outcome) one step further and test whether E10 + the new members clears the record bar .7021.
 
 ## Plan
-Verbatim copy of results/N110-*/PREREG_N110.md. Timing evidence: file mtime 2026-12-07 09:08:49.56 CET; job 1567256 Submit
+Verbatim copy of results/N110-encoder-scale-step-2-convnext-l-200-ep-s/PREREG_N110.md. Timing evidence: file mtime 2026-12-07 09:08:49.56 CET; job 1567256 Submit
 2026-12-07T09:08:49 (sacct, 1-s resolution); the file was written earlier in the same shell command that then called sbatch.
 Note: its first line calls encoder scale 'the one lever'; N103's gate review showed size and SSL length are confounded, so read it as
 'the SSL encoder recipe'.

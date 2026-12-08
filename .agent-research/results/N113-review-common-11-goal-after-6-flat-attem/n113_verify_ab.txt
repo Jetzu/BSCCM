@@ -1,0 +1,8 @@
+b10 single:HLA-DR n 2274 slides [16] r 0.524 lym n=446 r=0.17 gran n=1520 r=0.53 mono n=308 r=0.50
+b10 single:CD19 n 1299 slides [3] r 0.390 lym n=257 r=0.50 gran n=766 r=0.02 mono n=276 r=-0.05
+b10 single:CD56 n 1500 slides [12] r 0.488 lym n=328 r=0.51 gran n=829 r=0.21 mono n=343 r=0.19
+b10 single:CD123 n 1820 slides [7] r 0.614 lym n=381 r=0.23 gran n=1076 r=0.82 mono n=363 r=0.27
+b01 single:HLA-DR n 3418 slides [11] r 0.448 lym n=789 r=0.15 gran n=2088 r=0.36 mono n=541 r=0.41
+b01 single:CD19 n 722 slides [6] r 0.409 lym n=145 r=0.54 gran n=462 r=0.09 mono n=115 r=0.16
+b01 single:CD56 n 2112 slides [4] r 0.581 lym n=525 r=0.58 gran n=1277 r=0.60 mono n=310 r=0.16
+b01 single:CD123 n 2973 slides [1] r 0.625 lym n=756 r=0.42 gran n=1716 r=0.72 mono n=501 r=0.64

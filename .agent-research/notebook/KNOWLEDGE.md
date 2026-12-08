@@ -10,8 +10,20 @@ K ids assigned at lint 2026-11-09; results paths are under `.agent-research/resu
   from its own empty-background pixels (no labels). Swapping, at inference only, the test-slide scales for the source-draw mean AND s_c
   for a source-cell estimate drops a frozen single model's GOAL .6730 -> .6662 (-.0068; HLA-DR b10 -.068): a joint-swap sensitivity,
   not the isolated value of per-slide calibration and not a source-only-trained model (gate 6547a227 XF3). All GOAL numbers incl. the .6967 record assume per-slide
-  flat-field calibration of new slides; disclose it; whether it is allowed is a user ruling [verified 1 model] (N107;
+  flat-field calibration of new slides; disclose it; whether it is allowed is a user ruling. ALSO (gate XF1, 2026-12-08,
+  scripts/led_norm_stats.py:22-27): the global per-channel scale s_c is the median over 2,000 random cells of BOTH draws and the flat field
+  backgrounds_p50 is the dataset authors' single 50th-percentile background map (BSCCM_backgrounds.zarr; pooled images not documented)
+  -> unlabelled test-draw image statistics enter every member's input scaling via s_c: ONE scalar per channel; recomputed from one draw only
+  it differs by <= 4.4 % (draw 0) / 2.3 % (draw 1) per channel (results/N113-*/xf1/xf1_sc_by_draw.csv) -> negligible leak [verified 1 model] (N107;
   .agent-research/results/N107-normalisation-caveat-gate-xf1-re-score-n/n107_scores.csv) {cites:0}
+- K049: MEMBER-SHARED ERROR, NOT VARIANCE (review N113, all 19 members): vs the E8 record +.0050 (paired field bootstrap 95 %
+  [+.0011, +.0096]) yet .0004 below the absolute bar .7021; members share their errors (pairwise residual r median .90 b10 / .94 b01, range .86-.96; n113_resid_corr.txt). Model-side on HLA-DR: within
+  predicted lymphocytes r .17/.15 (b10/b01) vs CD19 .50/.54 -> B-vs-T identity missing from the HLA-DR head; a TEST-fitted ridge on the
+  other heads lifts HLA-DR .52->.61/.45->.56 and grp:CD45 .78->.85/.66->.70 (ceiling only). Label-side on CD19/CD56 (between-FOV label
+  share .61/.47 vs prediction .22/.14). Each single-marker target is ONE slide per draw (CD19 b01: 722 cells, 82 FOVs). Within-lymph
+  oracle: r .5 -> GOAL .7065, r .7 -> .7353. BSCCM paper S1.5 (arXiv 2402.06191, read first-hand): draw-1 all-antibody slides used 35 %
+  of the CD19 antibody; LED119 brightness differs between batches [verified] (N113;
+  .agent-research/results/N113-review-common-11-goal-after-6-flat-attem/{n113_per_target.csv,n113_verify_ab.txt,n113_lymph_ceiling.csv,n113_resid_corr.txt}) {cites:0}
 - K047: b01 DEFICIT PARTLY LEARNABLE WITH DRAW-1 DATA; NOT YET ISOLATED (N106, review N102; corrected after gate b430310db0b03b1e): a 2-seed
   ResNet-50 trained on split-0 fields of BOTH draws scores the b01 GOAL cells .7188 vs inductive E8 .6869 (+.032; HLA-DR +.13,
   grp:CD45 +.05, CD56 +.04), but it also used 2.5x the cells (317,935 vs 127,946) and steps, and its SSL init saw the draw-1 images incl.
@@ -48,11 +60,12 @@ K ids assigned at lint 2026-11-09; results paths are under `.agent-research/resu
   Also: the K033 learning curve doubled gradient steps with labels (steps = epochs x len(dtr)) -> data vs optimisation confounded
   (N082 tests it). A low-LR 'all'-slide-only final stage changes nothing (N076: MM3 -.0012, GOAL -.0025) [verified] (N076, N079;
   .agent-research/results/N079-review-5-lf-mk-v10-goal-6862-target-70-a/{n079_joint_consistency,n079_rt_repro}.csv) {cites:0}
+## Topics
+
+### Moved from Headline (lint 2026-12-08)
 - K033: DENSE PSEUDO-LABELS (NOISY STUDENT) ARE THE ONLY MODEL-SIDE GAIN SINCE N031, SUB-THRESHOLD (N040, N046; scored on v5): label-count curve 25/50/100 % .6036/.6272/.6425 (weak4 .347/.396/.430); round-1 student ensemble .6564 vs N031 .6527 (+.0037 < 2 x noise, 16/22 items, p .0013), single student base .6529 vs .6425 (+.0103, 19/22); round 2 (teacher = student) .6546 does NOT compound (-.0018 vs round 1, confirmation bias); 4-model N040+N046 .6557 [verified] (N040, N046; .agent-research/results/N046-noisy-student-round-2-teacher-n040-stude/scores_goal.csv, .agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv) {cites:0}
 - K036: PRETRAINED LF ENCODERS (N053): with a learned per-LED gate + 24-channel patch embedding, fine-tuned at encoder lr x0.1, no
 - K001: BSCCM has NO cell with both Giemsa/Wright (G) and surface markers (M): all 15,712 histology cells are unstained. Label-free LED images (L) exist for all 412,941 cells and are the only bridge (G-L 15.7k pairs, L-M ~350k). G->M is transitive; validity rests on G ⊥ M | L (statistical-matching CIA) [verified] (N004; N001-bsccm-training-format-pack-fixed-record/audit.txt) {cites:4}
-
-## Topics
 
 ### Data and labels
 - K007: SLIDE-POSITION ARTEFACT in the fluorescence readouts: position alone (region-blocked GBM, median over slides) predicts autofl r .84, CD19 .84, CD56 .53, CD123 .49; CD16/CD14/CD45 nearly clean; LF features encode position (r .92). Labels detrended -> targets_v4; inputs keep real artefacts [verified] (N012, N013; N012-skeptic-control-is-the-within-slide-gs-a/spatial_detrend.json, N013-targets-v4-remove-slide-position-artefac/targets_v4_detrend_summary.csv) {cites:6}

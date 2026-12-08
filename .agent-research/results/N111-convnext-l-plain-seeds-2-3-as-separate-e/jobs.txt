@@ -1,0 +1,4 @@
+1579979 n111_cnxl_plain_s2_b10 (from n085_cnxs120_plain_s0_b10) arch=convnext_large L-encoder ex0 seed=2
+1579980 n111_cnxl_plain_s3_b10 (from n085_cnxs120_plain_s0_b10) arch=convnext_large L-encoder ex0 seed=3
+1579981 n111_cnxl_plain_s2_b01 (from n083_cnxs120_s0_b01) arch=convnext_large L-encoder ex1 seed=2
+1579982 n111_cnxl_plain_s3_b01 (from n083_cnxs120_s0_b01) arch=convnext_large L-encoder ex1 seed=3

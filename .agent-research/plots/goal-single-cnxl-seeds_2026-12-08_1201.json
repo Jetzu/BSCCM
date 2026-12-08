@@ -1,0 +1,92 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxl-seeds_2026-12-08_1201.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxl-seeds_2026-12-08_1201.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxl-seeds_2026-12-08_1201.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-single-cnxl-seeds_2026-12-08_1201.md",
+ "created": "2026-12-08T12:01:00",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "goal-single-cnxl-seeds",
+  "--csv",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N112-confirmation-of-n111-with-untouched-seed/plot_single_seeds.csv",
+  "--item",
+  "N112",
+  "--baseline",
+  "N110/N111 seeds (s0-s3)",
+  "--noise",
+  "0.0027"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N112-confirmation-of-n111-with-untouched-seed/plot_single_seeds.csv",
+ "notes": {
+  "item": "N112",
+  "metric": "goal-single-cnxl-seeds",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "N110/N111 seeds (s0-s3)",
+    "fresh seeds (s4-s7)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    4,
+    4
+   ],
+   "mean": [
+    0.6804770233645363,
+    0.6764352461919221
+   ],
+   "sd": [
+    0.003210947934834563,
+    0.0031514677070696483
+   ],
+   "median": [
+    0.6807886711218119,
+    0.6756752627947467
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.1225277034171563,
+     "n_i": 4,
+     "n_j": 4,
+     "effect_name": "Hedges g",
+     "effect": -1.1047487211515672,
+     "p_holm": 0.1225277034171563,
+     "stars": "ns",
+     "a": "N110/N111 seeds (s0-s3)",
+     "b": "fresh seeds (s4-s7)",
+     "reference": "N110/N111 seeds (s0-s3)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "goal-single-cnxl-seeds",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

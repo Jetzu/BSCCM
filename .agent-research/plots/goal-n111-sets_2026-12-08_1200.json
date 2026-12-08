@@ -1,0 +1,133 @@
+{
+ "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n111-sets_2026-12-08_1200.png",
+ "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n111-sets_2026-12-08_1200.svg",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n111-sets_2026-12-08_1200.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/plots/goal-n111-sets_2026-12-08_1200.md",
+ "created": "2026-12-08T12:00:58",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "goal-n111-sets",
+  "--csv",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N111-convnext-l-plain-seeds-2-3-as-separate-e/plot_goal_sets.csv",
+  "--item",
+  "N111",
+  "--baseline",
+  "E12 (N110)",
+  "--noise",
+  "0.0027"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results",
+ "source": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N111-convnext-l-plain-seeds-2-3-as-separate-e/plot_goal_sets.csv",
+ "notes": {
+  "item": "N111",
+  "metric": "goal-n111-sets",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E12 (N110)",
+    "N111 PRIMARY (s0-s3)",
+    "N111 leave one seed out",
+    "N112 PRIMARY (fresh s4-s7)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    1,
+    1,
+    4,
+    1
+   ],
+   "mean": [
+    0.7008368597376955,
+    0.7022701641530269,
+    0.7020017618976266,
+    0.7013360414608136
+   ],
+   "sd": [
+    null,
+    null,
+    0.00026306949048108717,
+    null
+   ],
+   "median": [
+    0.7008368597376955,
+    0.7022701641530269,
+    0.7019614216807254,
+    0.7013360414608136
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "E12 (N110)",
+     "b": "N111 PRIMARY (s0-s3)",
+     "reference": "E12 (N110)"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 4,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "E12 (N110)",
+     "b": "N111 leave one seed out",
+     "reference": "E12 (N110)"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "E12 (N110)",
+     "b": "N112 PRIMARY (fresh s4-s7)",
+     "reference": "E12 (N110)"
+    }
+   ],
+   "no_stats_reason": "no testable comparison (n < 2 per group)",
+   "xlabel": "",
+   "ylabel": "goal-n111-sets",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}
