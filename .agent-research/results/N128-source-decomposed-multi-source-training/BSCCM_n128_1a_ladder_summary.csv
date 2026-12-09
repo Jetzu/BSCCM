@@ -1,0 +1,3 @@
+train,run,macro_r_in_session,macro_r_same_donor_other_session,macro_r_other_donor,drop_session,drop_donor,drop_donor_minus_drop_session,reading
+sample1_early,n128_1a_s1e_seed0,0.916994041087634,0.5862162030558271,0.5399854979786771,0.330777838031807,0.37700854310895704,0.04623070507715005,drop_donor > drop_session + .01: donor shift larger than session shift
+sample2_early,n128_1a_s2e_seed0,0.8586095179143093,0.6929195233913137,0.4509320472512488,0.16568999452299538,0.40767747066306037,0.241987476140065,drop_donor > drop_session + .01: donor shift larger than session shift

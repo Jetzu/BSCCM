@@ -1,0 +1,2 @@
+pooled_seed0,pooled_seed1,decomposed_seed0,decomposed_seed1,diff_seed0,diff_seed1,mean_diff,seed_spread_max_arm,paired_diff_range,gate_mean_diff_gt_0p01,gate_mean_diff_gt_seed_spread,PRIMARY_GATE,verdict_with_paired_range_instead
+0.5557084882434833,0.5491276631563865,0.5753154766982652,0.5677424315808278,0.019606988454781926,0.01861476842444132,0.019110878439611623,0.007573045117437394,0.000992220030340607,True,True,PASS,PASS
