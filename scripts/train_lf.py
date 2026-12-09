@@ -58,7 +58,9 @@ ap.add_argument('--train-panel', default='')   # N076: comma-separated antibody 
 ap.add_argument('--ext-ifc', default='')
 ap.add_argument('--ext-w', type=float, default=0.5)
 ap.add_argument('--ext-train-donors', default='sample0,sample1,sample2')
-ap.add_argument('--ext-test-donor', default='sample2')
+ap.add_argument('--ext-test-donor', default='sample2')   # N128: 'none' = train on every listed donor, no IFC test donor
+ap.add_argument('--decomp-sources', type=int, default=0, help='N128 (bsccm/decomp.py): shared head w0 + per-source delta heads + per-source FiLM; sources = BSCCM source-draw slides + S-BIAD452 samples; test cells = w0 + mean BSCCM FiLM (0 = off; needs --ext-ifc)')
+ap.add_argument('--delta-l2', type=float, default=0.01, help='N128: L2 weight on the sum of squares of all per-source delta heads')
 ap.add_argument('--panel-head', action='store_true')
 ap.add_argument('--device', choices=['cuda', 'cpu'], default='cuda')
 ap.add_argument('--dsu', type=float, default=0.0, help='N115: DSU feature-statistic perturbation (bsccm/dsu.py): probability per hooked --dsu-stages stage call per training forward (independent coins); training only (0 = off)')
@@ -102,11 +104,20 @@ if DENSE:
 EXT = bool(a.ext_ifc)
 if EXT:
     if a.adabn: ap.error('--ext-ifc is incompatible with --adabn (source-specific BN statistics)')
-    if a.arch != 'resnet50' or not a.init_ssl or a.channels != 'all' or a.phase != 1:
-        ap.error('--ext-ifc requires --arch resnet50 --init-ssl PATH --channels all --phase 1')
+    if a.arch not in ('resnet50', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:   # N128: + convnext_large
+        ap.error('--ext-ifc requires --arch resnet50|convnext_large --init-ssl PATH --channels all --phase 1')
     if a.head != 'mse' or a.panel_head:
         ap.error('--ext-ifc requires the unchanged linear --head mse without --panel-head')
     if not np.isfinite(a.ext_w) or a.ext_w < 0: ap.error('--ext-w must be finite and nonnegative')
+DECOMP = bool(a.decomp_sources)   # N128 stage 2
+if DECOMP:
+    if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
+    if getattr(a, 'shared_latent', ''): ap.error('--decomp-sources cannot be combined with --shared-latent (N131)')
+    if NNEW or DENSE or MORPH or a.aux_label or a.pseudo or a.dann > 0 or a.rnc or a.dsu > 0 or a.consist > 0 or a.censor_loss or a.dual_zoom > 1 or a.init_full or a.bottleneck or a.bottleneck_init:
+        ap.error('--decomp-sources: plain MSE + --ext-ifc recipe only (no N060-N062 heads, dense/morph/aux/pseudo/dann/rnc/dsu/consist/censor-loss/dual-zoom/init-full/bottleneck)')
+    if a.decomp_sources != 1: ap.error('--decomp-sources must be 0 (off) or 1')
+    if not (np.isfinite(a.delta_l2) and a.delta_l2 >= 0): ap.error('--delta-l2 must be finite and nonnegative')
+elif a.delta_l2 != 0.01: ap.error('--delta-l2 requires --decomp-sources 1')
 DEVICE = a.device
 PHYS = a.phys_aug > 0
 if PHYS:
@@ -380,9 +391,9 @@ if EXT:
             self.y = np.where(self.mask, y, 0).astype(np.float32)
             known = set(self.donor.tolist())
             requested = {d.strip() for d in train_donors.split(',') if d.strip()}
-            if any(re.fullmatch(r'sample\d+', d) is None for d in requested | {test_donor}):
+            if any(re.fullmatch(r'sample\d+', d) is None for d in requested | ({test_donor} - {'none'})):   # N128: 'none' = no IFC test donor
                 raise ValueError('IFC donor arguments must be DONOR names (sample0, sample1, sample2), not run names')
-            if not test_donor or test_donor not in known: raise ValueError('IFC test donor missing')
+            if test_donor != 'none' and (not test_donor or test_donor not in known): raise ValueError('IFC test donor missing')
             if requested - known: raise ValueError(f'IFC unknown train donors: {sorted(requested - known)}')
             self.test_donor = test_donor
             self.train_donors = sorted(requested - {test_donor})
@@ -481,14 +492,18 @@ if EXT:
     # have private generators, preserving BSCCM shuffle and GPUNorm shift draws.
     with torch.random.fork_rng(devices=[]):
         torch.set_rng_state(_ext_init_gen.get_state())
-        model['ifc_stem'] = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False).to(DEVICE)
+        if a.arch == 'resnet50': model['ifc_stem'] = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False).to(DEVICE)
+        else:   # N128: ConvNeXt patchify stem (bsccm/decomp.py)
+            from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
+            model['ifc_stem'] = convnext_ifc_stem(net).to(DEVICE)
         model['ifc_only'] = nn.Linear(NF, 4).to(DEVICE)
         _ext_init_gen.set_state(torch.get_rng_state())
     # The 48-channel SSL stem has 24 data filters followed by 24 presence filters.
     # Only LED Brightfield (channel 0) is BF-like; directional DPC, phase, DF and presence are excluded.
     with torch.no_grad():
         _bf_rows = [i for i, c in enumerate(CH) if c == 0]
-        model['ifc_stem'].weight.copy_(net.conv1.weight[:, _bf_rows].mean(1, keepdim=True).expand(-1, 3, -1, -1))
+        if a.arch == 'resnet50': model['ifc_stem'].weight.copy_(net.conv1.weight[:, _bf_rows].mean(1, keepdim=True).expand(-1, 3, -1, -1))
+        else: init_convnext_ifc_stem(model['ifc_stem'], net, _bf_rows); ifc.identity['stem_init'] += '; ConvNeXt patchify conv: bias copied (N128)'
     IFC_SHARED = ['CD14', 'CD19', 'CD3', 'CD45', 'CD56']
     IFC_ONLY = ['CD15', 'Siglec8', 'CD4', 'CD8']
     IFC_REG_ROWS = [names.index('single:' + n) for n in IFC_SHARED]
@@ -528,6 +543,18 @@ if EXT:
             for bn in IFC_BNS:
                 for key in BN_KEYS:
                     bn._buffers[key], bn._buffers['ifc_' + key] = bn._buffers['ifc_' + key], bn._buffers[key]
+if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('bs') + S-BIAD452 training samples ('ifc'); private RNG
+    from bsccm.decomp import SourceDecomposed, bsccm_heads
+    DEC_SLIDES = np.unique(T['slide'][tr]); DEC_SAMPLES = sorted(set(ifc.sample[ifc.tr]))
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(a.seed + 128); model['decomp'] = SourceDecomposed(NF, {'bs': (len(DEC_SLIDES), K), 'ifc': (len(DEC_SAMPLES), 9)}).to(DEVICE)
+    SRC_OF_ROW = torch.full((len(Y),), -1, dtype=torch.long, device=DEVICE)   # evaluation (test-draw) rows stay -1 = unseen
+    SRC_OF_ROW[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(np.searchsorted(DEC_SLIDES, T['slide'][tr]), device=DEVICE)
+    IFC_SRC_OF_ROW = torch.full((len(ifc.sample),), -1, dtype=torch.long)
+    IFC_SRC_OF_ROW[torch.as_tensor(ifc.tr)] = torch.as_tensor([DEC_SAMPLES.index(s) for s in ifc.sample[ifc.tr]])
+    DECOMP_ID = dict(bs_slides=[int(s) for s in DEC_SLIDES], ifc_samples=DEC_SAMPLES, delta_l2=a.delta_l2,
+                     test='w0 + mean FiLM over the BSCCM sources', class_heads='raw pooled feature')
+    print('N128 decomposed head:', json.dumps(DECOMP_ID), flush=True)
 if a.init_full:   # N076: continue a trained model (same architecture/heads); strict so a recipe mismatch fails loudly
     model.load_state_dict(torch.load(a.init_full, map_location='cpu', weights_only=False)['m'], strict=True); print('init FULL from', a.init_full, flush=True)
 if a.head == 'hlgauss': model['reg'] = HLGauss(NF, Y[tr], Mk[tr]).to(DEVICE)
@@ -604,8 +631,9 @@ def encode(x, dense_features=None):
             s_ = 128 // a.dual_zoom; o = (128 - s_) // 2; xz = F.interpolate(x[..., o:o + s_, o:o + s_], size=(128, 128), mode='bilinear', align_corners=False)
             h = torch.cat([h, model['enc'](xz.contiguous(memory_format=torch.channels_last))], 1)
     return h.float()
-def fwd(x, dense_features=None):
+def fwd(x, dense_features=None, src=None):
     h = encode(x, dense_features)
+    if DECOMP: return bsccm_heads(model, h, src)   # N128: src None (evaluation / dumps) = unseen -> w0 + mean BSCCM FiLM
     return model['reg'](h), model['c3'](h), model['c10'](h), h
 if EXT:
     def prep_ifc(x, train):
@@ -629,9 +657,10 @@ if EXT:
             x = x.gather(3, ix[:, None, None, :].expand(-1, x.shape[1], h, -1))
         return x
 
-    def fwd_ifc(x):
+    def fwd_ifc(x, src=None):   # N128: src = IFC source ids (-1 / None = unseen sample), used only with --decomp-sources
         def features(xx):
             enc = model['enc']
+            if a.arch != 'resnet50': return convnext_ifc_features(enc, model['ifc_stem'], xx)   # N128
             h = model['ifc_stem'](xx.contiguous(memory_format=torch.channels_last))
             h = enc.maxpool(enc.act1(enc.bn1(h)))
             h = enc.layer4(enc.layer3(enc.layer2(enc.layer1(h))))
@@ -642,9 +671,11 @@ if EXT:
                 s_ = 128 // a.dual_zoom; o = (128 - s_) // 2
                 h = torch.cat([h, features(F.interpolate(x[..., o:o + s_, o:o + s_], size=(128, 128), mode='bilinear', align_corners=False))], 1)
         h = h.float()
+        if DECOMP: h = model['decomp'].film(h, src, 'ifc')   # N128: per-sample FiLM (unseen sample: mean over the IFC samples)
         # F.linear selects the ORIGINAL reg parameters: there is no duplicate five-marker head.
         shared = F.linear(h, model['reg'].weight[IFC_REG_ROWS], model['reg'].bias[IFC_REG_ROWS])
         shared = shared * model['ifc_affine']['scale'] + model['ifc_affine']['offset']
+        if DECOMP: return torch.cat([shared, model['ifc_only'](h)], 1)[:, IFC_ORDER] + model['decomp'].delta_out(h, src, 'ifc')
         return torch.cat([shared, model['ifc_only'](h)], 1)[:, IFC_ORDER]
 
     def ifc_mse(p, y, m):
@@ -672,6 +703,7 @@ if EXT:
     @torch.no_grad()
     def evaluate_ifc(save=False):
         was_training = model.training
+        if not len(ifc.ev): return dict(n_eval=0, test_donor=ifc.test_donor)   # N128: --ext-test-donor none
         model.eval(); preds, rows = [], []
         for x, _y, _m, g in ext_dev:
             preds.append(fwd_ifc(prep_ifc(x, False)).cpu().numpy()); rows.append(g.numpy())
@@ -746,6 +778,7 @@ def _run_args():
         for key in ('aux_label', 'aux_w'): args.pop(key)
     if not SHARED:
         for key in ('shared_latent', 'align_w', 'latent_dim', 'g_freeze_epochs', 'g_lr_mult'): args.pop(key)
+    if not DECOMP:   # N128
         for key in ('decomp_sources', 'delta_l2'): args.pop(key)
     for key in ('init_full', 'train_panel'):
         if not getattr(a, key): args.pop(key)
@@ -767,6 +800,7 @@ _NEW_DEFAULTS.update(morph_aux='', morph_w=0.0)
 _NEW_DEFAULTS.update(dsu=0.0, dsu_stages='3', holdout_split=-1, train_rows='')
 _NEW_DEFAULTS.update(rnc='')
 _NEW_DEFAULTS.update(shared_latent='', align_w=0.5, latent_dim=32, g_freeze_epochs=2, g_lr_mult=0.1)
+_NEW_DEFAULTS.update(decomp_sources=0, delta_l2=0.01)   # N128
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -777,6 +811,7 @@ def _cfg():
     if SETUP is not None: cfg['n060_062_setup'] = SETUP
     if a.train_rows: cfg['train_rows_sha'] = TRAIN_ROWS_SHA   # N116 gate XF4: same path, different content -> refuse resume
     if SHARED: cfg['shared_id'] = SHARED_ID   # N131: pin the AE content
+    if DECOMP: cfg['decomp_id'] = DECOMP_ID   # N128
     if OOF is not None: cfg['oof_rows_sha'] = __import__('hashlib').sha256(np.asarray(OOF, np.int64).tobytes()).hexdigest()
     return cfg
 ck = a.out + '/ckpt.pt'; ep0 = 0; log = []
@@ -810,6 +845,7 @@ t0 = time.time(); step = ep0 * len(dtr)
 for ep in range(ep0, a.epochs):
     if a.dsu > 0: DSU_HOOK.coin.manual_seed(a.seed + 115 + 100003 * ep)   # gate XF5: per-epoch coin stream, identical after resume
     tl = n = 0; dl = 0.0; rl = 0.0; rk = 0
+    dl2_sum = 0.0   # N128
     if SHARED:   # N131: g frozen (no grad, no weight decay) for the first g_freeze_epochs epochs
         for _q in model['reg'].dec.parameters(): _q.requires_grad_(ep >= a.g_freeze_epochs)
         al_sum = 0.0
@@ -833,7 +869,7 @@ for ep in range(ep0, a.epochs):
             del dense_features
             y, m, k3, k10, wt = y.to(DEVICE), m.to(DEVICE), k3.to(DEVICE), k10.to(DEVICE), wt.to(DEVICE); p, l3, l10, _ = _last_h
         else:
-            y, m, k3, k10, wt = y.to(DEVICE), m.to(DEVICE), k3.to(DEVICE), k10.to(DEVICE), wt.to(DEVICE); _last_h = fwd(prep(raw, ph, g, True)); p, l3, l10, _ = _last_h
+            y, m, k3, k10, wt = y.to(DEVICE), m.to(DEVICE), k3.to(DEVICE), k10.to(DEVICE), wt.to(DEVICE); _last_h = fwd(prep(raw, ph, g, True), src=SRC_OF_ROW[g.to(DEVICE)] if DECOMP else None); p, l3, l10, _ = _last_h
         if a.censor_loss:   # true value <= label on censored cells: replace the target by the (detached) prediction where it is already below
             cz = pz[0].to(DEVICE); y = torch.where(cz & (p.detach() < y), p.detach().to(y.dtype), y)
         if not NNEW:  # legacy arithmetic and model state layout remain unchanged at defaults
@@ -892,10 +928,11 @@ for ep in range(ep0, a.epochs):
             py, pm = pz[0].to(DEVICE), pz[1].to(DEVICE).float()
             preg = (((p.float() - py) ** 2) * pm).sum(0) / pm.sum(0).clamp(min=1e-6); loss = loss + a.pseudo_w * (preg[pm.any(0)].mean() if pm.any() else p.sum() * 0)
         if a.consist > 0: loss = loss + a.consist * consistency
+        if DECOMP: _dl2 = model['decomp'].l2(); loss = loss + a.delta_l2 * _dl2; dl2_sum += float(_dl2.detach())   # N128: all delta heads, in the BSCCM loss term
         if EXT:
             bs_loss = loss
             ext_x, ext_y, ext_m, ext_g = next_ext_batch()
-            ext_p = fwd_ifc(prep_ifc(ext_x, True))
+            ext_p = fwd_ifc(prep_ifc(ext_x, True), src=IFC_SRC_OF_ROW[ext_g].to(DEVICE) if DECOMP else None)
             ext_loss = ifc_mse(ext_p, ext_y.to(DEVICE), ext_m.to(DEVICE))
             loss = loss + a.ext_w * ext_loss
             el += float(ext_loss.detach())
@@ -923,6 +960,7 @@ for ep in range(ep0, a.epochs):
     if DENSE: r['dense_loss'] = dl / max(n, 1)
     if a.rnc: r.update(rnc_loss=rl / max(n, 1), rnc_targets_per_step=rk / max(n, 1))
     if SHARED: r.update(align_loss=al_sum / max(n, 1), g_trainable=bool(ep >= a.g_freeze_epochs))
+    if DECOMP: r.update(decomp_delta_sq=dl2_sum / max(n, 1), decomp_film_gamma_rms=float(model['decomp'].gamma.detach().square().mean().sqrt()))   # N128
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
     torch.save({'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev,

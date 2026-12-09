@@ -1,0 +1,113 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1109.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1109.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1109.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1109.md",
+ "created": "2026-12-09T11:09:57",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "per-marker r",
+  "--csv",
+  ".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_plot.csv",
+  "--item",
+  "N128",
+  "--baseline",
+  "control",
+  "--noise",
+  "0.0175",
+  "--seed",
+  "seed"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_plot.csv",
+ "notes": {
+  "item": "N128",
+  "metric": "per-marker r",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "control",
+    "pooled",
+    "decomposed"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2"
+   ],
+   "n": [
+    8,
+    8,
+    8
+   ],
+   "mean": [
+    0.6550447478177188,
+    0.6553825102996226,
+    0.6274920238997732
+   ],
+   "sd": [
+    0.18708822406554176,
+    0.18200755722732856,
+    0.2388653114787141
+   ],
+   "median": [
+    0.664668149105478,
+    0.663981909048449,
+    0.6848948257834249
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.919099481635861,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.03722554628042397,
+     "p_holm": 0.919099481635861,
+     "stars": "ns",
+     "a": "control",
+     "b": "pooled",
+     "reference": "control"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.40704742605780464,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.31183025474627624,
+     "p_holm": 0.8140948521156093,
+     "stars": "ns",
+     "a": "control",
+     "b": "decomposed",
+     "reference": "control"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "per-marker r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}
