@@ -77,3 +77,9 @@
 - (N125 parked) Oracle without test slides: N106 rerun excluding the test slides' split-0 fields (~6 GPU-h) - does any both-draw gain survive? (redteam I1)
 - (N125 parked) Generative inversion: conditional flow p(SSL emb | markers, slide code), infer markers with the slide code marginalised (outsider 4).
 - (N125 parked) Draw/slide classifier on background vs cell crops, then LED-array physics augmentation if the shift is instrumental (outsider 3).
+
+## Parked by review N133 (2026-12-09; results/N133-review-min8-80-shared-latent-lf-marker-a/ideas.md)
+- Physical virtual-BF/DF optical bridge (low-rank 24-LED -> virtual BF+DF) into shared multi-donor stem (S-BIAD452 + S-BIAD505 + Cleanet PBMC); zero-shot transfer falsifier first (~3-4 GPU-h).
+- Per-cell differentiable light-field autofocus + QPI/DPC/Mie stem + physics-coupled D4 equivariance + stride-1/log-polar sub-micron branch (~6 GPU-h).
+- Source-OOF variance-weighted dense DKD (`--holdout-split` OOF plain teachers + all-leukocyte Cleanet refinement, never in-sample `--dump-train-preds`) (~4 GPU-h).
+- 0-GPU-h v10 label-defect audit (`b01` CD19 87.3% xfit variance loss, `b01` HLA-DR autofl over-subtraction `r=-.638`) + source-OOF plain ensemble pruning for user decision.
