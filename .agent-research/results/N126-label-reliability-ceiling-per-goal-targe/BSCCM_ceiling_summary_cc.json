@@ -1,0 +1,16 @@
+{
+ "E14_GOAL": 0.7032528994454554,
+ "E14_by_direction": {
+  "b10": 0.7128782509403258,
+  "b01": 0.6936275479505851
+ },
+ "implied_max_GOAL_primary": 0.9212733358271535,
+ "implied_max_GOAL_null_nodetrend": 0.797200073430134,
+ "implied_max_GOAL_null_split2": 0.9231456555575968,
+ "implied_max_GOAL_delta_method": 0.7944578775903056,
+ "mean_E14_over_rmax": 0.7599009942957032,
+ "E14_within_slide_GOAL": 0.7046321999960407,
+ "E14_slide_affine_oracle_GOAL": 0.7061188165000414,
+ "E14_within_fov_GOAL": 0.7437308672292748,
+ "n_cells_rmax_below_80": 4
+}
