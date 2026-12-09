@@ -79,6 +79,12 @@ ap.add_argument('--ext-cleanet-donors', default='HD PBMC,HD BM 1,HD BM 2', help=
 ap.add_argument('--coexp-prior', default='', help='N132: frozen Cleanet within-lymphocyte co-expression prior JSON (bsccm/coexp.py; "" = off)')
 ap.add_argument('--coexp-w', type=float, default=0.25, help='N132: weight of within-lymphocyte co-expression Pearson loss on unmeasured BSCCM targets')
 ap.add_argument('--coexp-warmup', type=int, default=2, help='N132: epochs before enabling --coexp-prior loss')
+ap.add_argument('--wf-gar', type=float, default=0.0, help='N134: within-FOV GAR centered MSE + cosine loss blend weight in [0,1] (requires --fov-batch > 0 and plain --head mse; 0 = off)')
+ap.add_argument('--ema', type=float, default=0.0, help='N134/N136: weight EMA decay in (0,1), evaluated and checkpointed (0 = off)')
+ap.add_argument('--slide-coral', type=float, default=0.0, help='N136: within-draw multi-slide latent CORAL weight (0 = off)')
+ap.add_argument('--fft-mix', type=float, default=0.0, help='N136: cross-slide low-frequency 2D-FFT amplitude mixing probability in [0,1] (0 = off)')
+ap.add_argument('--fft-rad', type=int, default=12, help='N136: low-frequency radius (px in rfft2 grid) for --fft-mix')
+ap.add_argument('--ht-tail', type=int, default=0, help='N136: unbiased Horvitz-Thompson upper-tail oversampling multiplier (>= 2; 0 = off)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -130,6 +136,25 @@ if COEXP:
         ap.error('--coexp-prior requires single-draw source-only plain recipe (b1to0|b0to1, no gs/dann/adabn/shared-latent/decomp)')
     if not np.isfinite(a.coexp_w) or a.coexp_w < 0: ap.error('--coexp-w must be finite and nonnegative')
     if a.coexp_warmup < 0: ap.error('--coexp-warmup must be nonnegative')
+WF_GAR = a.wf_gar > 0   # N134
+if WF_GAR:
+    if not (np.isfinite(a.wf_gar) and 0.0 < a.wf_gar <= 1.0): ap.error('--wf-gar must be in (0, 1]')
+    if a.fov_batch <= 0 or a.head != 'mse' or a.panel_head or a.fov_re > 0:
+        ap.error('--wf-gar requires --fov-batch > 0 and plain --head mse without --panel-head / --fov-re')
+if a.ema != 0.0 and not (np.isfinite(a.ema) and 0.0 < a.ema < 1.0):
+    ap.error('--ema must be 0 (off) or in (0, 1)')
+SLIDE_INV = (a.slide_coral > 0) or (a.fft_mix > 0)   # N136
+if a.slide_coral < 0 or not np.isfinite(a.slide_coral): ap.error('--slide-coral must be finite and nonnegative')
+if not (np.isfinite(a.fft_mix) and 0.0 <= a.fft_mix <= 1.0): ap.error('--fft-mix must be in [0, 1]')
+if a.fft_rad < 1: ap.error('--fft-rad must be >= 1')
+if a.ht_tail < 0 or a.ht_tail == 1: ap.error('--ht-tail must be 0 (off) or >= 2')
+if SLIDE_INV or a.ht_tail > 0:
+    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn:
+        ap.error('--slide-coral / --fft-mix / --ht-tail require single-draw source-only protocol (b1to0|b0to1, no gs/dann/adabn)')
+if a.ht_tail > 0 and (a.fov_batch > 0 or a.tail_weight > 0 or a.field_balance):
+    ap.error('--ht-tail cannot be combined with --fov-batch / --tail-weight / --field-balance')
+if WF_GAR or a.ema > 0 or SLIDE_INV or a.ht_tail > 0:
+    from bsccm.n133_portfolio import within_fov_gar_loss, ModelEMA, slide_coral_loss, fft_style_mix, compute_ht_tail_mask, HorvitzThompsonTailSampler
 DECOMP = bool(a.decomp_sources)   # N128 stage 2
 if DECOMP:
     if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
@@ -244,6 +269,20 @@ if a.field_balance:   # N100: w = N_j / (F_j * n_fj) for measured training cells
         _, _inv, _cnt = np.unique(_fkey[_sel], return_inverse=True, return_counts=True)
         _w = 1.0 / _cnt[_inv]; Wt_[tr[_sel], j] = (_w / _w.mean()).astype(np.float32)
     print('N100 field balance: weight range per target', [(names[j], round(float(Wt_[tr[Mk[tr, j]], j].min()), 3), round(float(Wt_[tr[Mk[tr, j]], j].max()), 3)) for j in range(K) if Mk[tr, j].any()], flush=True)
+HT_TAIL_MASK = None; HT_ROW_W = None; HT_META = None
+if a.ht_tail > 0:   # N136: unbiased Horvitz-Thompson upper-tail oversampling (strictly on tr)
+    HT_TAIL_MASK, HT_META = compute_ht_tail_mask(Y, Mk, tr, names, q=0.98)
+    Wt_[tr[HT_TAIL_MASK], :] *= (1.0 / float(a.ht_tail))
+    HT_ROW_W = torch.ones(len(Y), dtype=torch.float32, device=DEVICE)
+    HT_ROW_W[torch.as_tensor(tr[HT_TAIL_MASK], device=DEVICE)] = 1.0 / float(a.ht_tail)
+    print(f'N136 HT-tail mult={a.ht_tail}: {int(HT_TAIL_MASK.sum())}/{len(tr)} ({HT_TAIL_MASK.mean():.2%}) source tail cells', flush=True)
+SLIDE_INDEX_TR = None; FFT_GEN = None
+if SLIDE_INV:   # N136: source-draw-only slide IDs for multi-slide CORAL and cross-slide 2D-FFT style mixing
+    _us_tr, _si_tr = np.unique(T['slide'][tr], return_inverse=True)
+    SLIDE_INDEX_TR = torch.full((len(Y),), -1, dtype=torch.long, device=DEVICE)
+    SLIDE_INDEX_TR[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(_si_tr, device=DEVICE)
+    FFT_GEN = torch.Generator().manual_seed(a.seed + 13650)
+    print(f'N136 slide invariance: {len(_us_tr)} source slides, slide_coral={a.slide_coral}, fft_mix={a.fft_mix} (rad={a.fft_rad})', flush=True)
 LAB = {'Y': Y, 'M': Mk, 'c3': c3.astype(np.int64), 'c10': c10.astype(np.int64), 'W': Wt_}
 if a.censor_loss:   # N073: carried as the first extra batch element (pz[0]); --pseudo also uses pz -> not combinable
     if a.pseudo: ap.error('--censor-loss is not combinable with --pseudo')
@@ -276,6 +315,9 @@ def mk(rows, train):
     if a.workers: kw.update(persistent_workers=True, prefetch_factor=8)
     if train and a.fov_batch:
         sampler = FOVBatchSampler(T['fov'][rows], T['slide'][rows], a.bs, a.fov_batch, a.seed)
+        return torch.utils.data.DataLoader(RawSet(rows, LAB), batch_sampler=sampler, **kw)
+    if train and a.ht_tail > 0:
+        sampler = HorvitzThompsonTailSampler(HT_TAIL_MASK, a.ht_tail, a.bs, a.seed)
         return torch.utils.data.DataLoader(RawSet(rows, LAB), batch_sampler=sampler, **kw)
     return torch.utils.data.DataLoader(RawSet(rows, LAB), batch_size=a.bs, shuffle=train, drop_last=train, **kw)
 phys_aug = None; phys_calibration = None
@@ -339,6 +381,8 @@ def prep(raw, ph, g, train, dense_target=None):   # raw int16 records -> normali
         sel = torch.rand(len(x), device=x.device) < a.diag_aug
         if sel.any(): x[sel] = diag(x[sel])
         if dense_target is not None: dense_sel = sel
+    if train and a.fft_mix > 0:
+        x = fft_style_mix(x, SLIDE_INDEX_TR[g.to(DEVICE)], p=a.fft_mix, rad=a.fft_rad, gen=FFT_GEN)
     if dense_target is not None:
         target, weights = align_target(dense_target, shifts, dense_sel, a.zoom)
         return x, target, weights
@@ -659,6 +703,8 @@ if SETUP is not None:
     for _key in ('edges', 'thresholds', 'class_weight', 'gate_active', 'design'):
         if hasattr(model['reg'], _key): SETUP[_key] = getattr(model['reg'], _key).detach().cpu().tolist()
     print('N060--N062 source setup:', json.dumps({k: v for k, v in SETUP.items() if k != 'edges'}), flush=True)
+EMA = ModelEMA(model, a.ema) if a.ema > 0 else None   # N134/N136
+if EMA is not None: print(f'ModelEMA enabled decay={a.ema}', flush=True)
 steps = a.epochs * len(dtr)
 if EXT or EXT_CL:
     # Baseline decays all parameters; preserve that policy except the new affines.
@@ -883,6 +929,12 @@ def _run_args():
         for key in ('ext_cleanet', 'ext_cleanet_w', 'ext_cleanet_donors'): args.pop(key)
     if not COEXP:   # N132
         for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
+    if not WF_GAR: args.pop('wf_gar')
+    if a.ema == 0.0: args.pop('ema')
+    if a.slide_coral == 0.0: args.pop('slide_coral')
+    if a.fft_mix == 0.0:
+        for key in ('fft_mix', 'fft_rad'): args.pop(key)
+    if a.ht_tail == 0: args.pop('ht_tail')
     for key in ('init_full', 'train_panel'):
         if not getattr(a, key): args.pop(key)
     return args
@@ -906,6 +958,7 @@ _NEW_DEFAULTS.update(shared_latent='', align_w=0.5, latent_dim=32, g_freeze_epoc
 _NEW_DEFAULTS.update(decomp_sources=0, delta_l2=0.01)   # N128
 _NEW_DEFAULTS.update(ext_cleanet='', ext_cleanet_w=0.5, ext_cleanet_donors='HD PBMC,HD BM 1,HD BM 2')   # N132
 _NEW_DEFAULTS.update(coexp_prior='', coexp_w=0.25, coexp_warmup=2)   # N132
+_NEW_DEFAULTS.update(wf_gar=0.0, ema=0.0, slide_coral=0.0, fft_mix=0.0, fft_rad=12, ht_tail=0)   # N134/N136
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -928,6 +981,7 @@ if os.path.exists(ck):
     if s.get('cfg') != cfg or not np.array_equal(s.get('tr'), tr) or not np.array_equal(s.get('ev'), ev):
         raise SystemExit(f'refusing to resume {ck}: config/rows differ from the checkpoint (red-team F3)')
     model.load_state_dict(s['m']); opt.load_state_dict(s['o']); sched.load_state_dict(s['s']); ep0, log = s['ep'], s['log']; print('resumed', ep0, flush=True)
+    if EMA is not None and 'ema' in s: EMA.load_state_dict(s['ema'])
 if SETUP is not None and not (a.dump_train_preds or a.dump_features):
     with open(a.out + '/head_setup.json', 'w') as f: json.dump(SETUP, f, indent=2)
 if PHYS and not (a.dump_train_preds or a.dump_features):
@@ -969,7 +1023,10 @@ for ep in range(ep0, a.epochs):
         _cl_aug_gen.manual_seed(a.seed + 13202 + ep)
     if COEXP:
         co_sum = 0.0; co_cnt = 0
+    wf_sum = 0.0; sc_sum = 0.0   # N134/N136
     if a.fov_batch: dtr.batch_sampler.epoch = ep
+    if a.ht_tail > 0: dtr.batch_sampler.epoch = ep
+    if a.fft_mix > 0: FFT_GEN.manual_seed(a.seed + 13650 + ep)
     for raw, ph, g, y, m, k3, k10, wt, *pz in dtr:
         if a.consist > 0:   # transfer once; both prep calls independently sample raw-count nuisances and the existing translation
             raw, ph, g = raw.to(DEVICE, non_blocking=True), ph.to(DEVICE, non_blocking=True), g.to(DEVICE, non_blocking=True)
@@ -996,6 +1053,10 @@ for ep in range(ep0, a.epochs):
             mse = (fit_p - y).square()
             value = model['reg'].cell_loss(_last_h[3], y) + a.hl_mse * mse if a.head == 'hlgauss' else mse
             reg = masked_mean(value, m, wt, TARGET_WEIGHT)
+            if WF_GAR:   # N134: blend global MSE anchor with O(N) within-FOV GAR centered MSE + cosine loss
+                _wf = within_fov_gar_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT)
+                reg = (1.0 - a.wf_gar) * reg + a.wf_gar * _wf
+                wf_sum += float(_wf.detach())
             if a.head == 'twopart': reg = reg + a.gate_w * model['reg'].gate_loss(_last_h[3], y, m, wt, TARGET_WEIGHT)
             if 'readout' in model: reg = reg + model['readout'].penalty(a.fov_re, a.re_shrink, TARGET_WEIGHT)
             if a.pair_loss: reg = reg + a.pair_loss * pair_difference_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT, gg)
@@ -1045,6 +1106,10 @@ for ep in range(ep0, a.epochs):
             _col, _cok = coexp_loss(p, y, m, COEXP_PRIOR)
             if _cok > 0:
                 loss = loss + a.coexp_w * _col; co_sum += float(_col.detach()); co_cnt += 1
+        if a.slide_coral > 0:   # N136: within-draw multi-slide latent moment alignment
+            _sw = HT_ROW_W[g.to(DEVICE)] if a.ht_tail > 0 else None
+            _sc = slide_coral_loss(_last_h[3], SLIDE_INDEX_TR[g.to(DEVICE)], sample_weight=_sw)
+            loss = loss + a.slide_coral * _sc; sc_sum += float(_sc.detach())
         if DECOMP: _dl2 = model['decomp'].l2(); loss = loss + a.delta_l2 * _dl2; dl2_sum += float(_dl2.detach())   # N128: all delta heads, in the BSCCM loss term
         if EXT_CL:   # N132: sequential per-source backward keeps peak VRAM = 1 source while accumulating exact summed gradient
             opt.zero_grad(set_to_none=True)
@@ -1064,6 +1129,7 @@ for ep in range(ep0, a.epochs):
             gj = float(nn.utils.clip_grad_norm_(model.parameters(), 2.0))
             if EXT: gj_sum += gj; clip_count += int(gj > 2.0)
             opt.step(); sched.step()
+            if EMA is not None: EMA.update(model)
             tl += step_loss; n += 1; step += 1
             if step % 200 == 0:
                 print(f'ep {ep} step {step}/{steps} loss {tl/n:.4f} {time.time()-t0:.0f}s', flush=True)
@@ -1088,11 +1154,17 @@ for ep in range(ep0, a.epochs):
             dl += float(dense_loss.detach())
         elif not EXT: nn.utils.clip_grad_norm_(model.parameters(), 2.0)
         opt.step(); sched.step()
+        if EMA is not None: EMA.update(model)
         tl += loss.item(); n += 1; step += 1
         if step % 200 == 0:
             print(f'ep {ep} step {step}/{steps} loss {tl/n:.4f} {time.time()-t0:.0f}s', flush=True)
             if run: run.log({'train/loss': tl / n}, step=step)
-    r = evaluate(save=(ep + 1 == a.epochs)); r.update(epoch=ep + 1, train_loss=tl / n, secs=time.time() - t0)
+    if EMA is not None:
+        with EMA.apply_to(model):
+            r = evaluate(save=(ep + 1 == a.epochs))
+    else:
+        r = evaluate(save=(ep + 1 == a.epochs))
+    r.update(epoch=ep + 1, train_loss=tl / n, secs=time.time() - t0)
     if EXT:
         r['ifc'] = evaluate_ifc(save=(ep + 1 == a.epochs)); r['ifc_train_loss'] = el / max(n, 1)
         r.update(grad_norm_bsccm=gb_sum / n, grad_norm_ifc_weighted=gi_sum / n,
@@ -1103,10 +1175,13 @@ for ep in range(ep0, a.epochs):
     if DECOMP: r.update(decomp_delta_sq=dl2_sum / max(n, 1), decomp_film_gamma_rms=float(model['decomp'].gamma.detach().square().mean().sqrt()))   # N128
     if EXT_CL: r['cleanet_train_loss'] = cl_el / max(n, 1)
     if COEXP: r.update(coexp_loss=co_sum / max(co_cnt, 1), coexp_steps=co_cnt)
+    if WF_GAR: r['wf_gar_loss'] = wf_sum / max(n, 1)
+    if a.slide_coral > 0: r['slide_coral_loss'] = sc_sum / max(n, 1)
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
-    torch.save({'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev,
-                'cfg': _cfg()}, ck + '.tmp'); os.replace(ck + '.tmp', ck)
+    _ckpt = {'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev, 'cfg': _cfg()}
+    if EMA is not None: _ckpt['ema'] = EMA.state_dict()
+    torch.save(_ckpt, ck + '.tmp'); os.replace(ck + '.tmp', ck)
 if a.adabn:   # unsupervised test-time BN recalibration on target-batch images from TRAINING FOVs (split 0; labels never read)
     assert a.protocol in ('b1to0', 'b0to1'), 'adabn: batch hold-out protocols only'
     tb = 0 if a.protocol == 'b1to0' else 1; tgt = np.random.default_rng(0).permutation(np.where((b == tb) & (sp == 0) & has)[0])[:a.adabn]
