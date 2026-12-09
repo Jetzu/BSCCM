@@ -193,11 +193,22 @@ def parse_args():
     p.add_argument('--init-from', default='', help='N110: weights-only start (model + projector) from a SIGReg SSL ckpt.pt with the same '
                    'arch/proj-dim/rows policy and identical saved training rows; fresh optimizer, warmup and cosine schedule; '
                    'ignored once out/ckpt.pt exists (resume); not part of the resume config')
+    p.add_argument('--init-encoder', default='', help='N129: weights-only backbone start from a finished encoder_final.pt (fresh projector/optimizer; ignored on resume; SIGReg only)')
+    p.add_argument('--ext-ssl', default='', help='N129: comma-separated external 3-ch LF pack dirs for multi-corpus SIGReg SSL (ConvNeXt only; "" = off)')
+    p.add_argument('--ext-bs', type=int, default=256, help='N129: external batch size per step')
+    p.add_argument('--ext-w', type=float, default=0.5, help='N129: loss weight of external multi-corpus SIGReg term')
     p.add_argument('--seed', type=int, default=0)
     a = p.parse_args()
     if (a.epochs < 1 or a.bs < 2 or a.views < 2 or a.workers < 0 or a.lr <= 0
             or a.proj_dim < 1 or not 0 <= a.lam <= 1 or a.max_steps < 0 or a.seed < 0):
         p.error('invalid training parameter')
+    if a.ext_ssl:
+        if a.objective != 'sigreg' or not a.arch.startswith('convnext'):
+            p.error('--ext-ssl supports SIGReg ConvNeXt runs only')
+        if a.ext_bs < 2 or not (math.isfinite(a.ext_w) and a.ext_w >= 0):
+            p.error('--ext-bs must be >=2 and --ext-w finite nonnegative')
+    if a.init_encoder and (a.objective != 'sigreg' or a.init_from):
+        p.error('--init-encoder supports SIGReg only and cannot be combined with --init-from')
     if a.arm == 'xillum' and a.views > 6:
         p.error('xillum supports 2..6 views (>=4 channels each)')
     if a.objective == 'dino' and (a.views != 2 or a.prototypes < 2 or a.local_crops < 0):
@@ -258,13 +269,28 @@ def main():
                                   nn.Linear(2048, a.proj_dim))
     model = model.cuda().to(memory_format=torch.channels_last)
     projector = projector.cuda()
+    ext_dirs = [s.strip() for s in a.ext_ssl.split(',') if s.strip()] if a.ext_ssl else []
+    ext_stems = None; ext_loaders = []; ext_iters = []; ext_scales = []
+    if ext_dirs:
+        from bsccm.ssl_ext import ExtLFDataset, make_ext_views_batch, build_ext_stems, forward_ext
+        ext_stems = build_ext_stems(model, len(ext_dirs)).cuda()
+        ew = min(4, a.workers)
+        for ci, ed in enumerate(ext_dirs):
+            ds = ExtLFDataset(ed)
+            if len(ds) < a.ext_bs:
+                raise ValueError(f'{ed}: fewer than --ext-bs ({a.ext_bs}) cells')
+            ext_scales.append(torch.tensor(ds.scale, device='cuda'))
+            ext_loaders.append(torch.utils.data.DataLoader(
+                ds, batch_size=a.ext_bs, shuffle=True, drop_last=True, **loader_options(ew, a.seed + 12900 + ci)))
+            ext_iters.append(None)
+            print(f'N129 ext SSL corpus {ci}: {ed} ({len(ds)} cells)', flush=True)
     if dino:
         teacher = copy.deepcopy(model).requires_grad_(False)
         teacher_head = copy.deepcopy(projector).requires_grad_(False)
         center = torch.zeros(a.prototypes, device=next(teacher.parameters()).device)
         probability_sum = torch.zeros_like(center)
         momentum = 0.996
-    params = list(model.parameters()) + list(projector.parameters())
+    params = list(model.parameters()) + list(projector.parameters()) + (list(ext_stems.parameters()) if ext_stems is not None else [])
     if dino:   # Claude (red-team N091): DINO exempts biases and norm parameters from weight decay
         opt = torch.optim.AdamW([{'params': [q for q in params if q.ndim > 1]}, {'params': [q for q in params if q.ndim <= 1], 'weight_decay': 0.0}],
                                 lr=a.lr, weight_decay=0.04)
@@ -289,7 +315,14 @@ def main():
             del options[key]
     # init_from is a one-time start condition, not run identity: kept out of the resume config so legacy checkpoints and
     # preempt-resumes of a warm-started run compare equal whatever --init-from says (gate 421323d0 XF3).
+    if not ext_dirs:
+        for key in ('ext_ssl', 'ext_bs', 'ext_w'):
+            options.pop(key, None)
+    options.pop('init_encoder', None)
     config = {k: v for k, v in options.items() if k not in ('out', 'resume', 'max_steps', 'workers', 'init_from')}
+    if a.init_encoder and not (resume_path is not None and resume_path.exists()):
+        model.load_state_dict(torch.load(a.init_encoder, map_location='cpu', weights_only=True), strict=True)
+        print(f'N129 init-encoder {a.init_encoder}: backbone weights loaded, fresh projector/optimizer', flush=True)
     if a.init_from and dino and not (resume_path is not None and resume_path.exists()):
         raise ValueError('--init-from supports SIGReg runs only (a DINO teacher would stay random)')
     if a.init_from and not (resume_path is not None and resume_path.exists()):
@@ -308,6 +341,8 @@ def main():
             raise ValueError('resume configuration or eligible rows differ from checkpoint')
         model.load_state_dict(s['model'])
         projector.load_state_dict(s['projector'])
+        if ext_stems is not None:
+            ext_stems.load_state_dict(s['ext_stems'])
         if dino:
             teacher.load_state_dict(s['teacher'])
             teacher_head.load_state_dict(s['teacher_head'])
@@ -336,6 +371,8 @@ def main():
         nonlocal last_save
         extra = dict(teacher=teacher.state_dict(), teacher_head=teacher_head.state_dict(),
                      center=center, probability_sum=probability_sum, momentum=momentum) if dino else {}
+        if ext_stems is not None:
+            extra['ext_stems'] = ext_stems.state_dict()
         atomic_save(dict(model=model.state_dict(), projector=projector.state_dict(),
                          opt=opt.state_dict(), sched=sched.state_dict(), epoch=epoch,
                          batch=batch, step=step, rng=rng_state(), accum=accum,
@@ -382,6 +419,24 @@ def main():
             if not torch.isfinite(loss):
                 raise FloatingPointError(f'nonfinite loss at step {step}')
             loss.backward()
+            if ext_stems is not None:
+                ci = step % len(ext_loaders)
+                if ext_iters[ci] is None:
+                    ext_iters[ci] = iter(ext_loaders[ci])
+                try:
+                    ex = next(ext_iters[ci])
+                except StopIteration:
+                    ext_iters[ci] = iter(ext_loaders[ci])
+                    ex = next(ext_iters[ci])
+                ex_views = make_ext_views_batch(ex.cuda(non_blocking=True), ext_scales[ci], a.views, gen)
+                ezs = []
+                for xv in ex_views:
+                    with torch.autocast('cuda', dtype=torch.bfloat16):
+                        ezs.append(projector(forward_ext(model, ext_stems[ci], xv)))
+                eloss, _epred, _ereg = ssl_loss(ezs, a.lam)
+                if not torch.isfinite(eloss):
+                    raise FloatingPointError(f'nonfinite ext SSL loss at step {step}')
+                (a.ext_w * eloss).backward()
             nn.utils.clip_grad_norm_(params, 3.0, error_if_nonfinite=True)
             opt.step()
             if dino:
