@@ -22,7 +22,10 @@ resubmit the 21 pre-registered, gate-passed fine-tunes unchanged: N119 (4), N110
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
 - Raw data: Dryad v13 `BSCCM.tar.gz` 50/50 chunks sha256-OK (`$BSCCM_WORK/dryad/fetch.log`); convert 13,709,556 entries 211.0 GB; build_index: led 9,497,643 / fluor 2,477,646 / dpc 412,941 chunks, 15,712 histology cells, 0 missing (= N001) (`$BSCCM_WORK/dryad/after_fetch.log`). Pack: job 15983870 COMPLETED in 25 min on 1 dc-hwai node (~27 core-h): 1,860 blocks (= N001), 0 missing chunks (`logs/bsccm_pack_15983870.out`); `verify_pack.py` pending: needs `bsccm_index.parquet` from the vault `derived.tar`.
 - GPU smoke test job 15978385: 4x H100 visible, Cytoland + DINOv3 load offline on a compute node.
-- Blocked: `targets_v5cx_v10.npz`, `cellmeta.npz`, `led_norm.npz`, `backgrounds_p50.npy` (+ other derived files) are in the FAU vault `derived.tar` (N122); JURECA login nodes cannot ssh out, the user has to push them.
+- Derived data: after the N122 decommission (59e5209; vault deleted) from HF `derived/bsccm_derived_2026-12-08.tar` (47 files) into `$BSCCM_WORK`. The rebuilt `bsccm_zip_index.npz` + `_zarrmeta.json` are IDENTICAL to the FAU copies (all 10 arrays `np.array_equal`; FAU copies kept in `$BSCCM_WORK/derived_ref/`).
+- `scripts/verify_pack.py` on the rebuilt pack: 0 mismatching arrays (300 cells x 30 arrays + 60 histology), 0 all-zero BF rows, 0 all-zero hist rows (= N001).
+- Score reproduction from the restored predictions + ported scorers: N085 `n085_score.py` E8 GOAL .6967 (b10 .7066, b01 .6869, MM3 .7856), N053 .6862 -> identical to the FAU record; N110 `n110_score.py --interim` E12 .70084 incl. bootstrap CIs and the init_ssl provenance check; regenerated interim CSVs differ from the committed ones by max |diff| 9.3e-11 (numpy float noise), committed files restored.
+- Submitted 2026-12-09 (`jobs.txt`): 15984133 N119 x4; 15984134 N110 B400 b10 x4; 15984135 N110 B400 b01 x4; 15984136 N116 x4; 15984137 N116 x2 + N115 x2; 15984138 N117 x1.
 
 ## Outcome
 <!-- on close: bin/effect.sh N123 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
