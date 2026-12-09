@@ -10,7 +10,7 @@ import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
 from sklearn.mixture import GaussianMixture
 
-HERE = os.path.dirname(os.path.abspath(__file__)); R = '/home/hpc/v181bb/v181bb10/BSCCM'
+HERE = os.path.dirname(os.path.abspath(__file__)); R = os.environ.get('BSCCM_REPO', '/home/hpc/v181bb/v181bb10/BSCCM')
 sys.path.insert(0, glob.glob(R + '/.agent-research/results/N096-*')[0]); import n096_bsccm as B   # members(), names, Y, M (no side effects)
 sys.path.insert(0, glob.glob(R + '/.agent-research/results/N087-*')[0] + '/codex'); import n087_sandbox_eval as SE   # gate(), valley()
 W = B.W; names, Y, M = B.names, B.Y, B.M
@@ -61,7 +61,7 @@ def bsccm():
     return pd.DataFrame(prof), pd.DataFrame(auc), pd.DataFrame(corr), pd.concat(cells)
 
 
-SB = '/hnvme/workspace/v181bb10-bsccm'
+SB = os.environ.get('BSCCM_WORK', os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm'))
 
 
 def sandbox():

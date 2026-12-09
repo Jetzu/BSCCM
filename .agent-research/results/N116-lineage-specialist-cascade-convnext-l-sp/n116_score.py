@@ -6,10 +6,10 @@ Secondary: within-lineage r per target (specialist vs E12); lymph-only blend; bl
 Provenance: specialists complete; args == n110_cnxl_plain_s0_<d> except out, train_rows (== rows_<lin>_<d>.npy), epochs (== gate_counts),
 zoom (2 for lymph, else unchanged); n_train == len(rows file); other new options at default."""
 import glob, json, os, sys, numpy as np, pandas as pd
-P85 = glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N085-*/n085_score.py')[0]
+P85 = glob.glob(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N085-*/n085_score.py')[0]
 src = open(P85).read(); src = src[:src.index('SETS = {')]; ns = {}; exec(compile(src, P85, 'exec'), ns)
 L, comp, members, score, M, Y, c11, names, W_ = (ns[k] for k in ('L', 'comp', 'members', 'score', 'M', 'Y', 'c11', 'names', 'W'))
-sys.path.insert(0, glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N097-*')[0]); import n097_lineage as Lm
+sys.path.insert(0, glob.glob(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N097-*')[0]); import n097_lineage as Lm
 HERE = os.path.dirname(os.path.abspath(__file__)); R = W_ + '/runs/'; EX = {'b10': 0, 'b01': 1}; NB = 2000; LIN = ('lymph', 'gran', 'mono')
 GC = pd.read_csv(f'{HERE}/gate_counts.csv'); gidx = [list(names).index(n) for n in ('grp:CD3/CD19/CD56', 'grp:CD16', 'single:CD14')]
 fkey = lambda G: Lm.B.SLIDE[G].astype(np.int64) * 100000 + Lm.B.FOV[G].astype(np.int64)

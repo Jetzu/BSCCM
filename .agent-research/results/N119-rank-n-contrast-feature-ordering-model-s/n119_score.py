@@ -5,10 +5,10 @@ n110_cnxl_plain_s0 in both directions. Secondary: single vs paired control and v
 gate = argmax of E12's grp:CD3/CD19/CD56, grp:CD16, single:CD14 heads) per target; residual r with L plain s0; w=1.0 arm (descriptive).
 Provenance: runs complete; args == n110_cnxl_plain_s0_<d> except out, rnc ('w=0.2' / 'w=1.0'); other new options at default."""
 import glob, json, os, sys, numpy as np, pandas as pd
-P85 = glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N085-*/n085_score.py')[0]
+P85 = glob.glob(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N085-*/n085_score.py')[0]
 src = open(P85).read(); src = src[:src.index('SETS = {')]; ns = {}; exec(compile(src, P85, 'exec'), ns)
 L, comp, members, score, M, Y, c11, names, W_ = (ns[k] for k in ('L', 'comp', 'members', 'score', 'M', 'Y', 'c11', 'names', 'W'))
-sys.path.insert(0, glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N097-*')[0]); import n097_lineage as Lm
+sys.path.insert(0, glob.glob(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N097-*')[0]); import n097_lineage as Lm
 HERE = os.path.dirname(os.path.abspath(__file__)); R = W_ + '/runs/'; EX = {'b10': 0, 'b01': 1}; NB = 2000; ARMS = {'rnc02': 'w=0.2', 'rnc10': 'w=1.0'}
 fkey = lambda G: Lm.B.SLIDE[G].astype(np.int64) * 100000 + Lm.B.FOV[G].astype(np.int64)
 lpn = lambda s: f"{'n110' if s < 2 else ('n111' if s < 4 else 'n112')}_cnxl_plain_s{s}"

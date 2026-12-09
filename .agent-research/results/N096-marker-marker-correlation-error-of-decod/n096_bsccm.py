@@ -9,7 +9,7 @@ import numpy as np, pandas as pd, torch
 from sklearn.model_selection import GroupShuffleSplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = '/hnvme/workspace/v181bb10-bsccm'
+W = os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')
 T = np.load(W + '/targets_v5cx_v10.npz', allow_pickle=True)
 Y, M = T['Y'].astype(np.float32), T['mask'].astype(bool)
 names = [str(n) for n in T['names']]

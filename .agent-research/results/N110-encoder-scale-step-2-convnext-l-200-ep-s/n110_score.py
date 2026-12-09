@@ -13,10 +13,10 @@ Secondary: E12, E12' (E10 + B400), swap sets (E10 with the two ConvNeXt-S member
 import argparse, glob, json, os, sys, numpy as np, pandas as pd
 ap = argparse.ArgumentParser(); ap.add_argument('--interim', action='store_true'); ap.add_argument('--b400-failed', default='')
 A = ap.parse_args(); assert not (A.interim and A.b400_failed)
-P85 = '/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N085-stronger-members-convnext-s-with-120-ep/n085_score.py'
+P85 = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N085-stronger-members-convnext-s-with-120-ep/n085_score.py'
 src = open(P85).read(); src = src[:src.index('SETS = {')]; ns = {}; exec(compile(src, P85, 'exec'), ns)
 L, comp, members, score, M, Y, c11, names, W_ = ns['L'], ns['comp'], ns['members'], ns['score'], ns['M'], ns['Y'], ns['c11'], ns['names'], ns['W']
-sys.path.insert(0, glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N097-*')[0]); import n097_lineage as Lm
+sys.path.insert(0, glob.glob(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N097-*')[0]); import n097_lineage as Lm
 HERE = os.path.dirname(os.path.abspath(__file__)); NB = 2000; R = W_ + '/runs/'
 PARTS = ('plain_s0', 'plain_s1', 'tpfov_s0', 'panel_s0'); EX = {'b10': 0, 'b01': 1}   # b10 tests draw 0 -> SSL excluded draw 0
 ARMS = {'n103_cnxb': ('convnext_base', 'n103_ssl_cnxb_200_ex'), 'n110_cnxl': ('convnext_large', 'n110_ssl_cnxl_200_ex'),

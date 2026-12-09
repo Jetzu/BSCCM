@@ -1,0 +1,30 @@
+% Origin: cc (paper-writing skill, 2026-11-28)
+% Purpose: SI_paper of project BSCCM: the supplementary information of the main paper (a normal paper SI; updated with the paper)
+\documentclass[10pt,a4paper]{article}
+\input{BSCCM_preamble}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\begin{document}
+\begin{titlepage}
+\vspace*{30mm}
+{\LARGE\bfseries Supplementary Information\par}\vspace{6mm}
+{\Large BSCCM: label-free images to surface markers in a new blood draw\par}\vspace{8mm}
+{\large [Authors]\par}
+\vfill
+{\small Project BSCCM. Companion document of the main paper. The experiment-level record is SI\_detailed.}
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+% One supplementary note per Results argument of the main paper, in the same order. Let the paper supply the motivation,
+% interpret sparingly, omit bridges between arguments.
+\section*{Supplementary Note 1: [argument 1]}
+[Not written yet.]
+
+\section*{Metric definitions}
+% A formula for EVERY benchmark metric: recognisable name or mnemonic symbol, every quantity defined at first use,
+% how scores are calculated and aggregated; same notation as the main text and figures.
+[Not written yet.]
+
+\IfFileExists{build/BSCCM_SI_paper_bib.tex}{\input{build/BSCCM_SI_paper_bib}}{}
+\end{document}

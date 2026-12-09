@@ -67,7 +67,8 @@ def fold_reference(raw):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('runs', nargs='+', metavar='[LABEL=]RUN_DIR')
-    parser.add_argument('--pack', type=Path, default='/hnvme/workspace/v181bb10-bsccm/external/sbiad452_pack')
+    import os
+    parser.add_argument('--pack', type=Path, default=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/external/sbiad452_pack')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(argv)
     with np.load(args.pack / 'labels.npz', allow_pickle=False) as labels:

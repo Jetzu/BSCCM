@@ -1,0 +1,35 @@
+# N123 · JURECA restore and resubmission of the pre-registered N110/N115/N116/N117/N119 fine-tunes (dc-hwai, 4 runs per node)
+
+type: task · date: 2026-12-09 · status: open
+goal_effect: pending · scale: ?
+project: BSCCM
+
+## Goal
+Continue BSCCM on JURECA-DC (FZJ, project hai_1421, partition dc-hwai: 4x H100 per node, node-exclusive, 64 cores) after the N122 cluster move, and
+resubmit the 21 pre-registered, gate-passed fine-tunes unchanged: N119 (4), N110 B400 (8), N116 (6), N115 (2), N117 (1). Pre-registrations and scorers stand (HANDOFF Part C, N122).
+
+## Plan
+<!-- exp: hypothesis + expected result · several changes allowed · baseline = current best · kill criterion · novelty: what is new vs prior work (a mere replication: warn the user unless the project declares `replication`) -->
+
+## Changes
+- Code: workspace path `/hnvme/workspace/v181bb10-bsccm` -> `os.environ.get('BSCCM_WORK', <old path>)` in 48 files of `scripts/` + `bsccm/` (FAU behaviour unchanged); JURECA wrappers `scripts/jureca/{env.sh,gpu_job.sbatch,cpu_job.sbatch,pack.sbatch}` (dc-hwai: `--cpus-per-task` counts cores, max 64 per node; 4x16 for 4 single-GPU runs); `scripts/convert_cytoland.py`; `scripts/dryad_v13_files.json`.
+- Scorer chain of the pending items (n110/n115/n116/n117/n119_score.py, N085 n085_score.py, N096 n096_bsccm.py, N097 n097_lineage.py, N087 codex/n087_sandbox_eval.py): FAU repo path -> `$BSCCM_REPO` (default old path), workspace -> `$BSCCM_WORK`; sibling imports repo-relative. No scoring logic changed.
+- Run records: `$BSCCM_WORK/runs/*/result.json` (399, from HF `predictions/all_runs_predictions_2026-12-08.tar`) rewritten /hnvme -> /p/scratch/hai_1421/bsccm (incl. `init_ssl`, `out`), original kept as `result.fau.json` next to each. /hnvme cannot be recreated (no root), so the HANDOFF C3.2 fallback applies.
+- SSL encoders: HF `ssl_encoders/*/encoder.safetensors` -> `runs/<ssl run>/encoder_final.pt` (11, map from scripts/export_hf.py + N122 n122_export_hf.py; keys unchanged, float32). No `ckpt.pt` rebuilt (would look like a resumable checkpoint).
+- Resubmission: `BSCCM_resubmit_cc.sh` (this item) = the SRC/OUT/OVR triples of n110_submit_ft_B4.sh, n115/n116/n117/n119_submit.sh via N099 n099_cmd.py, packed 4 per node into `scripts/jureca/gpu_job.sbatch` (6 nodes). Dry run 2026-12-09 builds all 21 commands.
+
+## Evidence
+<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- Raw data: Dryad v13 `BSCCM.tar.gz` 50/50 chunks sha256-OK (`$BSCCM_WORK/dryad/fetch.log`); convert 13,709,556 entries 211.0 GB; build_index: led 9,497,643 / fluor 2,477,646 / dpc 412,941 chunks, 15,712 histology cells, 0 missing (= N001) (`$BSCCM_WORK/dryad/after_fetch.log`). Pack: job 15983870.
+- GPU smoke test job 15978385: 4x H100 visible, Cytoland + DINOv3 load offline on a compute node.
+- Blocked: `targets_v5cx_v10.npz`, `cellmeta.npz`, `led_norm.npz`, `backgrounds_p50.npy` (+ other derived files) are in the FAU vault `derived.tar` (N122); JURECA login nodes cannot ssh out, the user has to push them.
+
+## Outcome
+<!-- on close: bin/effect.sh N123 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N123 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
+     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+
+## Outputs
+<!-- files in .agent-research/results/N123-slug/ + external absolute paths -->
+
+## Next

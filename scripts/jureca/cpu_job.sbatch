@@ -5,7 +5,7 @@
 #SBATCH --account=hai_1421
 #SBATCH --partition=dc-hwai
 #SBATCH --nodes=1
-#SBATCH --cpus-per-task=128
+#SBATCH --cpus-per-task=64          # dc-hwai: max 64 (cores; = all 128 hardware threads)
 #SBATCH --time=02:00:00
 #SBATCH -J bsccm_cpu
 #SBATCH -o logs/%x_%j.out

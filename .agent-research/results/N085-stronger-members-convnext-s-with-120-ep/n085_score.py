@@ -9,7 +9,8 @@ of which passed a single-model screen:
 PRIMARY: GOAL(E8) > .6916 (= GOAL best .6862 + 2 x .0027). Secondary (descriptive): MM3; E6 = first 6 members; each ConvNeXt-S member alone.
 writes n085_scores.csv"""
 import numpy as np, pandas as pd
-W = '/hnvme/workspace/v181bb10-bsccm'; T = np.load(W + '/targets_v5cx_v10.npz', allow_pickle=True); Y, M = T['Y'], T['mask']
+import os
+W = os.environ.get('BSCCM_WORK', os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm')); T = np.load(W + '/targets_v5cx_v10.npz', allow_pickle=True); Y, M = T['Y'], T['mask']
 names = [str(n) for n in T['names']]; c11 = [j for j, n in enumerate(names[:12]) if 'CD123/HLA' not in n]
 pooled = [names.index(n) for n in ('grp:CD3/CD19/CD56', 'grp:CD45', 'grp:CD16')]
 L = lambda r, d: np.load(f'{W}/runs/{r}_{d}/eval_preds.npz')

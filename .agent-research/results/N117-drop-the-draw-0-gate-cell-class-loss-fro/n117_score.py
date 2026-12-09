@@ -4,7 +4,7 @@ Kill: single b01 <= .6704. Secondary: paired vs control n110_cnxl_plain_s0_b01; 
 E12 with the L plain s0 b01 member replaced (b10 side unchanged: w_cls has no effect without draw-0 gates) -> two-direction GOAL.
 Provenance: run complete; args == n110_cnxl_plain_s0_b01 except out, w_cls (0); other new options at default."""
 import glob, json, os, sys, numpy as np, pandas as pd
-P85 = glob.glob('/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N085-*/n085_score.py')[0]
+P85 = glob.glob(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/N085-*/n085_score.py')[0]
 src = open(P85).read(); src = src[:src.index('SETS = {')]; ns = {}; exec(compile(src, P85, 'exec'), ns)
 L, comp, members, score, M, Y, c11, names, W_ = (ns[k] for k in ('L', 'comp', 'members', 'score', 'M', 'Y', 'c11', 'names', 'W'))
 HERE = os.path.dirname(os.path.abspath(__file__)); R = W_ + '/runs/'; run = 'n117_cnxl_plain_wcls0_s0_b01'

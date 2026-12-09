@@ -1,0 +1,21 @@
+% Origin: cc (paper-writing skill, 2026-11-28)
+% Purpose: shared preamble of the paper, SI_paper and SI_detailed of project BSCCM (settings only, no content)
+\usepackage{fontspec}
+% fonts by file name: the tectonic bundle has no family lookup
+\setmainfont{lmroman10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-oblique,BoldItalicFont=*-boldoblique]
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,amsmath,amssymb,enumitem,caption,titlesec}
+\usepackage[super,sort&compress,numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{./}{figures/}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\bibfont}{\small}
+% --- SI_detailed building blocks (the build script numbers \cit keys per entry and writes the reference list) ---
+\providecommand{\cit}[1]{\textsuperscript{[#1]}}          % fallback outside the build: shows the keys
+\newcommand{\sientryhead}[3]{\setcounter{figure}{0}\par\noindent{\large\bfseries #1\quad #2}\par{\footnotesize\color{gray} #3}\par\smallskip}
+\newcommand{\simethodhead}[2]{\par\noindent{\large\bfseries #1\quad #2}\par\smallskip}
+\newenvironment{sirefs}{\par\smallskip\noindent{\small\bfseries References}\par\footnotesize\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\itemindent}{-1.6em}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}\setlength{\parsep}{0pt}}}{\end{list}}
+\newcommand{\sifigure}[2]{\par\smallskip\noindent\IfFileExists{#1}{\includegraphics[width=\linewidth,height=70mm,keepaspectratio]{#1}}{\fbox{\parbox[c][50mm][c]{0.96\linewidth}{\centering\color{red}FIGURE MISSING: make it with pfig.deliver (paper-figures skill)}}}\par\captionof{figure}{#2}}

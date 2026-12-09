@@ -8,7 +8,7 @@
 #SBATCH --nodes=1
 #SBATCH --gres=gpu:4
 #SBATCH --ntasks=4
-#SBATCH --cpus-per-task=32
+#SBATCH --cpus-per-task=16          # dc-hwai: 64 cores (128 threads) per node; cpus-per-task counts cores
 #SBATCH --time=08:00:00
 #SBATCH -J bsccm_gpu
 #SBATCH -o logs/%x_%j.out
@@ -20,6 +20,6 @@ if [[ -n "${CMDS:-}" ]]; then mapfile -t LINES < <(grep -v '^\s*\(#\|$\)' "$CMDS
 (( ${#LINES[@]} <= 4 )) || { echo "max 4 commands per node, got ${#LINES[@]}" >&2; exit 2; }
 for line in "${LINES[@]}"; do
   echo "[$(date +%T)] start: $line"
-  srun --ntasks=1 --gres=gpu:1 --cpus-per-task=32 --exact bash -c "python3 -I $line" &
+  srun --ntasks=1 --gres=gpu:1 --cpus-per-task=16 --exact bash -c "python3 -I $line" &
 done
 wait
