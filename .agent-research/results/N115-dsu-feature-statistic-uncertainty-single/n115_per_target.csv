@@ -1,0 +1,309 @@
+set,direction,target,r
+E12,b10,single:CD45,0.7322674473843311
+E12,b10,single:CD123,0.6293828008930135
+E12,b10,single:CD19,0.3774598120319245
+E12,b10,single:CD56,0.4947532480701581
+E12,b10,single:CD14,0.8518905158390959
+E12,b10,single:CD16,0.9125470130266089
+E12,b10,single:HLA-DR,0.5228719766899769
+E12,b10,single:CD3,0.8183914545414216
+E12,b10,grp:CD3/CD19/CD56,0.8180462500537868
+E12,b10,grp:CD45,0.7853119236316549
+E12,b10,grp:CD16,0.8755258358099419
+E12 + DSU (PRIMARY),b10,single:CD45,0.7334272734551445
+E12 + DSU (PRIMARY),b10,single:CD123,0.6228202811161453
+E12 + DSU (PRIMARY),b10,single:CD19,0.3788433770619399
+E12 + DSU (PRIMARY),b10,single:CD56,0.49502238330132636
+E12 + DSU (PRIMARY),b10,single:CD14,0.8521730258008017
+E12 + DSU (PRIMARY),b10,single:CD16,0.9132316129245539
+E12 + DSU (PRIMARY),b10,single:HLA-DR,0.523908437632322
+E12 + DSU (PRIMARY),b10,single:CD3,0.8200343278316096
+E12 + DSU (PRIMARY),b10,grp:CD3/CD19/CD56,0.8172164172998092
+E12 + DSU (PRIMARY),b10,grp:CD45,0.7853209937727441
+E12 + DSU (PRIMARY),b10,grp:CD16,0.8755279934197205
+E12 + L plain s4 (control),b10,single:CD45,0.7323883283306394
+E12 + L plain s4 (control),b10,single:CD123,0.6246507951446018
+E12 + L plain s4 (control),b10,single:CD19,0.3802746582556898
+E12 + L plain s4 (control),b10,single:CD56,0.49257594157793116
+E12 + L plain s4 (control),b10,single:CD14,0.8520303326642099
+E12 + L plain s4 (control),b10,single:CD16,0.913108356637045
+E12 + L plain s4 (control),b10,single:HLA-DR,0.5222222327497309
+E12 + L plain s4 (control),b10,single:CD3,0.8197682685210079
+E12 + L plain s4 (control),b10,grp:CD3/CD19/CD56,0.8176766499459986
+E12 + L plain s4 (control),b10,grp:CD45,0.7845971933941668
+E12 + L plain s4 (control),b10,grp:CD16,0.8747751541984014
+"E12, L member = mean(s1, DSU)",b10,single:CD45,0.7327730544514867
+"E12, L member = mean(s1, DSU)",b10,single:CD123,0.6272738196209121
+"E12, L member = mean(s1, DSU)",b10,single:CD19,0.37657340391946553
+"E12, L member = mean(s1, DSU)",b10,single:CD56,0.4947515174345193
+"E12, L member = mean(s1, DSU)",b10,single:CD14,0.8519229351774588
+"E12, L member = mean(s1, DSU)",b10,single:CD16,0.9125162633885657
+"E12, L member = mean(s1, DSU)",b10,single:HLA-DR,0.5229521307071522
+"E12, L member = mean(s1, DSU)",b10,single:CD3,0.8181772164966709
+"E12, L member = mean(s1, DSU)",b10,grp:CD3/CD19/CD56,0.8181427602343864
+"E12, L member = mean(s1, DSU)",b10,grp:CD45,0.7857920094103178
+"E12, L member = mean(s1, DSU)",b10,grp:CD16,0.8752416462177303
+"E12, L member = DSU",b10,single:CD45,0.7330441390322393
+"E12, L member = DSU",b10,single:CD123,0.6226370521068769
+"E12, L member = DSU",b10,single:CD19,0.37524921914801246
+"E12, L member = DSU",b10,single:CD56,0.49387679801283524
+"E12, L member = DSU",b10,single:CD14,0.8519608246851845
+"E12, L member = DSU",b10,single:CD16,0.9124976216566332
+"E12, L member = DSU",b10,single:HLA-DR,0.5225766952502467
+"E12, L member = DSU",b10,single:CD3,0.8187488481937027
+"E12, L member = DSU",b10,grp:CD3/CD19/CD56,0.8177891087767641
+"E12, L member = DSU",b10,grp:CD45,0.7861130322206062
+"E12, L member = DSU",b10,grp:CD16,0.8750161823223154
+single DSU s0,b10,single:CD45,0.7296771626015862
+single DSU s0,b10,single:CD123,0.47758271188273577
+single DSU s0,b10,single:CD19,0.36565713433890357
+single DSU s0,b10,single:CD56,0.45193740704416213
+single DSU s0,b10,single:CD14,0.8431201170462628
+single DSU s0,b10,single:CD16,0.90886869084694
+single DSU s0,b10,single:HLA-DR,0.5022321194417131
+single DSU s0,b10,single:CD3,0.822450292331881
+single DSU s0,b10,grp:CD3/CD19/CD56,0.7867324841985625
+single DSU s0,b10,grp:CD45,0.763491175651197
+single DSU s0,b10,grp:CD16,0.852849748624205
+single L plain s0 (paired control),b10,single:CD45,0.7205129163699324
+single L plain s0 (paired control),b10,single:CD123,0.5577028155015507
+single L plain s0 (paired control),b10,single:CD19,0.3780888021151723
+single L plain s0 (paired control),b10,single:CD56,0.4569086308356578
+single L plain s0 (paired control),b10,single:CD14,0.8418327476393112
+single L plain s0 (paired control),b10,single:CD16,0.9086505756433323
+single L plain s0 (paired control),b10,single:HLA-DR,0.48775344406455406
+single L plain s0 (paired control),b10,single:CD3,0.8255958614170029
+single L plain s0 (paired control),b10,grp:CD3/CD19/CD56,0.7831838166241896
+single L plain s0 (paired control),b10,grp:CD45,0.7483388334660634
+single L plain s0 (paired control),b10,grp:CD16,0.8592823462014978
+single L plain s1,b10,single:CD45,0.7261566132031233
+single L plain s1,b10,single:CD123,0.6169032929266879
+single L plain s1,b10,single:CD19,0.39052599379105724
+single L plain s1,b10,single:CD56,0.4808085860280388
+single L plain s1,b10,single:CD14,0.8396359043705279
+single L plain s1,b10,single:CD16,0.9093627732302967
+single L plain s1,b10,single:HLA-DR,0.5057119572959179
+single L plain s1,b10,single:CD3,0.8056090899939536
+single L plain s1,b10,grp:CD3/CD19/CD56,0.7974520632922514
+single L plain s1,b10,grp:CD45,0.7558733923462906
+single L plain s1,b10,grp:CD16,0.854808540104931
+single L plain s2,b10,single:CD45,0.7186801613467916
+single L plain s2,b10,single:CD123,0.5883474851227729
+single L plain s2,b10,single:CD19,0.39372196107234625
+single L plain s2,b10,single:CD56,0.435064020164787
+single L plain s2,b10,single:CD14,0.8331201498536122
+single L plain s2,b10,single:CD16,0.9094451808170775
+single L plain s2,b10,single:HLA-DR,0.4932675583624481
+single L plain s2,b10,single:CD3,0.7972506919622397
+single L plain s2,b10,grp:CD3/CD19/CD56,0.7922574606484991
+single L plain s2,b10,grp:CD45,0.7476985064783047
+single L plain s2,b10,grp:CD16,0.8424111577790987
+single L plain s3,b10,single:CD45,0.7265498949951812
+single L plain s3,b10,single:CD123,0.5345445696957497
+single L plain s3,b10,single:CD19,0.3944434888054545
+single L plain s3,b10,single:CD56,0.4250255484233767
+single L plain s3,b10,single:CD14,0.8418756302812771
+single L plain s3,b10,single:CD16,0.915330152527443
+single L plain s3,b10,single:HLA-DR,0.5001521983902314
+single L plain s3,b10,single:CD3,0.8094784802042502
+single L plain s3,b10,grp:CD3/CD19/CD56,0.7912915313355393
+single L plain s3,b10,grp:CD45,0.7427342315231134
+single L plain s3,b10,grp:CD16,0.8573900253937342
+single L plain s4,b10,single:CD45,0.7162231649139551
+single L plain s4,b10,single:CD123,0.5126720945280603
+single L plain s4,b10,single:CD19,0.3817309809893155
+single L plain s4,b10,single:CD56,0.42603495544214487
+single L plain s4,b10,single:CD14,0.8409700560399748
+single L plain s4,b10,single:CD16,0.907565314441159
+single L plain s4,b10,single:HLA-DR,0.47598881421024936
+single L plain s4,b10,single:CD3,0.8221440124440339
+single L plain s4,b10,grp:CD3/CD19/CD56,0.7905783946472664
+single L plain s4,b10,grp:CD45,0.749770092171455
+single L plain s4,b10,grp:CD16,0.8407672137860481
+single L plain s5,b10,single:CD45,0.7249359543946954
+single L plain s5,b10,single:CD123,0.5903856713973095
+single L plain s5,b10,single:CD19,0.3747596126570351
+single L plain s5,b10,single:CD56,0.4357313776254442
+single L plain s5,b10,single:CD14,0.8384954543860275
+single L plain s5,b10,single:CD16,0.9138794903979442
+single L plain s5,b10,single:HLA-DR,0.49948412749230425
+single L plain s5,b10,single:CD3,0.8202458943926784
+single L plain s5,b10,grp:CD3/CD19/CD56,0.8010333890765642
+single L plain s5,b10,grp:CD45,0.7533310686897282
+single L plain s5,b10,grp:CD16,0.8512922159783185
+single L plain s6,b10,single:CD45,0.7216264004938197
+single L plain s6,b10,single:CD123,0.5063863917954962
+single L plain s6,b10,single:CD19,0.38526852401178563
+single L plain s6,b10,single:CD56,0.4416932408362153
+single L plain s6,b10,single:CD14,0.8386371895643563
+single L plain s6,b10,single:CD16,0.9125215303297571
+single L plain s6,b10,single:HLA-DR,0.5003398675359105
+single L plain s6,b10,single:CD3,0.8168449591665728
+single L plain s6,b10,grp:CD3/CD19/CD56,0.7869414710571967
+single L plain s6,b10,grp:CD45,0.7460433520175521
+single L plain s6,b10,grp:CD16,0.8444086598708849
+single L plain s7,b10,single:CD45,0.7222269827416735
+single L plain s7,b10,single:CD123,0.48782124511366004
+single L plain s7,b10,single:CD19,0.3936749499606259
+single L plain s7,b10,single:CD56,0.461483168671042
+single L plain s7,b10,single:CD14,0.8389146915458078
+single L plain s7,b10,single:CD16,0.9128162861897292
+single L plain s7,b10,single:HLA-DR,0.49998088414090675
+single L plain s7,b10,single:CD3,0.8081235294638585
+single L plain s7,b10,grp:CD3/CD19/CD56,0.7918689735359292
+single L plain s7,b10,grp:CD45,0.7465115105162778
+single L plain s7,b10,grp:CD16,0.8439868006926695
+E12,b01,single:CD45,0.829900961263059
+E12,b01,single:CD123,0.6215531404159851
+E12,b01,single:CD19,0.36729102311393524
+E12,b01,single:CD56,0.5854364440081481
+E12,b01,single:CD14,0.8342419975880415
+E12,b01,single:CD16,0.8937035616139845
+E12,b01,single:HLA-DR,0.45141674006432697
+E12,b01,single:CD3,0.7721665731092969
+E12,b01,grp:CD3/CD19/CD56,0.7964372084667442
+E12,b01,grp:CD45,0.6631515134237721
+E12,b01,grp:CD16,0.7846634731900918
+E12 + DSU (PRIMARY),b01,single:CD45,0.8298191967983318
+E12 + DSU (PRIMARY),b01,single:CD123,0.6173144895411032
+E12 + DSU (PRIMARY),b01,single:CD19,0.3748063080107172
+E12 + DSU (PRIMARY),b01,single:CD56,0.586242997809888
+E12 + DSU (PRIMARY),b01,single:CD14,0.8342762801712537
+E12 + DSU (PRIMARY),b01,single:CD16,0.8935228983797027
+E12 + DSU (PRIMARY),b01,single:HLA-DR,0.45023738407743163
+E12 + DSU (PRIMARY),b01,single:CD3,0.7726453305113752
+E12 + DSU (PRIMARY),b01,grp:CD3/CD19/CD56,0.795930906265432
+E12 + DSU (PRIMARY),b01,grp:CD45,0.663023635363463
+E12 + DSU (PRIMARY),b01,grp:CD16,0.7847952988204877
+E12 + L plain s4 (control),b01,single:CD45,0.8300623783283521
+E12 + L plain s4 (control),b01,single:CD123,0.6267143868592479
+E12 + L plain s4 (control),b01,single:CD19,0.37576641336669897
+E12 + L plain s4 (control),b01,single:CD56,0.58436566022316
+E12 + L plain s4 (control),b01,single:CD14,0.8337180066123635
+E12 + L plain s4 (control),b01,single:CD16,0.8936483319306927
+E12 + L plain s4 (control),b01,single:HLA-DR,0.4507018877890379
+E12 + L plain s4 (control),b01,single:CD3,0.7714113641945337
+E12 + L plain s4 (control),b01,grp:CD3/CD19/CD56,0.7958800819628764
+E12 + L plain s4 (control),b01,grp:CD45,0.6628341263080589
+E12 + L plain s4 (control),b01,grp:CD16,0.7850269131613843
+"E12, L member = mean(s1, DSU)",b01,single:CD45,0.829651037253991
+"E12, L member = mean(s1, DSU)",b01,single:CD123,0.6194837045720148
+"E12, L member = mean(s1, DSU)",b01,single:CD19,0.36912619701838345
+"E12, L member = mean(s1, DSU)",b01,single:CD56,0.5857413462634875
+"E12, L member = mean(s1, DSU)",b01,single:CD14,0.8343446186184637
+"E12, L member = mean(s1, DSU)",b01,single:CD16,0.8934468401415718
+"E12, L member = mean(s1, DSU)",b01,single:HLA-DR,0.4512521356548859
+"E12, L member = mean(s1, DSU)",b01,single:CD3,0.7720278483576738
+"E12, L member = mean(s1, DSU)",b01,grp:CD3/CD19/CD56,0.7961773897196873
+"E12, L member = mean(s1, DSU)",b01,grp:CD45,0.6631693848354372
+"E12, L member = mean(s1, DSU)",b01,grp:CD16,0.7846903161212863
+"E12, L member = DSU",b01,single:CD45,0.8294037624014662
+"E12, L member = DSU",b01,single:CD123,0.6179167474067835
+"E12, L member = DSU",b01,single:CD19,0.365350493775018
+"E12, L member = DSU",b01,single:CD56,0.5867749498270354
+"E12, L member = DSU",b01,single:CD14,0.8344206389977515
+"E12, L member = DSU",b01,single:CD16,0.8932915412292083
+"E12, L member = DSU",b01,single:HLA-DR,0.4505992802217803
+"E12, L member = DSU",b01,single:CD3,0.7725365723962742
+"E12, L member = DSU",b01,grp:CD3/CD19/CD56,0.7961065272655765
+"E12, L member = DSU",b01,grp:CD45,0.6632775375072806
+"E12, L member = DSU",b01,grp:CD16,0.7845918807584298
+single DSU s0,b01,single:CD45,0.8194188830182334
+single DSU s0,b01,single:CD123,0.45948601924095395
+single DSU s0,b01,single:CD19,0.3752234186587931
+single DSU s0,b01,single:CD56,0.5648578447142119
+single DSU s0,b01,single:CD14,0.825742994546527
+single DSU s0,b01,single:CD16,0.8837294975670753
+single DSU s0,b01,single:HLA-DR,0.41338412607577807
+single DSU s0,b01,single:CD3,0.7541348310484475
+single DSU s0,b01,grp:CD3/CD19/CD56,0.7766954361266687
+single DSU s0,b01,grp:CD45,0.6549762998059829
+single DSU s0,b01,grp:CD16,0.7725529415569293
+single L plain s0 (paired control),b01,single:CD45,0.8236646644148612
+single L plain s0 (paired control),b01,single:CD123,0.518097228194656
+single L plain s0 (paired control),b01,single:CD19,0.34224127808723254
+single L plain s0 (paired control),b01,single:CD56,0.5589326560111253
+single L plain s0 (paired control),b01,single:CD14,0.8235345963774835
+single L plain s0 (paired control),b01,single:CD16,0.8889420352379788
+single L plain s0 (paired control),b01,single:HLA-DR,0.41166969624951405
+single L plain s0 (paired control),b01,single:CD3,0.7502393047168345
+single L plain s0 (paired control),b01,grp:CD3/CD19/CD56,0.7804710226391676
+single L plain s0 (paired control),b01,grp:CD45,0.652565849316226
+single L plain s0 (paired control),b01,grp:CD16,0.7711572408123073
+single L plain s1,b01,single:CD45,0.8221894226080309
+single L plain s1,b01,single:CD123,0.49908844388472245
+single L plain s1,b01,single:CD19,0.4307644139265933
+single L plain s1,b01,single:CD56,0.5384801448713706
+single L plain s1,b01,single:CD14,0.8233097363808158
+single L plain s1,b01,single:CD16,0.8857802410937307
+single L plain s1,b01,single:HLA-DR,0.42318154732475866
+single L plain s1,b01,single:CD3,0.7343196055997286
+single L plain s1,b01,grp:CD3/CD19/CD56,0.7762563157417762
+single L plain s1,b01,grp:CD45,0.6509340376822991
+single L plain s1,b01,grp:CD16,0.7707580490869097
+single L plain s2,b01,single:CD45,0.8200241128004706
+single L plain s2,b01,single:CD123,0.532952692229197
+single L plain s2,b01,single:CD19,0.38136312579165027
+single L plain s2,b01,single:CD56,0.5555066196155811
+single L plain s2,b01,single:CD14,0.8308975149807271
+single L plain s2,b01,single:CD16,0.8869044090028819
+single L plain s2,b01,single:HLA-DR,0.4282376324699364
+single L plain s2,b01,single:CD3,0.7436367153577026
+single L plain s2,b01,grp:CD3/CD19/CD56,0.7748335343050659
+single L plain s2,b01,grp:CD45,0.6505258592015158
+single L plain s2,b01,grp:CD16,0.7779045177036259
+single L plain s3,b01,single:CD45,0.8225482605486758
+single L plain s3,b01,single:CD123,0.6147311801367343
+single L plain s3,b01,single:CD19,0.4090174179944624
+single L plain s3,b01,single:CD56,0.554519857812546
+single L plain s3,b01,single:CD14,0.8238753542765808
+single L plain s3,b01,single:CD16,0.8864504502836207
+single L plain s3,b01,single:HLA-DR,0.4170683475823617
+single L plain s3,b01,single:CD3,0.7460990497149926
+single L plain s3,b01,grp:CD3/CD19/CD56,0.7811423194913037
+single L plain s3,b01,grp:CD45,0.6502222048946124
+single L plain s3,b01,grp:CD16,0.776160267982145
+single L plain s4,b01,single:CD45,0.8225083315997818
+single L plain s4,b01,single:CD123,0.5791067122389217
+single L plain s4,b01,single:CD19,0.3780939576694831
+single L plain s4,b01,single:CD56,0.5441418083043628
+single L plain s4,b01,single:CD14,0.8160395882168981
+single L plain s4,b01,single:CD16,0.8841744912444071
+single L plain s4,b01,single:HLA-DR,0.4163432661965625
+single L plain s4,b01,single:CD3,0.7330925156659587
+single L plain s4,b01,grp:CD3/CD19/CD56,0.7756729930624212
+single L plain s4,b01,grp:CD45,0.6512908405492913
+single L plain s4,b01,grp:CD16,0.7739628098930511
+single L plain s5,b01,single:CD45,0.820397833938112
+single L plain s5,b01,single:CD123,0.5052040734072942
+single L plain s5,b01,single:CD19,0.4123745235502846
+single L plain s5,b01,single:CD56,0.5524080740592804
+single L plain s5,b01,single:CD14,0.8201331845880279
+single L plain s5,b01,single:CD16,0.8815743268766012
+single L plain s5,b01,single:HLA-DR,0.4327316137705098
+single L plain s5,b01,single:CD3,0.7330116473026248
+single L plain s5,b01,grp:CD3/CD19/CD56,0.7824944509734516
+single L plain s5,b01,grp:CD45,0.6549391852831523
+single L plain s5,b01,grp:CD16,0.7767579057569868
+single L plain s6,b01,single:CD45,0.8262002785033271
+single L plain s6,b01,single:CD123,0.5511607449396627
+single L plain s6,b01,single:CD19,0.410320893343538
+single L plain s6,b01,single:CD56,0.5346363342882214
+single L plain s6,b01,single:CD14,0.830413254040391
+single L plain s6,b01,single:CD16,0.8863608716970557
+single L plain s6,b01,single:HLA-DR,0.41496937210968143
+single L plain s6,b01,single:CD3,0.7304181371958374
+single L plain s6,b01,grp:CD3/CD19/CD56,0.7760621480427325
+single L plain s6,b01,grp:CD45,0.6536847191539394
+single L plain s6,b01,grp:CD16,0.7759008147201089
+single L plain s7,b01,single:CD45,0.8161808139461523
+single L plain s7,b01,single:CD123,0.4996930694505664
+single L plain s7,b01,single:CD19,0.3992081813056096
+single L plain s7,b01,single:CD56,0.5373260370519921
+single L plain s7,b01,single:CD14,0.8227651363880019
+single L plain s7,b01,single:CD16,0.8869337886394776
+single L plain s7,b01,single:HLA-DR,0.413055080534434
+single L plain s7,b01,single:CD3,0.7321638744195904
+single L plain s7,b01,grp:CD3/CD19/CD56,0.7788490792751258
+single L plain s7,b01,grp:CD45,0.6503690342745894
+single L plain s7,b01,grp:CD16,0.7770359080681866

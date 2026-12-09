@@ -21,7 +21,7 @@ Not run; pre-registration stands. Resubmit with n117_submit.sh (HANDOFF_2026-12-
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
 RUN (JURECA dc-hwai, N123 job 15984138, 1 x H100, 2026-12-09): runs/n117_cnxl_plain_wcls0_s0_b01 (= n110_cnxl_plain_s0_b01 recipe,
-seed 0, --w-cls 0). Scored with `python3 -I n117_score.py` (results/N117-*/n117_scores.csv, n117_per_target.csv).
+seed 0, --w-cls 0). Scored with `python3 -I n117_score.py` (.agent-research/results/N117-drop-the-draw-0-gate-cell-class-loss-fro/n117_scores.csv, n117_per_target.csv).
 PRIMARY (screen): single b01 GOAL .68425 vs screen bar .6798 -> PASS (paired control .66559, +.0187; 8-seed b01 mean .6704 + 3.0 sd).
 Per target vs control: CD19 .342 -> .455, CD123 .518 -> .563, HLA-DR .412 -> .439, grp:CD16 .771 -> .785, CD14 .824 -> .834; CD3 .750 ->
 .738, CD45 .824 -> .817. E12 with the L plain s0 b01 member swapped: GOAL .70153 (b01 .69091 -> .69228) vs E12 .70084 (+.0007, < 2 x noise).
@@ -34,7 +34,7 @@ largest on CD19 +.11 and CD123 +.045). Swapping one of 12 members moves E12 by +
 rebuild every b01 member with --w-cls 0 (new item). Effect recorded flat at .70153 (one member swapped).
 
 ## Outputs
-Plot: .agent-research/plots/common-11-r_2026-12-09_0838-2.png (data: results/N117-*/n117_plot.csv; per direction b10/b01 as paired points)
+Plot: .agent-research/plots/common-11-r_2026-12-09_0838-2.png (data: .agent-research/results/N117-drop-the-draw-0-gate-cell-class-loss-fro/n117_plot.csv; per direction b10/b01 as paired points)
 <!-- files in .agent-research/results/N117-slug/ + external absolute paths -->
 
 ## Next

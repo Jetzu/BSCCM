@@ -126,3 +126,7 @@
 {"ts":"2026-12-08T19:38:10+01:00","event":"goal_effect","item":"N122","effect":"n/a","value":"-","scale":"?","why":"infra"}
 {"ts":"2026-12-09T08:38:45+01:00","event":"goal_effect","item":"N119","effect":"flat","value":"0.70128","scale":"module","why":""}
 {"ts":"2026-12-09T08:38:46+01:00","event":"goal_effect","item":"N117","effect":"flat","value":"0.70153","scale":"knob","why":""}
+{"ts":"2026-12-09T08:49:01+01:00","event":"goal_effect","item":"N110","effect":"improved","value":"0.70325","scale":"knob","why":""}
+{"ts":"2026-12-09T08:49:02+01:00","event":"goal_effect","item":"N115","effect":"flat","value":"0.70092","scale":"module","why":""}
+{"ts":"2026-12-09T08:49:02+01:00","event":"goal_effect","item":"N116","effect":"worse","value":"0.68716","scale":"module","why":""}
+{"ts":"2026-12-09T08:49:11+01:00","event":"goal_effect","item":"N123","effect":"n/a","value":"-","scale":"?","why":"infra"}

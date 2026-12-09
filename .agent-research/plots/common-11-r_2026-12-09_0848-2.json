@@ -1,0 +1,113 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0848-2.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0848-2.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0848-2.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0848-2.md",
+ "created": "2026-12-09T08:48:36",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "common-11 r",
+  "--csv",
+  ".agent-research/results/N115-dsu-feature-statistic-uncertainty-single/n115_plot.csv",
+  "--item",
+  "N115",
+  "--baseline",
+  "E12 + L plain s4 (control)",
+  "--noise",
+  "0.0027",
+  "--seed",
+  "seed"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N115-dsu-feature-statistic-uncertainty-single/n115_plot.csv",
+ "notes": {
+  "item": "N115",
+  "metric": "common-11 r",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E12 + L plain s4 (control)",
+    "E12 + DSU (PRIMARY)",
+    "E12"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2"
+   ],
+   "n": [
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.7011,
+    0.700915,
+    0.70084
+   ],
+   "sd": [
+    0.013109759723198592,
+    0.013809795436573229,
+    0.014043140674364827
+   ],
+   "median": [
+    0.7011,
+    0.700915,
+    0.70084
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.7723045025570564,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.26427223135247274,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E12 + L plain s4 (control)",
+     "b": "E12 + DSU (PRIMARY)",
+     "reference": "E12 + L plain s4 (control)"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.7610951741773045,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": -0.2785572168309885,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "E12 + L plain s4 (control)",
+     "b": "E12",
+     "reference": "E12 + L plain s4 (control)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "common-11 r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

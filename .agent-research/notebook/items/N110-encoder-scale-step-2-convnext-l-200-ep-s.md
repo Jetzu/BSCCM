@@ -1,7 +1,7 @@
 # N110 · Encoder scale step 2: ConvNeXt-L 200-ep SSL members + ConvNeXt-B SSL continued to 400 ep, added to E10 (E14 vs .7021)
 
-type: exp · date: 2026-12-08 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-08 · status: done
+goal_effect: improved · scale: knob · value: 0.70325
 
 ## Goal
 Push the SSL encoder recipe (the change behind the N085 and N103 ensemble gains; architecture and SSL length confounded there, see N103
@@ -54,11 +54,26 @@ INTERIM (n110_score.py --interim: L arm only, secondary sets, no verdict; every 
   Calibration boundary (K048): like every GOAL since N005, these use per-slide input scales fitted on each test slide's own background
   pixels (no labels); whether that is allowed under the inductive rule is an open user ruling.
 
+FINAL (JURECA dc-hwai, N123 jobs 15984134 (b10) / 15984135 (b01), 2026-12-09): arm B400 fine-tunes n110_cnxb4_{plain_s0,plain_s1,
+tpfov_s0,panel_s0}_{b10,b01}, recipe = n110_submit_ft_B4.sh, encoders restored from HF Jetzu77/BSCCM ssl_encoders/convnext_b_ssl400_trained_on_draw{1,0};
+provenance checked: HF config exclude_batch [0] -> runs/n110_ssl_cnxb_400_ex0 (b10), [1] -> ex1 (b01); all 342 encoder tensors of each
+restored encoder_final.pt torch.equal to its own HF file and not to the other. Scored with `python3 -I n110_score.py` (n110_scores.csv, n110_per_target.csv).
+PRIMARY: E14 = E10 + cnxl_plain + cnxl_comp + cnxb4_plain + cnxb4_comp GOAL .70325 (b10 .71288 / b01 .69363, MM3 .78752) > bar .7021 -> PASS.
+vs E8 +.00652 [+.00335, +.01007]; vs E10 +.00394 [+.00168, +.00658] (paired field bootstrap). Secondary: E12' = E10 + B400 .70294;
+best-12 swap (E10, ConvNeXt-S -> L + B400) .70383 (post hoc, not the primary); single plain seed means: B400 .68341 (s0 .69045 / s1 .67636),
+L .68017, B .67435, S .66893 -> longer SSL (B400) beats a larger encoder (L) per single model.
+
 ## Outcome
 <!-- on close: bin/effect.sh N110 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
 <!-- then (registered projects with paper/): paper.sh si-add N110  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
+IMPROVED (pre-registered): E14 .70325 > .7021 = new record (E8 .6967 -> +.0065, CI excludes 0) and the first pre-registered
+ensemble above the user's .70 target. Mechanism: the SSL encoder recipe (longer in-domain SSL on the source draw), not size alone.
+Caveats: (1) one fine-tune seed per composite member; (2) the K048 calibration boundary (per-slide input scales fitted on each test slide's
+own background pixels, no labels) applies as to every GOAL since N005 and awaits a user ruling; (3) the B400 fine-tunes ran on JURECA
+(H100, torch 2.9.1) while all other members ran at FAU; E8 and E12 reproduce exactly on JURECA (N123), so the platform does not shift scores.
 
 ## Outputs
+Plot: .agent-research/plots/common-11-r_2026-12-09_0848.png (data: .agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_plot.csv; b10/b01 as paired points)
 <!-- files in .agent-research/results/N110-slug/ + external absolute paths -->
 
 ## Next

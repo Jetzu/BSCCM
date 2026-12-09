@@ -1,7 +1,7 @@
 # N123 · JURECA restore and resubmission of the pre-registered N110/N115/N116/N117/N119 fine-tunes (dc-hwai, 4 runs per node)
 
-type: task · date: 2026-12-09 · status: open
-goal_effect: pending · scale: ?
+type: task · date: 2026-12-09 · status: done
+goal_effect: n/a · scale: ? · value: - · why: infra
 project: BSCCM
 
 ## Goal
@@ -27,8 +27,12 @@ resubmit the 21 pre-registered, gate-passed fine-tunes unchanged: N119 (4), N110
 - Score reproduction from the restored predictions + ported scorers: N085 `n085_score.py` E8 GOAL .6967 (b10 .7066, b01 .6869, MM3 .7856), N053 .6862 -> identical to the FAU record; N110 `n110_score.py --interim` E12 .70084 incl. bootstrap CIs and the init_ssl provenance check; regenerated interim CSVs differ from the committed ones by max |diff| 9.3e-11 (numpy float noise), committed files restored.
 - Submitted 2026-12-09 (`jobs.txt`): 15984133 N119 x4; 15984134 N110 B400 b10 x4; 15984135 N110 B400 b01 x4; 15984136 N116 x4; 15984137 N116 x2 + N115 x2; 15984138 N117 x1.
 
+ALL 6 jobs COMPLETED exit 0 (sacct / wait-job.sh: 15984133 35:55, 15984134 24:31, 15984135, 15984136 34:40, 15984137, 15984138);
+21/21 runs wrote eval_preds.npz + result.json; scorers run 2026-12-09: N119 KILL, N117 screen PASS, N115 KILL, N116 FLAT, N110 IMPROVED (E14 .70325).
+
 ## Outcome
 <!-- on close: bin/effect.sh N123 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+DONE (infra): restore verified (E8/E12 reproduce exactly) and all pre-registered fine-tunes run on JURECA dc-hwai; ~6 node-h.
 <!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N123 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
      a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
 

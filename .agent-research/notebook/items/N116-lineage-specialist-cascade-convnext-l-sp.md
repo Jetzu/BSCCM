@@ -1,7 +1,7 @@
 # N116 · Lineage-specialist cascade: ConvNeXt-L specialists trained only on source cells of one predicted lineage (lymph zoom 2, gran, mono), blended 50/50 with E12 per gated test cell
 
-type: exp · date: 2026-12-08 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-08 · status: done
+goal_effect: worse · scale: module · value: 0.68716
 
 ## Goal
 
@@ -26,11 +26,19 @@ Not run; pre-registration stands. Resubmit with n116_submit.sh (needs its rows_*
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
 
+RUN (JURECA, N123 jobs 15984136 / 15984137, 2026-12-09): runs/n116_cnxl_spec_{lymph,gran,mono}_{b10,b01}. `python3 -I n116_score.py`
+(n116_scores.csv, n116_weight_curve.csv, n116_within_lineage.csv, n116_test_gate.csv). PRIMARY: cascade 0.5/0.5 GOAL .68716 (b10 .70274 /
+b01 .67159) vs E12 .70084: -.01367 [-.02018, -.00776]. Within-lymph specialist vs E12 (b01): HLA-DR .235 vs .160 (up), CD19 .298 vs .483
+(down), grp:CD3/CD19/CD56 .098 vs .394. Weight curve (descriptive, chosen on test -> not a result): w .1 .70192, monotone decline from .2.
+
 ## Outcome
 <!-- on close: bin/effect.sh N116 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
 <!-- then (registered projects with paper/): paper.sh si-add N116  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
+FLAT (pre-registered: lymph specialist not above E12 on HLA-DR and CD19 in both directions): training only on one predicted lineage
+loses the between-lineage contrast and is worse than the pooled model; cascade -.014.
 
 ## Outputs
+Plot: .agent-research/plots/common-11-r_2026-12-09_0848-3.png (data: .agent-research/results/N116-lineage-specialist-cascade-convnext-l-sp/n116_plot.csv; b10/b01 as paired points)
 <!-- files in .agent-research/results/N116-slug/ + external absolute paths -->
 
 ## Next

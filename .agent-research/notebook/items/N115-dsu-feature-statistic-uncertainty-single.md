@@ -1,7 +1,7 @@
 # N115 · DSU feature-statistic uncertainty (single-source DG, ABRA-lite) on the ConvNeXt-L plain recipe as a new member: per-channel mean/std perturbation after stages 2,3
 
-type: exp · date: 2026-12-08 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-08 · status: done
+goal_effect: flat · scale: module · value: 0.70092
 
 ## Goal
 
@@ -26,11 +26,18 @@ Not run; pre-registration stands. Resubmit with n115_submit.sh on the new cluste
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
 
+RUN (JURECA, N123 job 15984137, 2026-12-09): runs/n115_cnxl_plain_dsu_s0_{b10,b01}. `python3 -I n115_score.py` (n115_scores.csv,
+n115_per_target.csv, n115_resid_corr.csv). PRIMARY: GOAL(E12 + DSU) .70092 vs bar .7021 and control E12 + L plain s4 .70110: DSU - control
+-.00018 [-.00090, +.00049]. Single DSU .67295 vs paired s0 .67679 and 8-seed mean .67846 (sd .00365). Residual r with L plain s0 .95-.98
+(like an ordinary seed, .93-.98).
+
 ## Outcome
 <!-- on close: bin/effect.sh N115 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
 <!-- then (registered projects with paper/): paper.sh si-add N115  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
+KILL: feature-statistic uncertainty (DSU) adds no domain robustness; single below the seed mean, ensemble = ordinary 13th member.
 
 ## Outputs
+Plot: .agent-research/plots/common-11-r_2026-12-09_0848-2.png (data: .agent-research/results/N115-dsu-feature-statistic-uncertainty-single/n115_plot.csv; b10/b01 as paired points)
 <!-- files in .agent-research/results/N115-slug/ + external absolute paths -->
 
 ## Next
