@@ -21,6 +21,7 @@ MM3. Expected: +.002-.004 (N117 member gain .019 diluted by ensemble averaging; 
 Compute: 27 x ~0.5-1 GPU-h = ~20 GPU-h on dc-hwai (7 nodes x 4 GPUs) under the standing 2026-12-04 compute instruction.
 
 ## Changes
+NOTE 2026-12-09 (after this pre-registration): GOAL re-based by the user to min-over-8-markers r >= .80 from a shared LF latent (GOAL.md; E14 baseline .376 = CD19). The pre-registered PRIMARY above stays the verdict rule; the new metric (min/mean/count >= .8 per marker) is reported and used as the effect.sh value.
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->

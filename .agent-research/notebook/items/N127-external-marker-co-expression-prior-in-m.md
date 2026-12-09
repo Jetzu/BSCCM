@@ -28,6 +28,7 @@ Compute: CPU only. Expected: +.002-.005 GOAL (K049 oracle: within-lymph r .5 -> 
 main information.
 
 ## Changes
+NOTE 2026-12-09 (after this pre-registration): GOAL re-based by the user to min-over-8-markers r >= .80 from a shared LF latent (GOAL.md; E14 baseline .376 = CD19). The pre-registered PRIMARY above stays the verdict rule; the new metric (min/mean/count >= .8 per marker) is reported and used as the effect.sh value.
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
