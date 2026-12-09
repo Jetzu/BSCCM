@@ -73,6 +73,12 @@ ap.add_argument('--align-w', type=float, default=0.5, help='N131: weight of mean
 ap.add_argument('--latent-dim', type=int, default=32, help='N131: latent dimension (must equal the AE checkpoint)')
 ap.add_argument('--g-freeze-epochs', type=int, default=2, help='N131: decoder g (+ pooled-group read-out) frozen for the first N epochs')
 ap.add_argument('--g-lr-mult', type=float, default=0.1, help='N131: decoder lr = lr x this once unfrozen')
+ap.add_argument('--ext-cleanet', default='', help='N132: packed Cleanet A8 3-ch LF + 7-marker directory (bsccm/coexp.py; "" = off)')
+ap.add_argument('--ext-cleanet-w', type=float, default=0.5, help='N132: loss weight of Cleanet A8 multi-instrument supervision')
+ap.add_argument('--ext-cleanet-donors', default='HD PBMC,HD BM 1,HD BM 2', help='N132: comma-separated Cleanet donor names to train on')
+ap.add_argument('--coexp-prior', default='', help='N132: frozen Cleanet within-lymphocyte co-expression prior JSON (bsccm/coexp.py; "" = off)')
+ap.add_argument('--coexp-w', type=float, default=0.25, help='N132: weight of within-lymphocyte co-expression Pearson loss on unmeasured BSCCM targets')
+ap.add_argument('--coexp-warmup', type=int, default=2, help='N132: epochs before enabling --coexp-prior loss')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -104,11 +110,26 @@ if DENSE:
 EXT = bool(a.ext_ifc)
 if EXT:
     if a.adabn: ap.error('--ext-ifc is incompatible with --adabn (source-specific BN statistics)')
-    if a.arch not in ('resnet50', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:   # N128: + convnext_large
-        ap.error('--ext-ifc requires --arch resnet50|convnext_large --init-ssl PATH --channels all --phase 1')
+    if a.arch not in ('resnet50', 'convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:   # N128/N132: + convnext_base/large
+        ap.error('--ext-ifc requires --arch resnet50|convnext_base|convnext_large --init-ssl PATH --channels all --phase 1')
     if a.head != 'mse' or a.panel_head:
         ap.error('--ext-ifc requires the unchanged linear --head mse without --panel-head')
     if not np.isfinite(a.ext_w) or a.ext_w < 0: ap.error('--ext-w must be finite and nonnegative')
+EXT_CL = bool(a.ext_cleanet)   # N132
+if EXT_CL:
+    if a.adabn or a.include_gs or a.dann > 0 or a.decomp_sources or a.shared_latent:
+        ap.error('--ext-cleanet is incompatible with --adabn/--include-gs/--dann/--decomp-sources/--shared-latent')
+    if a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
+        ap.error('--ext-cleanet requires --arch convnext_base|convnext_large --init-ssl PATH --channels all --phase 1')
+    if a.head != 'mse' or a.panel_head or a.dual_zoom > 1:
+        ap.error('--ext-cleanet requires plain linear --head mse without --panel-head / --dual-zoom')
+    if not np.isfinite(a.ext_cleanet_w) or a.ext_cleanet_w < 0: ap.error('--ext-cleanet-w must be finite and nonnegative')
+COEXP = bool(a.coexp_prior)   # N132
+if COEXP:
+    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.shared_latent or a.decomp_sources:
+        ap.error('--coexp-prior requires single-draw source-only plain recipe (b1to0|b0to1, no gs/dann/adabn/shared-latent/decomp)')
+    if not np.isfinite(a.coexp_w) or a.coexp_w < 0: ap.error('--coexp-w must be finite and nonnegative')
+    if a.coexp_warmup < 0: ap.error('--coexp-warmup must be nonnegative')
 DECOMP = bool(a.decomp_sources)   # N128 stage 2
 if DECOMP:
     if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
@@ -453,6 +474,29 @@ if EXT:
             ext_it = iter(ext_dtr)
             return next(ext_it)
     print(f'N081 IFC train {len(ifc.tr)} donors {ifc.train_donors}; test {len(ifc.ev)} donor {ifc.test_donor}', flush=True)
+if EXT_CL:   # N132: Cleanet A8 3-ch LF + 7-marker loader with private RNG streams
+    from bsccm.coexp import CleanetData, CleanetSet, CLEANET_MARKERS
+    cl_data = CleanetData(a.ext_cleanet, a.ext_cleanet_donors)
+    if len(cl_data.tr) < a.bs: ap.error('--ext-cleanet donors must supply at least --bs cells')
+    _cl_gen = torch.Generator().manual_seed(a.seed + 13200)
+    _cl_init_gen = torch.Generator().manual_seed(a.seed + 13201)
+    _cl_aug_gen = torch.Generator().manual_seed(a.seed + 13202)
+    _cl_kw = dict(num_workers=min(4, a.workers), pin_memory=DEVICE == 'cuda')
+    if min(4, a.workers): _cl_kw.update(persistent_workers=True, prefetch_factor=2)
+    cl_dtr = torch.utils.data.DataLoader(CleanetSet(cl_data), batch_size=a.bs, shuffle=True, drop_last=True, generator=_cl_gen, **_cl_kw)
+    cl_it = None
+    def next_cl_batch():
+        global cl_it
+        if cl_it is None: cl_it = iter(cl_dtr)
+        try: return next(cl_it)
+        except StopIteration:
+            cl_it = iter(cl_dtr)
+            return next(cl_it)
+    print(f'N132 Cleanet train {len(cl_data.tr)} donors {cl_data.train_donors}', flush=True)
+if COEXP:   # N132: frozen external Cleanet within-lymphocyte linear prior
+    from bsccm.coexp import load_coexp_prior, coexp_loss
+    COEXP_PRIOR = load_coexp_prior(a.coexp_prior, [str(n) for n in names], DEVICE)
+    print(f'N132 coexp prior {a.coexp_prior} (sha {COEXP_PRIOR["sha256"][:12]}) targets={COEXP_PRIOR["targets"]} w={a.coexp_w} warmup={a.coexp_warmup}', flush=True)
 SSL = bool(a.init_ssl)
 from bsccm.encoders import ARCHS as _N053, LFBackbone
 if a.arch in _N053:   # N053: pretrained ViT/ConvNeXt with a learned per-LED gate and a 24-channel patch embedding
@@ -543,6 +587,29 @@ if EXT:
             for bn in IFC_BNS:
                 for key in BN_KEYS:
                     bn._buffers[key], bn._buffers['ifc_' + key] = bn._buffers['ifc_' + key], bn._buffers[key]
+if EXT_CL:   # N132: Cleanet A8 3-ch stem (LightLoss, FSC, SSC) + 7-marker per-dataset affine on shared model['reg']
+    from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
+    with torch.random.fork_rng(devices=[]):
+        torch.set_rng_state(_cl_init_gen.get_state())
+        model['cleanet_stem'] = convnext_ifc_stem(net).to(DEVICE)
+        _cl_init_gen.set_state(torch.get_rng_state())
+    with torch.no_grad():
+        _bf_rows_cl = [i for i, c in enumerate(CH) if c == 0]
+        init_convnext_ifc_stem(model['cleanet_stem'], net, _bf_rows_cl)
+    CL_REG_ROWS = [names.index('single:' + n) for n in CLEANET_MARKERS]
+    _cl_affine = []
+    for _ij, (_marker, _j) in enumerate(zip(CLEANET_MARKERS, CL_REG_ROWS)):
+        _bs = Y[tr, _j][Mk[tr, _j] & np.isfinite(Y[tr, _j])].astype(np.float64)
+        _cv = cl_data.y[cl_data.tr, _ij][cl_data.mask[cl_data.tr, _ij]].astype(np.float64)
+        if len(_bs) < 2 or len(_cv) < 2 or _bs.std() <= 0 or _cv.std() <= 0:
+            raise ValueError(f'Cleanet affine init needs positive SD for {_marker}')
+        _s0 = float(_cv.std() / _bs.std()); _o0 = float(_cv.mean() - _s0 * _bs.mean())
+        _cl_affine.append(dict(marker=_marker, scale=_s0, offset=_o0))
+    model['cleanet_affine'] = nn.ParameterDict({
+        'scale': nn.Parameter(torch.tensor([s['scale'] for s in _cl_affine], device=DEVICE)),
+        'offset': nn.Parameter(torch.tensor([s['offset'] for s in _cl_affine], device=DEVICE))})
+    cl_data.identity['affine_init'] = _cl_affine
+    print('N132 Cleanet affine init:', json.dumps(_cl_affine), flush=True)
 if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('bs') + S-BIAD452 training samples ('ifc'); private RNG
     from bsccm.decomp import SourceDecomposed, bsccm_heads
     DEC_SLIDES = np.unique(T['slide'][tr]); DEC_SAMPLES = sorted(set(ifc.sample[ifc.tr]))
@@ -593,12 +660,12 @@ if SETUP is not None:
         if hasattr(model['reg'], _key): SETUP[_key] = getattr(model['reg'], _key).detach().cpu().tolist()
     print('N060--N062 source setup:', json.dumps({k: v for k, v in SETUP.items() if k != 'edges'}), flush=True)
 steps = a.epochs * len(dtr)
-if EXT:
-    # Baseline decays all parameters; preserve that policy except the new affine.
+if EXT or EXT_CL:
+    # Baseline decays all parameters; preserve that policy except the new affines.
     _groups = {}
     for _name, _p in model.named_parameters():
-        _lr = a.lr * a.enc_lr_mult if _name.startswith(('enc.', 'ifc_stem.')) else a.lr
-        _wd = 0.0 if _name.startswith('ifc_affine.') else 0.05
+        _lr = a.lr * a.enc_lr_mult if _name.startswith(('enc.', 'ifc_stem.', 'cleanet_stem.')) else a.lr
+        _wd = 0.0 if _name.startswith(('ifc_affine.', 'cleanet_affine.')) else 0.05
         _groups.setdefault((_lr, _wd), []).append(_p)
     opt = torch.optim.AdamW([dict(params=ps, lr=lr, weight_decay=wd) for (lr, wd), ps in _groups.items()])
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, [lr for lr, _ in _groups], total_steps=steps, pct_start=0.1)
@@ -724,6 +791,38 @@ if EXT:
         if save: np.savez(a.out + '/eval_ifc.npz', P=p, Y=y, M=m, G=g, sample=ifc.sample[g], names=np.array(ifc.names))
         model.train(was_training)
         return metrics
+if EXT_CL:   # N132: Cleanet A8 prep + forward + masked MSE on 7 overlapping BSCCM markers
+    def prep_cleanet(x, train):
+        x = x.to(DEVICE, non_blocking=True) / torch.as_tensor(cl_data.scale, device=DEVICE)[None, :, None, None]
+        if train:
+            shifts = torch.randint(-4, 5, (len(x), 2), generator=_cl_aug_gen)
+            rotations = torch.randint(0, 4, (len(x),), generator=_cl_aug_gen)
+            flips = torch.randint(0, 2, (len(x),), generator=_cl_aug_gen)
+            transformed = torch.empty_like(x)
+            codes = (rotations + 4 * flips).to(x.device)
+            for code in range(8):
+                sel = codes == code
+                if sel.any():
+                    part = torch.rot90(x[sel], code % 4, (-2, -1))
+                    transformed[sel] = part.flip(-1) if code >= 4 else part
+            h, w = x.shape[-2:]; shifts = shifts.to(x.device)
+            iy = (torch.arange(h, device=x.device)[None, :] - shifts[:, :1]) % h
+            ix = (torch.arange(w, device=x.device)[None, :] - shifts[:, 1:]) % w
+            x = transformed.gather(2, iy[:, None, :, None].expand(-1, x.shape[1], -1, w))
+            x = x.gather(3, ix[:, None, None, :].expand(-1, x.shape[1], h, -1))
+        return x
+
+    def fwd_cleanet(x):
+        with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
+            h = convnext_ifc_features(model['enc'], model['cleanet_stem'], x)
+        h = h.float()
+        shared = F.linear(h, model['reg'].weight[CL_REG_ROWS], model['reg'].bias[CL_REG_ROWS])
+        return shared * model['cleanet_affine']['scale'] + model['cleanet_affine']['offset']
+
+    def cleanet_mse(p, y, m):
+        m = m.float()
+        per_marker = ((p - y).square() * m).sum(0) / m.sum(0).clamp(min=1)
+        return per_marker[m.any(0)].mean() if m.any() else p.sum() * 0
 
 def pearson(p, y):
     p, y = p - p.mean(), y - y.mean(); return float((p * y).sum() / (np.sqrt((p * p).sum() * (y * y).sum()) + 1e-9))
@@ -780,6 +879,10 @@ def _run_args():
         for key in ('shared_latent', 'align_w', 'latent_dim', 'g_freeze_epochs', 'g_lr_mult'): args.pop(key)
     if not DECOMP:   # N128
         for key in ('decomp_sources', 'delta_l2'): args.pop(key)
+    if not EXT_CL:   # N132
+        for key in ('ext_cleanet', 'ext_cleanet_w', 'ext_cleanet_donors'): args.pop(key)
+    if not COEXP:   # N132
+        for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
     for key in ('init_full', 'train_panel'):
         if not getattr(a, key): args.pop(key)
     return args
@@ -801,9 +904,13 @@ _NEW_DEFAULTS.update(dsu=0.0, dsu_stages='3', holdout_split=-1, train_rows='')
 _NEW_DEFAULTS.update(rnc='')
 _NEW_DEFAULTS.update(shared_latent='', align_w=0.5, latent_dim=32, g_freeze_epochs=2, g_lr_mult=0.1)
 _NEW_DEFAULTS.update(decomp_sources=0, delta_l2=0.01)   # N128
+_NEW_DEFAULTS.update(ext_cleanet='', ext_cleanet_w=0.5, ext_cleanet_donors='HD PBMC,HD BM 1,HD BM 2')   # N132
+_NEW_DEFAULTS.update(coexp_prior='', coexp_w=0.25, coexp_warmup=2)   # N132
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
+    if EXT_CL: cfg['cleanet_setup'] = cl_data.identity   # N132
+    if COEXP: cfg['coexp_sha256'] = COEXP_PRIOR['sha256']   # N132
     if MORPH: cfg['morph_sha256'] = morph_sha256
     if DENSE: cfg['dense_setup'] = dense_targets.identity
     if PHYS: cfg['phys_calibration'] = phys_calibration   # pin source row IDs, fitted gain/offsets and method on resume
@@ -856,6 +963,12 @@ for ep in range(ep0, a.epochs):
         el = gb_sum = gi_sum = gj_sum = 0.0; clip_count = 0
         ext_it = None; _ext_gen.manual_seed(a.seed + 8100 + ep)
         _ext_aug_gen.manual_seed(a.seed + 8103 + ep)
+    if EXT_CL:
+        cl_el = 0.0; cl_it = None
+        _cl_gen.manual_seed(a.seed + 13200 + ep)
+        _cl_aug_gen.manual_seed(a.seed + 13202 + ep)
+    if COEXP:
+        co_sum = 0.0; co_cnt = 0
     if a.fov_batch: dtr.batch_sampler.epoch = ep
     for raw, ph, g, y, m, k3, k10, wt, *pz in dtr:
         if a.consist > 0:   # transfer once; both prep calls independently sample raw-count nuisances and the existing translation
@@ -928,7 +1041,34 @@ for ep in range(ep0, a.epochs):
             py, pm = pz[0].to(DEVICE), pz[1].to(DEVICE).float()
             preg = (((p.float() - py) ** 2) * pm).sum(0) / pm.sum(0).clamp(min=1e-6); loss = loss + a.pseudo_w * (preg[pm.any(0)].mean() if pm.any() else p.sum() * 0)
         if a.consist > 0: loss = loss + a.consist * consistency
+        if COEXP and ep >= a.coexp_warmup:   # N132: within-lymphocyte Cleanet co-expression Pearson loss on unmeasured targets
+            _col, _cok = coexp_loss(p, y, m, COEXP_PRIOR)
+            if _cok > 0:
+                loss = loss + a.coexp_w * _col; co_sum += float(_col.detach()); co_cnt += 1
         if DECOMP: _dl2 = model['decomp'].l2(); loss = loss + a.delta_l2 * _dl2; dl2_sum += float(_dl2.detach())   # N128: all delta heads, in the BSCCM loss term
+        if EXT_CL:   # N132: sequential per-source backward keeps peak VRAM = 1 source while accumulating exact summed gradient
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            step_loss = float(loss.detach())
+            if EXT:
+                ext_x, ext_y, ext_m, ext_g = next_ext_batch()
+                ext_p = fwd_ifc(prep_ifc(ext_x, True), src=None)
+                ext_loss = ifc_mse(ext_p, ext_y.to(DEVICE), ext_m.to(DEVICE))
+                (a.ext_w * ext_loss).backward()
+                el += float(ext_loss.detach()); step_loss += float((a.ext_w * ext_loss).detach())
+            cl_x, cl_y, cl_m, _cl_g = next_cl_batch()
+            cl_p = fwd_cleanet(prep_cleanet(cl_x, True))
+            cl_loss = cleanet_mse(cl_p, cl_y.to(DEVICE), cl_m.to(DEVICE))
+            (a.ext_cleanet_w * cl_loss).backward()
+            cl_el += float(cl_loss.detach()); step_loss += float((a.ext_cleanet_w * cl_loss).detach())
+            gj = float(nn.utils.clip_grad_norm_(model.parameters(), 2.0))
+            if EXT: gj_sum += gj; clip_count += int(gj > 2.0)
+            opt.step(); sched.step()
+            tl += step_loss; n += 1; step += 1
+            if step % 200 == 0:
+                print(f'ep {ep} step {step}/{steps} loss {tl/n:.4f} {time.time()-t0:.0f}s', flush=True)
+                if run: run.log({'train/loss': tl / n}, step=step)
+            continue
         if EXT:
             bs_loss = loss
             ext_x, ext_y, ext_m, ext_g = next_ext_batch()
@@ -961,6 +1101,8 @@ for ep in range(ep0, a.epochs):
     if a.rnc: r.update(rnc_loss=rl / max(n, 1), rnc_targets_per_step=rk / max(n, 1))
     if SHARED: r.update(align_loss=al_sum / max(n, 1), g_trainable=bool(ep >= a.g_freeze_epochs))
     if DECOMP: r.update(decomp_delta_sq=dl2_sum / max(n, 1), decomp_film_gamma_rms=float(model['decomp'].gamma.detach().square().mean().sqrt()))   # N128
+    if EXT_CL: r['cleanet_train_loss'] = cl_el / max(n, 1)
+    if COEXP: r.update(coexp_loss=co_sum / max(co_cnt, 1), coexp_steps=co_cnt)
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
     torch.save({'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev,

@@ -41,7 +41,7 @@ class DefaultsTest(unittest.TestCase):
                      ['--decomp-sources', '1', '--ext-ifc', '/x', '--arch', 'convnext_large', '--init-ssl', '/x', '--protocol', 'b1to0',
                       '--shared-latent', '/ae.pt'],                                      # N131 combination refused
                      ['--decomp-sources', '1', '--ext-ifc', '/x', '--arch', 'convnext_large', '--init-ssl', '/x', '--protocol', 'fov'],
-                     ['--ext-ifc', '/x', '--arch', 'convnext_base', '--init-ssl', '/x']):  # only resnet50 / convnext_large stems
+                     ['--ext-ifc', '/x', '--arch', 'resnet18', '--init-ssl', '/x']):  # only resnet50 / convnext_base / convnext_large stems
             with self.assertRaises(SystemExit, msg=str(argv)): parse_head(argv)
 
     def test_accepts_stage2_recipe(self):
