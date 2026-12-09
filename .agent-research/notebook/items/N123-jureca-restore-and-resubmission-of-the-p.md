@@ -20,7 +20,7 @@ resubmit the 21 pre-registered, gate-passed fine-tunes unchanged: N119 (4), N110
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
-- Raw data: Dryad v13 `BSCCM.tar.gz` 50/50 chunks sha256-OK (`$BSCCM_WORK/dryad/fetch.log`); convert 13,709,556 entries 211.0 GB; build_index: led 9,497,643 / fluor 2,477,646 / dpc 412,941 chunks, 15,712 histology cells, 0 missing (= N001) (`$BSCCM_WORK/dryad/after_fetch.log`). Pack: job 15983870.
+- Raw data: Dryad v13 `BSCCM.tar.gz` 50/50 chunks sha256-OK (`$BSCCM_WORK/dryad/fetch.log`); convert 13,709,556 entries 211.0 GB; build_index: led 9,497,643 / fluor 2,477,646 / dpc 412,941 chunks, 15,712 histology cells, 0 missing (= N001) (`$BSCCM_WORK/dryad/after_fetch.log`). Pack: job 15983870 COMPLETED in 25 min on 1 dc-hwai node (~27 core-h): 1,860 blocks (= N001), 0 missing chunks (`logs/bsccm_pack_15983870.out`); `verify_pack.py` pending: needs `bsccm_index.parquet` from the vault `derived.tar`.
 - GPU smoke test job 15978385: 4x H100 visible, Cytoland + DINOv3 load offline on a compute node.
 - Blocked: `targets_v5cx_v10.npz`, `cellmeta.npz`, `led_norm.npz`, `backgrounds_p50.npy` (+ other derived files) are in the FAU vault `derived.tar` (N122); JURECA login nodes cannot ssh out, the user has to push them.
 
