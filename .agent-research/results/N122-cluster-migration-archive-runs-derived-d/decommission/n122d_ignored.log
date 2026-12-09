@@ -1,0 +1,9 @@
+entries: 151, real files: 67, symlinks: 84
+text secret scan clean (14 files)
+npz scan hits: 0
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+
+
+
+  ...ds_ignored_2026-12-09.tar: 100%|██████████| 78.6MB / 78.6MB            
+checks 155/155 ALL PASS

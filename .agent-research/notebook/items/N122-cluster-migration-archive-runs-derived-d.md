@@ -80,6 +80,15 @@ kept (retrain/recompute from git + HF `result.json`; re-download public data). T
   `find -type f`, so symlinks were not packed; the earlier vault check counted 13 + 57 symlinks, pointing into run dirs), and the 13
   encoder `config.json` files are checked only for `source_run`. The Helma sources are deleted, so neither check can be re-run. The
   staging manifest filelist.txt was uploaded to the HF root by mistake and deleted again (it duplicates the records tar listing).
+- decommission/n122d_ignored.sh (+ .log): git-ignored repo files not yet covered (found before deleting ~/BSCCM): 137 result `.npz`
+  under .agent-research/results/, plus records written after the records tar was built (07:26): logs/ and .git/gate
+  verdict/findings/handback of the decommission reviews. 67 real files (53 npz + 14 text) -> HF
+  `records/bsccm_records_ignored_2026-12-09.tar` (secret scan clean, re-download member-wise sha256); 84 npz were symlinks into the
+  deleted workspace agent-research-large/: their targets are members of the records tar, downloaded at the HF commit 191ac576 that
+  n122d_upload_check.csv verified member-wise against the sources (still the file's last commit; download sha256 == LFS sha256).
+  n122d_ignored_check.csv ALL PASS 155/155. Gate round 5 (codex) FAIL XF1-XF4 (late gate records, unpinned records tar, grep error
+  ignored by the scan, HANDOFF restore step) -> all fixed here. The records of the final review of this addendum are not on HF
+  (they come after the upload); its verdict is in the land commit message.
 - Last step, after this record is pushed and `git ls-remote` equals HEAD: `~/BSCCM` itself is deleted (not evidenced in the repo).
 
 ## Next
