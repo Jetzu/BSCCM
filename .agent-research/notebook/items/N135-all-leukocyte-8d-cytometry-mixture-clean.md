@@ -1,7 +1,7 @@
 # N135 · All-leukocyte 8D cytometry mixture (Cleanet PBMC + S-BIAD452): per-cell heteroscedastic Bayesian decoding and observed-coordinate marginal likelihood MoE
 
-type: exp · date: 2026-12-09 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-09 · status: done
+goal_effect: worse · scale: paradigm · value: 0.3407
 project: BSCCM
 
 ## Goal
@@ -27,14 +27,27 @@ PRE-REGISTERED 2026-12-09 before any N135 code or job (review N133 portfolio, pa
 - **Novelty:** First exact closed-form multimodal GMM Bayesian posterior-mean decoding and observed-coordinate marginal-likelihood MoE across all leukocytes in BSCCM.
 
 ## Changes
+- Implemented `BSCCM_n135_stage1_cc.py` (0 GPU-h CPU gate): loads Cleanet `HD PBMC.fcs` (80k live CD45+ singlets, 7 markers, NO BM) + S-BIAD452 whole-blood `CD15+` granulocytes (40k cells, 5 shared markers + `Siglec8`), calibrates PBMC->PBMC and Gran->Gran marginals strictly on source-draw OOF (`n114_cnxl_plain_s0_ho2_{b10,b01}/oof_preds.npz`, zero test-draw data), fits K=24 full-cov all-leukocyte 8D GMM (`20 PBMC + 4 Gran`), estimates heteroscedastic error variances `sig2` strictly on source-draw OOF, selects `(align, tau)` on source-draw OOF, and computes exact closed-form Gaussian-mixture Bayesian posterior mean `E[y | z]` on `E14-wcls0` and `Plain-5`.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- Source-draw OOF selection (`BSCCM_n135_oof_selection.csv`, zero test-draw data): **every** Bayesian posterior setting (`quantile`/`affine`, `tau in {0.5, 1, 2, 4}`) degraded even same-draw OOF (`best mean8 = 0.6861` at `quantile, tau=0.5` vs `raw = 0.6914`; `min8 = 0.3350` vs `0.3512`; `HLA-DR = 0.6031` vs `0.6226`).
+- Held-out test draw (`BSCCM_n135_stage1_scores.csv`, plot `.agent-research/plots/per-marker-r_2026-12-09_1749.png`):
+  - `E14-wcls0 | raw`: `GOAL .7070`, `min8 .3908` (`CD19`), `mean8 .6766`, `HLA-DR .4978` (`b10 .5252 / b01 .4705`).
+  - `E14-wcls0 | Bayes_locked(quantile, t=0.5)`: `GOAL .6975`, `min8 .3407` (`CD19 -0.0501`), `mean8 .6634` (`-0.0132`), `HLA-DR .4789` (`b10 .4765 [-0.0487] / b01 .4812 [+0.0107]`).
+  - `Plain-5 | raw`: `GOAL .7061`, `min8 .4195`, `mean8 .6787`, `HLA-DR .4939` -> `Bayes_locked`: `min8 .3717`, `mean8 .6659`, `HLA-DR .4790`; `Bayes_affine(t=1.0)`: `HLA-DR .5084` (`b10 .5506 / b01 .4662`), `CD19 .3605` (`-0.059`), `mean8 .6617`.
+- **Diagnosis of why Stage 1 failed (0 GPU-h saved 3 GPU-h):** (1) LF ensemble outputs `P` are already conditional expectations `E[y|x]` (shrunk by `r^2`), not noisy unbiased observations `y + eps`, so a Gaussian likelihood `N(y, R)` double-shrinks continuous within-subtype variation toward discrete GMM means; (2) `xfit` variance-stripping gives `CD19` a smaller raw MSE (`sig2 = 0.086` on `b10` OOF) than `HLA-DR` (`0.635`) despite having the lowest `r = 0.363`; (3) neither external dataset measures `HLA-DR` or `CD123` on granulocytes (`Cleanet` is PBMC-only; `S-BIAD452` lacks `HLA-DR/CD123/CD16`), where 66-70% of BSCCM `HLA-DR` variance lives (K060).
+- Pre-registered Stage 1 gate & Kill criterion triggered (`dCD19 = -0.0501 < -0.01`, `dHLA_b10 = -0.0487`, fails even on same-draw OOF): **STOP at Stage 1 (KILL), do not burn Stage 2 GPU budget**.
 
 ## Outcome
-<!-- on close: bin/effect.sh N135 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+**KILL / WORSE** (`min8 = 0.3407` vs `E14-wcls0 0.3908` / `GOAL.md best 0.376`; Stage 1 0-GPU-h gate failed cleanly, saving Stage 2 compute). See `.agent-research/plots/per-marker-r_2026-12-09_1749.png`.
 
 ## Outputs
-<!-- files in .agent-research/results/N135-slug/ + external absolute paths -->
+- `.agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_cc.py`
+- `.agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_oof_selection.csv`
+- `.agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv`
+- `.agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_per_marker.csv`
+- `.agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_plot.csv`
+- `.agent-research/plots/per-marker-r_2026-12-09_1749.png`
 
 ## Next
+Focus GPU compute on N134 (within-FOV GAR + EMA), N136 (same-tube multi-slide invariance + HT tail batching), and N129 (multi-corpus SSL).
