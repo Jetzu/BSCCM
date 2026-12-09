@@ -74,3 +74,6 @@
   differs between batches -> label-side SNR on the pooled CD3/CD19/CD56 group of draw 1.
 - [done 2026-12-08, CPU] Gate XF1: source-only s_c differs from the stored both-draw s_c by <= 4.4 % per channel (N113 xf1/xf1_sc_by_draw.csv);
   negligible; re-training with source-only s_c only if the user rules the K048 per-slide calibration out.
+- (N125 parked) Oracle without test slides: N106 rerun excluding the test slides' split-0 fields (~6 GPU-h) - does any both-draw gain survive? (redteam I1)
+- (N125 parked) Generative inversion: conditional flow p(SSL emb | markers, slide code), infer markers with the slide code marginalised (outsider 4).
+- (N125 parked) Draw/slide classifier on background vs cell crops, then LED-array physics augmentation if the shift is instrumental (outsider 3).
