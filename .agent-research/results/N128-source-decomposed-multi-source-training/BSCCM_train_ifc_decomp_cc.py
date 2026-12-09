@@ -527,6 +527,49 @@ def predict(model, pack, rows, scale, args, should_stop=None, src_of_row=None):
             (np.concatenate(diagonals), np.concatenate(factors)) if diagonals else None)
 
 
+def evaluate_samples(model, pack, scale, args, y, samp, tr, va, te, src_of_row, should_stop, out, setup, history, step, resumed,
+                     start_time):
+    """N128: final-epoch model scored per in-session held-out sample, per test sample and pooled; long CSV of per-marker r."""
+    rows_all = np.concatenate([va, te])
+    pred, _, _ = predict(model, pack, rows_all, scale, args, should_stop, src_of_row)
+    pos = np.full(len(y), -1, np.int64)
+    pos[rows_all] = np.arange(len(rows_all))
+    sets = {}
+    for name in args.train_samples:
+        sets[f'heldout:{name}'] = va[samp[va] == name]
+    if len(args.train_samples) > 1:
+        sets['heldout:all'] = va
+    for name in args.test_samples:
+        sets[f'test:{name}'] = te[samp[te] == name]
+    if len(args.test_samples) > 1:
+        sets['test:all'] = te
+    gates = fit_gates(y[tr])
+    results, lines = {}, ['arm,seed,train,eval_set,n,marker,r']
+    arm = 'decomposed' if args.decomp else 'pooled'
+    train = '+'.join(args.train_samples)
+    for key, rows in sets.items():
+        m = compute_metrics(y[rows], pred[pos[rows]], gates)
+        results[key] = m
+        for marker in MARKERS:
+            v = m['per_marker_r'][marker]
+            lines.append(f"{arm},{args.seed},{train},{key},{len(rows)},{marker},{'' if v is None else repr(v)}")
+        lines.append(f"{arm},{args.seed},{train},{key},{len(rows)},macro,{m['macro_r']!r}")
+    (out / 'r_per_marker.csv').write_text('\n'.join(lines) + '\n')
+    with (out / 'eval_preds.npz.tmp').open('wb') as handle:
+        np.savez_compressed(handle, P=pred, Y=y[rows_all], rows=rows_all, names=np.asarray(MARKERS), sample=samp[rows_all],
+                            src=(src_of_row[rows_all] if src_of_row is not None else np.full(len(rows_all), -2)),
+                            heldout=np.isin(rows_all, va))
+    os.replace(out / 'eval_preds.npz.tmp', out / 'eval_preds.npz')
+    write_json(out / 'metrics.json', dict(evaluation_thresholds=gates, sets={k: dict(n=int(len(v))) for k, v in sets.items()},
+                                          model=results))
+    write_json(out / 'result.json', dict(status='complete', args=vars(args), setup=setup,
+               final={k: dict(macro_r=v['macro_r'], per_marker_r=v['per_marker_r']) for k, v in results.items()},
+               history=history, steps=step, resumed=resumed, selected_epoch=len(history),
+               invocation_seconds=time.monotonic() - start_time))
+    print(json.dumps(dict(status='complete', macro_r={k: v['macro_r'] for k, v in results.items()})), flush=True)
+    return 0
+
+
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--pack', default=os.environ.get('BSCCM_WORK', '/hnvme/workspace/v181bb10-bsccm') + '/external/sbiad452_pack')
@@ -619,7 +662,23 @@ def main(argv=None):
     if chan_scale.shape != (3,) or not np.isfinite(chan_scale).all() or (chan_scale <= 0).any():
         raise ValueError('chan_scale must contain three positive finite values.')
     scale = torch.tensor(chan_scale, device=args.device)[None, :, None, None]
-    tr, va, te = donor_split(labels['sample'], args.test_donor)
+    samp = labels['sample'].astype(str)
+    if args.train_samples:
+        missing = set(args.train_samples + args.test_samples) - set(samp)
+        if missing:
+            raise ValueError(f'samples missing from the pack: {sorted(missing)}')
+        tr_l, va_l = [], []
+        for name in args.train_samples:
+            # Name-keyed fixed split: a sample's held-out cells are identical in every run that trains on it.
+            rows = np.flatnonzero(samp == name)
+            perm = np.random.default_rng([args.split_seed, int(hashlib.md5(name.encode()).hexdigest()[:8], 16)]).permutation(rows)
+            n_hold = int(round(args.holdout_frac * len(rows)))
+            va_l.append(np.sort(perm[:n_hold]))
+            tr_l.append(np.sort(perm[n_hold:]))
+        tr, va = np.concatenate(tr_l), np.concatenate(va_l)
+        te = np.flatnonzero(np.isin(samp, args.test_samples))
+    else:
+        tr, va, te = donor_split(labels['sample'], args.test_donor)
     def subset(rows, limit, stream):
         return np.sort(np.random.default_rng(args.seed + stream).choice(rows, min(limit, len(rows)), replace=False)) if limit else rows
     tr, va, te = subset(tr, args.max_train, 1), subset(va, args.max_val, 2), subset(te, args.max_test, 3)
@@ -635,11 +694,12 @@ def main(argv=None):
         v = raw[_tr_set & masks[:, j], j]
         if len(v) >= 2: c_tr[j] = max(1.4826 * float(np.median(np.abs(v - np.median(v)))), 1.0)
     _yt = np.arcsinh(raw / c_tr); samp = labels['sample'].astype(str); y = np.zeros_like(_yt)
-    _is_test = donor_ids(labels['sample']) == args.test_donor
+    _is_test = np.isin(samp, args.test_samples) if args.train_samples else donor_ids(labels['sample']) == args.test_donor
+    _ref_ok = _tr_set if args.train_samples else np.ones(len(y), bool)   # N128: training-run z stats from the 80 % training cells only
     for sv in np.unique(samp):
         k = samp == sv
         for j in range(9):
-            ref = _yt[k, j] if _is_test[k].all() else _yt[k & masks[:, j], j]   # test-donor runs: own truth (metrics only); training/validation runs: revealed entries only
+            ref = _yt[k, j] if _is_test[k].all() else _yt[k & masks[:, j] & _ref_ok, j]   # test-donor runs: own truth (metrics only); training/validation runs: revealed entries only
             mu, sd = (float(ref.mean()), float(ref.std()) + 1e-6) if len(ref) >= 2 else (0.0, 1.0)
             y[k, j] = (_yt[k, j] - mu) / sd
     _rs = np.sort(np.random.default_rng(0).choice(tr, min(len(tr), 5000), replace=False))
@@ -655,7 +715,13 @@ def main(argv=None):
     pools = np.where(pool_masks, pools, 0).astype(np.float32)
     tensors = tuple(torch.from_numpy(x) for x in (visible_y, masks, pools, pool_masks, visible_raw))
     mode = args.pooled_mode if args.regime == 'single_pooled' else 'none'
-    model = SandboxModel(args.cov_rank, mode, calibration, args.smoke_tiny_model).to(args.device)
+    src_of_row = None
+    if args.decomp:
+        src_of_row = np.full(len(y), -1, np.int64)
+        for i, name in enumerate(args.train_samples):
+            src_of_row[samp == name] = i
+    model = SandboxModel(args.cov_rank, mode, calibration, args.smoke_tiny_model,
+                         n_sources=len(args.train_samples) if args.decomp else 0).to(args.device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=.05)
     steps_per_epoch = len(epoch_batches(tr, args.bs, args.seed, 0))
     total_steps = args.epochs * steps_per_epoch
@@ -687,9 +753,13 @@ def main(argv=None):
         restore_rng(ckpt['rng'])
         resumed = True
         print(f'Resumed epoch={epoch} batch={batch} step={step}', flush=True)
-    setup = dict(cfg=cfg, split=dict(train_donor=(args.test_donor + 2) % 3,
-                                   validation_donor=(args.test_donor + 1) % 3, test_donor=args.test_donor,
-                                   n_train=len(tr), n_validation=len(va), n_test=len(te)),
+    split = (dict(train_samples=args.train_samples, test_samples=args.test_samples, split_seed=args.split_seed,
+                  holdout_frac=args.holdout_frac, n_train=len(tr), n_heldout_in_session=len(va), n_test=len(te),
+                  model_selection='final epoch (held-out loss logged only)', decomp=args.decomp)
+             if args.train_samples else
+             dict(train_donor=(args.test_donor + 2) % 3, validation_donor=(args.test_donor + 1) % 3, test_donor=args.test_donor,
+                  n_train=len(tr), n_validation=len(va), n_test=len(te)))
+    setup = dict(cfg=cfg, split=split,
                  n_revealed_singles=masks[tr].sum(0).tolist(), n_pooled_cells=int(pool_masks[tr, 0].sum()),
                  pool_calibration=calibration, architecture='tiny_smoke' if args.smoke_tiny_model else 'resnet50',
                  target_normalization='Pack Y: per-sample z scores using all sample cells (retrospective calibration).',
@@ -713,8 +783,10 @@ def main(argv=None):
                 for x, ids in loader(pack, tr, args, batches[batch:]):
                     opt.zero_grad(set_to_none=True)
                     with autocast(args):
-                        output = model(augment(x.to(args.device) / scale))
+                        output = model(augment(x.to(args.device) / scale), src_ids(src_of_row, ids))
                         loss = batch_loss(model, output, ids, *tensors, calibration, args)
+                        if model.decomp is not None:
+                            loss = loss + args.delta_l2 * model.decomp.delta_l2()
                     if not torch.isfinite(loss):
                         raise FloatingPointError('Nonfinite loss; last good checkpoint is preserved.')
                     loss.backward()
@@ -733,7 +805,7 @@ def main(argv=None):
                         write_json(out / 'result.json', dict(status='interrupted', reason=stop['signal'],
                                    epoch=epoch, batch=batch, step=step, resumed=resumed))
                         return 0
-            val = validation_loss(model, pack, va, scale, tensors, calibration, args)
+            val = validation_loss(model, pack, va, scale, tensors, calibration, args, src_of_row)
             if not np.isfinite(val):
                 raise FloatingPointError('Nonfinite validation loss.')
             if val < best_loss:
@@ -746,9 +818,12 @@ def main(argv=None):
             if stop['signal']:
                 write_json(out / 'result.json', dict(status='interrupted', reason=stop['signal'], epoch=epoch, step=step))
                 return 0
+        should_stop = lambda: stop['signal'] is not None
+        if args.train_samples:
+            return evaluate_samples(model, pack, scale, args, y, samp, tr, va, te, src_of_row, should_stop, out,
+                                    setup, history, step, resumed, start_time)
         # Only the fixed validation donor selects the checkpoint. Test donor is scored once here.
         model.load_state_dict(best_state)
-        should_stop = lambda: stop['signal'] is not None
         prediction, test_features, cov = predict(model, pack, te, scale, args, should_stop)
         gates = fit_gates(y[tr])  # evaluation only; full train truth never feeds any loss or representation
         metrics = compute_metrics(y[te], prediction, gates)

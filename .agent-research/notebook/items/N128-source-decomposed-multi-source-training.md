@@ -30,6 +30,31 @@ Compute: stage 1 ~10 runs x ~10 min (N080 5-9 min) ~= 2-3 GPU-h; stage 2 ~30 GPU
 ## Changes
 NOTE 2026-12-09 (after this pre-registration): GOAL re-based by the user to min-over-8-markers r >= .80 from a shared LF latent (GOAL.md; E14 baseline .376 = CD19). The pre-registered PRIMARY above stays the verdict rule; the new metric (min/mean/count >= .8 per marker) is reported and used as the effect.sh value.
 
+STAGE 1 code (2026-12-09, before any N128 job; results/N128-.../):
+- BSCCM_pack_sbiad452_cc.py = verbatim copy of scripts/pack_sbiad452.py (+3-line header). DEVIATION (source file only): the brief named
+  results/N081-.../codex_fix/pack_sbiad452.py, but that copy predates the 2026-11-24 donor-2 zarr metadata recovery and the image-derived
+  labels (N080/N081 Evidence) and cannot pack sample2; the pre-registration requires "labels image-derived as in N080" = scripts/ version.
+- BSCCM_train_ifc_decomp_cc.py = copy of scripts/train_ifc_sandbox.py (the integrated N080 trainer: Codex build + Claude fold statistics,
+  the version that produced N080; the codex/ copy lacks the fold statistics) + N128 extensions: --train-samples/--test-samples
+  (each training sample split 80/20 by a name-keyed fixed --split-seed 0 -> identical held-out cells in every run that trains on it),
+  --decomp (DecomposedHead: shared w0 + per-source delta_s, zero init, loss += 1e-2 * sum of squares of all delta weights+biases;
+  per-source FiLM h = f*(1+gamma_s)+beta_s on the pooled 2048-d ResNet-50 feature, zero init; sources = training samples; seen
+  in-session cells use their source's FiLM+delta, unseen samples use w0 on f*(1+mean gamma)+mean beta). Recipe unchanged otherwise:
+  'full' regime, ResNet-50 from scratch, 15 epochs, bs 256, AdamW lr 5e-4 wd .05 OneCycle, D4+shift aug, bf16. Fold statistics as N080:
+  marker cofactor + chan_scale from the training cells; per-run z of training runs from their 80 % training cells, test runs from their
+  own truth (metrics only; Pearson r per run is invariant to it).
+- BSCCM_test_decomp_head_cc.py: 5/5 PASS (BSCCM_test_decomp_head_cc.log): shapes, zero init = shared head, unseen = w0 + mean FiLM exactly
+  and invariant to (and no gradient into) every delta head, seen routing, L2 value, CPU CLI smoke both arms + name-keyed split identity.
+IMPLEMENTATION CHOICES not fixed by the pre-registration (fixed now, before any result):
+- Model selection: FINAL epoch (the 80/20 design has no validation donor; selecting on the in-session held-out would bias estimand (i));
+  N080 selected the best epoch on a separate validation donor. Held-out loss is logged only. kNN baseline off (--knn-impute 0).
+- 1a r(iii) per marker = mean over the other-donor samples of the per-sample r (each sample scored separately, like (i) and (ii));
+  r(ii) = the other session of the same donor (train sample1_early -> sample1_late; train sample2_early -> sample2_late).
+- 1b unseen-donor score = macro r on sample2_early + sample2_late pooled (each run z-scored on its own truth, as N080 pooled the test
+  donor); per-run values reported. Seed spread for the gate = max over the two arms of |macro r seed 0 - seed 1|; the range of the paired
+  per-seed difference is reported next to it.
+- GOAL-style summary (min / mean / count r >= .8 over the 9 IFC markers) reported for 1b as a side number.
+
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
 

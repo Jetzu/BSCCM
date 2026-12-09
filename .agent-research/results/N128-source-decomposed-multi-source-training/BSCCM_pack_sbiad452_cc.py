@@ -1,3 +1,6 @@
+# Origin: cc (Claude Code, 2026-12-09); verbatim copy of scripts/pack_sbiad452.py (the N080/N081 packer incl. the 2026-11-24 donor-2
+#   metadata recovery + image-derived labels; the N081 codex_fix/ copy lacks both and cannot pack sample2).
+# Purpose: N128 stage 1 pack of S-BIAD452 -> /p/scratch/hai_1421/bsccm/external/sbiad452_pack.
 """Pack the external S-BIAD452 imaging-flow-cytometry WBC dataset (Lippeveld et al. 2020; ImageStream-X MK II, 60x, 0.33 um/px; one
 9-antibody cocktail on EVERY cell) into BSCCM-compatible training arrays (N077/N080).
 

@@ -16,12 +16,15 @@ COF, ALPHA, WBLEND = 150.0, 1.0, 0.5
 
 
 def valley(x):
-    """Gate threshold = minimum of the smoothed density between its two highest modes (written rule, pre-registered)."""
-    h, e = np.histogram(x, bins=200); c = .5 * (e[1:] + e[:-1]); k = np.convolve(h, np.ones(9) / 9, 'same')
-    pk = [i for i in range(1, len(k) - 1) if k[i] >= k[i - 1] and k[i] >= k[i + 1]]
-    pk = sorted(sorted(pk, key=lambda i: -k[i])[:2])
-    if len(pk) < 2: return None
-    return float(c[pk[0] + int(np.argmin(k[pk[0]:pk[1] + 1]))])
+    """Gate threshold (DEVIATION 2026-12-09, decided on Cleanet only, before any BSCCM score; see item Changes): density minimum between the
+    main (global) mode and the highest mode >= 1.5 asinh units ABOVE it with >= 5 % of its density; if none, the highest mode >= 1.5 below; histogram bin .25 on [p0.5, p99.5], 3-bin smoothing."""
+    lo, hi = np.percentile(x, [.5, 99.5]); h, e = np.histogram(x, bins=np.arange(lo, hi + .25, .25)); c = .5 * (e[1:] + e[:-1])
+    k = np.convolve(h, np.ones(3) / 3, 'same'); i0 = int(np.argmax(k))
+    right = np.flatnonzero((c >= c[i0] + 1.5) & (k >= .05 * k[i0])); left = np.flatnonzero(c <= c[i0] - 1.5)
+    far = right if len(right) else left       # positive population above the main mode; else the main mode IS the positives
+    if len(far) == 0: return None
+    i1 = int(far[np.argmax(k[far])]); a, b = sorted((i0, i1))
+    return float(c[a + int(np.argmin(k[a:b + 1]))])
 
 
 def fit():
@@ -34,10 +37,13 @@ def fit():
     th = {m: valley(A[m]) for m in ('Viability', 'CD45', 'CD3', 'CD19', 'CD56')}
     live = A['Viability'] < th['Viability'] if th['Viability'] is not None else np.ones(len(X), bool)
     leuk = live & (A['CD45'] > th['CD45'])
-    lym = leuk & ((A['CD3'] > th['CD3']) | (A['CD19'] > th['CD19']) | (A['CD56'] > th['CD56'])) & (A['CD14'] < valley(A['CD14'][leuk]) if valley(A['CD14'][leuk]) else True)
+    th['CD14'] = valley(A['CD14'][leuk]); mono = leuk & (A['CD14'] > th['CD14'])
+    lym = leuk & ~mono & ((A['CD3'] > th['CD3']) | (A['CD19'] > th['CD19']) | (A['CD56'] > th['CD56']))
+    out_frac = {k: float(v[lym].mean()) for k, v in (('T', A['CD3'] > th['CD3']), ('B', A['CD19'] > th['CD19']),
+                                                     ('NK', (A['CD56'] > th['CD56']) & (A['CD3'] <= th['CD3'])))}
     Z = {m: (A[m][lym] - A[m][lym].mean()) / A[m][lym].std() for m in PREDS.values()}
     out = dict(source='Cleanet Zenodo 15726118 HD PBMC.fcs', n_events=int(len(X)), n_live=int(live.sum()), n_leuk=int(leuk.sum()),
-               n_lymph=int(lym.sum()), thresholds=th, cofactor=COF, alpha=ALPHA, models={})
+               n_lymph=int(lym.sum()), n_mono=int(mono.sum()), lymph_composition=out_frac, thresholds=th, cofactor=COF, alpha=ALPHA, models={})
     for tgt, m in TARGETS.items():
         feats = [k for k, v in PREDS.items() if v != m]; F = np.stack([Z[PREDS[k]] for k in feats], 1); y = Z[m]
         beta = np.linalg.solve(F.T @ F + ALPHA * np.eye(F.shape[1]), F.T @ y)

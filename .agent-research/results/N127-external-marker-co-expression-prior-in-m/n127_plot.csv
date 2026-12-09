@@ -1,0 +1,17 @@
+arm,value,seed
+"E14",0.6352076771919104,single:CD123
+"E14",0.8435946682161841,single:CD14
+"E14",0.9044177133955624,single:CD16
+"E14",0.3755777938329471,single:CD19
+"E14",0.7983679291583232,single:CD3
+"E14",0.782232949112458,single:CD45
+"E14",0.5432551724391216,single:CD56
+"E14",0.4905666068486191,single:HLA-DR
+"E14+prior w.5 (pre-reg)",0.6352076771919104,single:CD123
+"E14+prior w.5 (pre-reg)",0.8435946682161841,single:CD14
+"E14+prior w.5 (pre-reg)",0.9044177133955624,single:CD16
+"E14+prior w.5 (pre-reg)",0.3423093937221653,single:CD19
+"E14+prior w.5 (pre-reg)",0.7983679291583232,single:CD3
+"E14+prior w.5 (pre-reg)",0.782232949112458,single:CD45
+"E14+prior w.5 (pre-reg)",0.5432551724391216,single:CD56
+"E14+prior w.5 (pre-reg)",0.5097984311997483,single:HLA-DR

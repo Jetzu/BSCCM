@@ -1,0 +1,20 @@
+/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_test_decomp_head_cc.py:26: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  assert float(h.delta_l2()) == 0.0
+PASS test_shapes_and_zero_init
+PASS test_unseen_uses_w0_and_mean_film_only
+PASS test_seen_routing_and_l2
+PASS test_sandbox_model_tiny
+N080 fold stats (training donor, revealed only): cofactor [41.599998474121094, 43.5, 37.20000076293945, 30.399999618530273, 32.599998474121094, 38.099998474121094, 41.79999923706055, 34.79999923706055, 39.5] chan_scale [0.14740000665187836, 0.1485999971628189, 0.13519999384880066]
+{"epoch": 1, "step": 6, "train_loss": 1.0251426696777344, "validation_loss": 1.155021031697591}
+{"epoch": 2, "step": 12, "train_loss": 1.0198603471120198, "validation_loss": 1.152184287707011}
+{"status": "complete", "macro_r": {"heldout:sample0": 0.07571053117780174, "heldout:sample1_early": 0.1381155399036002, "heldout:all": 0.09758284573557265, "test:sample2_early": -0.0361433552228752, "test:sample2_late": 0.052421587715394506, "test:all": 0.00563098193110541}}
+N080 fold stats (training donor, revealed only): cofactor [41.599998474121094, 43.5, 37.20000076293945, 30.399999618530273, 32.599998474121094, 38.099998474121094, 41.79999923706055, 34.79999923706055, 39.5] chan_scale [0.14740000665187836, 0.1485999971628189, 0.13519999384880066]
+{"epoch": 1, "step": 6, "train_loss": 1.0239532391230266, "validation_loss": 1.1528916756312053}
+{"epoch": 2, "step": 12, "train_loss": 1.01688418785731, "validation_loss": 1.1493651469548543}
+{"status": "complete", "macro_r": {"heldout:sample0": 0.08021141836913911, "heldout:sample1_early": 0.142960483071197, "heldout:all": 0.10264466668769565, "test:sample2_early": -0.03601671992932693, "test:sample2_late": 0.052556893628418574, "test:all": 0.005761621891007738}}
+N080 fold stats (training donor, revealed only): cofactor [42.900001525878906, 40.599998474121094, 31.299999237060547, 28.600000381469727, 32.29999923706055, 35.70000076293945, 37.20000076293945, 38.29999923706055, 49.79999923706055] chan_scale [0.14429999887943268, 0.14550000429153442, 0.1362999975681305]
+{"epoch": 1, "step": 3, "train_loss": 1.0790226459503174, "validation_loss": 1.1413108110427856}
+{"status": "complete", "macro_r": {"heldout:sample1_early": 0.20581840315713013, "test:sample0": 0.14717644512336178, "test:sample1_late": 0.1104275098241819, "test:all": 0.13387734295092737}}
+PASS test_cli_smoke
+ALL 5 PASS
