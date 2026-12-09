@@ -66,6 +66,11 @@ ap.add_argument('--rnc', default='', help="N119: Rank-N-Contrast feature orderin
 ap.add_argument('--dsu-stages', default='3', help='N115: comma-separated timm ConvNeXt stage indices for --dsu')
 ap.add_argument('--holdout-split', type=int, default=-1, help='N114: exclude SOURCE-draw rows of this split (0/1/2) from training and write their predictions to <out>/oof_preds.npz after training (-1 = off)')
 ap.add_argument('--train-rows', default='', help='N116: .npy of global row indices; training rows = source rows in this set (lineage-specialist cascade); evaluation rows unchanged')
+ap.add_argument('--shared-latent', default='', help='N131: masked marker autoencoder checkpoint (BSCCM_ae_cc.py) -> every target predicted as g(z_img), z_img = Linear(pooled features); + alignment to the frozen AE encoder ("" = off)')
+ap.add_argument('--align-w', type=float, default=0.5, help='N131: weight of mean_d (z_img - stopgrad h(measured labels))^2 (cells with >= 1 measured AE input)')
+ap.add_argument('--latent-dim', type=int, default=32, help='N131: latent dimension (must equal the AE checkpoint)')
+ap.add_argument('--g-freeze-epochs', type=int, default=2, help='N131: decoder g (+ pooled-group read-out) frozen for the first N epochs')
+ap.add_argument('--g-lr-mult', type=float, default=0.1, help='N131: decoder lr = lr x this once unfrozen')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -141,6 +146,21 @@ if a.train_rows:   # N116: restrict training to a precomputed row subset (e.g. s
     if not _src.all(): ap.error(f'--train-rows: {int((~_src).sum())} rows are not training-draw rows of this protocol')
     TRAIN_ROWS_SHA = __import__('hashlib').sha256(np.sort(_keep).astype(np.int64).tobytes()).hexdigest()
     tr = tr[np.isin(tr, _keep)]; print(f'N116 train rows {a.train_rows}: {len(tr)} training rows (sha {TRAIN_ROWS_SHA[:12]})', flush=True)
+SHARED = bool(a.shared_latent)   # N131
+if SHARED:
+    if a.protocol not in ('b1to0', 'b0to1'): ap.error('--shared-latent requires a single source draw: b1to0 or b0to1 (the AE saw that draw only)')
+    if a.include_gs or a.dann > 0 or a.adabn: ap.error('--shared-latent is source-only: requires --include-gs 0 --dann 0 --adabn 0')
+    if NNEW or DENSE or EXT or MORPH or a.aux_label or a.pseudo or a.phys_aug > 0 or a.consist > 0 or a.rnc or a.dsu > 0 or a.censor_loss:
+        ap.error('--shared-latent: plain MSE recipe only (no --head/--panel-head/--fov-re/--pair-loss/--fov-batch/--w-autofl/--pearson-w, dense/ext/morph/aux/pseudo/phys-aug/consist/rnc/dsu/censor-loss)')
+    if a.init_full or a.holdout_split >= 0 or a.train_rows or a.bottleneck or a.bottleneck_init or a.dual_zoom > 1 or a.enc_lr_mult != 1.0:
+        ap.error('--shared-latent: no --init-full / --holdout-split / --train-rows / --bottleneck / --dual-zoom / --enc-lr-mult')
+    if getattr(a, 'decomp_sources', ''): ap.error('--shared-latent cannot be combined with --decomp-sources (N128)')
+    if not (np.isfinite(a.align_w) and a.align_w >= 0): ap.error('--align-w must be finite and nonnegative')
+    if a.latent_dim < 1: ap.error('--latent-dim must be positive')
+    if not 0 <= a.g_freeze_epochs <= a.epochs: ap.error('--g-freeze-epochs must be in [0, --epochs]')
+    if not (np.isfinite(a.g_lr_mult) and a.g_lr_mult > 0): ap.error('--g-lr-mult must be finite and positive')
+elif (a.align_w, a.latent_dim, a.g_freeze_epochs, a.g_lr_mult) != (0.5, 32, 2, 0.1):
+    ap.error('--align-w / --latent-dim / --g-freeze-epochs / --g-lr-mult require --shared-latent')
 OOF = None
 if a.holdout_split >= 0:   # N114: source-draw out-of-fold rows for a source-fitted stacked readout (target draw untouched)
     if a.protocol not in ('b1to0', 'b0to1'): ap.error('--holdout-split requires a single source draw: b1to0 or b0to1')
@@ -523,6 +543,24 @@ if a.rnc:   # N119: per-target RNC projections (training-only); a forked CPU RNG
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(a.seed + 119); model['rnc'] = RNCHeads(NF, K, RNC['dim'], RNC['tau'], RNC['min_n']).to(DEVICE)
     print(f'N119 RNC {RNC} on {NF}-d pooled features, {K} targets', flush=True)
+if SHARED:   # N131: one latent -> all targets; model['reg'] becomes g(zproj(h)) so evaluation and dumps use the same path
+    import hashlib
+    from bsccm.shared_latent import SharedHead, MarkerEncoder, AE_INPUTS
+    if a.arch in _N053: ap.error('--shared-latent: timm encoders only')
+    with open(a.shared_latent, 'rb') as _f: _ae_bytes = _f.read()
+    _ae = torch.load(a.shared_latent, map_location='cpu', weights_only=False)
+    _src_draw = 1 if a.protocol == 'b1to0' else 0
+    if _ae.get('bsccm_draw') != _src_draw: ap.error(f'--shared-latent: AE trained on BSCCM draw {_ae.get("bsccm_draw")}, this run trains on draw {_src_draw} (inductive guard)')
+    if _ae.get('latent_dim') != a.latent_dim or list(_ae.get('ae_inputs', [])) != AE_INPUTS: ap.error('--shared-latent: latent dim / AE input schema mismatch')
+    with torch.random.fork_rng(devices=[]):   # private RNG: the global stream (data order, augmentation) stays the control's
+        torch.manual_seed(a.seed + 131); model['reg'] = SharedHead(NF, a.latent_dim, names, _ae['width']).to(DEVICE)
+    model['reg'].dec.load_state_dict(_ae['dec'], strict=True)
+    AE_H = MarkerEncoder(a.latent_dim, _ae['width']); AE_H.load_state_dict(_ae['enc'], strict=True); AE_H = AE_H.to(DEVICE).eval()
+    for _q in AE_H.parameters(): _q.requires_grad_(False)
+    AE_COLS = torch.tensor([names.index(n) for n in AE_INPUTS], device=DEVICE)
+    SHARED_ID = dict(ae_sha256=hashlib.sha256(_ae_bytes).hexdigest(), bsccm_draw=_src_draw, width=_ae['width'])
+    print(f'N131 shared latent: AE {a.shared_latent} (sha {SHARED_ID["ae_sha256"][:12]}), dim {a.latent_dim}, align_w {a.align_w}, '
+          f'g frozen {a.g_freeze_epochs} ep then lr x {a.g_lr_mult}', flush=True)
 if SETUP is not None:
     for _key in ('edges', 'thresholds', 'class_weight', 'gate_active', 'design'):
         if hasattr(model['reg'], _key): SETUP[_key] = getattr(model['reg'], _key).detach().cpu().tolist()
@@ -537,6 +575,10 @@ if EXT:
         _groups.setdefault((_lr, _wd), []).append(_p)
     opt = torch.optim.AdamW([dict(params=ps, lr=lr, weight_decay=wd) for (lr, wd), ps in _groups.items()])
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, [lr for lr, _ in _groups], total_steps=steps, pct_start=0.1)
+elif SHARED:   # N131: decoder g (+ group read-out, AE-pretrained) at lr x g_lr_mult; everything else at lr
+    _dec = list(model['reg'].dec.parameters()); _ids = {id(q) for q in _dec}; _rest = [q for q in model.parameters() if id(q) not in _ids]
+    opt = torch.optim.AdamW([{'params': _rest, 'lr': a.lr}, {'params': _dec, 'lr': a.lr * a.g_lr_mult}], weight_decay=0.05)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, [a.lr, a.lr * a.g_lr_mult], total_steps=steps, pct_start=0.1)
 elif a.enc_lr_mult == 1.0:   # legacy single param group (older checkpoints resume / dump unchanged)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.05); sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=steps, pct_start=0.1)
 else:   # N053: lower lr for the pretrained encoder
@@ -702,6 +744,9 @@ def _run_args():
         for key in ('dense_aux', 'dense_w', 'dense_width'): args.pop(key)
     if not AUX:
         for key in ('aux_label', 'aux_w'): args.pop(key)
+    if not SHARED:
+        for key in ('shared_latent', 'align_w', 'latent_dim', 'g_freeze_epochs', 'g_lr_mult'): args.pop(key)
+        for key in ('decomp_sources', 'delta_l2'): args.pop(key)
     for key in ('init_full', 'train_panel'):
         if not getattr(a, key): args.pop(key)
     return args
@@ -721,6 +766,7 @@ _NEW_DEFAULTS.update(field_balance=0)
 _NEW_DEFAULTS.update(morph_aux='', morph_w=0.0)
 _NEW_DEFAULTS.update(dsu=0.0, dsu_stages='3', holdout_split=-1, train_rows='')
 _NEW_DEFAULTS.update(rnc='')
+_NEW_DEFAULTS.update(shared_latent='', align_w=0.5, latent_dim=32, g_freeze_epochs=2, g_lr_mult=0.1)
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -730,6 +776,7 @@ def _cfg():
     if PSEUDO_ID is not None: cfg['pseudo_id'] = PSEUDO_ID   # N040 F3
     if SETUP is not None: cfg['n060_062_setup'] = SETUP
     if a.train_rows: cfg['train_rows_sha'] = TRAIN_ROWS_SHA   # N116 gate XF4: same path, different content -> refuse resume
+    if SHARED: cfg['shared_id'] = SHARED_ID   # N131: pin the AE content
     if OOF is not None: cfg['oof_rows_sha'] = __import__('hashlib').sha256(np.asarray(OOF, np.int64).tobytes()).hexdigest()
     return cfg
 ck = a.out + '/ckpt.pt'; ep0 = 0; log = []
@@ -763,6 +810,9 @@ t0 = time.time(); step = ep0 * len(dtr)
 for ep in range(ep0, a.epochs):
     if a.dsu > 0: DSU_HOOK.coin.manual_seed(a.seed + 115 + 100003 * ep)   # gate XF5: per-epoch coin stream, identical after resume
     tl = n = 0; dl = 0.0; rl = 0.0; rk = 0
+    if SHARED:   # N131: g frozen (no grad, no weight decay) for the first g_freeze_epochs epochs
+        for _q in model['reg'].dec.parameters(): _q.requires_grad_(ep >= a.g_freeze_epochs)
+        al_sum = 0.0
     if MORPH:
         morph_gen.manual_seed(a.seed + 10100 + ep)
         morph_it = morph_batches()
@@ -822,6 +872,12 @@ for ep in range(ep0, a.epochs):
             p2, _, _, _ = fwd(prep(raw, ph, g, True))
             consistency = F.mse_loss(p, p2)   # all K regression predictions; symmetric gradients, no labels or target-draw images
         loss = reg + a.w_cls * ce
+        if SHARED:   # N131: z_img -> stopgrad h(measured labels), only cells with >= 1 measured AE input
+            _mi = m.index_select(1, AE_COLS).bool(); _sel = _mi.any(1)
+            with torch.no_grad(): _zt = AE_H(y.index_select(1, AE_COLS).float(), _mi)
+            _zi = model['reg'].z(_last_h[3])
+            _al = ((_zi - _zt) ** 2).mean(1)[_sel].mean() if _sel.any() else _zi.sum() * 0
+            loss = loss + a.align_w * _al; al_sum += float(_al.detach())
         if a.rnc:   # N119: per-target Rank-N-Contrast on the pooled feature (labelled cells of each target only)
             rnc_l, rnc_k = model['rnc'](_last_h[3], y, m > 0); loss = loss + RNC['w'] * rnc_l; rl += float(rnc_l.detach()); rk += rnc_k
         if MORPH:
@@ -866,6 +922,7 @@ for ep in range(ep0, a.epochs):
                  grad_norm_joint=gj_sum / n, clip_count=clip_count, clip_fraction=clip_count / n)
     if DENSE: r['dense_loss'] = dl / max(n, 1)
     if a.rnc: r.update(rnc_loss=rl / max(n, 1), rnc_targets_per_step=rk / max(n, 1))
+    if SHARED: r.update(align_loss=al_sum / max(n, 1), g_trainable=bool(ep >= a.g_freeze_epochs))
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
     torch.save({'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev,

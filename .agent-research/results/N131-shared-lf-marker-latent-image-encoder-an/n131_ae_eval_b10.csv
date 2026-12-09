@@ -1,0 +1,23 @@
+direction,dataset,split,marker,n,r
+b10,cleanet HD BM 2,held-out,single:CD45,147893,0.43893369843935387
+b10,cleanet HD BM 2,held-out,single:CD123,147893,0.3118441515630451
+b10,cleanet HD BM 2,held-out,single:CD19,147893,0.4812139425225079
+b10,cleanet HD BM 2,held-out,single:CD56,147893,0.5813192101613858
+b10,cleanet HD BM 2,held-out,single:CD14,147893,0.6686442734805363
+b10,cleanet HD BM 2,held-out,single:HLA-DR,147893,0.7219635592361479
+b10,cleanet HD BM 2,held-out,single:CD3,147893,0.6222550799272485
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:CD45,200000,0.6869947352905875
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:CD123,200000,0.6198709300120453
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:CD19,200000,0.6885378826510036
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:CD56,200000,0.6305597459247857
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:CD14,200000,0.8129679571848385
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:HLA-DR,200000,0.8031640560213346
+b10,cleanet HD PBMC + HD BM 1,in-sample,single:CD3,200000,0.7787248204473018
+b10,sbiad452 (all 5 samples),in-sample,single:CD45,200000,0.9347927945041452
+b10,sbiad452 (all 5 samples),in-sample,single:CD19,200000,0.8268721424922834
+b10,sbiad452 (all 5 samples),in-sample,single:CD56,200000,0.6877207139073074
+b10,sbiad452 (all 5 samples),in-sample,single:CD14,200000,0.7590277644565927
+b10,sbiad452 (all 5 samples),in-sample,single:CD3,200000,0.9508560321945558
+b10,bsccm draw 1 (source),in-sample,grp:CD3/CD19/CD56,23743,0.8874218841475073
+b10,bsccm draw 1 (source),in-sample,grp:CD45,23743,0.7956497945592701
+b10,bsccm draw 1 (source),in-sample,grp:CD16,23743,0.7990702129983308
