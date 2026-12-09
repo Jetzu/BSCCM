@@ -11,11 +11,12 @@ import numpy as np
 import torch
 
 
-def within_fov_gar_loss(p, y, mask, fov, target_weight, min_n=4):
-    """O(B*K) within-FOV centered MSE + 0.5 * within-FOV cosine direction loss (GAR, ICML 2025).
+def within_fov_gar_loss(p, y, mask, fov, target_weight, min_n=4, cos_w=0.5):
+    """O(B*K) within-FOV centered MSE + cos_w * within-FOV cosine direction loss (GAR, ICML 2025).
 
     Analytically invariant to arbitrary per-FOV additive label offsets b_{f,k}.
     Only (FOV, target) groups with >= min_n measured cells in the batch contribute.
+    Setting cos_w=0.0 gives pure within-FOV centered MSE without empty-FOV cosine noise amplification.
     """
     m = mask.to(dtype=p.dtype)
     if (fov < 0).any():
@@ -41,16 +42,17 @@ def within_fov_gar_loss(p, y, mask, fov, target_weight, min_n=4):
     sq_f = sq_f / cnt.clamp_min(1.0)
     mse_k = (sq_f * ok_f).sum(0) / n_ok_k.clamp_min(1.0)
 
-    # Within-FOV scale-invariant cosine direction loss (1 - cos(pc, yc))
-    dot_f = torch.zeros((nf, k_dim), device=p.device, dtype=p.dtype).index_add_(0, inv, pc * yc * m)
-    np2_f = torch.zeros((nf, k_dim), device=p.device, dtype=p.dtype).index_add_(0, inv, pc.square() * m)
-    ny2_f = torch.zeros((nf, k_dim), device=p.device, dtype=p.dtype).index_add_(0, inv, yc.square() * m)
-    ok_cos = (ok_fk & (ny2_f > 1e-6)).to(dtype=p.dtype)
-    cos_f = dot_f / torch.sqrt(np2_f * ny2_f + 1e-6)
-    cos_k = ((1.0 - cos_f) * ok_cos).sum(0) / ok_cos.sum(0).clamp_min(1.0)
-
-    has_cos = (ok_cos.sum(0) > 0).to(dtype=p.dtype)
-    per_k = mse_k + 0.5 * cos_k * has_cos
+    per_k = mse_k
+    if cos_w > 0.0:
+        # Within-FOV scale-invariant cosine direction loss (1 - cos(pc, yc))
+        dot_f = torch.zeros((nf, k_dim), device=p.device, dtype=p.dtype).index_add_(0, inv, pc * yc * m)
+        np2_f = torch.zeros((nf, k_dim), device=p.device, dtype=p.dtype).index_add_(0, inv, pc.square() * m)
+        ny2_f = torch.zeros((nf, k_dim), device=p.device, dtype=p.dtype).index_add_(0, inv, yc.square() * m)
+        ok_cos = (ok_fk & (ny2_f > 1e-6)).to(dtype=p.dtype)
+        cos_f = dot_f / torch.sqrt(np2_f * ny2_f + 1e-6)
+        cos_k = ((1.0 - cos_f) * ok_cos).sum(0) / ok_cos.sum(0).clamp_min(1.0)
+        has_cos = (ok_cos.sum(0) > 0).to(dtype=p.dtype)
+        per_k = per_k + float(cos_w) * cos_k * has_cos
     active = (n_ok_k > 0).to(dtype=p.dtype) * target_weight.to(dtype=p.dtype)
     denom = active.sum()
     if float(denom.detach()) <= 0.0:

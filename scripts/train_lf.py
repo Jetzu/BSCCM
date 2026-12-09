@@ -80,6 +80,9 @@ ap.add_argument('--coexp-prior', default='', help='N132: frozen Cleanet within-l
 ap.add_argument('--coexp-w', type=float, default=0.25, help='N132: weight of within-lymphocyte co-expression Pearson loss on unmeasured BSCCM targets')
 ap.add_argument('--coexp-warmup', type=int, default=2, help='N132: epochs before enabling --coexp-prior loss')
 ap.add_argument('--wf-gar', type=float, default=0.0, help='N134: within-FOV GAR centered MSE + cosine loss blend weight in [0,1] (requires --fov-batch > 0 and plain --head mse; 0 = off)')
+ap.add_argument('--wf-cos', type=float, default=0.5, help='N137: cosine weight inside --wf-gar (0.0 = pure centered within-FOV MSE)')
+ap.add_argument('--timm-drop-path', type=float, default=0.0, help='N137: stochastic depth drop_path_rate passed to timm.create_model (0.0 = off)')
+ap.add_argument('--led-drop', type=float, default=0.0, help='N137: training-only random per-cell LED channel dropout prob in [0, 0.8), zeroing both data and SSL presence planes (0 = off)')
 ap.add_argument('--ema', type=float, default=0.0, help='N134/N136: weight EMA decay in (0,1), evaluated and checkpointed (0 = off)')
 ap.add_argument('--slide-coral', type=float, default=0.0, help='N136: within-draw multi-slide latent CORAL weight (0 = off)')
 ap.add_argument('--fft-mix', type=float, default=0.0, help='N136: cross-slide low-frequency 2D-FFT amplitude mixing probability in [0,1] (0 = off)')
@@ -139,8 +142,13 @@ if COEXP:
 WF_GAR = a.wf_gar > 0   # N134
 if WF_GAR:
     if not (np.isfinite(a.wf_gar) and 0.0 < a.wf_gar <= 1.0): ap.error('--wf-gar must be in (0, 1]')
+    if not (np.isfinite(a.wf_cos) and a.wf_cos >= 0.0): ap.error('--wf-cos must be finite and nonnegative')
     if a.fov_batch <= 0 or a.head != 'mse' or a.panel_head or a.fov_re > 0:
         ap.error('--wf-gar requires --fov-batch > 0 and plain --head mse without --panel-head / --fov-re')
+if not (np.isfinite(a.timm_drop_path) and 0.0 <= a.timm_drop_path < 1.0):
+    ap.error('--timm-drop-path must be in [0, 1)')
+if not (np.isfinite(a.led_drop) and 0.0 <= a.led_drop < 0.8):
+    ap.error('--led-drop must be in [0, 0.8)')
 if a.ema != 0.0 and not (np.isfinite(a.ema) and 0.0 < a.ema < 1.0):
     ap.error('--ema must be 0 (off) or in (0, 1)')
 SLIDE_INV = (a.slide_coral > 0) or (a.fft_mix > 0)   # N136
@@ -546,7 +554,7 @@ from bsccm.encoders import ARCHS as _N053, LFBackbone
 if a.arch in _N053:   # N053: pretrained ViT/ConvNeXt with a learned per-LED gate and a 24-channel patch embedding
     if SSL or a.stem != 'std' or a.adabn: ap.error('N053 archs: no --init-ssl / --stem / --adabn')
     net = LFBackbone(a.arch, nin, a.drop_path)
-else: net = timm.create_model(a.arch, pretrained=False, num_classes=0, in_chans=48 if SSL else nin)
+else: net = timm.create_model(a.arch, pretrained=False, num_classes=0, in_chans=48 if SSL else nin, **({'drop_path_rate': a.timm_drop_path} if a.timm_drop_path > 0 else {}))
 if SSL:
     assert a.channels == 'all' and a.phase == 1, 'SSL init expects all 23 LED + phase'
     net.load_state_dict(torch.load(a.init_ssl, map_location='cpu', weights_only=True), strict=True); print('init from SSL', a.init_ssl, flush=True)
@@ -732,6 +740,10 @@ class _GRL(torch.autograd.Function):
     def backward(ctx, g): return -ctx.l * g, None
 def encode(x, dense_features=None):
     pres = torch.ones_like(x)
+    if model.training and a.led_drop > 0:   # N137: random per-cell LED dropout matching 48-ch SSL presence interface (keep >= 4 channels)
+        _keep = torch.rand((x.shape[0], x.shape[1]), device=x.device) >= a.led_drop
+        _keep = torch.where(_keep.sum(1, keepdim=True) < 4, torch.ones_like(_keep), _keep).to(dtype=x.dtype)[:, :, None, None]
+        x = x * _keep; pres = pres * _keep
     if DROP is not None: x = x.index_fill(1, DROP, 0.0); pres = pres.index_fill(1, DROP, 0.0)
     if SSL: x = torch.cat([x, pres], 1)
     with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
@@ -929,7 +941,10 @@ def _run_args():
         for key in ('ext_cleanet', 'ext_cleanet_w', 'ext_cleanet_donors'): args.pop(key)
     if not COEXP:   # N132
         for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
-    if not WF_GAR: args.pop('wf_gar')
+    if not WF_GAR:
+        for key in ('wf_gar', 'wf_cos'): args.pop(key)
+    if a.timm_drop_path == 0.0: args.pop('timm_drop_path')
+    if a.led_drop == 0.0: args.pop('led_drop')
     if a.ema == 0.0: args.pop('ema')
     if a.slide_coral == 0.0: args.pop('slide_coral')
     if a.fft_mix == 0.0:
@@ -958,7 +973,7 @@ _NEW_DEFAULTS.update(shared_latent='', align_w=0.5, latent_dim=32, g_freeze_epoc
 _NEW_DEFAULTS.update(decomp_sources=0, delta_l2=0.01)   # N128
 _NEW_DEFAULTS.update(ext_cleanet='', ext_cleanet_w=0.5, ext_cleanet_donors='HD PBMC,HD BM 1,HD BM 2')   # N132
 _NEW_DEFAULTS.update(coexp_prior='', coexp_w=0.25, coexp_warmup=2)   # N132
-_NEW_DEFAULTS.update(wf_gar=0.0, ema=0.0, slide_coral=0.0, fft_mix=0.0, fft_rad=12, ht_tail=0)   # N134/N136
+_NEW_DEFAULTS.update(wf_gar=0.0, wf_cos=0.5, timm_drop_path=0.0, led_drop=0.0, ema=0.0, slide_coral=0.0, fft_mix=0.0, fft_rad=12, ht_tail=0)   # N134/N136/N137
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1053,8 +1068,8 @@ for ep in range(ep0, a.epochs):
             mse = (fit_p - y).square()
             value = model['reg'].cell_loss(_last_h[3], y) + a.hl_mse * mse if a.head == 'hlgauss' else mse
             reg = masked_mean(value, m, wt, TARGET_WEIGHT)
-            if WF_GAR:   # N134: blend global MSE anchor with O(N) within-FOV GAR centered MSE + cosine loss
-                _wf = within_fov_gar_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT)
+            if WF_GAR:   # N134/N137: blend global MSE anchor with O(N) within-FOV GAR centered MSE (+ optional cosine)
+                _wf = within_fov_gar_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT, cos_w=a.wf_cos)
                 reg = (1.0 - a.wf_gar) * reg + a.wf_gar * _wf
                 wf_sum += float(_wf.detach())
             if a.head == 'twopart': reg = reg + a.gate_w * model['reg'].gate_loss(_last_h[3], y, m, wt, TARGET_WEIGHT)

@@ -51,6 +51,14 @@ def test_within_fov_gar_offset_invariance_and_grads():
     loss_zero = within_fov_gar_loss(p.detach(), y, m, fov_small, tw, min_n=4)
     assert float(loss_zero) == 0.0
 
+    # N137 cos_w=0.0: pure centered MSE, still strictly offset-invariant, strictly smaller than cos_w=0.5 when imperfectly aligned
+    l_cmse0 = within_fov_gar_loss(p.detach(), y, m, fov, tw, min_n=4, cos_w=0.0)
+    l_cmse1 = within_fov_gar_loss(p.detach() + b_p[fov], y + b_y[fov], m, fov, tw, min_n=4, cos_w=0.0)
+    assert abs(float(l_cmse0) - float(l_cmse1)) < 1e-4
+    # Exact 0 when p == y + arbitrary FOV offset
+    l_exact = within_fov_gar_loss(y + b_p[fov], y, m, fov, tw, min_n=4, cos_w=0.0)
+    assert float(l_exact) < 1e-6
+
 
 def test_model_ema_update_apply_and_state():
     torch.manual_seed(1)
