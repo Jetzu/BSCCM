@@ -27,6 +27,19 @@ decomposed head over sources = BSCCM source-draw slides + S-BIAD452 donors (mask
 PRIMARY GOAL(E14 + decomposed member) > .7087.
 Compute: stage 1 ~10 runs x ~10 min (N080 5-9 min) ~= 2-3 GPU-h; stage 2 ~30 GPU-h.
 
+STAGE 2 DETAILS (fixed 2026-12-09 09:51 CET, after the stage-1 gate PASSED (+.0191, 2 seeds) and before any stage-2 code/job):
+Trainer: scripts/train_lf.py --ext-ifc (N081 two-stem: BSCCM LED stem + S-BIAD452 BF1/BF2/SSC stem, shared trunk, shared marker heads with
+per-dataset affine), extended to --arch convnext_large (currently resnet50 only) and given a source-decomposed head (--decomp-sources): shared
+head w0 + per-source delta heads (L2 1e-2) + per-source FiLM on the pooled feature, exactly the stage-1 module (BSCCM_train_ifc_decomp_cc.py),
+sources = each SOURCE-draw BSCCM slide (slide id) + each S-BIAD452 sample (5); test-draw cells predicted with w0 + mean FiLM over BSCCM
+sources. Overlap markers supervised from S-BIAD452: CD14, CD19, CD3, CD45, CD56 (others masked); --ext-w .5 (N081 default), all 5 IFC samples
+used for training (no IFC test donor needed). Recipe = n110_cnxl_plain_s0_<d> (L SSL encoder of the direction, seed 0, 10 epochs) with w_cls 0
+(N130) for b01. Runs: n128_s2_cnxl_decomp_s0_{b10,b01}; controls (existing): n110_cnxl_plain_s0_b10, n130_n110_cnxl_plain_s0_wcls0_b01.
+Secondary arm (same job): POOLED two-stem (--ext-ifc without --decomp-sources), n128_s2_cnxl_pooled_s0_{b10,b01} -> isolates decomposition.
+PRIMARY (as pre-registered): GOAL(E14 + decomposed member) > .7087. Reported (GOAL re-based after pre-registration): per-marker r / min8 / mean8
+of the decomposed single vs control and vs pooled; E14-wcls0 + member. Kill: decomposed single mean8 <= control mean8.
+Compute: 4 runs x ~1 GPU-h.
+
 ## Changes
 NOTE 2026-12-09 (after this pre-registration): GOAL re-based by the user to min-over-8-markers r >= .80 from a shared LF latent (GOAL.md; E14 baseline .376 = CD19). The pre-registered PRIMARY above stays the verdict rule; the new metric (min/mean/count >= .8 per marker) is reported and used as the effect.sh value.
 
