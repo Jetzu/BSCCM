@@ -1,0 +1,185 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1713.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1713.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1713.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1713.md",
+ "created": "2026-12-09T17:13:18",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "per-marker-r",
+  "--csv",
+  ".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_plot.csv",
+  "--item",
+  "N132",
+  "--baseline",
+  "ctrl_cnxb4_s0"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_plot.csv",
+ "notes": {
+  "item": "N132",
+  "metric": "per-marker-r",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "ctrl_cnxb4_s0",
+    "Plain-5",
+    "E14-wcls0",
+    "D_cnxb4_multi",
+    "A_cnxb4_multi_coexp",
+    "B_cnxb4_coexp",
+    "C_cnxl_multi_coexp"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58",
+    "#A584D9"
+   ],
+   "n": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "mean": [
+    0.6612672480562878,
+    0.6786592971018324,
+    0.6765606225530745,
+    0.648041228683328,
+    0.6059988973312207,
+    0.6025075252439,
+    0.6019189414257838
+   ],
+   "sd": [
+    0.19058630652622674,
+    0.1798079051722194,
+    0.18462390039191254,
+    0.18890563695783594,
+    0.2600680289137107,
+    0.2698037524419221,
+    0.25929828550436657
+   ],
+   "median": [
+    0.7048658614701973,
+    0.7119736895156032,
+    0.7150150038421912,
+    0.6661106865184786,
+    0.6880910279509209,
+    0.6856413353849995,
+    0.6755761972013391
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.009920983800878606,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 1.2393365324615802,
+     "p_holm": 0.05952590280527163,
+     "stars": "ns",
+     "a": "ctrl_cnxb4_s0",
+     "b": "Plain-5",
+     "reference": "ctrl_cnxb4_s0"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.0112996821725786,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 1.2053441510471725,
+     "p_holm": 0.05952590280527163,
+     "stars": "ns",
+     "a": "ctrl_cnxb4_s0",
+     "b": "E14-wcls0",
+     "reference": "ctrl_cnxb4_s0"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.18057728757607505,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.5257777238772595,
+     "p_holm": 0.3527354562834906,
+     "stars": "ns",
+     "a": "ctrl_cnxb4_s0",
+     "b": "D_cnxb4_multi",
+     "reference": "ctrl_cnxb4_s0"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.11757848542783021,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.6307941141405242,
+     "p_holm": 0.3527354562834906,
+     "stars": "ns",
+     "a": "ctrl_cnxb4_s0",
+     "b": "A_cnxb4_multi_coexp",
+     "reference": "ctrl_cnxb4_s0"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.14157621646233415,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.5856853219726234,
+     "p_holm": 0.3527354562834906,
+     "stars": "ns",
+     "a": "ctrl_cnxb4_s0",
+     "b": "B_cnxb4_coexp",
+     "reference": "ctrl_cnxb4_s0"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.08172183045529031,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.7182725653350851,
+     "p_holm": 0.32688732182116126,
+     "stars": "ns",
+     "a": "ctrl_cnxb4_s0",
+     "b": "C_cnxl_multi_coexp",
+     "reference": "ctrl_cnxb4_s0"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "per-marker-r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}
