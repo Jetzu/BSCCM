@@ -1,7 +1,7 @@
 # N136 · Within-draw same-tube multi-slide optical invariance (latent CORAL + cross-slide 2D-FFT style mixing) and Horvitz-Thompson tail-stratified batching (3 seeds)
 
-type: exp · date: 2026-12-09 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-09 · status: done
+goal_effect: flat · scale: paradigm · value: 0.3938
 project: BSCCM
 
 ## Goal
@@ -28,14 +28,29 @@ PRE-REGISTERED 2026-12-09 before any N136 code or GPU job (review N133 portfolio
 - **Novelty:** First same-blood-tube multi-slide latent CORAL + cross-slide 2D-FFT optical style mixing + unbiased Horvitz-Thompson tail stratification in BSCCM.
 
 ## Changes
+- Implemented `slide_coral_loss` (HT-weighted), `fft_style_mix`, `compute_ht_tail_mask`, and `HorvitzThompsonTailSampler` in `bsccm/n133_portfolio.py`; wired `--slide-coral`, `--fft-mix`, `--fft-rad`, `--ht-tail` into `scripts/train_lf.py`; unit-tested in `tests/test_BSCCM_n134_n136_cc.py` (commit `378d8f0`).
+- Pre-launch linear slide-ID probe on source-draw OOF 8-marker predictions (`n114_cnxl_plain_s0_ho2_{b10,b01}/oof_preds.npz`) confirmed above-chance slide leakage across same-blood-tube aliquots in both draws (`b10`: `14.5%` vs `13.0%` chance across 12 slides; `b01`: `19.5%` vs `17.3%` across 10 slides).
+- Ran 3 seeds (`s0, s1, s2`) x 2 directions (`b10, b01`) of `ConvNeXt-B400` plain MSE + `--slide-coral 0.1 --fft-mix 0.5 --fft-rad 12 --ht-tail 4 --ema 0.995` on `dc-hwai` (`15988489` 30m03s, `15988490` 29m02s; all exit 0:0).
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- Scored via `.agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_score_n136_cc.py` (`BSCCM_n136_scores.csv`, `BSCCM_n136_seeds.csv`, plot `.agent-research/plots/per-marker-r_2026-12-09_2105-2.png`):
+  - **Paired 3-seed plain control (`ctrl_b400_3s`):** `min8 0.4096 +- 0.0243`, `mean8 0.6602 +- 0.0011`, `GOAL 0.6888 +- 0.0010`, `CD123 0.6075 +- 0.0287`.
+  - **N136 3-seed (`n136_slideinv_3s`):** `min8 0.3938 +- 0.0093` (`-0.0158` vs ctrl; `CD19` SD reduced 2.6x), `mean8 0.6397 +- 0.0049` (`-0.0205`), `GOAL 0.6723 +- 0.0033` (`-0.0165`), `CD123 0.5320 +- 0.0296` (`-0.0755`, SD `-3.1%`). **Pre-registered PRIMARY -> KILL.**
+  - **Root cause & diversity finding:** `fft_rad = 12` on 128x128 crops mixes wavelengths `>= 10.7 px` (~cell/nuclear diameter), blurring single-cell morphology across random cells from other slides and hurting single-model accuracy (`-0.020` mean8). Yet the resulting models have the **lowest residual correlation vs `E14-wcls0` of any ConvNeXt-B400 member (`0.916-0.925` vs control `0.941`, N134 `0.963`)**, so adding `n136_ens3` lifts every ensemble:
+    - `E14-wcls0 + n136_ens3`: `GOAL 0.7081` (highest legacy GOAL ever), `min8 0.3968` (`+0.0060`), `mean8 0.6780`, `CD3 0.8002` (3 markers >= 0.80!).
+    - `Plain-5 + n136_ens3`: `min8 0.4246` (`+0.0051`), `mean8 0.6800`, `CD3 0.8018`.
+    - `Plain-5 + n134 + n136`: **`min8 0.4260`** (`+0.0500` over `GOAL.md best 0.376`), **`mean8 0.6806`**, `wf_mean8 0.7285`, `GOAL 0.7079`, `CD3 0.8018` (`3/8 >= 0.80`).
 
 ## Outcome
-<!-- on close: bin/effect.sh N136 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
+**KILL / FLAT** on pre-registered single-model PRIMARY (`3-seed min8 = 0.3938` vs `ctrl_3s 0.4096`, within noise of `GOAL.md best 0.376`; see `.agent-research/plots/per-marker-r_2026-12-09_2105-2.png`). Strong ensemble diversity (`resid_r 0.916-0.925`) pushes `E14-wcls0 + n136_ens3` to `GOAL 0.7081` and `Plain-5 + n134 + n136` to `min8 0.4260 / mean8 0.6806 / 3 markers >= 0.80`.
 
 ## Outputs
-<!-- files in .agent-research/results/N136-slug/ + external absolute paths -->
+- `bsccm/n133_portfolio.py`, `scripts/train_lf.py`, `tests/test_BSCCM_n134_n136_cc.py`
+- `.agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_{s01,s2_ema}_cc.cmds`
+- `.agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_score_n136_cc.py`
+- `.agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_{scores,per_marker,seeds,plot}.csv`
+- `.agent-research/plots/per-marker-r_2026-12-09_2105-2.png`
+- Runs: `/p/scratch/hai_1421/bsccm/runs/n136_b400_slideinv_s{0,1,2}_{b10,b01}`
 
 ## Next
+Keep `fft_rad` <= 2 (true flat-field illumination only, never cell-size frequencies) or separate gentle `slide_coral` from `fft_mix` if revisiting optical invariance; evaluate `N129` multi-corpus SSL and source-OOF ensemble selection next.
