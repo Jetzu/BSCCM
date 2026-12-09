@@ -1,0 +1,132 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0838-2.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0838-2.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0838-2.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/common-11-r_2026-12-09_0838-2.md",
+ "created": "2026-12-09T08:38:41",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "common-11 r",
+  "--csv",
+  ".agent-research/results/N117-drop-the-draw-0-gate-cell-class-loss-fro/n117_plot.csv",
+  "--item",
+  "N117",
+  "--baseline",
+  "single L plain s0 (control)",
+  "--noise",
+  "0.0027",
+  "--seed",
+  "seed"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N117-drop-the-draw-0-gate-cell-class-loss-fro/n117_plot.csv",
+ "notes": {
+  "item": "N117",
+  "metric": "common-11 r",
+  "direction": "higher",
+  "noise_sd": 0.0027,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "single L plain s0 (control)",
+    "E12, L plain s0 -> w_cls 0 (b01)",
+    "E12",
+    "single w_cls 0 (b01; b10 = control)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.67679,
+    0.701525,
+    0.70084,
+    0.6861200000000001
+   ],
+   "sd": [
+    0.015839191898578648,
+    0.013074404384139269,
+    0.014043140674364827,
+    0.002644579361637663
+   ],
+   "median": [
+    0.67679,
+    0.701525,
+    0.70084,
+    0.6861200000000001
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.050212641274515905,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 8.946437970664652,
+     "p_holm": 0.10075968984922502,
+     "stars": "ns",
+     "a": "single L plain s0 (control)",
+     "b": "E12, L plain s0 -> w_cls 0 (b01)",
+     "reference": "single L plain s0 (control)"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.03358656328307501,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 13.390486683099661,
+     "p_holm": 0.10075968984922502,
+     "stars": "ns",
+     "a": "single L plain s0 (control)",
+     "b": "E12",
+     "reference": "single L plain s0 (control)"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.5000000000000001,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 0.7071067811865476,
+     "p_holm": 0.5000000000000001,
+     "stars": "ns",
+     "a": "single L plain s0 (control)",
+     "b": "single w_cls 0 (b01; b10 = control)",
+     "reference": "single L plain s0 (control)"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "common-11 r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

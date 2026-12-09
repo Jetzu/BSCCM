@@ -1,0 +1,9 @@
+arm,value,seed
+"E12",0.71077,b10
+"E12",0.69091,b01
+"E12, L plain s0 -> w_cls 0 (b01)",0.71077,b10
+"E12, L plain s0 -> w_cls 0 (b01)",0.69228,b01
+"single L plain s0 (control)",0.68799,b10
+"single L plain s0 (control)",0.66559,b01
+"single w_cls 0 (b01; b10 = control)",0.68799,b10
+"single w_cls 0 (b01; b10 = control)",0.68425,b01

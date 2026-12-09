@@ -1,7 +1,7 @@
 # N119 · Rank-N-Contrast feature ordering (model-side LF-marker alignment): per-target RNC projection loss on the ConvNeXt-L plain recipe, 2 weights x 2 directions
 
-type: exp · date: 2026-12-08 · status: open
-goal_effect: pending · scale: ?
+type: exp · date: 2026-12-08 · status: done
+goal_effect: flat · scale: module · value: 0.70128
 
 ## Goal
 
@@ -36,6 +36,13 @@ Resubmit on the new cluster with n119_submit.sh (see HANDOFF_2026-12-08.md Part 
 
 ## Evidence
 <!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+RUN (JURECA dc-hwai, N123 job 15984133, 4 x 1 H100, 2026-12-09, seed 0, same recipe as n110_cnxl_plain_s0_<d> + --rnc w=W):
+runs/n119_cnxl_plain_rnc{02,10}_s0_{b10,b01}. Scored with `python3 -I n119_score.py` (results/N119-*/n119_scores.csv,
+n119_per_target.csv, n119_within_lineage.csv, n119_resid_corr.csv).
+PRIMARY: GOAL(E12 + RNC w0.2) .70128 (b10 .71109, b01 .69147) vs bar .7021 -> FAIL; vs control E12 + L plain s4 .70110: diff +.00018,
+95% CI [-.00063, +.00093] (no difference). Singles: RNC w0.2 .67644, w1.0 .67133 vs paired control L plain s0 .67679 and 8-seed mean .67846
+(sd .00365) -> both arms below the seed mean. Within-lymph (n119_within_lineage.csv): w0.2 HLA-DR b10 .230 vs control .191 (up), CD19
+b10 .471 vs .493 (down); the strict mechanism clause (one arm above control on HLA-DR AND CD19 within lymph in BOTH directions) is False.
 SIDE DIAGNOSTICS (Claude, 2026-12-08, before any N119 job; descriptive, test labels only READ for diagnosis, nothing fitted on them;
 results/N119-*/probe/): (1) n119_lymph_probe(.csv, _grouped.csv): frozen n051 R50 features, ridge on source gated-lymph cells -> test
 within-lymph r is no better than the model's own head (HLA-DR .159 vs .194 b10, .119 vs .100 b01): the readout is not the bottleneck
@@ -52,8 +59,12 @@ lymph HLA-DR <-> CD56 relation differs between draws (biology/labels of the two 
 ## Outcome
 <!-- on close: bin/effect.sh N119 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
 <!-- then (registered projects with paper/): paper.sh si-add N119  = the SI_detailed entry, <= 1 page, one figure; state.sh lists "SI DUE" -->
+KILL by the pre-registered rule: both singles <= .6785 (.6764, .6713) and the within-lymph mechanism clause is False. As a 13th
+member, RNC adds the same as an ordinary seed (+.0002 vs control, CI spans 0). Rank-N-Contrast feature ordering does not route
+B-vs-T identity to HLA-DR. Model-side contrastive ordering on BSCCM labels alone is closed.
 
 ## Outputs
+Plot: .agent-research/plots/common-11-r_2026-12-09_0838.png (data: results/N119-*/n119_plot.csv; per direction b10/b01 as paired points)
 <!-- files in .agent-research/results/N119-slug/ + external absolute paths -->
 
 ## Next

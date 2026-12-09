@@ -1,0 +1,89 @@
+set,direction,target,r
+E12,b10,single:CD45,0.7322674473843311
+E12,b10,single:CD123,0.6293828008930135
+E12,b10,single:CD19,0.3774598120319245
+E12,b10,single:CD56,0.4947532480701581
+E12,b10,single:CD14,0.8518905158390959
+E12,b10,single:CD16,0.9125470130266089
+E12,b10,single:HLA-DR,0.5228719766899769
+E12,b10,single:CD3,0.8183914545414216
+E12,b10,grp:CD3/CD19/CD56,0.8180462500537868
+E12,b10,grp:CD45,0.7853119236316549
+E12,b10,grp:CD16,0.8755258358099419
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD45,0.7322674473843311
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD123,0.6293828008930135
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD19,0.3774598120319245
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD56,0.4947532480701581
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD14,0.8518905158390959
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD16,0.9125470130266089
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:HLA-DR,0.5228719766899769
+"E12, L plain s0 -> w_cls 0 (b01)",b10,single:CD3,0.8183914545414216
+"E12, L plain s0 -> w_cls 0 (b01)",b10,grp:CD3/CD19/CD56,0.8180462500537868
+"E12, L plain s0 -> w_cls 0 (b01)",b10,grp:CD45,0.7853119236316549
+"E12, L plain s0 -> w_cls 0 (b01)",b10,grp:CD16,0.8755258358099419
+single L plain s0 (control),b10,single:CD45,0.7205129163699324
+single L plain s0 (control),b10,single:CD123,0.5577028155015507
+single L plain s0 (control),b10,single:CD19,0.3780888021151723
+single L plain s0 (control),b10,single:CD56,0.4569086308356578
+single L plain s0 (control),b10,single:CD14,0.8418327476393112
+single L plain s0 (control),b10,single:CD16,0.9086505756433323
+single L plain s0 (control),b10,single:HLA-DR,0.48775344406455406
+single L plain s0 (control),b10,single:CD3,0.8255958614170029
+single L plain s0 (control),b10,grp:CD3/CD19/CD56,0.7831838166241896
+single L plain s0 (control),b10,grp:CD45,0.7483388334660634
+single L plain s0 (control),b10,grp:CD16,0.8592823462014978
+single w_cls 0 (b01; b10 = control),b10,single:CD45,0.7205129163699324
+single w_cls 0 (b01; b10 = control),b10,single:CD123,0.5577028155015507
+single w_cls 0 (b01; b10 = control),b10,single:CD19,0.3780888021151723
+single w_cls 0 (b01; b10 = control),b10,single:CD56,0.4569086308356578
+single w_cls 0 (b01; b10 = control),b10,single:CD14,0.8418327476393112
+single w_cls 0 (b01; b10 = control),b10,single:CD16,0.9086505756433323
+single w_cls 0 (b01; b10 = control),b10,single:HLA-DR,0.48775344406455406
+single w_cls 0 (b01; b10 = control),b10,single:CD3,0.8255958614170029
+single w_cls 0 (b01; b10 = control),b10,grp:CD3/CD19/CD56,0.7831838166241896
+single w_cls 0 (b01; b10 = control),b10,grp:CD45,0.7483388334660634
+single w_cls 0 (b01; b10 = control),b10,grp:CD16,0.8592823462014978
+E12,b01,single:CD45,0.829900961263059
+E12,b01,single:CD123,0.6215531404159851
+E12,b01,single:CD19,0.36729102311393524
+E12,b01,single:CD56,0.5854364440081481
+E12,b01,single:CD14,0.8342419975880415
+E12,b01,single:CD16,0.8937035616139845
+E12,b01,single:HLA-DR,0.45141674006432697
+E12,b01,single:CD3,0.7721665731092969
+E12,b01,grp:CD3/CD19/CD56,0.7964372084667442
+E12,b01,grp:CD45,0.6631515134237721
+E12,b01,grp:CD16,0.7846634731900918
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD45,0.8301531005307906
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD123,0.6266472000224818
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD19,0.3737519732320503
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD56,0.5859419407164905
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD14,0.8348274680412938
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD16,0.893789493391105
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:HLA-DR,0.45310282941094676
+"E12, L plain s0 -> w_cls 0 (b01)",b01,single:CD3,0.7722026839295157
+"E12, L plain s0 -> w_cls 0 (b01)",b01,grp:CD3/CD19/CD56,0.7964082953791031
+"E12, L plain s0 -> w_cls 0 (b01)",b01,grp:CD45,0.6632543359653371
+"E12, L plain s0 -> w_cls 0 (b01)",b01,grp:CD16,0.7850255537283243
+single L plain s0 (control),b01,single:CD45,0.8236646644148612
+single L plain s0 (control),b01,single:CD123,0.518097228194656
+single L plain s0 (control),b01,single:CD19,0.34224127808723254
+single L plain s0 (control),b01,single:CD56,0.5589326560111253
+single L plain s0 (control),b01,single:CD14,0.8235345963774835
+single L plain s0 (control),b01,single:CD16,0.8889420352379788
+single L plain s0 (control),b01,single:HLA-DR,0.41166969624951405
+single L plain s0 (control),b01,single:CD3,0.7502393047168345
+single L plain s0 (control),b01,grp:CD3/CD19/CD56,0.7804710226391676
+single L plain s0 (control),b01,grp:CD45,0.652565849316226
+single L plain s0 (control),b01,grp:CD16,0.7711572408123073
+single w_cls 0 (b01; b10 = control),b01,single:CD45,0.8172023744874234
+single w_cls 0 (b01; b10 = control),b01,single:CD123,0.5632544900630057
+single w_cls 0 (b01; b10 = control),b01,single:CD19,0.45507597890421597
+single w_cls 0 (b01; b10 = control),b01,single:CD56,0.5669702169911227
+single w_cls 0 (b01; b10 = control),b01,single:CD14,0.8343365444622588
+single w_cls 0 (b01; b10 = control),b01,single:CD16,0.889634257508192
+single w_cls 0 (b01; b10 = control),b01,single:HLA-DR,0.4394420275588135
+single w_cls 0 (b01; b10 = control),b01,single:CD3,0.7377542815219549
+single w_cls 0 (b01; b10 = control),b01,grp:CD3/CD19/CD56,0.7819587035649386
+single w_cls 0 (b01; b10 = control),b01,grp:CD45,0.6564045533204798
+single w_cls 0 (b01; b10 = control),b01,grp:CD16,0.7846996488450844
