@@ -1,0 +1,36 @@
+path,ok,check
+ssl_encoders/other_runs/n007_ssl_aug/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n007_ssl_aug/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n007_ssl_aug/config.json,True,source_run
+ssl_encoders/other_runs/n007_ssl_xillum/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n007_ssl_xillum/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n007_ssl_xillum/config.json,True,source_run
+ssl_encoders/other_runs/n078_ssl_cnxs_60_ex1/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n078_ssl_cnxs_60_ex1/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n078_ssl_cnxs_60_ex1/config.json,True,source_run
+ssl_encoders/other_runs/n078_ssl_r50_160_ex0/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n078_ssl_r50_160_ex0/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n078_ssl_r50_160_ex0/config.json,True,source_run
+ssl_encoders/other_runs/n078_ssl_r50_160_ex1/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n078_ssl_r50_160_ex1/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n078_ssl_r50_160_ex1/config.json,True,source_run
+ssl_encoders/other_runs/n091_dino_r50_ex0/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n091_dino_r50_ex0/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n091_dino_r50_ex0/config.json,True,source_run
+ssl_encoders/other_runs/n091_dino_r50_ex1/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n091_dino_r50_ex1/projector.safetensors,True,tensors == ckpt.pt[projector]
+ssl_encoders/other_runs/n091_dino_r50_ex1/config.json,True,source_run
+ssl_encoders/other_runs/n087_ae16_b01/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n087_ae16_b01/config.json,True,source_run
+ssl_encoders/other_runs/n087_ae16_b10/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n087_ae16_b10/config.json,True,source_run
+ssl_encoders/other_runs/n087_ae64_b01/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n087_ae64_b01/config.json,True,source_run
+ssl_encoders/other_runs/n087_ae64_b10/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n087_ae64_b10/config.json,True,source_run
+ssl_encoders/other_runs/n087_ae256_b01/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n087_ae256_b01/config.json,True,source_run
+ssl_encoders/other_runs/n087_ae256_b10/encoder.safetensors,True,tensors == encoder_final.pt
+ssl_encoders/other_runs/n087_ae256_b10/config.json,True,source_run
+records/bsccm_records_2026-12-08.tar,False,"1060 members, sha256 == source, 15 differ"
+derived/bsccm_derived_2026-12-08.tar,True,"47 members, sha256 == source, 0 differ"

@@ -1,0 +1,7 @@
+files: 1060, bytes: 3133944420	total
+secret scan clean
+1060
+total 3031176
+drwxr-xr-x 2 v181bb10 v181bb       4096 Dec  9 07:26 .
+drwxr-xr-x 5 v181bb10 v181bb       4096 Dec  9 07:26 ..
+-rw-r--r-- 1 v181bb10 v181bb 3134842880 Dec  9 07:26 bsccm_records_2026-12-08.tar

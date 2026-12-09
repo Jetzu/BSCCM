@@ -42,7 +42,8 @@ HEAD 3e5ed6e3 == exactly the 83 checked paths, 0 removed; the only later commit 
 
 ## Outcome
 <!-- on close: bin/effect.sh N122 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-DONE (infra, no GOAL effect). Everything not public or cheaply regenerable is on GitHub (code/records), HF (weights + all predictions)
+DONE (infra, no GOAL effect). SUPERSEDED 2026-12-09 by the Decommission section below: the vault archive and all Helma copies are
+deleted; GitHub + HF are the only copies. As of 12-08: everything not public or cheaply regenerable is on GitHub (code/records), HF (weights + all predictions)
 or the vault (runs, derived data, container, external, models). Caveat: the vault is now over its SOFT space quota (quota counts
 ~2x the apparent size: 1236G counted vs 1048.6G soft, 2000G hard); writes still work. If it must shrink: models.tar and the public
 parts of external.tar can go, or optimizer states can be stripped from the runs tars.
@@ -56,6 +57,30 @@ n122_vault_check.py(.csv/.log, run1 csv/log), n122_vault_tarcheck.sh(.log). Exte
 predictions/all_runs_predictions_2026-12-08.tar, README rows); /home/vault/v181bb/v181bb10/bsccm_archive_2026-12-08/ (*.tar +
 *.manifest.txt + archive.log; home_files.tar = repo working copy incl. git-ignored logs/ + ~/bsccm_deliverables + BSCCM memory, written
 after the land commit, its verify line only in the vault archive.log).
+
+## Decommission (2026-12-09)
+User 2026-12-08: "delete everything related to the project from this cluster, make sure everything is stored safely in the github or
+in the hf which is not reproducable". Target cluster: JURECA-DC (GitHub branch `jureca-port`). Decisions (Claude; the user declined
+the question and said "go on"): HF keeps the released models; ALL encoders, the derived label/metadata files and a records bundle are
+added; checkpoints of non-released runs, feature caches, the packed N054-N058 Giemsa run archives and public/regenerable data are not
+kept (retrain/recompute from git + HF `result.json`; re-download public data). The derived labels were added despite the earlier
+"no data on HF" note because no script writing `targets_v5cx_v10.npz` was found in git (not demonstrably reproducible).
+- decommission/n122d_records.sh (+ .log): records tar (1060 files, 3.1 GB): repo `logs/`, gate verdicts/findings/handbacks (no raw
+  agent transcripts), ~/bsccm_deliverables, ~/bsccm_runs, workspace agent-research-large/ logs/ scripts/ wandb/, every small run file,
+  BSCCM memory notes; secret scan clean (the private-string pattern is passed at run time, never stored).
+- decommission/n122d_upload.py (+ .log): 13 more encoders (`ssl_encoders/other_runs/`), `derived/bsccm_derived_2026-12-08.tar` (47 files),
+  `records/bsccm_records_2026-12-08.tar`; every uploaded file downloaded again and compared with its source:
+  n122d_upload_check.csv ALL PASS (35/35). Run 1 (n122d_upload_check_run1.csv, n122d_upload_run1.log) failed only the records tar: 15 wandb metadata
+  files + the cron log were rewritten at 07:20 by the helma2 BSCCM wandb-sync cron after the tar was written (07:18); that cron line was
+  removed on helma2 (13 -> 12 lines, backup in helma2:/tmp/crontab_backup_*), the tar rebuilt and re-verified.
+- decommission/n122d_delete.sh (+ n122d_delete.log, runs only if the upload check is all True): deleted /hnvme/workspace/v181bb10-bsccm
+  (1.2 T; workspace `bsccm` released, ws_list 0 entries), the vault archive bsccm_archive_2026-12-08 (398 G) and git_bundles/BSCCM.bundle,
+  ~/bsccm_deliverables, ~/bsccm_runs, the HF cache of Jetzu77/BSCCM. Vault back to 402.5G/1048.6G (under soft).
+- Gate review caveats (agy, PASS round 10): the records-tar check compares against n122d_records.sh's own file list (built with
+  `find -type f`, so symlinks were not packed; the earlier vault check counted 13 + 57 symlinks, pointing into run dirs), and the 13
+  encoder `config.json` files are checked only for `source_run`. The Helma sources are deleted, so neither check can be re-run. The
+  staging manifest filelist.txt was uploaded to the HF root by mistake and deleted again (it duplicates the records tar listing).
+- Last step, after this record is pushed and `git ls-remote` equals HEAD: `~/BSCCM` itself is deleted (not evidenced in the repo).
 
 ## Next
 On the new cluster: HANDOFF_2026-12-08.md Part C (restore), then resubmit N119 first.
