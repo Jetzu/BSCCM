@@ -44,3 +44,8 @@
 - fixed 5: 4 "cited path missing" fragments (globs results/N095-*, N102-*, N110-* and runs/<run>/features.npz in items N095, N102, N110, N098) rewritten to full existing paths; INDEX had 80 rows -> N035-N054 (20 oldest) moved to INDEX_ARCHIVE.md (60 remain).
 - KNOWLEDGE: 0 [unverified] bullets (0 verified/stale/merged/superseded). Headline had grown to 13 (K048/K049/K047 added by N107/N113 sessions); cut to 10 by moving K033, K036, K001 to a Topics subsection. Parallel-session K edits kept as written.
 - promoted 0 rules (RULES stays 5 lines, none dropped).
+
+## 2026-12-09 (through N131; N129 open, left untouched)
+- fixed: repaired 3 split KNOWLEDGE bullets (K036, K039, K041), normalized all K001-K058 to single-line strict format and R001-R006 in Refuted; archived 17 oldest INDEX rows (N055-N071) to INDEX_ARCHIVE.md (56 remain); created N089 results folder; updated META.md large_output_location to JURECA scratch.
+- Headline rewritten to 10 current verified/partial bullets (K056 K052 K054 K055 K057 K058 K053 K051 K049 K048).
+- merged 0, superseded 0, verified 0, stale 0, promoted 0 (RULES stays 5 lines, none dropped).
