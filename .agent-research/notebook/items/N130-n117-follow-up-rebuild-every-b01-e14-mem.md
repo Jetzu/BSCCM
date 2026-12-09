@@ -8,6 +8,17 @@ project: BSCCM
 
 ## Plan
 <!-- exp: hypothesis + expected result · several changes allowed · baseline = current best · kill criterion · novelty: what is new vs prior work (a mere replication: warn the user unless the project declares `replication`) -->
+PRE-REGISTERED 2026-12-09 08:58 CET before any N130 job (review N125 portfolio, knob; pre-registered follow-up of N117).
+N117: the draw-0 gate (cell-class) CE loss costs the b01 L plain member ~.019 single GOAL (.66559 -> .68425 without it, one seed;
+CD19 +.11). Gates exist only on draw-0 'all' cells, so w_cls acts only in b01. Change: rebuild EVERY b01 run that enters E14 (27 runs:
+E8's n048 base/zoom2, n053 cytoland, n063 tpfov/panel s2/s3, n065 tpfov/panel z2/cyto, n083/n084 cnxs plain, n085 cnxs tpfov/panel;
+N103 cnxb plain s0/s1, tpfov, panel; N110 cnxl and cnxb4 plain s0/s1, tpfov, panel) with --w-cls 0, recipe otherwise identical
+(N099 n099_cmd.py from each run's result.json; runs whose w_cls is already 0 are skipped and kept). b10 unchanged.
+Scorer: E14 composition of n110_score.py with each b01 run swapped for its n130_*_wcls0 twin.
+PRIMARY: GOAL(E14-wcls0) > .7087 (= best .70325 + 2 x .0027). Kill: GOAL(E14-wcls0) <= .70325 (E14).
+Secondary: b01 GOAL per member (paired with its own w_cls .5 twin), sign test over members, per-target deltas (CD19, CD123, HLA-DR),
+MM3. Expected: +.002-.004 (N117 member gain .019 diluted by ensemble averaging; N117 one-member swap +.0007).
+Compute: 27 x ~0.5-1 GPU-h = ~20 GPU-h on dc-hwai (7 nodes x 4 GPUs) under the standing 2026-12-04 compute instruction.
 
 ## Changes
 
