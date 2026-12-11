@@ -1,7 +1,7 @@
 # N140 · Direct 6-lineage classification optimization (masked focal + within-slide pairwise AUROC + S-BIAD452 5-lineage CE) on N137-A ConvNeXt-B400 (3 seeds)
 
-type: exp · date: 2026-12-11 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-11 · status: done
+goal_effect: flat · scale: paradigm · value: 0.3721
 project: BSCCM
 
 ## Goal
@@ -37,16 +37,25 @@ PRE-REGISTERED 2026-12-11 before any N140 code or GPU job (paradigm).
 - **Novelty:** First joint masked focal + within-slide pairwise AUROC + 246k-cell multi-lineage joint CE head on BSCCM shared label-free latent.
 
 ## Changes
+- Implemented `bsccm/lineage.py` (strictly source-draw GMM-valley + MAD-guard gates, 245,933-cell mutually exclusive `S-BIAD452` 5-lineage labels, `masked_focal_bce`, `within_slide_pairwise_auc_loss`, `ext_lineage_ce`) and wired `--lineage-w`, `--lineage-auc-w`, `--ext-lin-w` into `scripts/train_lf.py`; 20/20 tests pass in `tests/test_BSCCM_lineage_cc.py` (commit `82fb7b4`).
+- Ran 12 runs (`Arm A` BSCCM-only `n140a_lin` x 3 seeds x 2 dirs + `Arm B` `+S-BIAD452 5-lineage CE` `n140b_lin_ext` x 3 seeds x 2 dirs) on 3 `dc-hwai` nodes (`15996459` 29m54s, `15996460` 48m10s, `15996461` 49m31s; all exit 0:0).
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- Scored via `.agent-research/results/N140-direct-6-lineage-classification-optimiza/BSCCM_score_n140_cc.py` (`BSCCM_n140_{scores,confusion,pairs,seeds,plot}.csv`, plot `.agent-research/plots/bal-acc-6_2026-12-11_1816.png`, pfig figure `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N140_lineage_classification/`):
+  - **15-pair lineage AUROC record:** `N140-A [lin]` reaches 3-seed mean `pair_mean = 0.9196 +- 0.0056` (`ens3 = 0.9212`, `s2 = 0.9251`) vs `n137a_reg 0.9090 +- 0.0009` (`+0.0106`), `ctrl_b400_3s 0.9054` (`+0.0142`), and `E14-wcls0 0.9119` (`+0.0093` on ens3), with the lowest slide-control leakage of any model (`0.0370` vs `0.0434`).
+  - **Hardest-pair breakthroughs (ens3 `n140a_ens3 [lin]` vs `n137a_ens3` / `E14-wcls0`):** `Neutro vs Baso/pDC` **`0.9033`** (`+0.0702` vs `0.8331`), `NK vs Baso/pDC` **`0.9708`** (`+0.0424`), `B vs Neutro` **`0.8748`** (`+0.0357`), `Mono vs Neutro` **`0.9658`** (`+0.0216`), `T vs NK` **`0.8652`** (`+0.0252`), `own_mean` `0.9147` (`reg+lin 0.9150`).
+  - **6-class balanced accuracy & rare-lineage recall:** `n140a_ens3 [reg+lin]` reaches `bal_acc6 = 0.6623` (vs `n137a_ens3 0.6523`, `E14-wcls0 0.6462`); `Baso/pDC (CD123)` recall jumps from `0.3837` -> **`0.5151`** (`A[lin]`) and **`0.5251`** (`B[lin]`, `+0.158` over `n137a` 3s mean!), and `NK (CD56)` recall jumps from `0.6513` -> **`0.7342`** (`A[lin]`) and **`0.7637`** (`B[lin]`, `+0.112`).
+  - **Trade-offs & GOAL.md metrics:** Adding `--lineage-auc-w` directly onto continuous `reg` hurt `CD19`/`T vs B` (sparse 1-4% B cells in minibatches: `own_B 0.842 -> 0.785`, `CD19 0.407 -> 0.372`, 3-seed `min8 0.3721`, `mean8 0.6550`), while `Plain-5 + n140a` reached `GOAL 0.7075, mean8 0.6800, min8 0.4212`. Does not meet the `+0.025 bal_acc6` PRIMARY bar (`+0.0100` achieved) or single-model `min8 > 0.411` (`0.3721`) -> **FLAT** on strict PRIMARY (`value = 0.3721`).
 
 ## Outcome
-<!-- on close: bin/effect.sh N140 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N140 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**FLAT** on `GOAL.md` `min8` (`0.3721` vs `0.411` bar; `.agent-research/plots/bal-acc-6_2026-12-11_1816.png`) and strict `+0.025 bal_acc6` bar (`0.6623` vs `0.6523`, `+0.0100`), with a clear **6-lineage separability & rare-lineage record**: `N140-A [lin]` sets a new 15-pair AUROC high (`0.9212 ens3, 0.9251 s2`, lowest slide leakage `0.0370`, `Neutro vs Baso/pDC +0.070`, `Baso/pDC recall +0.158`, `NK recall +0.112`). Lesson: keep ranking/focal losses on the `lin` classification head only (`0.0 * reg`), never backprop rare-slide focal ranking into continuous `CD19` `reg`.
 
 ## Outputs
-<!-- files in .agent-research/results/N140-slug/ + external absolute paths -->
+- `bsccm/lineage.py`, `scripts/train_lf.py`, `tests/test_BSCCM_lineage_cc.py`
+- `.agent-research/results/N140-direct-6-lineage-classification-optimiza/BSCCM_{n140_node1_cc.cmds,n140_node2_cc.cmds,n140_node3_cc.cmds,score_n140_cc.py,make_figures_n140_cc.py,n140_scores.csv,n140_confusion.csv,n140_pairs.csv,n140_seeds.csv,n140_plot.csv}`
+- `.agent-research/plots/bal-acc-6_2026-12-11_1816.png`
+- Home figures: `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N140_lineage_classification/`
+- Runs: `/p/scratch/hai_1421/bsccm/runs/n140a_lin_s{0,1,2}_{b10,b01}`, `/p/scratch/hai_1421/bsccm/runs/n140b_lin_ext_s{0,1,2}_{b10,b01}`
 
 ## Next
+Hit STALL 5/5 -> run autonomous `work-review` before opening any new `exp` item, while completing already-open `N129` (`15996329` ex0 SSL).
