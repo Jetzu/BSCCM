@@ -58,3 +58,10 @@ idea · mechanism · cheapest test · status open|testing|promising|dead(why)
   (ConvNeXt-L plain s2/s3, ~35 min GPU each) as a separately pre-registered attempt; the L plain seed spread (.6768 vs .6835) is large
   enough that seed averaging inside the member may help more than another architecture. Check first on saved predictions whether
   E12 gains more from the L plain member or the L composite member (CPU, minutes).
+- 2026-12-11 (Helma session, user question "one encoder instead of 14?"): distil E14-wcls0 into ONE ConvNeXt-B400 student.
+  Evidence: a single plain B400 already matches the ensemble on min8 (3-seed .4096 +- .0243 vs E14-wcls0 .3908; N136 ctrl_b400_3s)
+  and loses only mean8 .016 / legacy .018; N099/N108 dense E8 pseudo-label students recovered 1/3-1/2 of the ensemble gain
+  (+.009 r50, +.013 ConvNeXt-S, legacy metric). Plan: teacher = E14-wcls0 dense predictions (13 targets) on every SOURCE-draw cell
+  (inductive; never test-draw images), student = B400 plain recipe, 3 seeds x 2 directions; optional arm = per-family feature
+  distillation via projection heads. Kill: student min8 < ctrl_b400_3s or mean8 gain < +.005. Cost ~ one N136 control
+  (pre-register on JURECA; >25 GPU-h needs approval). open
