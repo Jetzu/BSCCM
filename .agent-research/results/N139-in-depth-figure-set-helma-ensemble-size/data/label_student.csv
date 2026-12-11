@@ -1,0 +1,5 @@
+group,seed,common11,source
+Control,0,0.6729678378953708,".agent-research/results/N108-replicate-the-n099-pseudo-label-student/n108_scores.csv [arm=control r50 s0 (n051_v10_base), GOAL] + .agent-research/results/N099-e8-teacher-noisy-student-on-v10-dense-ps/n099_scores.csv [set=n051_v10_base (control), GOAL, rounded cross-check]"
+Control,1,0.668259873028396,".agent-research/results/N108-replicate-the-n099-pseudo-label-student/n108_scores.csv [arm=control r50 s1 (n051_v10_base_s1), GOAL]"
+Pseudo-label student,0,0.6815775507416213,".agent-research/results/N108-replicate-the-n099-pseudo-label-student/n108_scores.csv [arm=student r50 s0 (N099), GOAL] + .agent-research/results/N099-e8-teacher-noisy-student-on-v10-dense-ps/n099_scores.csv [set=student alone, GOAL, rounded cross-check]"
+Pseudo-label student,1,0.6792844813306476,".agent-research/results/N108-replicate-the-n099-pseudo-label-student/n108_scores.csv [arm=student r50 s1, GOAL]"

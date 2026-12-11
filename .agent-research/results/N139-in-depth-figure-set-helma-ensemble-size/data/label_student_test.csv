@@ -1,0 +1,2 @@
+panel,reference,group,i,j,test,p,n_i,n_j,effect_name,effect,p_holm,stars,source
+c,Control,Pseudo-label student,0,1,paired t-test,0.07790886406787989,2,2,Cohen d_z,5.749135679392993,0.07790886406787989,ns,".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/label_student.csv [Control vs Pseudo-label student, common11 matched on seed]"

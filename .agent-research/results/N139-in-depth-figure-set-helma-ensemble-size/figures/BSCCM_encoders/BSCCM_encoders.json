@@ -1,0 +1,212 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders/BSCCM_encoders.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders/BSCCM_encoders.md",
+ "created": "2026-12-11T14:10:52",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/scripts/make_figures.py",
+  "--out",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": [
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/encoder_legacy.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/encoder_tests.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/encoder_marker.csv"
+ ],
+ "notes": null,
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders/BSCCM_encoders_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders/BSCCM_encoders_paper.svg",
+   "width_in": 8.5,
+   "height_in": 6.063,
+   "png_px": [
+    3840,
+    2739
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders/BSCCM_encoders_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_encoders/BSCCM_encoders_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "ResNet-50",
+    "Cytoland",
+    "ConvNeXt-S",
+    "ConvNeXt-B",
+    "ConvNeXt-L"
+   ],
+   "colors": [
+    "#767E86",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "mean": [
+    0.6706138554618835,
+    0.6659909564808596,
+    0.6689258611863302,
+    0.674345952136455,
+    0.6784561347782292
+   ],
+   "sd": [
+    0.003329033883025967,
+    0.0015926575656241002,
+    0.0017595329746884153,
+    0.004291531770958308,
+    0.0036527432249688955
+   ],
+   "median": [
+    0.6706138554618835,
+    0.6659909564808596,
+    0.6689258611863302,
+    0.674345952136455,
+    0.6778384141313722
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.265165517361631,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -1.0123212386917178,
+     "p_holm": 0.7954965520848931,
+     "stars": "ns",
+     "a": "ResNet-50",
+     "b": "Cytoland",
+     "reference": "ResNet-50"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.6081301262632691,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -0.3622713220017064,
+     "p_holm": 0.8780911710163501,
+     "stars": "ns",
+     "a": "ResNet-50",
+     "b": "ConvNeXt-S",
+     "reference": "ResNet-50"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.4390455855081751,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": 0.5552914026536945,
+     "p_holm": 0.8780911710163501,
+     "stars": "ns",
+     "a": "ResNet-50",
+     "b": "ConvNeXt-B",
+     "reference": "ResNet-50"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.12281508076148007,
+     "n_i": 2,
+     "n_j": 8,
+     "effect_name": "Hedges g",
+     "effect": 1.9600477146001112,
+     "p_holm": 0.49126032304592027,
+     "stars": "ns",
+     "a": "ResNet-50",
+     "b": "ConvNeXt-L",
+     "reference": "ResNet-50"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "Common-11 Pearson r",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "b",
+   "kind": "bar",
+   "groups": [
+    "ResNet-50",
+    "DinoBloom-B",
+    "DINOv3-B",
+    "DINOv3-S"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#3A6C9E",
+    "#3A6C9E"
+   ],
+   "n": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "mean": [
+    0.6706138554618835,
+    0.6552207827914759,
+    0.6514864669728124,
+    0.649499451961191
+   ],
+   "sd": [
+    0.003329033883025967,
+    null,
+    null,
+    null
+   ],
+   "median": [
+    0.6706138554618835,
+    0.6552207827914759,
+    0.6514864669728124,
+    0.649499451961191
+   ],
+   "whisker": "sd",
+   "stats": [],
+   "no_stats_reason": "Each ViT has only one seed, so a comparison to the two-seed reference is untestable.",
+   "xlabel": "",
+   "ylabel": "",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "c",
+   "kind": "heatmap",
+   "xlabel": "",
+   "ylabel": "",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

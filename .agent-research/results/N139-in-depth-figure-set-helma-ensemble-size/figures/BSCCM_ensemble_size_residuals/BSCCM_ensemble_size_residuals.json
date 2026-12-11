@@ -1,0 +1,58 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals/BSCCM_ensemble_size_residuals.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals/BSCCM_ensemble_size_residuals.md",
+ "created": "2026-12-11T14:10:50",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/scripts/make_figures.py",
+  "--out",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": [
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/ensemble_residual_correlations.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/ensemble_components.csv"
+ ],
+ "notes": null,
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals/BSCCM_ensemble_size_residuals_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals/BSCCM_ensemble_size_residuals_paper.svg",
+   "width_in": 8.5,
+   "height_in": 6.0236,
+   "png_px": [
+    3840,
+    2721
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals/BSCCM_ensemble_size_residuals_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_ensemble_size_residuals/BSCCM_ensemble_size_residuals_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "heatmap",
+   "xlabel": "",
+   "ylabel": "",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

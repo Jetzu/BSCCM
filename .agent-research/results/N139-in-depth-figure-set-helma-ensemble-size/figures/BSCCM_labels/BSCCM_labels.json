@@ -1,0 +1,146 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels/BSCCM_labels.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels/BSCCM_labels.md",
+ "created": "2026-12-11T14:10:57",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/scripts/make_figures.py",
+  "--out",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": [
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/label_counts.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/label_counts_spearman.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/label_fraction.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/label_student.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/label_student_test.csv"
+ ],
+ "notes": null,
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels/BSCCM_labels_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels/BSCCM_labels_paper.svg",
+   "width_in": 8.5,
+   "height_in": 3.5039,
+   "png_px": [
+    3840,
+    1582
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels/BSCCM_labels_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_labels/BSCCM_labels_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "scatter",
+   "series": [
+    {
+     "label": null,
+     "color": "#000000",
+     "points": 16
+    }
+   ],
+   "xlabel": "Training labels",
+   "ylabel": "E14-wcls0 Pearson r",
+   "stat_notes": [
+    "Spearman \u03c1 = 0.09; p = 0.74; n = 16"
+   ],
+   "correlation": [
+    {
+     "method": "spearman",
+     "coefficient": 0.09117647058823529,
+     "p": 0.7370049501736591,
+     "n": 16
+    }
+   ]
+  },
+  {
+   "panel": "b",
+   "kind": "lines",
+   "series": [
+    {
+     "label": "Common-11",
+     "color": "#3A6C9E",
+     "points": 3
+    },
+    {
+     "label": "Four weak markers",
+     "color": "#55BDB2",
+     "points": 3
+    }
+   ],
+   "xlabel": "Training labels (%)",
+   "ylabel": "Legacy v5 Pearson r",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "c",
+   "kind": "bar",
+   "groups": [
+    "Control",
+    "Student"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    2,
+    2
+   ],
+   "mean": [
+    0.6706138554618835,
+    0.6804310160361344
+   ],
+   "sd": [
+    0.003329033883025967,
+    0.001621444930230971
+   ],
+   "median": [
+    0.6706138554618835,
+    0.6804310160361344
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.07790886406787989,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Cohen d_z",
+     "effect": 5.749135679392993,
+     "p_holm": 0.07790886406787989,
+     "stars": "ns",
+     "a": "Control",
+     "b": "Student",
+     "reference": "Control"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "Legacy v10 common-11 r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

@@ -1,0 +1,9 @@
+marker,n_labelled,n_lymphocyte,n_granulocyte,n_monocyte,source
+CD45,987,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD45]"
+CD123,1820,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD123]"
+CD19,1299,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD19]"
+CD56,1500,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD56]"
+CD14,1771,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD14]"
+CD16,1006,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD16]"
+HLA-DR,2274,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:HLA-DR]"
+CD3,629,0,0,0,"/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [batch=0 split=2 eligible G; mask, finite Y, cls3, single:CD3]"

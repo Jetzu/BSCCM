@@ -1,0 +1,7 @@
+fraction,metric,r,n,source
+25,Common-11,0.6036441494077474,22,".agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv [frac=25, both directions, 11 common targets]"
+25,Four weak markers,0.34743650755798106,8,".agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv [frac=25, both directions, single:CD19|single:CD56|single:CD123|single:HLA-DR]"
+50,Common-11,0.6271578720504364,22,".agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv [frac=50, both directions, 11 common targets]"
+50,Four weak markers,0.39546524039930453,8,".agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv [frac=50, both directions, single:CD19|single:CD56|single:CD123|single:HLA-DR]"
+100,Common-11,0.6425494678139031,22,".agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv [frac=100, both directions, 11 common targets]"
+100,Four weak markers,0.4302699687460452,8,".agent-research/results/N040-dense-label-completion-noisy-student-lab/n040_lc_per_target.csv [frac=100, both directions, single:CD19|single:CD56|single:CD123|single:HLA-DR]"

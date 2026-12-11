@@ -1,0 +1,8 @@
+set,direction,members,test_draw,n_eval,recomputed,archived,tolerance,source,brief_expected,difference,b400_runs_present,passed
+E8,b10,8,0,13113,0.7065728155229318,0.7065728155229318,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E8, b10]",,,,True
+E10,b10,10,0,13113,0.7096172626846102,0.7096172626846102,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E10, b10]",,,,True
+E12 = E10 + L,b10,12,0,13113,0.710768025270174,0.710768025270174,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E12 = E10 + L, b10]",,,,True
+E8,b01,8,1,26322,0.6868870027278404,0.6868870027278404,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E8, b01]",,,,True
+E10,b01,10,1,26322,0.6890017018404323,0.6890017018404323,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E10, b01]",,,,True
+E12 = E10 + L,b01,12,1,26322,0.6909056942052169,0.6909056942052169,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E12 = E10 + L, b01]",,,,True
+E12 = E10 + L,mean,12,both,39435,0.7008368597376955,0.7008368597376955,0.0001,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores_interim.csv [set=E12 = E10 + L, GOAL] + N138 brief",0.70084,-3.140262304524022e-06,0.0,True

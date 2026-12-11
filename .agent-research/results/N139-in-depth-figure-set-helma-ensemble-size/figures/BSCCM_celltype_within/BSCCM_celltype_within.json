@@ -1,0 +1,206 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within/BSCCM_celltype_within.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within/BSCCM_celltype_within.md",
+ "created": "2026-12-11T14:10:54",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/scripts/make_figures.py",
+  "--out",
+  "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM",
+ "source": [
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/celltype_coverage.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/celltype_correlation.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/celltype_variance.csv",
+  ".agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/data/e12_members.csv"
+ ],
+ "notes": null,
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within/BSCCM_celltype_within_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within/BSCCM_celltype_within_paper.svg",
+   "width_in": 8.5,
+   "height_in": 5.6693,
+   "png_px": [
+    3840,
+    2561
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within/BSCCM_celltype_within_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N139-in-depth-figure-set-helma-ensemble-size/figures/BSCCM_celltype_within/BSCCM_celltype_within_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "Pooled CD3/CD19/CD56 \u00b7 All",
+    "Pooled CD3/CD19/CD56 \u00b7 Lymphocyte",
+    "Pooled CD3/CD19/CD56 \u00b7 Granulocyte",
+    "Pooled CD3/CD19/CD56 \u00b7 Monocyte",
+    "Pooled CD45 \u00b7 All",
+    "Pooled CD45 \u00b7 Lymphocyte",
+    "Pooled CD45 \u00b7 Granulocyte",
+    "Pooled CD45 \u00b7 Monocyte",
+    "Pooled CD16 \u00b7 All",
+    "Pooled CD16 \u00b7 Lymphocyte",
+    "Pooled CD16 \u00b7 Granulocyte",
+    "Pooled CD16 \u00b7 Monocyte"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mean": [
+    0.8180462500537884,
+    0.2943217062666651,
+    0.2278064514829861,
+    0.5763823324718054,
+    0.7853119236316549,
+    0.2075435586450769,
+    0.0505668923058383,
+    0.174234020679165,
+    0.8755258358099428,
+    0.0521923113035645,
+    0.238252281345613,
+    0.3360654441981392
+   ],
+   "sd": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "median": [
+    0.8180462500537884,
+    0.2943217062666651,
+    0.2278064514829861,
+    0.5763823324718054,
+    0.7853119236316549,
+    0.2075435586450769,
+    0.0505668923058383,
+    0.174234020679165,
+    0.8755258358099428,
+    0.0521923113035645,
+    0.238252281345613,
+    0.3360654441981392
+   ],
+   "whisker": "ci95",
+   "stats": [],
+   "no_stats_reason": "One correlation per gate and readout. Whiskers quantify field-sampling uncertainty.",
+   "xlabel": "",
+   "ylabel": "Pearson r",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "b",
+   "kind": "bar",
+   "groups": [
+    "Pooled CD3/CD19/CD56 \u00b7 Measured",
+    "Pooled CD3/CD19/CD56 \u00b7 Predicted",
+    "Pooled CD45 \u00b7 Measured",
+    "Pooled CD45 \u00b7 Predicted",
+    "Pooled CD16 \u00b7 Measured",
+    "Pooled CD16 \u00b7 Predicted"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E"
+   ],
+   "n": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mean": [
+    0.7188699442844196,
+    0.8511292012613818,
+    0.7714732808500465,
+    0.8052822527972039,
+    0.9123076712518728,
+    0.8549317265156207
+   ],
+   "sd": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "median": [
+    0.7188699442844196,
+    0.8511292012613818,
+    0.7714732808500465,
+    0.8052822527972039,
+    0.9123076712518728,
+    0.8549317265156207
+   ],
+   "whisker": null,
+   "stats": [],
+   "no_stats_reason": "Each bar is one variance fraction over the same gated cells.",
+   "xlabel": "",
+   "ylabel": "Class variance share (\u03b7\u00b2)",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}
