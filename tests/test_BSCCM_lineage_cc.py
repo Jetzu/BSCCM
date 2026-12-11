@@ -17,6 +17,7 @@ from bsccm.lineage import (
     ext_lineage_ce,
     multilabel_logit_adjusted_focal,
     complementary_lineage_nll,
+    ResMLPHead,
 )
 
 
@@ -156,3 +157,15 @@ def test_multilabel_logit_adjusted_focal_and_compl7():
     log_good = torch.zeros(B, 7)
     log_good[3:10, 6] = 4.0
     assert float(complementary_lineage_nll(log_good, y_bin, m_bin, pw, pi7)) < float(complementary_lineage_nll(log_bad, y_bin, m_bin, pw, pi7))
+
+
+def test_res_mlp_head_starts_linear_and_trains_nonlinear():
+    torch.manual_seed(11)
+    head = ResMLPHead(32, 6, hidden=64, dropout=0.0)
+    x = torch.randn(10, 32)
+    with torch.no_grad():
+        assert torch.allclose(head(x), head.linear(x))
+    loss = (head(x) ** 2).mean()
+    loss.backward()
+    assert head.fc2.weight.grad is not None and torch.isfinite(head.fc2.weight.grad).all()
+    assert head.fc1.weight.grad is not None and torch.isfinite(head.fc1.weight.grad).all()

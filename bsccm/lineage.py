@@ -9,6 +9,7 @@ Purpose:
 """
 import numpy as np
 import torch
+import torch.nn as nn
 import torch.nn.functional as F
 from sklearn.mixture import GaussianMixture
 
@@ -171,3 +172,21 @@ def complementary_lineage_nll(logits_7, y_bin, m_bin, pos_weight, pi_7, tau_la=0
     if not active.any():
         return logits_7.sum() * 0.0
     return (loss_el.sum(0) / cnt.clamp_min(1.0))[active].mean()
+
+
+class ResMLPHead(nn.Module):
+    """Residual 2-layer MLP head over shared latent h, zero-initialized on the nonlinear branch."""
+
+    def __init__(self, in_dim, out_dim, hidden=512, dropout=0.1):
+        super().__init__()
+        self.linear = nn.Linear(in_dim, out_dim)
+        self.norm = nn.LayerNorm(in_dim)
+        self.fc1 = nn.Linear(in_dim, hidden)
+        self.act = nn.GELU()
+        self.drop = nn.Dropout(dropout)
+        self.fc2 = nn.Linear(hidden, out_dim)
+        nn.init.zeros_(self.fc2.weight)
+        nn.init.zeros_(self.fc2.bias)
+
+    def forward(self, h):
+        return self.linear(h) + self.fc2(self.drop(self.act(self.fc1(self.norm(h)))))

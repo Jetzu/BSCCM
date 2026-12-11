@@ -95,6 +95,7 @@ ap.add_argument('--lin-compl-w', type=float, default=0.0, help='N142: 7-class (+
 ap.add_argument('--lin-la-tau', type=float, default=0.0, help='N142: Menon logit-adjustment tau on source-draw lineage priors (0 = off)')
 ap.add_argument('--lin-pos-w-cap', type=float, default=20.0, help='N142: max positive class weight cap on source lineage gates (default 20.0)')
 ap.add_argument('--lin-reg-auc-mult', type=float, default=0.5, help='N142: multiplier on continuous reg within-slide AUROC loss relative to --lineage-auc-w (0.0 decouples reg)')
+ap.add_argument('--head-mlp', type=int, default=0, help='N144: residual GELU-MLP hidden dim on shared latent reg and lin heads (0 = linear)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -179,6 +180,11 @@ if a.lin_pos_w_cap < 1.0 or not np.isfinite(a.lin_pos_w_cap): ap.error('--lin-po
 if a.lin_reg_auc_mult < 0 or not np.isfinite(a.lin_reg_auc_mult): ap.error('--lin-reg-auc-mult must be finite and nonnegative')
 if a.ext_lin_w < 0 or not np.isfinite(a.ext_lin_w): ap.error('--ext-lin-w must be finite and nonnegative')
 if a.ext_lin_w > 0 and (not EXT or not LIN): ap.error('--ext-lin-w > 0 requires --ext-ifc and lineage head active')
+if a.head_mlp < 0: ap.error('--head-mlp must be >= 0')
+if a.head_mlp > 0 and (EXT or EXT_CL or a.head != 'mse' or a.panel_head):
+    ap.error('--head-mlp requires plain --head mse without --panel-head / --ext-ifc / --ext-cleanet')
+if a.head_mlp > 0 or LIN:
+    from bsccm.lineage import ResMLPHead
 if LIN:
     if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.head != 'mse' or a.panel_head:
         ap.error('--lineage-w / --lineage-auc-w / --lin-compl-w require single-draw source-only plain --head mse')
@@ -613,11 +619,14 @@ if a.bottleneck or a.bottleneck_init:   # N087 D2: low-dimensional projection la
         def __init__(s, net, proj, nf): super().__init__(); s.net, s.proj, s.num_features = net, proj, nf
         def forward(s, x): return s.proj(s.net(x))
     net = _Bottleneck(net, _proj, _pd); NF = _pd
-model = nn.ModuleDict({'enc': net, 'reg': nn.Linear(NF, K), 'c3': nn.Linear(NF, 3), 'c10': nn.Linear(NF, 10),
+_reg_head = ResMLPHead(NF, K, hidden=a.head_mlp) if a.head_mlp > 0 else nn.Linear(NF, K)
+model = nn.ModuleDict({'enc': net, 'reg': _reg_head, 'c3': nn.Linear(NF, 3), 'c10': nn.Linear(NF, 10),
                       'dom': nn.Sequential(nn.Linear(NF, 256), nn.ReLU(), nn.Linear(256, 1))}).to(DEVICE)
 if LIN:
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(a.seed + 140); model['lin'] = nn.Linear(NF, 7 if a.lin_compl_w > 0 else 6).to(DEVICE)
+        torch.manual_seed(a.seed + 140)
+        _l_out = 7 if a.lin_compl_w > 0 else 6
+        model['lin'] = (ResMLPHead(NF, _l_out, hidden=a.head_mlp) if a.head_mlp > 0 else nn.Linear(NF, _l_out)).to(DEVICE)
 if DENSE: model['dense'] = DenseDecoder(net.num_features, a.dense_width).to(DEVICE)
 if AUX: model['reg2'] = nn.Linear(NF, K).to(DEVICE)   # N075: alternative-label head (training only)
 if a.dsu > 0:   # N115: feature-statistic uncertainty hooks (training mode only; eval/dumps unaffected)
@@ -1006,6 +1015,7 @@ def _run_args():
     if a.ht_tail == 0: args.pop('ht_tail')
     if not LIN:
         for key in ('lineage_w', 'lineage_auc_w', 'ext_lin_w', 'lin_compl_w', 'lin_la_tau', 'lin_pos_w_cap', 'lin_reg_auc_mult'): args.pop(key)
+    if a.head_mlp == 0: args.pop('head_mlp')
     for key in ('init_full', 'train_panel'):
         if not getattr(a, key): args.pop(key)
     return args
@@ -1032,6 +1042,7 @@ _NEW_DEFAULTS.update(coexp_prior='', coexp_w=0.25, coexp_warmup=2)   # N132
 _NEW_DEFAULTS.update(wf_gar=0.0, wf_cos=0.5, timm_drop_path=0.0, led_drop=0.0, ema=0.0, slide_coral=0.0, fft_mix=0.0, fft_rad=12, ht_tail=0)   # N134/N136/N137
 _NEW_DEFAULTS.update(lineage_w=0.0, lineage_auc_w=0.0, ext_lin_w=0.0)   # N140
 _NEW_DEFAULTS.update(lin_compl_w=0.0, lin_la_tau=0.0, lin_pos_w_cap=20.0, lin_reg_auc_mult=0.5)   # N142
+_NEW_DEFAULTS.update(head_mlp=0)   # N144
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
