@@ -1,0 +1,57 @@
+item,n,value,era,arm,source,previous,sets_new_measured_max,x
+N023,23,0.6343,v5 labels,Same-model re-score,".agent-research/notebook/HANDOFF_2026-12-08.md [B2, N023 v5 re-base, best]",,True,22.55
+N023,23,0.6404,v5 labels,single model,"figures/overview/data/progress.csv [line 2, value]",0.6343,True,23.45
+N025,25,0.639,v5 labels,single model,"figures/overview/data/progress.csv [line 3, value]",0.6404,False,25.0
+N026,26,0.6422,v5 labels,single model,"figures/overview/data/progress.csv [line 4, value]",0.6404,True,25.55
+N026,26,0.6515,v5 labels,multi-network,"figures/overview/data/progress.csv [line 5, value]",0.6422,True,26.45
+N031,31,0.6442,v5 labels,single model,"figures/overview/data/progress.csv [line 6, value]",0.6515,False,31.0
+N031,31,0.6527,v5 labels,multi-network,"figures/overview/data/progress.csv [line 7, value]",0.6515,True,31.0
+N037,37,0.6445,v5 labels,single model,"figures/overview/data/progress.csv [line 8, value]",0.6527,False,37.0
+N037,37,0.6537,v5 labels,multi-network,"figures/overview/data/progress.csv [line 9, value]",0.6527,True,37.0
+N040,40,0.6529,v5 labels,single model,"figures/overview/data/progress.csv [line 10, value]",0.6537,False,40.0
+N040,40,0.6564,v5 labels,multi-network,"figures/overview/data/progress.csv [line 11, value]",0.6537,True,40.0
+N041,41,0.645,v5 labels,single model,"figures/overview/data/progress.csv [line 12, value]",0.6564,False,41.0
+N041,41,0.6531,v5 labels,multi-network,"figures/overview/data/progress.csv [line 13, value]",0.6564,False,41.0
+N042,42,0.6411,v5 labels,single model,"figures/overview/data/progress.csv [line 14, value]",0.6564,False,42.0
+N046,46,0.651,v5 labels,single model,"figures/overview/data/progress.csv [line 15, value]",0.6564,False,46.0
+N046,46,0.6546,v5 labels,multi-network,"figures/overview/data/progress.csv [line 16, value]",0.6564,False,46.0
+N047,47,0.6571,v5 labels,multi-network,"figures/overview/data/progress.csv [line 17, value]",0.6564,True,47.0
+N048,48,0.6456,v5 labels,single model,"figures/overview/data/progress.csv [line 18, value]",0.6571,False,48.0
+N048,48,0.6522,v5 labels,multi-network,"figures/overview/data/progress.csv [line 19, value]",0.6571,False,48.0
+N050,50,0.6135,v5 labels,single model,"figures/overview/data/progress.csv [line 20, value]",0.6571,False,50.0
+N050,50,0.6533,v5 labels,multi-network,"figures/overview/data/progress.csv [line 21, value]",0.6571,False,50.0
+N051,51,0.6703,v10 labels,Same-model re-score,".agent-research/notebook/HANDOFF_2026-12-08.md [B2, N051 v10 re-base, best]",,True,50.55
+N051,51,0.673,v10 labels,single model,"figures/overview/data/progress.csv [line 22, value]",0.6703,True,51.0
+N051,51,0.6804,v10 labels,multi-network,"figures/overview/data/progress.csv [line 23, value]",0.673,True,51.45
+N051,51,0.6788,v10 labels,multi-network,"figures/overview/data/progress.csv [line 24, value]",0.6804,False,51.0
+N053,53,0.666,v10 labels,single model,"figures/overview/data/progress.csv [line 25, value]",0.6804,False,53.0
+N053,53,0.6862,v10 labels,multi-network,"figures/overview/data/progress.csv [line 26, value]",0.6804,True,53.0
+N055,55,0.6704,v10 labels,single model,"figures/overview/data/progress.csv [line 27, value]",0.6862,False,55.0
+N055,55,0.6902,v10 labels,multi-network,"figures/overview/data/progress.csv [line 28, value]",0.6862,True,55.0
+N060,60,0.6756,v10 labels,single model,"figures/overview/data/progress.csv [line 29, value]",0.6902,False,60.0
+N061,61,0.6742,v10 labels,single model,"figures/overview/data/progress.csv [line 30, value]",0.6902,False,61.0
+N062,62,0.6704,v10 labels,single model,"figures/overview/data/progress.csv [line 31, value]",0.6902,False,62.0
+N063,63,0.6766,v10 labels,single model,"figures/overview/data/progress.csv [line 32, value]",0.6902,False,63.0
+N063,63,0.6784,v10 labels,multi-network,"figures/overview/data/progress.csv [line 33, value]",0.6902,False,63.0
+N065,65,0.6899,v10 labels,multi-network,"figures/overview/data/progress.csv [line 34, value]",0.6902,False,65.0
+N067,67,0.6624,v10 labels,single model,"figures/overview/data/progress.csv [line 35, value]",0.6902,False,67.0
+N068,68,0.6718,v10 labels,single model,"figures/overview/data/progress.csv [line 36, value]",0.6902,False,68.0
+N073,73,0.6658,v10 labels,single model,"figures/overview/data/progress.csv [line 37, value]",0.6902,False,73.0
+N074,74,0.6683,v10 labels,single model,"figures/overview/data/progress.csv [line 38, value]",0.6902,False,74.0
+N075,75,0.6708,v10 labels,single model,"figures/overview/data/progress.csv [line 39, value]",0.6902,False,75.0
+N076,76,0.6681,v10 labels,single model,"figures/overview/data/progress.csv [line 40, value]",0.6902,False,76.0
+N078,78,0.6707,v10 labels,single model,"figures/overview/data/progress.csv [line 41, value]",0.6902,False,78.0
+N081,81,0.6673,v10 labels,single model,"figures/overview/data/progress.csv [line 42, value]",0.6902,False,81.0
+N083,83,0.6681,v10 labels,single model,"figures/overview/data/progress.csv [line 43, value]",0.6902,False,83.0
+N084,84,0.6744,v10 labels,single model,"figures/overview/data/progress.csv [line 44, value]",0.6902,False,84.0
+N084,84,0.6911,v10 labels,multi-network,"figures/overview/data/progress.csv [line 45, value]",0.6902,True,84.0
+N085,85,0.6751,v10 labels,single model,"figures/overview/data/progress.csv [line 46, value]",0.6911,False,85.0
+N085,85,0.6967,v10 labels,multi-network,"figures/overview/data/progress.csv [line 47, value]",0.6911,True,85.0
+N103,103,0.6993094822625214,v10 labels,E10,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores.csv [set=E10, GOAL]",0.6967,True,103.0
+N110,110,0.7008368597376955,v10 labels,E12 = E10 + L,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores.csv [set=E12 = E10 + L, GOAL]",0.6993094822625214,True,109.55
+N110,110,0.7032528994454554,v10 labels,E14 = E10 + L + B400,".agent-research/results/N110-encoder-scale-step-2-convnext-l-200-ep-s/n110_scores.csv [set=E14 = E10 + L + B400, GOAL]",0.7008368597376955,True,110.45
+N128,128,0.7080363959784759,v10 labels,E14-wcls0 + pooled,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=E14-wcls0 + pooled, maximum GOAL]",0.7032528994454554,True,128.0
+N130,130,0.707028455715893,v10 labels,E14-wcls0,".agent-research/results/N130-n117-follow-up-rebuild-every-b01-e14-mem/n130_scores.csv [set=E14-wcls0, GOAL]",0.7080363959784759,False,130.0
+N132,132,0.7079311271072094,v10 labels,E14-wcls0 + A + C,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=E14-wcls0 + A + C, maximum GOAL]",0.7080363959784759,False,132.0
+N134,134,0.707358922804826,v10 labels,E14-wcls0 + n134_ens3,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=E14-wcls0 + n134_ens3, maximum GOAL]",0.7080363959784759,False,134.0
+N136,136,0.7080654430933282,v10 labels,E14-wcls0 + n136_ens3,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=E14-wcls0 + n136_ens3, maximum GOAL]",0.7080363959784759,True,136.0

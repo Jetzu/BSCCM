@@ -1,0 +1,25 @@
+direction,setting,value,source
+b10,arch,convnext_large,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.arch]
+b10,channels,all,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.channels]
+b10,phase,1,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.phase]
+b10,epochs,10,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.epochs]
+b10,head,mse,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.head]
+b10,init_ssl,/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxl_200_ex0/encoder_final.pt,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.init_ssl]
+b10,w_cls,0.5,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [args.w_cls]
+b10,regression outputs,13,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b10/result.json [length of targets]
+b01,arch,convnext_large,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.arch]
+b01,channels,all,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.channels]
+b01,phase,1,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.phase]
+b01,epochs,10,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.epochs]
+b01,head,mse,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.head]
+b01,init_ssl,/hnvme/workspace/v181bb10-bsccm/runs/n110_ssl_cnxl_200_ex1/encoder_final.pt,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.init_ssl]
+b01,w_cls,0.5,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [args.w_cls]
+b01,regression outputs,13,/hnvme/workspace/v181bb10-bsccm/runs/n110_cnxl_plain_s0_b01/result.json [length of targets]
+b10,Cytoland encoder input channels,24,"/hnvme/workspace/v181bb10-bsccm/runs/n053_cytoland_b10/result.json [args.arch, args.init_ssl, args.channels, args.phase] + scripts/train_lf.py [lines 552–560,741–748]"
+b01,Cytoland encoder input channels,24,"/hnvme/workspace/v181bb10-bsccm/runs/n053_cytoland_b01/result.json [args.arch, args.init_ssl, args.channels, args.phase] + scripts/train_lf.py [lines 552–560,741–748]"
+both,LED patterns,23,"bsccm/data.py [lines 2,10, led_array and CHSETS['all']]"
+both,spatial crop,128 × 128,"bsccm/data.py [lines 2,26–29, led_array and dpc]"
+both,LF input channels,24,"bsccm/data.py [lines 2,10, 23 LEDs plus phase]"
+BSCCM SSL,encoder input channels with presence,48,"scripts/train_lf.py [lines 552–560,741–748]"
+both,class head outputs,"3, 10","scripts/train_lf.py [line 577, c3 and c10]"
+b01,E14-wcls0 class loss weight,0,.agent-research/results/N130-n117-follow-up-rebuild-every-b01-e14-mem/BSCCM_submit_wcls0_cc.sh [w_cls=0 override]

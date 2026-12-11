@@ -1,0 +1,101 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01/BSCCM_percell_b01.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01/BSCCM_percell_b01.md",
+ "created": "2026-12-11T13:22:32",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "figures/current/make_percell.py"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt",
+ "source": [
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/percell.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/percell_summary.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/e12_check.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/e12_members.csv"
+ ],
+ "notes": "E12 (2026-12-08) is shown because E14-wcls0 per-cell predictions reside on the other cluster.",
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01/BSCCM_percell_b01_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01/BSCCM_percell_b01_paper.svg",
+   "width_in": 8.5,
+   "height_in": 3.5433,
+   "png_px": [
+    3840,
+    1600
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01/BSCCM_percell_b01_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_percell_b01/BSCCM_percell_b01_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "density",
+   "xlabel": "Measured CD16 (v10)",
+   "ylabel": "Predicted (test draw 1)",
+   "stat_notes": [
+    "Pearson r = 0.89; p < 0.0001; n = 2,911"
+   ],
+   "correlation": [
+    {
+     "method": "pearson",
+     "coefficient": 0.893703561613984,
+     "p": 0.0,
+     "n": 2911
+    }
+   ]
+  },
+  {
+   "panel": "b",
+   "kind": "density",
+   "xlabel": "Measured HLA-DR (v10)",
+   "ylabel": "",
+   "stat_notes": [
+    "Pearson r = 0.45; p < 0.0001; n = 3,418"
+   ],
+   "correlation": [
+    {
+     "method": "pearson",
+     "coefficient": 0.45141674006432714,
+     "p": 2.8009659859238455e-171,
+     "n": 3418
+    }
+   ]
+  },
+  {
+   "panel": "c",
+   "kind": "density",
+   "xlabel": "Measured CD19 (v10)",
+   "ylabel": "",
+   "stat_notes": [
+    "Pearson r = 0.37; p < 0.0001; n = 722"
+   ],
+   "correlation": [
+    {
+     "method": "pearson",
+     "coefficient": 0.36729102311393547,
+     "p": 1.7689776604035303e-24,
+     "n": 722
+    }
+   ]
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

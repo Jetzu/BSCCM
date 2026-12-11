@@ -1,0 +1,5 @@
+draw,label,n,slides,source
+0,cls3,9432,antibodies_all/batch_0/slide_replicate_0,/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [cls3 >= 0; batch=0; slide and slide_names]
+0,cls10,10137,antibodies_all/batch_0/slide_replicate_0,/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [cls10 >= 0; batch=0; slide and slide_names]
+1,cls3,0,,/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [cls3 >= 0; batch=1; slide and slide_names]
+1,cls10,0,,/hnvme/workspace/v181bb10-bsccm/targets_v5cx_v10.npz [cls10 >= 0; batch=1; slide and slide_names]

@@ -1,0 +1,179 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker/BSCCM_per_marker.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker/BSCCM_per_marker.md",
+ "created": "2026-12-11T13:22:30",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "figures/current/make_per_marker.py"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt",
+ "source": [
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/per_marker.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/per_marker_ensembles.csv",
+  ".agent-research/results/N125-review-common-11-goal-after-n110-record/e14_per_marker_r.csv",
+  ".agent-research/results/N126-label-reliability-ceiling-per-goal-targe/BSCCM_per_marker_ceiling_cc.csv",
+  ".agent-research/results/N130-n117-follow-up-rebuild-every-b01-e14-mem/n130_per_marker.csv",
+  ".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv"
+ ],
+ "notes": null,
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker/BSCCM_per_marker_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker/BSCCM_per_marker_paper.svg",
+   "width_in": 8.5,
+   "height_in": 5.3543,
+   "png_px": [
+    3840,
+    2418
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker/BSCCM_per_marker_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_per_marker/BSCCM_per_marker_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "CD45 \u00b7 E14-wcls0",
+    "CD45 \u00b7 Label ceiling",
+    "CD123 \u00b7 E14-wcls0",
+    "CD123 \u00b7 Label ceiling",
+    "CD19 \u00b7 E14-wcls0",
+    "CD19 \u00b7 Label ceiling",
+    "CD56 \u00b7 E14-wcls0",
+    "CD56 \u00b7 Label ceiling",
+    "CD14 \u00b7 E14-wcls0",
+    "CD14 \u00b7 Label ceiling",
+    "CD16 \u00b7 E14-wcls0",
+    "CD16 \u00b7 Label ceiling",
+    "HLA-DR \u00b7 E14-wcls0",
+    "HLA-DR \u00b7 Label ceiling",
+    "CD3 \u00b7 E14-wcls0",
+    "CD3 \u00b7 Label ceiling"
+   ],
+   "colors": [
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86",
+    "#3A6C9E",
+    "#767E86"
+   ],
+   "n": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mean": [
+    0.7848129845678126,
+    0.9985818566452108,
+    0.6452170231165699,
+    0.9803655787886026,
+    0.3907847962887388,
+    0.7488924947066908,
+    0.5459874163916395,
+    0.763139285666778,
+    0.8446354168938317,
+    0.9657747167641068,
+    0.905014305802662,
+    0.9998522728398196,
+    0.4978267081000604,
+    0.961587735417104,
+    0.7982063292632806,
+    0.9837300985423976
+   ],
+   "sd": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "median": [
+    0.7848129845678126,
+    0.9985818566452108,
+    0.6452170231165699,
+    0.9803655787886026,
+    0.3907847962887388,
+    0.7488924947066908,
+    0.5459874163916395,
+    0.763139285666778,
+    0.8446354168938317,
+    0.9657747167641068,
+    0.905014305802662,
+    0.9998522728398196,
+    0.4978267081000604,
+    0.961587735417104,
+    0.7982063292632806,
+    0.9837300985423976
+   ],
+   "whisker": null,
+   "stats": [],
+   "no_stats_reason": "The two draw directions are not replicates.",
+   "xlabel": "",
+   "ylabel": "Pearson r",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "b",
+   "kind": "heatmap",
+   "xlabel": "",
+   "ylabel": "",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

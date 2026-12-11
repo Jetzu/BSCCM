@@ -1,0 +1,3 @@
+run,seed,n_train,n_eval,n_cls3,cls3_accuracy,n_cls10,cls10_balanced_accuracy,source
+n106_ref_fov_s0,0,317935,39435,1091,0.9459211732355637,1181,0.40909331829351697,"/hnvme/workspace/v181bb10-bsccm/runs/n106_ref_fov_s0/result.json [args, n_train, n_eval, final.cls3_acc and final.fine/cls10_balanced_acc]"
+n106_ref_fov_s1,1,317935,39435,1091,0.9440879926672777,1181,0.4386098581139758,"/hnvme/workspace/v181bb10-bsccm/runs/n106_ref_fov_s1/result.json [args, n_train, n_eval, final.cls3_acc and final.fine/cls10_balanced_acc]"

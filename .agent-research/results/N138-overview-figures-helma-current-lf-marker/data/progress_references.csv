@@ -1,0 +1,5 @@
+reference,value,source
+E14 baseline,0.376,.agent-research/notebook/GOAL.md [best and best_item]
+single-seed standard deviation,0.0175,.agent-research/notebook/GOAL.md [noise and noise_source]
+current target,0.8,.agent-research/notebook/GOAL.md [target]
+legacy target,0.7,".agent-research/notebook/HANDOFF_2026-12-08.md [B0, Target]"

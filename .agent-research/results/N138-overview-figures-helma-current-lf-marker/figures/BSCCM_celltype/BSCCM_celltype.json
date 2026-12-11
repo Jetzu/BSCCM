@@ -1,0 +1,77 @@
+{
+ "folder": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype",
+ "json": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype/BSCCM_celltype.json",
+ "md": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype/BSCCM_celltype.md",
+ "created": "2026-12-11T13:22:30",
+ "command": [
+  "/home/hpc/v181bb/v181bb10/miniforge3/envs/triad/bin/python",
+  "figures/current/make_celltype.py"
+ ],
+ "cwd": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt",
+ "source": [
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_gate_coverage.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_confusion.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_recall.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_fov_runs.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_lineage_matrix.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_lineage_pairs.csv",
+  ".agent-research/results/N138-overview-figures-helma-current-lf-marker/data/celltype_lineage_pair_means.csv"
+ ],
+ "notes": null,
+ "venue": "nature",
+ "draft": false,
+ "variants": {
+  "paper": {
+   "page": "letter",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype/BSCCM_celltype_paper.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype/BSCCM_celltype_paper.svg",
+   "width_in": 8.5,
+   "height_in": 6.0236,
+   "png_px": [
+    3840,
+    2721
+   ],
+   "panel_letters_drawn": true
+  },
+  "slide": {
+   "page": "slide",
+   "png": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype/BSCCM_celltype_slide.png",
+   "svg": "/home/hpc/v181bb/v181bb10/BSCCM/.agent-research/results/N138-overview-figures-helma-current-lf-marker/codex/wt/.agent-research/results/N138-overview-figures-helma-current-lf-marker/figures/BSCCM_celltype/BSCCM_celltype_slide.svg",
+   "width_in": 13.3333,
+   "height_in": 7.5,
+   "png_px": [
+    3840,
+    2160
+   ],
+   "panel_letters_drawn": false
+  }
+ },
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "heatmap",
+   "xlabel": "Predicted class",
+   "ylabel": "Author gate class",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "b",
+   "kind": "scatter",
+   "xlabel": "Recall",
+   "ylabel": "",
+   "stat_notes": [],
+   "correlation": []
+  },
+  {
+   "panel": "c",
+   "kind": "heatmap",
+   "xlabel": "",
+   "ylabel": "",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.0"
+}

@@ -1,0 +1,52 @@
+item,n,arm,kind,min8,source,role,x
+N125,125,E14,Ensemble,0.3755777938329471,.agent-research/results/N125-review-common-11-goal-after-n110-record/e14_per_marker_r.csv [minimum mean over single:* (single:CD19)],control/reference,125.0
+N127,127,E14+prior w.5 (pre-reg),Ensemble,0.3423093937221653,".agent-research/results/N127-external-marker-co-expression-prior-in-m/n127_permarker_posthoc.csv [set=E14+prior w.5 (pre-reg), min8]",attempt,126.655
+N127,127,HLA-DR-only prior w.5 (post hoc),Ensemble,0.3755777938329471,".agent-research/results/N127-external-marker-co-expression-prior-in-m/n127_permarker_posthoc.csv [set=HLA-DR-only prior w.5 (post hoc), min8]",attempt,127.0
+N127,127,HLA-DR-only prior w1 (post hoc),Ensemble,0.3755777938329471,".agent-research/results/N127-external-marker-co-expression-prior-in-m/n127_permarker_posthoc.csv [set=HLA-DR-only prior w1 (post hoc), min8]",attempt,127.345
+N128,128,E14 + decomposed,Ensemble,0.3773046353872635,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=E14 + decomposed, min8]",attempt,127.655
+N128,128,E14 + pooled,Ensemble,0.38753646484775,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=E14 + pooled, min8]",attempt,127.77
+N128,128,single decomposed,Single model,0.1749988631273027,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=single decomposed, min8]",attempt,127.885
+N128,128,single pooled,Single model,0.4355545646772643,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=single pooled, min8]",attempt,128.0
+N128,128,single control,Single model,0.4165823905096941,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=single control, min8]",control/reference,128.115
+N128,128,E14-wcls0 + decomposed,Ensemble,0.391221860004088,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=E14-wcls0 + decomposed, min8]",attempt,128.23
+N128,128,E14-wcls0 + pooled,Ensemble,0.4007836950710857,".agent-research/results/N128-source-decomposed-multi-source-training/BSCCM_n128_s2_scores.csv [set=E14-wcls0 + pooled, min8]",attempt,128.345
+N130,130,E14-wcls0,Ensemble,0.3907847962887388,".agent-research/results/N130-n117-follow-up-rebuild-every-b01-e14-mem/n130_per_marker.csv [set=E14-wcls0, min8]",attempt,130.0
+N131,131,control,Single model,0.3835508339834194,".agent-research/results/N131-shared-lf-marker-latent-image-encoder-an/n131_scores.csv [set=control, min8]",control/reference,130.655
+N131,131,shared,Single model,0.0732225420762624,".agent-research/results/N131-shared-lf-marker-latent-image-encoder-an/n131_scores.csv [set=shared, min8]",attempt,131.0
+N131,131,E14-wcls0 + shared,Ensemble,0.3866445130630589,".agent-research/results/N131-shared-lf-marker-latent-image-encoder-an/n131_scores.csv [set=E14-wcls0 + shared, min8]",attempt,131.345
+N132,132,Plain-5,Ensemble,0.4195329015300784,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=Plain-5, min8]",control/reference,131.655
+N132,132,A_cnxb4_multi_coexp,Single model,0.1495779706349703,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=A_cnxb4_multi_coexp, min8]",attempt,131.74125
+N132,132,B_cnxb4_coexp,Single model,0.1388511795198043,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=B_cnxb4_coexp, min8]",attempt,131.8275
+N132,132,C_cnxl_multi_coexp,Single model,0.1652642101962644,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=C_cnxl_multi_coexp, min8]",attempt,131.91375
+N132,132,D_cnxb4_multi,Single model,0.3995054703668169,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=D_cnxb4_multi, min8]",attempt,132.0
+N132,132,E14-wcls0 + A,Ensemble,0.3937296624459703,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=E14-wcls0 + A, min8]",attempt,132.08625
+N132,132,E14-wcls0 + A + C,Ensemble,0.3940872039074035,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=E14-wcls0 + A + C, min8]",attempt,132.1725
+N132,132,Plain-5 + A + C,Ensemble,0.4110151197511004,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=Plain-5 + A + C, min8]",attempt,132.25875
+N132,132,A + C,Ensemble,0.1724229525141772,".agent-research/results/N132-multi-instrument-joint-lf-marker-alignme/BSCCM_n132_scores.csv [set=A + C, min8]",attempt,132.345
+N134,134,ctrl_s1,Single model,0.4134066984981075,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=ctrl_s1, min8]",control/reference,133.655
+N134,134,ctrl_s2,Single model,0.4317076750054114,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=ctrl_s2, min8]",control/reference,133.724
+N134,134,n134_s0,Single model,0.3571919025217336,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=n134_s0, min8]",attempt,133.793
+N134,134,n134_s1,Single model,0.3697619096879354,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=n134_s1, min8]",attempt,133.862
+N134,134,n134_s2,Single model,0.36545042897142,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=n134_s2, min8]",attempt,133.931
+N134,134,ctrl_ens3,Ensemble,0.42796597754543,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=ctrl_ens3, min8]",control/reference,134.0
+N134,134,n134_ens3,Ensemble,0.3726638237664063,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=n134_ens3, min8]",attempt,134.069
+N134,134,ctrl_ema_s0,Single model,0.3843786728020706,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=ctrl_ema_s0, min8]",control/reference,134.138
+N134,134,E14-wcls0 + n134_ens3,Ensemble,0.3937590190314052,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=E14-wcls0 + n134_ens3, min8]",attempt,134.207
+N134,134,Plain-5 + n134_ens3,Ensemble,0.4213903276635656,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=Plain-5 + n134_ens3, min8]",attempt,134.276
+N134,134,Plain-5(cnxb4->n134),Ensemble,0.4158379958564847,".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_scores.csv [arm=Plain-5(cnxb4->n134), min8]",attempt,134.345
+N135,135,"E14-wcls0 | Bayes_locked(quantile,t=0.5)",Ensemble,0.3406789782205466,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=E14-wcls0 | Bayes_locked(quantile,t=0.5), min8]",attempt,134.655
+N135,135,"E14-wcls0 | Bayes_default(quantile,t=1.0)",Ensemble,0.3207816266221448,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=E14-wcls0 | Bayes_default(quantile,t=1.0), min8]",attempt,134.75357142857143
+N135,135,E14-wcls0 | Bayes_affine(t=1.0),Ensemble,0.3316173463551142,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=E14-wcls0 | Bayes_affine(t=1.0), min8]",attempt,134.85214285714287
+N135,135,"E14-wcls0 | Bayes_HLADR_only(quantile,t=0.5)",Ensemble,0.3907847962887388,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=E14-wcls0 | Bayes_HLADR_only(quantile,t=0.5), min8]",attempt,134.9507142857143
+N135,135,"Plain-5 | Bayes_locked(quantile,t=0.5)",Ensemble,0.3716679875779638,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=Plain-5 | Bayes_locked(quantile,t=0.5), min8]",attempt,135.0492857142857
+N135,135,"Plain-5 | Bayes_default(quantile,t=1.0)",Ensemble,0.3493697081656983,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=Plain-5 | Bayes_default(quantile,t=1.0), min8]",attempt,135.14785714285713
+N135,135,Plain-5 | Bayes_affine(t=1.0),Ensemble,0.3605125868638243,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=Plain-5 | Bayes_affine(t=1.0), min8]",attempt,135.24642857142857
+N135,135,"Plain-5 | Bayes_HLADR_only(quantile,t=0.5)",Ensemble,0.4195329015300784,".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_stage1_scores.csv [arm=Plain-5 | Bayes_HLADR_only(quantile,t=0.5), min8]",attempt,135.345
+N136,136,n136_s0,Single model,0.3843034896093008,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=n136_s0, min8]",attempt,135.655
+N136,136,n136_s1,Single model,0.394008012376991,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=n136_s1, min8]",attempt,135.75357142857143
+N136,136,n136_s2,Single model,0.402945233228155,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=n136_s2, min8]",attempt,135.85214285714287
+N136,136,n136_ens3,Ensemble,0.4146891967524621,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=n136_ens3, min8]",attempt,135.9507142857143
+N136,136,E14-wcls0 + n136_ens3,Ensemble,0.3968080838417251,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=E14-wcls0 + n136_ens3, min8]",attempt,136.0492857142857
+N136,136,Plain-5 + n136_ens3,Ensemble,0.4246168430722727,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=Plain-5 + n136_ens3, min8]",attempt,136.14785714285713
+N136,136,n134 + n136,Ensemble,0.4222363939659081,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=n134 + n136, min8]",attempt,136.24642857142857
+N136,136,Plain-5 + n134 + n136,Ensemble,0.4259628274667883,".agent-research/results/N136-within-draw-same-tube-multi-slide-optica/BSCCM_n136_scores.csv [arm=Plain-5 + n134 + n136, min8]",attempt,136.345
