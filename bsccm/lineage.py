@@ -16,17 +16,18 @@ LINEAGE_NAMES = ("T", "B", "NK", "Mono", "Neutro", "Baso/pDC")
 LINEAGE_MARKERS = ("CD3", "CD19", "CD56", "CD14", "CD16", "CD123")
 
 
-def gmm_valley_threshold(y, apply_mad_guard=True, seed=0):
-    """Exact N097 2-component GMM valley between component means, with optional median+3*MAD guard."""
+def gmm_valley_threshold(y, apply_mad_guard=True, seed=0, clamp_frac=0.15):
+    """Exact N097 2-component GMM valley between component means, filtering left-clamped spikes."""
     y = np.asarray(y, dtype=np.float64)
     y = y[np.isfinite(y)]
     if len(y) < 20:
         raise ValueError(f"gmm_valley_threshold needs >= 20 values, got {len(y)}")
-    if len(y) > 20000:
+    # Filter floor-clamped spikes (e.g. b01 CD3 with >35% clamped at min) so GMM does not pin lower mean to clamp.
+    unclamped = y[y > y.min() + 1e-3]
+    sub = unclamped if ((y <= y.min() + 1e-3).mean() >= clamp_frac and len(unclamped) >= 50) else y
+    if len(sub) > 20000:
         rng = np.random.default_rng(seed)
-        sub = y[rng.choice(len(y), 20000, replace=False)]
-    else:
-        sub = y
+        sub = sub[rng.choice(len(sub), 20000, replace=False)]
     g = GaussianMixture(2, random_state=seed).fit(sub[:, None])
     lo, hi = np.sort(g.means_.ravel())
     xs = np.linspace(lo, hi, 400)
@@ -38,10 +39,10 @@ def gmm_valley_threshold(y, apply_mad_guard=True, seed=0):
     return t
 
 
-def compute_bsccm_lineage_gates(Y, Mk, tr, names, seed=0):
+def compute_bsccm_lineage_gates(Y, Mk, tr, names, seed=0, pos_w_cap=20.0):
     """Fit binary positive/negative lineage gates STRICTLY on source-draw rows tr.
 
-    Returns (y_bin [N, 6] float32, m_bin [N, 6] bool, pos_weight [6] float32, meta dict).
+    Returns (y_bin [N, 6] float32, m_bin [N, 6] bool, pos_weight [6] float32, reg_cols, meta dict).
     Non-tr rows in (y_bin, m_bin) stay 0 / False so test-draw data never enters thresholds or training.
     """
     N = len(Y)
@@ -59,10 +60,11 @@ def compute_bsccm_lineage_gates(Y, Mk, tr, names, seed=0):
         pos = vals > thr
         n_pos = int(pos.sum())
         n_neg = int((~pos).sum())
+        prev = float(n_pos / max(n_pos + n_neg, 1))
         y_bin[rows_c, c] = pos.astype(np.float32)
         m_bin[rows_c, c] = True
-        pos_w[c] = float(np.clip(n_neg / max(n_pos, 1), 1.0, 20.0))
-        meta[nm] = dict(marker=mk, threshold=float(thr), n_pos=n_pos, n_neg=n_neg, pos_weight=float(pos_w[c]))
+        pos_w[c] = float(np.clip(n_neg / max(n_pos, 1), 1.0, float(pos_w_cap)))
+        meta[nm] = dict(marker=mk, threshold=float(thr), n_pos=n_pos, n_neg=n_neg, prev=prev, pos_weight=float(pos_w[c]))
     return y_bin, m_bin, pos_w, reg_cols, meta
 
 
@@ -143,3 +145,29 @@ def ext_lineage_ce(logits_6, y_cls5, class_weights=None):
         return logits_6.sum() * 0.0
     w = class_weights.to(device=logits_6.device, dtype=logits_6.dtype) if class_weights is not None else None
     return F.cross_entropy(logits_6[valid, :5], y_cls5[valid], weight=w)
+
+
+def multilabel_logit_adjusted_focal(logits_6, y_bin, m_bin, pos_weight, pi_src, tau_la=0.5, gamma=1.5):
+    """Menon ICLR 2021 binary log-odds adjusted masked focal BCE so raw test logits predict Bayes balanced log-odds."""
+    pi = pi_src.to(device=logits_6.device, dtype=logits_6.dtype).clamp(1e-4, 1.0 - 1e-4)
+    delta = tau_la * torch.log(pi / (1.0 - pi))
+    return masked_focal_bce(logits_6 + delta[None, :], y_bin, m_bin, pos_weight, gamma=gamma)
+
+
+def complementary_lineage_nll(logits_7, y_bin, m_bin, pos_weight, pi_7, tau_la=0.5):
+    """7-class (+Other/Eos) surrogate complementary softmax NLL with Menon prior shift (Chou et al. ICML 2020)."""
+    pi = pi_7.to(device=logits_7.device, dtype=logits_7.dtype).clamp_min(1e-4)
+    adj_logits = logits_7 + tau_la * torch.log(pi)[None, :]
+    log_q = F.log_softmax(adj_logits, dim=-1)
+    log_q6 = log_q[:, :6]
+    q6 = log_q6.exp().clamp(max=1.0 - 1e-6)
+    log_1mq6 = torch.log1p(-q6)
+    yb = y_bin.to(dtype=logits_7.dtype)
+    m = m_bin.to(dtype=logits_7.dtype)
+    pw = pos_weight.to(device=logits_7.device, dtype=logits_7.dtype)
+    loss_el = torch.where(yb > 0.5, -pw[None, :] * log_q6, -log_1mq6) * m
+    cnt = m.sum(0)
+    active = cnt > 0
+    if not active.any():
+        return logits_7.sum() * 0.0
+    return (loss_el.sum(0) / cnt.clamp_min(1.0))[active].mean()

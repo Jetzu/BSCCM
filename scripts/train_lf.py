@@ -89,8 +89,12 @@ ap.add_argument('--fft-mix', type=float, default=0.0, help='N136: cross-slide lo
 ap.add_argument('--fft-rad', type=int, default=12, help='N136: low-frequency radius (px in rfft2 grid) for --fft-mix')
 ap.add_argument('--ht-tail', type=int, default=0, help='N136: unbiased Horvitz-Thompson upper-tail oversampling multiplier (>= 2; 0 = off)')
 ap.add_argument('--lineage-w', type=float, default=0.0, help='N140: masked class-balanced binary focal BCE weight on 6-lineage head (0 = off)')
-ap.add_argument('--lineage-auc-w', type=float, default=0.0, help='N140: within-slide pairwise AUROC surrogate loss weight on 6-lineage head (+0.5x on reg) (0 = off)')
+ap.add_argument('--lineage-auc-w', type=float, default=0.0, help='N140: within-slide pairwise AUROC surrogate loss weight on 6-lineage head (+reg mult) (0 = off)')
 ap.add_argument('--ext-lin-w', type=float, default=0.0, help='N140: S-BIAD452 5-lineage mutually-exclusive CE weight on shared lineage head (requires --ext-ifc; 0 = off)')
+ap.add_argument('--lin-compl-w', type=float, default=0.0, help='N142: 7-class (+Other/Eos) surrogate complementary softmax NLL weight on lineage head (0 = off)')
+ap.add_argument('--lin-la-tau', type=float, default=0.0, help='N142: Menon logit-adjustment tau on source-draw lineage priors (0 = off)')
+ap.add_argument('--lin-pos-w-cap', type=float, default=20.0, help='N142: max positive class weight cap on source lineage gates (default 20.0)')
+ap.add_argument('--lin-reg-auc-mult', type=float, default=0.5, help='N142: multiplier on continuous reg within-slide AUROC loss relative to --lineage-auc-w (0.0 decouples reg)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -166,15 +170,19 @@ if a.ht_tail > 0 and (a.fov_batch > 0 or a.tail_weight > 0 or a.field_balance):
     ap.error('--ht-tail cannot be combined with --fov-batch / --tail-weight / --field-balance')
 if WF_GAR or a.ema > 0 or SLIDE_INV or a.ht_tail > 0:
     from bsccm.n133_portfolio import within_fov_gar_loss, ModelEMA, slide_coral_loss, fft_style_mix, compute_ht_tail_mask, HorvitzThompsonTailSampler
-LIN = (a.lineage_w > 0) or (a.lineage_auc_w > 0)   # N140
+LIN = (a.lineage_w > 0) or (a.lineage_auc_w > 0) or (a.lin_compl_w > 0)   # N140/N142
 if a.lineage_w < 0 or not np.isfinite(a.lineage_w): ap.error('--lineage-w must be finite and nonnegative')
 if a.lineage_auc_w < 0 or not np.isfinite(a.lineage_auc_w): ap.error('--lineage-auc-w must be finite and nonnegative')
+if a.lin_compl_w < 0 or not np.isfinite(a.lin_compl_w): ap.error('--lin-compl-w must be finite and nonnegative')
+if a.lin_la_tau < 0 or not np.isfinite(a.lin_la_tau): ap.error('--lin-la-tau must be finite and nonnegative')
+if a.lin_pos_w_cap < 1.0 or not np.isfinite(a.lin_pos_w_cap): ap.error('--lin-pos-w-cap must be >= 1.0')
+if a.lin_reg_auc_mult < 0 or not np.isfinite(a.lin_reg_auc_mult): ap.error('--lin-reg-auc-mult must be finite and nonnegative')
 if a.ext_lin_w < 0 or not np.isfinite(a.ext_lin_w): ap.error('--ext-lin-w must be finite and nonnegative')
-if a.ext_lin_w > 0 and (not EXT or not LIN): ap.error('--ext-lin-w > 0 requires --ext-ifc and --lineage-w/--lineage-auc-w > 0')
+if a.ext_lin_w > 0 and (not EXT or not LIN): ap.error('--ext-lin-w > 0 requires --ext-ifc and lineage head active')
 if LIN:
     if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.head != 'mse' or a.panel_head:
-        ap.error('--lineage-w / --lineage-auc-w require single-draw source-only plain --head mse')
-    from bsccm.lineage import LINEAGE_NAMES, LINEAGE_MARKERS, compute_bsccm_lineage_gates, compute_ifc_lineage_labels, masked_focal_bce, within_slide_pairwise_auc_loss, ext_lineage_ce
+        ap.error('--lineage-w / --lineage-auc-w / --lin-compl-w require single-draw source-only plain --head mse')
+    from bsccm.lineage import LINEAGE_NAMES, LINEAGE_MARKERS, compute_bsccm_lineage_gates, compute_ifc_lineage_labels, masked_focal_bce, within_slide_pairwise_auc_loss, ext_lineage_ce, multilabel_logit_adjusted_focal, complementary_lineage_nll
 DECOMP = bool(a.decomp_sources)   # N128 stage 2
 if DECOMP:
     if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
@@ -303,14 +311,19 @@ if SLIDE_INV:   # N136: source-draw-only slide IDs for multi-slide CORAL and cro
     SLIDE_INDEX_TR[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(_si_tr, device=DEVICE)
     FFT_GEN = torch.Generator().manual_seed(a.seed + 13650)
     print(f'N136 slide invariance: {len(_us_tr)} source slides, slide_coral={a.slide_coral}, fft_mix={a.fft_mix} (rad={a.fft_rad})', flush=True)
-LIN_Y = None; LIN_M = None; LIN_PW = None; LIN_REG_COLS = None; LIN_META = None
-if LIN:   # N140: strictly source-draw 6-lineage binary gates
-    _ly, _lm, _lpw, _lcols, LIN_META = compute_bsccm_lineage_gates(Y, Mk, tr, names, seed=a.seed)
+LIN_Y = None; LIN_M = None; LIN_PW = None; LIN_PI = None; LIN_PI7 = None; LIN_REG_COLS = None; LIN_META = None
+if LIN:   # N140/N142: strictly source-draw 6-lineage binary gates
+    _ly, _lm, _lpw, _lcols, LIN_META = compute_bsccm_lineage_gates(Y, Mk, tr, names, seed=a.seed, pos_w_cap=a.lin_pos_w_cap)
     LIN_Y = torch.as_tensor(_ly, dtype=torch.float32, device=DEVICE)
     LIN_M = torch.as_tensor(_lm, dtype=torch.bool, device=DEVICE)
     LIN_PW = torch.as_tensor(_lpw, dtype=torch.float32, device=DEVICE)
+    _lpi = np.array([LIN_META[nm]['prev'] for nm in LINEAGE_NAMES], dtype=np.float32)
+    LIN_PI = torch.as_tensor(_lpi, dtype=torch.float32, device=DEVICE)
+    _denom = float(max(_lpi.sum() + 0.05, 1.05))
+    _lpi7 = np.r_[_lpi / _denom, max(1.0 - float(_lpi.sum()) / _denom, 0.05 / _denom)].astype(np.float32)
+    LIN_PI7 = torch.as_tensor(_lpi7, dtype=torch.float32, device=DEVICE)
     LIN_REG_COLS = torch.as_tensor(_lcols, dtype=torch.long, device=DEVICE)
-    print('N140 source lineage gates:', {k: (v['n_pos'], v['n_neg'], round(v['pos_weight'], 2)) for k, v in LIN_META.items()}, flush=True)
+    print('N140/N142 source lineage gates:', {k: (v['n_pos'], v['n_neg'], round(v['pos_weight'], 2), round(v['prev'], 3)) for k, v in LIN_META.items()}, flush=True)
 LAB = {'Y': Y, 'M': Mk, 'c3': c3.astype(np.int64), 'c10': c10.astype(np.int64), 'W': Wt_}
 if a.censor_loss:   # N073: carried as the first extra batch element (pz[0]); --pseudo also uses pz -> not combinable
     if a.pseudo: ap.error('--censor-loss is not combinable with --pseudo')
@@ -604,7 +617,7 @@ model = nn.ModuleDict({'enc': net, 'reg': nn.Linear(NF, K), 'c3': nn.Linear(NF, 
                       'dom': nn.Sequential(nn.Linear(NF, 256), nn.ReLU(), nn.Linear(256, 1))}).to(DEVICE)
 if LIN:
     with torch.random.fork_rng(devices=[]):
-        torch.manual_seed(a.seed + 140); model['lin'] = nn.Linear(NF, 6).to(DEVICE)
+        torch.manual_seed(a.seed + 140); model['lin'] = nn.Linear(NF, 7 if a.lin_compl_w > 0 else 6).to(DEVICE)
 if DENSE: model['dense'] = DenseDecoder(net.num_features, a.dense_width).to(DEVICE)
 if AUX: model['reg2'] = nn.Linear(NF, K).to(DEVICE)   # N075: alternative-label head (training only)
 if a.dsu > 0:   # N115: feature-statistic uncertainty hooks (training mode only; eval/dumps unaffected)
@@ -958,7 +971,10 @@ def evaluate(save=False, tag=''):
             r['fine/eos_gate_auroc_from_predCD16'] = float(roc_auc_score(k10[gran] == 5, -P[gran, jc]))
     if save:
         _ev_kw = dict(P=P, G=G, C3=C3)
-        if LIN: _ev_kw['L'] = L_lin
+        if LIN:
+            _ev_kw['L'] = L_lin[:, :6]
+            if L_lin.shape[1] == 7:
+                _ev_kw['L7'] = L_lin
         np.savez(a.out + f'/eval_preds{tag}.npz', **_ev_kw)
     model.train(); return r
 def _run_args():
@@ -989,7 +1005,7 @@ def _run_args():
         for key in ('fft_mix', 'fft_rad'): args.pop(key)
     if a.ht_tail == 0: args.pop('ht_tail')
     if not LIN:
-        for key in ('lineage_w', 'lineage_auc_w', 'ext_lin_w'): args.pop(key)
+        for key in ('lineage_w', 'lineage_auc_w', 'ext_lin_w', 'lin_compl_w', 'lin_la_tau', 'lin_pos_w_cap', 'lin_reg_auc_mult'): args.pop(key)
     for key in ('init_full', 'train_panel'):
         if not getattr(a, key): args.pop(key)
     return args
@@ -1015,6 +1031,7 @@ _NEW_DEFAULTS.update(ext_cleanet='', ext_cleanet_w=0.5, ext_cleanet_donors='HD P
 _NEW_DEFAULTS.update(coexp_prior='', coexp_w=0.25, coexp_warmup=2)   # N132
 _NEW_DEFAULTS.update(wf_gar=0.0, wf_cos=0.5, timm_drop_path=0.0, led_drop=0.0, ema=0.0, slide_coral=0.0, fft_mix=0.0, fft_rad=12, ht_tail=0)   # N134/N136/N137
 _NEW_DEFAULTS.update(lineage_w=0.0, lineage_auc_w=0.0, ext_lin_w=0.0)   # N140
+_NEW_DEFAULTS.update(lin_compl_w=0.0, lin_la_tau=0.0, lin_pos_w_cap=20.0, lin_reg_auc_mult=0.5)   # N142
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1171,12 +1188,20 @@ for ep in range(ep0, a.epochs):
             _sw = HT_ROW_W[g.to(DEVICE)] if a.ht_tail > 0 else None
             _sc = slide_coral_loss(_last_h[3], SLIDE_INDEX_TR[g.to(DEVICE)], sample_weight=_sw)
             loss = loss + a.slide_coral * _sc; sc_sum += float(_sc.detach())
-        if LIN:   # N140: masked focal BCE + within-slide pairwise AUROC surrogate on shared latent
+        if LIN:   # N140/N142: multi-label logit-adjusted focal / 7-class complementary softmax + within-slide AUROC
             _gg_lin = g.to(DEVICE); _lyb, _lmb = LIN_Y[_gg_lin], LIN_M[_gg_lin]
-            _llog = model['lin'](_last_h[3]); _lloss = _llog.sum() * 0.0
-            if a.lineage_w > 0: _lloss = _lloss + a.lineage_w * masked_focal_bce(_llog, _lyb, _lmb, LIN_PW)
+            _llog = model['lin'](_last_h[3]); _llog6 = _llog[:, :6]; _lloss = _llog.sum() * 0.0
+            if a.lineage_w > 0:
+                if a.lin_la_tau > 0:
+                    _lloss = _lloss + a.lineage_w * multilabel_logit_adjusted_focal(_llog6, _lyb, _lmb, LIN_PW, LIN_PI, tau_la=a.lin_la_tau)
+                else:
+                    _lloss = _lloss + a.lineage_w * masked_focal_bce(_llog6, _lyb, _lmb, LIN_PW)
+            if a.lin_compl_w > 0:
+                _lloss = _lloss + a.lin_compl_w * complementary_lineage_nll(_llog, _lyb, _lmb, LIN_PW, LIN_PI7, tau_la=a.lin_la_tau)
             if a.lineage_auc_w > 0:
-                _lloss = _lloss + a.lineage_auc_w * (within_slide_pairwise_auc_loss(_llog, _lyb, _lmb) + 0.5 * within_slide_pairwise_auc_loss(p[:, LIN_REG_COLS], _lyb, _lmb))
+                _lloss = _lloss + a.lineage_auc_w * within_slide_pairwise_auc_loss(_llog6, _lyb, _lmb)
+                if a.lin_reg_auc_mult > 0:
+                    _lloss = _lloss + (a.lineage_auc_w * a.lin_reg_auc_mult) * within_slide_pairwise_auc_loss(p[:, LIN_REG_COLS], _lyb, _lmb)
             loss = loss + _lloss; lin_sum += float(_lloss.detach())
         if DECOMP: _dl2 = model['decomp'].l2(); loss = loss + a.delta_l2 * _dl2; dl2_sum += float(_dl2.detach())   # N128: all delta heads, in the BSCCM loss term
         if EXT_CL:   # N132: sequential per-source backward keeps peak VRAM = 1 source while accumulating exact summed gradient

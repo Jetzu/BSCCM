@@ -9,11 +9,14 @@ import numpy as np
 import torch
 from bsccm.lineage import (
     LINEAGE_MARKERS,
+    gmm_valley_threshold,
     compute_bsccm_lineage_gates,
     compute_ifc_lineage_labels,
     masked_focal_bce,
     within_slide_pairwise_auc_loss,
     ext_lineage_ce,
+    multilabel_logit_adjusted_focal,
+    complementary_lineage_nll,
 )
 
 
@@ -113,3 +116,43 @@ def test_compute_ifc_lineage_labels_and_ce():
     ce = ext_lineage_ce(logits, yt, torch.from_numpy(w))
     ce.backward()
     assert torch.isfinite(ce) and (logits.grad[0] == 0).all() and (logits.grad[6] == 0).all()
+
+
+def test_gmm_valley_filters_left_clamped_spike():
+    rng = np.random.default_rng(7)
+    neg_clamped = np.full(450, -0.463, dtype=np.float64)
+    neg_broad = rng.normal(-0.05, 0.15, size=400)
+    pos = rng.normal(1.60, 0.30, size=150)
+    y = np.concatenate([neg_clamped, neg_broad, pos])
+    thr = gmm_valley_threshold(y, apply_mad_guard=True, seed=0)
+    thr_raw = gmm_valley_threshold(y, apply_mad_guard=False, seed=0, clamp_frac=2.0)
+    assert thr > thr_raw + 0.15 and 0.30 < thr < 1.20, f"expected filtered threshold > raw ({thr_raw}), got {thr}"
+
+
+def test_multilabel_logit_adjusted_focal_and_compl7():
+    torch.manual_seed(9)
+    B = 20
+    m_bin = torch.zeros(B, 6, dtype=torch.bool)
+    y_bin = torch.zeros(B, 6)
+    m_bin[:10, 0] = True; y_bin[:3, 0] = 1.0
+    m_bin[10:15, 2] = True; y_bin[10:12, 2] = 1.0
+    pw = torch.tensor([4.0, 6.0, 6.0, 4.0, 1.5, 6.0])
+    pi6 = torch.tensor([0.15, 0.03, 0.04, 0.15, 0.55, 0.02])
+    pi7 = torch.tensor([0.14, 0.03, 0.04, 0.14, 0.52, 0.02, 0.11])
+
+    log6 = torch.randn(B, 6, requires_grad=True)
+    lf = multilabel_logit_adjusted_focal(log6, y_bin, m_bin, pw, pi6, tau_la=0.5)
+    lf.backward()
+    assert torch.isfinite(lf) and (log6.grad[15:] == 0).all()
+
+    log7 = torch.randn(B, 7, requires_grad=True)
+    lc = complementary_lineage_nll(log7, y_bin, m_bin, pw, pi7, tau_la=0.5)
+    lc.backward()
+    assert torch.isfinite(lc) and (log7.grad[15:] == 0).all()
+
+    # Negative examples (rows 3..9, y_bin[:,0]==0) prefer Other class (6) over measured class (0)
+    log_bad = torch.zeros(B, 7)
+    log_bad[3:10, 0] = 4.0
+    log_good = torch.zeros(B, 7)
+    log_good[3:10, 6] = 4.0
+    assert float(complementary_lineage_nll(log_good, y_bin, m_bin, pw, pi7)) < float(complementary_lineage_nll(log_bad, y_bin, m_bin, pw, pi7))
