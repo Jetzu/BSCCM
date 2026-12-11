@@ -83,3 +83,11 @@
 - Per-cell differentiable light-field autofocus + QPI/DPC/Mie stem + physics-coupled D4 equivariance + stride-1/log-polar sub-micron branch (~6 GPU-h).
 - Source-OOF variance-weighted dense DKD (`--holdout-split` OOF plain teachers + all-leukocyte Cleanet refinement, never in-sample `--dump-train-preds`) (~4 GPU-h).
 - 0-GPU-h v10 label-defect audit (`b01` CD19 87.3% xfit variance loss, `b01` HLA-DR autofl over-subtraction `r=-.638`) + source-OOF plain ensemble pruning for user decision.
+
+## Parked by review N141 (2026-12-11; results/N141-review-2-min8-80-and-6-lineage-classific/ideas.md)
+- Steerable illumination-physics basis (`9 NA rings + Mie slopes + phase Laplacian`) + stride-1/2 stem + 8-way exact $D_4$ anti-diagonal equivariance (~3.5 GPU-h).
+- External 24-subpopulation Cleanet+S-BIAD452 GMM marginal likelihood + FIFO-queue `1 - r` + source-draw 1D-Wasserstein quantile matching (~2.5-3.0 GPU-h).
+- Empty-FOV residual-correlation teacher pruning (AGRE-KD) + HCD orthogonal nuisance head (`0 GPU-h` CPU check + ~1.5 GPU-h).
+- Split `[z_shared, z_LF-only]` 3-instrument encoder across multi-donor S-BIAD452 + PBMC-gated Cleanet + BSCCM (~4.0 GPU-h).
+- Cross-optical-modality masked high-NA DF / phase Laplacian reconstruction SSL (~7.0 GPU-h; contingent on N129 final score).
+- **Goal re-scoping decision for user (Review #2):** `min8 >= 0.80` is blocked unconditionally on raw v10 `CD19`/`CD56` (`N126` `r_max <= 0.749/0.763`) and cross-donor `S-BIAD452` (`0.451-0.540`). Present 3 re-scoping options: (1) cross-donor jointly-measured `S-BIAD452` + `Cleanet` marker alignment + BSCCM 6-lineage classification (`bal_acc`, `PR-AUC`, `pair_mean`), (2) `min` over model-limited BSCCM markers (`HLA-DR, CD123, CD45, CD3`) + `wf_min8` (`> 0.52`), or (3) explicit v11 local-background relabeling of `CD19`/`CD56` validated against unstained null + external flow.
