@@ -1,0 +1,57 @@
+arm,seed,metric,value
+E14-wcls0,CD45,per-marker-r,0.7848129845678126
+E14-wcls0,CD123,per-marker-r,0.6452170231165699
+E14-wcls0,CD19,per-marker-r,0.3907847962887388
+E14-wcls0,CD56,per-marker-r,0.5459874163916395
+E14-wcls0,CD14,per-marker-r,0.8446354168938317
+E14-wcls0,CD16,per-marker-r,0.9050143058026621
+E14-wcls0,HLA-DR,per-marker-r,0.49782670810006047
+E14-wcls0,CD3,per-marker-r,0.7982063292632806
+Plain-5,CD45,per-marker-r,0.7854367410059084
+Plain-5,CD123,per-marker-r,0.6385106380252981
+Plain-5,CD19,per-marker-r,0.4195329015300784
+Plain-5,CD56,per-marker-r,0.5428131744244684
+Plain-5,CD14,per-marker-r,0.8432217952253993
+Plain-5,CD16,per-marker-r,0.9066551085726902
+Plain-5,HLA-DR,per-marker-r,0.4939454522711364
+Plain-5,CD3,per-marker-r,0.7991585657596801
+ctrl_ens3,CD45,per-marker-r,0.7763721639566405
+ctrl_ens3,CD123,per-marker-r,0.6349852024862179
+ctrl_ens3,CD19,per-marker-r,0.42796597754543
+ctrl_ens3,CD56,per-marker-r,0.5291924449587849
+ctrl_ens3,CD14,per-marker-r,0.8387211975975362
+ctrl_ens3,CD16,per-marker-r,0.9055560886233445
+ctrl_ens3,HLA-DR,per-marker-r,0.4714065139237269
+ctrl_ens3,CD3,per-marker-r,0.7938623776539623
+n137a_ens3,CD45,per-marker-r,0.7804984236018208
+n137a_ens3,CD123,per-marker-r,0.6107033167862439
+n137a_ens3,CD19,per-marker-r,0.4147094822402725
+n137a_ens3,CD56,per-marker-r,0.5380105673848563
+n137a_ens3,CD14,per-marker-r,0.8390186641012007
+n137a_ens3,CD16,per-marker-r,0.9033548946293148
+n137a_ens3,HLA-DR,per-marker-r,0.4815295838509988
+n137a_ens3,CD3,per-marker-r,0.7933387379086572
+n137b_ens3,CD45,per-marker-r,0.7726513762894823
+n137b_ens3,CD123,per-marker-r,0.5277004440848444
+n137b_ens3,CD19,per-marker-r,0.40318692850035076
+n137b_ens3,CD56,per-marker-r,0.5363358996170917
+n137b_ens3,CD14,per-marker-r,0.8351856545745721
+n137b_ens3,CD16,per-marker-r,0.9008208439585197
+n137b_ens3,HLA-DR,per-marker-r,0.47473610863921045
+n137b_ens3,CD3,per-marker-r,0.7848741255911715
+n137a + n137b,CD45,per-marker-r,0.7780871367572789
+n137a + n137b,CD123,per-marker-r,0.5853898153439243
+n137a + n137b,CD19,per-marker-r,0.41562503651740906
+n137a + n137b,CD56,per-marker-r,0.5408442347560095
+n137a + n137b,CD14,per-marker-r,0.8382558536763982
+n137a + n137b,CD16,per-marker-r,0.9030970447719491
+n137a + n137b,HLA-DR,per-marker-r,0.4808852097667887
+n137a + n137b,CD3,per-marker-r,0.7917445979338806
+Plain-5 + n137a + n137b,CD45,per-marker-r,0.7851930877655586
+Plain-5 + n137a + n137b,CD123,per-marker-r,0.636097861123295
+Plain-5 + n137a + n137b,CD19,per-marker-r,0.4245584259618659
+Plain-5 + n137a + n137b,CD56,per-marker-r,0.5456994820408678
+Plain-5 + n137a + n137b,CD14,per-marker-r,0.843372685222904
+Plain-5 + n137a + n137b,CD16,per-marker-r,0.9067504775400033
+Plain-5 + n137a + n137b,HLA-DR,per-marker-r,0.49399111362143283
+Plain-5 + n137a + n137b,CD3,per-marker-r,0.7995202772149919

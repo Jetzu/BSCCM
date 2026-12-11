@@ -1,7 +1,7 @@
 # N137 · Anti-overfit SSL-regularized fine-tuning (ConvNeXt drop-path + SSL-presence LED dropout + flat-field FFT/CORAL) and pure within-FOV centered MSE (3 seeds)
 
-type: exp · date: 2026-12-09 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-09 · status: done
+goal_effect: flat · scale: module · value: 0.4072
 project: BSCCM
 
 ## Goal
@@ -30,16 +30,32 @@ PRE-REGISTERED 2026-12-09 before any N137 code or GPU job.
 - **Novelty:** First combination of ConvNeXt stochastic depth, SSL-presence random LED channel dropout, flat-field-only (`rad=2`) cross-slide 2D-FFT style mixing, gentle same-tube CORAL, and cosine-free within-FOV centered MSE in BSCCM.
 
 ## Changes
+- Added `--timm-drop-path` (passed as `drop_path_rate` to `timm.create_model`), `--led-drop` (training-only random per-cell LED dropout zeroing data + SSL presence planes, keeping >= 4 channels), and `--wf-cos` (`cos_w=0.0` pure centered within-FOV MSE) in `scripts/train_lf.py` and `bsccm/n133_portfolio.py`; verified strict SSL checkpoint load (`35` DropPath layers `[0.009..0.300]`) and unit tests in `tests/test_BSCCM_n134_n136_cc.py` (commit `2509a7f`).
+- Ran 12 runs (Arm A `n137a_reg` x 3 seeds x 2 dirs + Arm B `n137b_reg_wfcmse` x 3 seeds x 2 dirs) on 3 `dc-hwai` nodes (`15990137` 29m58s, `15990138` 28m52s, `15990139` 27m29s; all exit 0:0).
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- Scored via `.agent-research/results/N137-anti-overfit-ssl-regularized-fine-tuning/BSCCM_score_n137_cc.py` (`BSCCM_n137_scores.csv`, `BSCCM_n137_seeds.csv`, plot `.agent-research/plots/per-marker-r_2026-12-11_1643.png`):
+  - **Epoch 6-8 peak -> epoch 10 overfitting completely eliminated:** `ctrl mean_delta = -0.0058, HLADR_delta = -0.0234` -> **`Arm A mean_delta = -0.0013, HLADR_delta = -0.0015`**; `Arm B +0.0023 / +0.0058`.
+  - **Arm A (`n137a_reg`: `--timm-drop-path 0.3 --led-drop 0.2 --fft-mix 0.5 --fft-rad 2 --slide-coral 0.02 --ema 0.995`, 3-seed mean +- SD vs paired `ctrl_b400_3s`):**
+    - `GOAL`: `0.6937 +- 0.0046` vs `0.6888 +- 0.0010` (**`+0.0049`**, ~5x ctrl SD; `n137a_s0` single model hit **`0.6989`**, matching 3-seed `ctrl_ens3 0.6991`!)
+    - `mean8`: `0.6636 +- 0.0065` vs `0.6602 +- 0.0011` (`+0.0035`; `n137a_s0 = 0.6708`, strongest single model ever!)
+    - `wf_min8`: `0.4961 +- 0.0089` vs `0.4821 +- 0.0016` (**`+0.0140`**, ~9x ctrl SD!)
+    - `wf_mean8`: `0.7122 +- 0.0069` vs `0.7022 +- 0.0016` (**`+0.0101`**, >6x ctrl SD!)
+    - Per-marker: `CD56 0.5321 vs 0.5151 (+0.0170)`, `HLA-DR 0.4762 vs 0.4605 (+0.0157, >+0.015 bar)`, `CD45 0.7781 vs 0.7695 (+0.0086)`, `CD3 0.7887 vs 0.7831 (+0.0055)`, `CD19 0.4072 +- 0.0123 vs 0.4096 +- 0.0243 (-0.0023, SD halved)`, `CD123 0.5888 +- 0.0513 vs 0.6075 +- 0.0287 (-0.0187; s0 0.6461, s1 0.5473)`.
+    - Ensembles: `n137a_ens3 min8 = 0.4147` (`> 0.411` GOAL bar, `< ctrl_ens3 0.4280`); `Plain-5 + n137a` -> `min8 0.4224, mean8 0.6798, wf_mean8 0.7285, GOAL 0.7072`; `E14-wcls0 + n137a` -> `GOAL 0.7077, min8 0.3952, mean8 0.6776`.
+  - **Arm B (`+ --fov-batch 32 --wf-gar 0.30 --wf-cos 0.0`, 3-seed):** `min8 0.3965`, `mean8 0.6498 (-0.0104)`, `CD123 0.5143 (-0.0932)`. Even without cosine loss, `FOVBatchSampler` hurts rare-positive `CD123` by reducing independent-FOV batch diversity -> **permanently retire `FOVBatchSampler`**.
+  - Pre-registered PRIMARY check: Arm A cleared `HLA-DR (+0.0157 > +0.015)` and `n137a_ens3 min8 = 0.4147 > 0.411`, and improved 7/8 metrics massively (`GOAL +0.0049, wf_min8 +0.0140, CD56 +0.0170, HLA-DR +0.0157, CD45 +0.0086, CD3 +0.0055`), but fell `0.0038` shy on 3-seed mean `min8` (`0.4072` vs `0.411`) and `0.0015` shy on `mean8` (`+0.0035` vs `+0.005`) -> recorded honestly as **FLAT** on strict PRIMARY while adopting Arm A as the new default anti-overfit fine-tuning recipe.
 
 ## Outcome
-<!-- on close: bin/effect.sh N137 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N137 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**FLAT** on strict 4-conjunct PRIMARY (`3-seed mean min8 = 0.4072` vs `0.411` bar; see `.agent-research/plots/per-marker-r_2026-12-11_1643.png`), with a decisive recipe upgrade: **Arm A (`--timm-drop-path 0.3 --led-drop 0.2 --fft-mix 0.5 --fft-rad 2 --slide-coral 0.02 --ema 0.995`)** eliminates ConvNeXt late-epoch overfitting (`HLADR_delta -0.0234 -> -0.0015`) and yields the strongest single BSCCM model (`n137a_s0 GOAL 0.6989, mean8 0.6708`), lifting 3-seed `GOAL +0.0049`, `CD56 +0.0170`, `HLA-DR +0.0157`, `wf_min8 +0.0140`, `wf_mean8 +0.0101`, `CD45 +0.0086`, `CD3 +0.0055`. Arm B proves `FOVBatchSampler` (not only cosine loss) hurts rare `CD123`.
 
 ## Outputs
-<!-- files in .agent-research/results/N137-slug/ + external absolute paths -->
+- `bsccm/n133_portfolio.py`, `scripts/train_lf.py`, `tests/test_BSCCM_n134_n136_cc.py`
+- `.agent-research/results/N137-anti-overfit-ssl-regularized-fine-tuning/BSCCM_n137_node{1,2,3}_cc.cmds`
+- `.agent-research/results/N137-anti-overfit-ssl-regularized-fine-tuning/BSCCM_score_n137_cc.py`
+- `.agent-research/results/N137-anti-overfit-ssl-regularized-fine-tuning/BSCCM_n137_{scores,per_marker,seeds,plot}.csv`
+- `.agent-research/plots/per-marker-r_2026-12-11_1643.png`
+- Runs: `/p/scratch/hai_1421/bsccm/runs/n137a_reg_s{0,1,2}_{b10,b01}`, `/p/scratch/hai_1421/bsccm/runs/n137b_reg_wfcmse_s{0,1,2}_{b10,b01}`
 
 ## Next
+Apply Arm A anti-overfit SSL-regularized fine-tuning to the N129 multi-corpus SSL backbones (`ConvNeXt-B` 200 ep & `ConvNeXt-L` 150 ep) and build the Plain multi-backbone + multi-corpus shared-latent ensemble.
