@@ -1004,13 +1004,15 @@ if PHYS and not (a.dump_train_preds or a.dump_features):
 if a.dump_train_preds:   # N040 teacher pass: needs the finished checkpoint (resumed above); writes P,G for every training row, then exits
     if not os.path.exists(ck) or ep0 != a.epochs: raise SystemExit('dump-train-preds needs a FINISHED checkpoint in --out (nothing written)')
     model.eval(); _PP, _GG = [], []
-    with torch.no_grad():
+    _ctx = EMA.apply_to(model) if EMA is not None else __import__('contextlib').nullcontext()
+    with _ctx, torch.no_grad():
         for raw, ph, g, *_ in mk(tr, False): _p = fwd(prep(raw, ph, g, False))[0]; _PP.append(_p.float().cpu().numpy()); _GG.append(g.numpy())
     np.savez(a.out + '/train_preds.npz', P=np.concatenate(_PP), G=np.concatenate(_GG), names=np.array([str(n) for n in names])); print('N040: wrote', a.out + '/train_preds.npz', len(tr), flush=True); sys.exit(0)
 if a.dump_features:   # N087: frozen pooled features of the finished model (decoder sweeps); train rows first, then eval rows
     if not os.path.exists(ck) or ep0 != a.epochs: raise SystemExit('dump-features needs a FINISHED checkpoint in --out (nothing written)')
     model.eval(); _HH, _PP, _GG, _SS = [], [], [], []
-    with torch.no_grad():
+    _ctx = EMA.apply_to(model) if EMA is not None else __import__('contextlib').nullcontext()
+    with _ctx, torch.no_grad():
         for _split, _rows in ((0, tr), (1, ev)):
             for raw, ph, g, *_ in mk(_rows, False):
                 _p, _, _, _h = fwd(prep(raw, ph, g, False)); _HH.append(_h.half().cpu().numpy()); _PP.append(_p.float().cpu().numpy())
