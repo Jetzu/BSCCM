@@ -69,26 +69,28 @@ def compute_bsccm_lineage_gates(Y, Mk, tr, names, seed=0, pos_w_cap=20.0):
     return y_bin, m_bin, pos_w, reg_cols, meta
 
 
-def compute_ifc_lineage_labels(ifc_y, ifc_names, ifc_tr, seed=0):
-    """Derive mutually exclusive 5-lineage labels {0:T, 1:B, 2:NK, 3:Mono, 4:Neutro, -1:other} on S-BIAD452."""
-    N = len(ifc_y)
-    nm = [str(x) for x in ifc_names]
-    pos = {}
-    meta = {}
-    for i, mk in enumerate(("CD3", "CD19", "CD56", "CD14", "CD15", "Siglec8")):
-        j = nm.index(mk)
-        v = ifc_y[ifc_tr, j].astype(np.float64)
-        thr = gmm_valley_threshold(v, apply_mad_guard=(mk in ("CD19", "CD56", "Siglec8")), seed=seed + 100 + i)
-        pos[mk] = ifc_y[:, j] > thr
-        meta[mk] = float(thr)
-
-    c_mat = np.stack([
+def _ifc_5lin_matrix(ifc_y, nm, thr_meta):
+    pos = {mk: (ifc_y[:, nm.index(mk)] > float(thr_meta[mk])) for mk in ("CD3", "CD19", "CD56", "CD14", "CD15", "Siglec8")}
+    return np.stack([
         pos["CD3"] & ~pos["CD19"] & ~pos["CD14"] & ~pos["CD15"],
         pos["CD19"] & ~pos["CD3"] & ~pos["CD14"] & ~pos["CD15"],
         pos["CD56"] & ~pos["CD3"] & ~pos["CD19"] & ~pos["CD14"] & ~pos["CD15"],
         pos["CD14"] & ~pos["CD3"] & ~pos["CD19"] & ~pos["CD15"],
         pos["CD15"] & ~pos["Siglec8"] & ~pos["CD14"] & ~pos["CD3"] & ~pos["CD19"],
     ], axis=1)
+
+
+def compute_ifc_lineage_labels(ifc_y, ifc_names, ifc_tr, seed=0):
+    """Derive mutually exclusive 5-lineage labels {0:T, 1:B, 2:NK, 3:Mono, 4:Neutro, -1:other} on S-BIAD452."""
+    N = len(ifc_y)
+    nm = [str(x) for x in ifc_names]
+    meta = {}
+    for i, mk in enumerate(("CD3", "CD19", "CD56", "CD14", "CD15", "Siglec8")):
+        j = nm.index(mk)
+        v = ifc_y[ifc_tr, j].astype(np.float64)
+        meta[mk] = gmm_valley_threshold(v, apply_mad_guard=(mk in ("CD19", "CD56", "Siglec8")), seed=seed + 100 + i)
+
+    c_mat = _ifc_5lin_matrix(ifc_y, nm, meta)
     y_cls5 = np.full(N, -1, dtype=np.int64)
     in_tr = np.zeros(N, dtype=bool)
     in_tr[ifc_tr] = True
@@ -100,6 +102,18 @@ def compute_ifc_lineage_labels(ifc_y, ifc_names, ifc_tr, seed=0):
     w = (w / w[cnt > 0].mean()).astype(np.float32)
     meta["counts"] = [int(x) for x in cnt]
     return y_cls5, w, meta
+
+
+def apply_ifc_lineage_labels(ifc_y, ifc_names, rows, thr_meta):
+    """Apply frozen training thresholds from `thr_meta` onto arbitrary `rows` without fitting on eval data."""
+    nm = [str(x) for x in ifc_names]
+    c_mat = _ifc_5lin_matrix(ifc_y, nm, thr_meta)
+    y_cls5 = np.full(len(ifc_y), -1, dtype=np.int64)
+    in_rows = np.zeros(len(ifc_y), dtype=bool)
+    in_rows[rows] = True
+    clean = in_rows & (c_mat.sum(1) == 1)
+    y_cls5[clean] = np.argmax(c_mat[clean], axis=1)
+    return y_cls5
 
 
 def masked_focal_bce(logits, y_bin, m_bin, pos_weight, gamma=1.5):

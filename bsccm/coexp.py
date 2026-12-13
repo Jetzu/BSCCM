@@ -13,7 +13,7 @@ CLEANET_MARKERS = ['CD45', 'CD123', 'CD19', 'CD56', 'CD14', 'HLA-DR', 'CD3']
 
 class CleanetData:
     """Packed Cleanet A8 label-free images (LightLoss, FSC, SSC; frames 0-2 only) + 7 BSCCM markers."""
-    def __init__(self, root, donors):
+    def __init__(self, root, donors, test_donors=''):
         self.path = os.path.realpath(os.path.join(root, 'lf.npy'))
         label_path = os.path.join(root, 'labels.npz')
         with np.load(label_path, allow_pickle=False) as z:
@@ -35,10 +35,21 @@ class CleanetData:
         requested = sorted({d.strip() for d in donors.split(',') if d.strip()})
         if not requested or (set(requested) - known):
             raise ValueError(f'Cleanet unknown/empty donors {requested}; known={sorted(known)}')
+        test_req = sorted({d.strip() for d in str(test_donors).split(',') if d.strip()})
+        if set(test_req) - known:
+            raise ValueError(f'Cleanet unknown test donors {test_req}; known={sorted(known)}')
+        if not set(requested).isdisjoint(test_req):
+            raise ValueError(f'Cleanet train/test donor overlap: {sorted(set(requested) & set(test_req))}')
         self.train_donors = requested
+        self.test_donors = test_req
         self.tr = np.flatnonzero(np.isin(self.sample, requested))
+        self.ev = np.flatnonzero(np.isin(self.sample, test_req)) if test_req else np.array([], dtype=np.int64)
         if not len(self.tr) or not self.mask[self.tr].any():
             raise ValueError('Cleanet training rows empty')
+        if test_req and (not len(self.ev) or not self.mask[self.ev].any()):
+            raise ValueError('Cleanet evaluation rows empty')
+        if np.intersect1d(self.tr, self.ev).size:
+            raise AssertionError('Cleanet train/eval row leakage')
         x = np.load(self.path, mmap_mode='r', allow_pickle=False)
         if x.shape != (len(y), 3, 128, 128) or x.dtype.kind != 'f':
             raise ValueError('Cleanet lf.npy shape/dtype mismatch')
@@ -52,12 +63,17 @@ class CleanetData:
             train_rows_sha256=hashlib.sha256(self.tr.astype('<i8').tobytes()).hexdigest(),
             lf=dict(path=self.path, size=st.st_size, mtime_ns=st.st_mtime_ns, shape=list(x.shape), dtype=str(x.dtype)),
         )
+        if self.test_donors:
+            self.identity['test_donors'] = self.test_donors
+            self.identity['n_eval'] = len(self.ev)
+            self.identity['eval_rows_sha256'] = hashlib.sha256(self.ev.astype('<i8').tobytes()).hexdigest()
 
 
 class CleanetSet(torch.utils.data.Dataset):
-    def __init__(self, pack):
+    def __init__(self, pack, train=True):
         self.pack = pack
-        self.rows = pack.tr
+        self.train = bool(train)
+        self.rows = pack.tr if self.train else pack.ev
         self.x = None
 
     def __len__(self):
@@ -65,6 +81,8 @@ class CleanetSet(torch.utils.data.Dataset):
 
     def __getitem__(self, i):
         g = int(self.rows[i])
+        if self.train and self.pack.test_donors and self.pack.sample[g] in self.pack.test_donors:
+            raise AssertionError('Cleanet test donor requested during training')
         if self.x is None:
             self.x = np.load(self.pack.path, mmap_mode='r', allow_pickle=False)
         x = np.array(self.x[g], dtype=np.float32)

@@ -100,6 +100,14 @@ ap.add_argument('--pair-mode', default='', choices=['', 'bag', 'b1_disjoint'], h
 ap.add_argument('--pair-bag', default='1', choices=['1', '4', '16', 'fov', '64', '256', 'slide'], help='N145: bag size for --pair-mode bag')
 ap.add_argument('--ext-lin-packs', default='', help='N146: comma-separated external lineage packs (bbbc045,guck) supervising shared lin head; empty = off')
 ap.add_argument('--ext-lin-packs-w', type=float, default=0.0, help='N146: total loss weight across --ext-lin-packs (0 = off)')
+ap.add_argument('--ext-cleanet-test-donors', default='', help='N149: comma-separated Cleanet held-out validation donors (never trained on)')
+ap.add_argument('--ext-bbbc-val-donors', default='', help='N149: comma-separated BBBC045 held-out validation donors (excluded from training)')
+ap.add_argument('--dataset-film', type=int, default=0, help='N149: per-dataset pooled-feature FiLM + lineage logit bias adapter (0 = off)')
+ap.add_argument('--dataset-film-l2', type=float, default=1e-3, help='N149: L2 penalty weight on per-dataset FiLM gamma/beta parameters')
+ap.add_argument('--ext-anneal', default='', choices=['', 'cosine'], help='N149: schedule multiplier for external dataset losses')
+ap.add_argument('--ext-anneal-min', type=float, default=0.15, help='N149: final multiplier for --ext-anneal cosine')
+ap.add_argument('--save-ext-eval', type=int, default=0, help='N149: evaluate and save held-out validation predictions across all external datasets')
+ap.add_argument('--init-trunk-from', default='', help='N149: ckpt.pt from Stage-1 multi-corpus run -> load matching enc/reg/lin/c3/c10/dataset_adapter EMA weights')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -143,7 +151,7 @@ if EXT_CL:
     if a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
         ap.error('--ext-cleanet requires --arch convnext_base|convnext_large --init-ssl PATH --channels all --phase 1')
     if a.head != 'mse' or a.panel_head or a.dual_zoom > 1:
-        ap.error('--ext-cleanet requires plain linear --head mse without --panel-head / --dual-zoom')
+        ap.error('--ext-cleanet requires plain linear or ResMLP --head mse without --panel-head / --dual-zoom')
     if not np.isfinite(a.ext_cleanet_w) or a.ext_cleanet_w < 0: ap.error('--ext-cleanet-w must be finite and nonnegative')
 COEXP = bool(a.coexp_prior)   # N132
 if COEXP:
@@ -185,21 +193,25 @@ if a.lin_reg_auc_mult < 0 or not np.isfinite(a.lin_reg_auc_mult): ap.error('--li
 if a.ext_lin_w < 0 or not np.isfinite(a.ext_lin_w): ap.error('--ext-lin-w must be finite and nonnegative')
 if a.ext_lin_w > 0 and (not EXT or not LIN): ap.error('--ext-lin-w > 0 requires --ext-ifc and lineage head active')
 if a.head_mlp < 0: ap.error('--head-mlp must be >= 0')
-if a.head_mlp > 0 and (EXT or EXT_CL or a.head != 'mse' or a.panel_head):
-    ap.error('--head-mlp requires plain --head mse without --panel-head / --ext-ifc / --ext-cleanet')
+if a.head_mlp > 0 and (DECOMP or a.head != 'mse' or a.panel_head):
+    ap.error('--head-mlp requires --head mse without --panel-head / --decomp-sources')
 if a.head_mlp > 0 or LIN:
     from bsccm.lineage import ResMLPHead
 if LIN:
     if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.head != 'mse' or a.panel_head:
         ap.error('--lineage-w / --lineage-auc-w / --lin-compl-w require single-draw source-only plain --head mse')
-    from bsccm.lineage import LINEAGE_NAMES, LINEAGE_MARKERS, compute_bsccm_lineage_gates, compute_ifc_lineage_labels, masked_focal_bce, within_slide_pairwise_auc_loss, ext_lineage_ce, multilabel_logit_adjusted_focal, complementary_lineage_nll
-EXT_LP = bool(a.ext_lin_packs)   # N146
+    from bsccm.lineage import LINEAGE_NAMES, LINEAGE_MARKERS, compute_bsccm_lineage_gates, compute_ifc_lineage_labels, apply_ifc_lineage_labels, masked_focal_bce, within_slide_pairwise_auc_loss, ext_lineage_ce, multilabel_logit_adjusted_focal, complementary_lineage_nll
+EXT_LP = bool(a.ext_lin_packs)   # N146 / N149
 if not np.isfinite(a.ext_lin_packs_w) or a.ext_lin_packs_w < 0: ap.error('--ext-lin-packs-w must be finite and nonnegative')
 if EXT_LP:
-    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or not LIN or EXT or EXT_CL or a.dual_zoom > 1 or a.head != 'mse' or a.panel_head or a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
-        ap.error('--ext-lin-packs requires ConvNeXt+SSL single-draw LIN recipe (no gs/dann/adabn/ext-ifc/ext-cleanet/dual-zoom)')
+    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or not LIN or a.decomp_sources or a.dual_zoom > 1 or a.head != 'mse' or a.panel_head or a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
+        ap.error('--ext-lin-packs requires ConvNeXt+SSL single-draw LIN recipe (no gs/dann/adabn/decomp-sources/dual-zoom)')
     from bsccm.ext_lineage import ExtLineagePack, prep_and_augment, masked_ext_lineage_ce
     from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
+if a.dataset_film:
+    if a.decomp_sources or a.shared_latent or a.panel_head:
+        ap.error('--dataset-film cannot be combined with --decomp-sources / --shared-latent / --panel-head')
+    from bsccm.dataset_adapter import DatasetAdapter
 DECOMP = bool(a.decomp_sources)   # N128 stage 2
 if DECOMP:
     if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
@@ -604,16 +616,18 @@ if a.ext_lin_w > 0:   # N140: mutually exclusive 5-lineage S-BIAD452 labels (tr 
     IFC_LIN_Y = torch.as_tensor(_iy, dtype=torch.long, device=DEVICE)
     IFC_LIN_W = torch.as_tensor(_iw, dtype=torch.float32, device=DEVICE)
     print(f'N140 S-BIAD452 5-lineage labels: counts={IFC_LIN_META["counts"]} weights={[round(float(x), 3) for x in _iw]}', flush=True)
-if EXT_CL:   # N132: Cleanet A8 3-ch LF + 7-marker loader with private RNG streams
+if EXT_CL:   # N132 / N149: Cleanet A8 3-ch LF + 7-marker loader with private RNG streams + optional held-out val donors
     from bsccm.coexp import CleanetData, CleanetSet, CLEANET_MARKERS
-    cl_data = CleanetData(a.ext_cleanet, a.ext_cleanet_donors)
+    cl_data = CleanetData(a.ext_cleanet, a.ext_cleanet_donors, test_donors=a.ext_cleanet_test_donors)
     if len(cl_data.tr) < a.bs: ap.error('--ext-cleanet donors must supply at least --bs cells')
     _cl_gen = torch.Generator().manual_seed(a.seed + 13200)
+    _cl_eval_gen = torch.Generator().manual_seed(a.seed + 13203)
     _cl_init_gen = torch.Generator().manual_seed(a.seed + 13201)
     _cl_aug_gen = torch.Generator().manual_seed(a.seed + 13202)
     _cl_kw = dict(num_workers=min(4, a.workers), pin_memory=DEVICE == 'cuda')
     if min(4, a.workers): _cl_kw.update(persistent_workers=True, prefetch_factor=2)
-    cl_dtr = torch.utils.data.DataLoader(CleanetSet(cl_data), batch_size=a.bs, shuffle=True, drop_last=True, generator=_cl_gen, **_cl_kw)
+    cl_dtr = torch.utils.data.DataLoader(CleanetSet(cl_data, train=True), batch_size=a.bs, shuffle=True, drop_last=True, generator=_cl_gen, **_cl_kw)
+    cl_dev = torch.utils.data.DataLoader(CleanetSet(cl_data, train=False), batch_size=a.bs, generator=_cl_eval_gen, **_cl_kw) if len(cl_data.ev) else None
     cl_it = None
     def next_cl_batch():
         global cl_it
@@ -622,7 +636,7 @@ if EXT_CL:   # N132: Cleanet A8 3-ch LF + 7-marker loader with private RNG strea
         except StopIteration:
             cl_it = iter(cl_dtr)
             return next(cl_it)
-    print(f'N132 Cleanet train {len(cl_data.tr)} donors {cl_data.train_donors}', flush=True)
+    print(f'N132 Cleanet train {len(cl_data.tr)} donors {cl_data.train_donors}; test {len(cl_data.ev)} donors {cl_data.test_donors}', flush=True)
 if COEXP:   # N132: frozen external Cleanet within-lymphocyte linear prior
     from bsccm.coexp import load_coexp_prior, coexp_loss
     COEXP_PRIOR = load_coexp_prior(a.coexp_prior, [str(n) for n in names], DEVICE)
@@ -746,9 +760,17 @@ if EXT_CL:   # N132: Cleanet A8 3-ch stem (LightLoss, FSC, SSC) + 7-marker per-d
         'offset': nn.Parameter(torch.tensor([s['offset'] for s in _cl_affine], device=DEVICE))})
     cl_data.identity['affine_init'] = _cl_affine
     print('N132 Cleanet affine init:', json.dumps(_cl_affine), flush=True)
-if EXT_LP:   # N146: external multi-donor lineage packs (e.g. bbbc045,guck) via per-pack 3-ch stems on shared trunk + model['lin']
+if EXT_LP:   # N146 / N149: external multi-donor lineage packs (e.g. bbbc045,guck) via per-pack 3-ch stems on shared trunk + model['lin']
     _extlp_names = [s.strip() for s in a.ext_lin_packs.split(',') if s.strip()]
-    _extlp_packs = [ExtLineagePack(pn) for pn in _extlp_names]
+    _bbbc_val_donors = [d.strip() for d in a.ext_bbbc_val_donors.split(',') if d.strip()]
+    _extlp_packs = [ExtLineagePack(pn, exclude_donors=(_bbbc_val_donors if pn == 'bbbc045' and _bbbc_val_donors else None)) for pn in _extlp_names]
+    _extlp_eval_packs = []
+    if a.save_ext_eval:
+        for pn in _extlp_names:
+            if pn == 'bbbc045' and _bbbc_val_donors:
+                _extlp_eval_packs.append(ExtLineagePack('bbbc045', only_donors=_bbbc_val_donors))
+            elif pn == 'guck':
+                _extlp_eval_packs.append(ExtLineagePack('guck', eval_split=True))
     _extlp_scales = {pk.name: pk.chan_scale.to(DEVICE) for pk in _extlp_packs}
     _extlp_init_gen = torch.Generator().manual_seed(a.seed + 14600)
     _extlp_aug_gen = torch.Generator().manual_seed(a.seed + 14601)
@@ -762,7 +784,13 @@ if EXT_LP:   # N146: external multi-donor lineage packs (e.g. bbbc045,guck) via 
             with torch.no_grad():
                 init_convnext_ifc_stem(model[_sk], net, _bf_rows_lp)
         _extlp_init_gen.set_state(torch.get_rng_state())
-    print('N146 ext lineage packs:', {pk.name: pk.class_counts for pk in _extlp_packs}, flush=True)
+    print('N146/N149 ext lineage packs:', {pk.name: pk.class_counts for pk in _extlp_packs},
+          'eval_packs:', {pk.name: len(pk.rows) for pk in _extlp_eval_packs}, flush=True)
+if a.dataset_film:   # N149: per-dataset pooled-feature FiLM + lineage logit prior offset (one slot per dataset, zero slide/draw leakage)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(a.seed + 149)
+        model['dataset_adapter'] = DatasetAdapter(NF, ['bsccm', 'sbiad452', 'cleanet', 'bbbc045', 'guck'], n_lin=(7 if a.lin_compl_w > 0 else 6)).to(DEVICE)
+    print('N149 dataset_adapter active (5 datasets, zero init)', flush=True)
 if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('bs') + S-BIAD452 training samples ('ifc'); private RNG
     from bsccm.decomp import SourceDecomposed, bsccm_heads
     DEC_SLIDES = np.unique(T['slide'][tr]); DEC_SAMPLES = sorted(set(ifc.sample[ifc.tr]))
@@ -777,6 +805,20 @@ if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('b
     print('N128 decomposed head:', json.dumps(DECOMP_ID), flush=True)
 if a.init_full:   # N076: continue a trained model (same architecture/heads); strict so a recipe mismatch fails loudly
     model.load_state_dict(torch.load(a.init_full, map_location='cpu', weights_only=False)['m'], strict=True); print('init FULL from', a.init_full, flush=True)
+if a.init_trunk_from:   # N149: warm-start Stage-2 BSCCM fine-tune from Stage-1 multi-corpus EMA checkpoint (strict inductive check)
+    if a.init_full: ap.error('--init-trunk-from cannot be combined with --init-full')
+    _tk = torch.load(a.init_trunk_from, map_location='cpu', weights_only=False)
+    _tk_proto = _tk.get('cfg', {}).get('protocol')
+    if _tk_proto is not None and _tk_proto != a.protocol:
+        raise AssertionError(f'Inductive guard: Stage-1 checkpoint protocol {_tk_proto!r} != Stage-2 {a.protocol!r}')
+    _tk_sd = _tk['ema']['shadow'] if ('ema' in _tk and isinstance(_tk['ema'], dict) and 'shadow' in _tk['ema']) else _tk['m']
+    _msd = model.state_dict()
+    _load = {k: v for k, v in _tk_sd.items() if k.startswith(('enc.', 'reg.', 'lin.', 'c3.', 'c10.', 'dataset_adapter.')) and k in _msd and tuple(v.shape) == tuple(_msd[k].shape)}
+    _loaded_prefixes = {k.split('.')[0] for k in _load}
+    assert 'enc' in _loaded_prefixes and 'reg' in _loaded_prefixes, f'init-trunk-from missing core weights: {_loaded_prefixes}'
+    if LIN: assert 'lin' in _loaded_prefixes, 'init-trunk-from missing lin head weights'
+    model.load_state_dict(_load, strict=False)
+    print(f'N149 init-trunk-from {a.init_trunk_from}: loaded {len(_load)}/{len(_msd)} tensors (prefixes={sorted(_loaded_prefixes)})', flush=True)
 if a.head == 'hlgauss': model['reg'] = HLGauss(NF, Y[tr], Mk[tr]).to(DEVICE)
 elif a.head == 'twopart': model['reg'] = TwoPart(NF, names, Y[tr], Mk[tr], a.pos_q).to(DEVICE)
 elif a.panel_head: model['reg'] = PanelHead(NF, names).to(DEVICE)
@@ -815,12 +857,12 @@ if SETUP is not None:
 EMA = ModelEMA(model, a.ema) if a.ema > 0 else None   # N134/N136
 if EMA is not None: print(f'ModelEMA enabled decay={a.ema}', flush=True)
 steps = a.epochs * len(dtr)
-if EXT or EXT_CL:
-    # Baseline decays all parameters; preserve that policy except the new affines.
+if EXT or EXT_CL or EXT_LP or a.dataset_film:
+    # Separate stem/encoder LR multiplier and zero weight decay on affine/FiLM calibration adapters.
     _groups = {}
     for _name, _p in model.named_parameters():
-        _lr = a.lr * a.enc_lr_mult if _name.startswith(('enc.', 'ifc_stem.', 'cleanet_stem.')) else a.lr
-        _wd = 0.0 if _name.startswith(('ifc_affine.', 'cleanet_affine.')) else 0.05
+        _lr = a.lr * a.enc_lr_mult if _name.startswith(('enc.', 'ifc_stem.', 'cleanet_stem.', 'extlp_stem_')) else a.lr
+        _wd = 0.0 if _name.startswith(('ifc_affine.', 'cleanet_affine.', 'dataset_adapter.')) else 0.05
         _groups.setdefault((_lr, _wd), []).append(_p)
     opt = torch.optim.AdamW([dict(params=ps, lr=lr, weight_decay=wd) for (lr, wd), ps in _groups.items()])
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, [lr for lr, _ in _groups], total_steps=steps, pct_start=0.1)
@@ -860,6 +902,7 @@ def encode(x, dense_features=None):
 def fwd(x, dense_features=None, src=None):
     h = encode(x, dense_features)
     if DECOMP: return bsccm_heads(model, h, src)   # N128: src None (evaluation / dumps) = unseen -> w0 + mean BSCCM FiLM
+    if a.dataset_film: h = model['dataset_adapter'].film(h, 'bsccm')
     return model['reg'](h), model['c3'](h), model['c10'](h), h
 if EXT:
     def prep_ifc(x, train):
@@ -898,8 +941,10 @@ if EXT:
                 h = torch.cat([h, features(F.interpolate(x[..., o:o + s_, o:o + s_], size=(128, 128), mode='bilinear', align_corners=False))], 1)
         h = h.float()
         if DECOMP: h = model['decomp'].film(h, src, 'ifc')   # N128: per-sample FiLM (unseen sample: mean over the IFC samples)
-        # F.linear selects the ORIGINAL reg parameters: there is no duplicate five-marker head.
-        shared = F.linear(h, model['reg'].weight[IFC_REG_ROWS], model['reg'].bias[IFC_REG_ROWS])
+        elif a.dataset_film: h = model['dataset_adapter'].film(h, 'sbiad452')
+        # Select original reg rows (supports both nn.Linear and ResMLPHead).
+        shared = (F.linear(h, model['reg'].weight[IFC_REG_ROWS], model['reg'].bias[IFC_REG_ROWS])
+                  if isinstance(model['reg'], nn.Linear) else model['reg'](h)[:, IFC_REG_ROWS])
         shared = shared * model['ifc_affine']['scale'] + model['ifc_affine']['offset']
         out = torch.cat([shared, model['ifc_only'](h)], 1)[:, IFC_ORDER]
         if DECOMP: out = out + model['decomp'].delta_out(h, src, 'ifc')
@@ -932,8 +977,17 @@ if EXT:
         was_training = model.training
         if not len(ifc.ev): return dict(n_eval=0, test_donor=ifc.test_donor)   # N128: --ext-test-donor none
         model.eval(); preds, rows = [], []
+        lin_preds = []
+        _want_lin = bool(save and a.save_ext_eval and LIN)
+        _lb_ifc = model['dataset_adapter'].lin_bias_for('sbiad452')[:6].detach() if (LIN and a.dataset_film) else 0
         for x, _y, _m, g in ext_dev:
-            preds.append(fwd_ifc(prep_ifc(x, False)).cpu().numpy()); rows.append(g.numpy())
+            if _want_lin:
+                p_b, h_b = fwd_ifc(prep_ifc(x, False), return_h=True)
+                preds.append(p_b.cpu().numpy())
+                lin_preds.append((model['lin'](h_b)[:, :6] + _lb_ifc).cpu().numpy())
+            else:
+                preds.append(fwd_ifc(prep_ifc(x, False)).cpu().numpy())
+            rows.append(g.numpy())
         p, g = np.concatenate(preds), np.concatenate(rows)
         y, m = ifc.y[g], ifc.mask[g]
         metrics = dict(n_eval=len(g), test_donor=ifc.test_donor)
@@ -948,6 +1002,17 @@ if EXT:
         metrics['r_overlap'] = float(np.mean(overlap)) if overlap else None
         mses = [metrics['mse/' + n] for n in ifc.names if 'mse/' + n in metrics]
         metrics['masked_mse'] = float(np.mean(mses)) if mses else None
+        if _want_lin:
+            lp = np.concatenate(lin_preds)
+            _thr_meta = IFC_LIN_META if IFC_LIN_META is not None else compute_ifc_lineage_labels(ifc.y, ifc.names, ifc.tr, seed=a.seed)[2]
+            _y_all = apply_ifc_lineage_labels(ifc.y, ifc.names, ifc.ev, _thr_meta)
+            _y_ev = _y_all[g]
+            if save:
+                np.savez(a.out + '/eval_ifc_lin.npz', L_lin=lp, Y_lin=_y_ev, G=g, sample=ifc.sample[g])
+            _val = _y_ev >= 0
+            if _val.any():
+                _s = _ext_cls_summary(lp[_val, :5], _y_ev[_val], 5)
+                metrics['lin5_bal_acc'] = _s['bal_acc']; metrics['lin5_macro_prec'] = _s['macro_prec']; metrics['lin5_macro_prauc'] = _s['macro_prauc']
         if save: np.savez(a.out + '/eval_ifc.npz', P=p, Y=y, M=m, G=g, sample=ifc.sample[g], names=np.array(ifc.names))
         model.train(was_training)
         return metrics
@@ -976,7 +1041,9 @@ if EXT_CL:   # N132: Cleanet A8 prep + forward + masked MSE on 7 overlapping BSC
         with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
             h = convnext_ifc_features(model['enc'], model['cleanet_stem'], x)
         h = h.float()
-        shared = F.linear(h, model['reg'].weight[CL_REG_ROWS], model['reg'].bias[CL_REG_ROWS])
+        if a.dataset_film: h = model['dataset_adapter'].film(h, 'cleanet')
+        shared = (F.linear(h, model['reg'].weight[CL_REG_ROWS], model['reg'].bias[CL_REG_ROWS])
+                  if isinstance(model['reg'], nn.Linear) else model['reg'](h)[:, CL_REG_ROWS])
         return shared * model['cleanet_affine']['scale'] + model['cleanet_affine']['offset']
 
     def cleanet_mse(p, y, m):
@@ -984,18 +1051,79 @@ if EXT_CL:   # N132: Cleanet A8 prep + forward + masked MSE on 7 overlapping BSC
         per_marker = ((p - y).square() * m).sum(0) / m.sum(0).clamp(min=1)
         return per_marker[m.any(0)].mean() if m.any() else p.sum() * 0
 
+    @torch.no_grad()
+    def evaluate_cleanet(save=False):
+        if cl_dev is None or not len(cl_data.ev): return None
+        was_training = model.training; model.eval(); preds, rows = [], []
+        for x, _y, _m, g in cl_dev:
+            preds.append(fwd_cleanet(prep_cleanet(x, False)).cpu().numpy()); rows.append(g.numpy())
+        p, g = np.concatenate(preds), np.concatenate(rows)
+        y, m = cl_data.y[g], cl_data.mask[g]
+        res = dict(n_eval=len(g), test_donors=cl_data.test_donors)
+        for j, name in enumerate(cl_data.names):
+            v = m[:, j]
+            if v.sum() >= 2 and np.std(y[v, j]) > 0 and np.std(p[v, j]) > 0:
+                res['r/' + name] = pearson(p[v, j], y[v, j])
+        rs = [res['r/' + n] for n in cl_data.names if 'r/' + n in res]
+        res['r_mean'] = float(np.mean(rs)) if rs else None
+        if save: np.savez(a.out + '/eval_cleanet.npz', P=p, Y=y, M=m, G=g, sample=cl_data.sample[g], names=np.array(cl_data.names))
+        model.train(was_training); return res
+
+def _ext_cls_summary(logits_sub, y_local, k):
+    from sklearn.metrics import average_precision_score
+    _e = logits_sub - logits_sub.max(1, keepdims=True)
+    probs = np.exp(_e); probs /= probs.sum(1, keepdims=True)
+    pred = probs.argmax(1)
+    recs, precs, aps = [], [], []
+    for c in range(k):
+        yc = y_local == c
+        if yc.any():
+            recs.append(float((pred[yc] == c).mean()))
+            pc = pred == c
+            precs.append(float((yc[pc]).mean()) if pc.any() else 0.0)
+            aps.append(float(average_precision_score(yc.astype(int), probs[:, c])))
+    return dict(bal_acc=float(np.mean(recs)) if recs else 0.0,
+                macro_prec=float(np.mean(precs)) if precs else 0.0,
+                macro_prauc=float(np.mean(aps)) if aps else 0.0)
+
 def pearson(p, y):
     p, y = p - p.mean(), y - y.mean(); return float((p * y).sum() / (np.sqrt((p * p).sum() * (y * y).sum()) + 1e-9))
+
+@torch.no_grad()
+def evaluate_lin_packs(save=False):
+    if not (EXT_LP and _extlp_eval_packs): return {}
+    was_training = model.training; model.eval(); out = {}
+    for epk in _extlp_eval_packs:
+        _stem = model[f'extlp_stem_{epk.name}']
+        _sc = _extlp_scales[epk.name]
+        _lb = model['dataset_adapter'].lin_bias_for(epk.name)[:6].detach() if a.dataset_film else 0
+        lp_list, y_list, g_list = [], [], []
+        for x_b, y_b, r_b in epk.iter_eval_batches(a.bs):
+            xd = prep_and_augment(x_b.to(DEVICE, non_blocking=True), _sc, _extlp_aug_gen, train=False, target_size=128)
+            with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
+                hp = convnext_ifc_features(model['enc'], _stem, xd)
+            hp = hp.float()
+            if a.dataset_film: hp = model['dataset_adapter'].film(hp, epk.name)
+            logits = model['lin'](hp)[:, :6] + _lb
+            lp_list.append(logits.cpu().numpy()); y_list.append(y_b.numpy()); g_list.append(r_b)
+        lp, yy, gg = np.concatenate(lp_list), np.concatenate(y_list), np.concatenate(g_list)
+        if save:
+            np.savez(a.out + f'/eval_{epk.name}.npz', L_lin=lp, Y=yy, G=gg, active_cols=np.array(epk.active_cols))
+        lut = {c: i for i, c in enumerate(epk.active_cols)}
+        y_loc = np.array([lut[int(c)] for c in yy], dtype=np.int64)
+        s = _ext_cls_summary(lp[:, epk.active_cols], y_loc, len(epk.active_cols))
+        out[epk.name] = dict(n_eval=len(yy), donors=epk.donor_names_used, active_cols=list(epk.active_cols), **s)
+    model.train(was_training); return out
 @torch.no_grad()
 def evaluate(save=False, tag=''):
     model.eval(); P, C3, G = [], [], []
     C10 = []; L_lin = []
     for raw, ph, g, y, m, k3, k10, _w, *_ in dev:
         xx = prep(raw, ph, g, False); p, l3, l10, h = fwd(xx)
-        if LIN: _lin = model['lin'](h)
+        if LIN: _lin = model['lin'](h) + (model['dataset_adapter'].lin_bias_for('bsccm') if a.dataset_film else 0)
         if a.diag_tta:
             p2, l32, l102, h2 = fwd(diag(xx)); p = (p + p2) / 2; l3 = (l3 + l32) / 2; l10 = (l10 + l102) / 2
-            if LIN: _lin = (_lin + model['lin'](h2)) / 2
+            if LIN: _lin = (_lin + model['lin'](h2) + (model['dataset_adapter'].lin_bias_for('bsccm') if a.dataset_film else 0)) / 2
         P.append(p.cpu().numpy()); C3.append(l3.argmax(1).cpu().numpy()); C10.append(l10.argmax(1).cpu().numpy()); G.append(g.numpy())
         if LIN: L_lin.append(_lin.cpu().numpy())
     P, C3, G = np.concatenate(P), np.concatenate(C3), np.concatenate(G); Yt, Mt, k3 = Y[G], Mk[G], c3[G]; r = {}
@@ -1050,8 +1178,20 @@ def _run_args():
         for key in ('shared_latent', 'align_w', 'latent_dim', 'g_freeze_epochs', 'g_lr_mult'): args.pop(key)
     if not DECOMP:   # N128
         for key in ('decomp_sources', 'delta_l2'): args.pop(key)
-    if not EXT_CL:   # N132
-        for key in ('ext_cleanet', 'ext_cleanet_w', 'ext_cleanet_donors'): args.pop(key)
+    if not EXT_CL:   # N132 / N149
+        for key in ('ext_cleanet', 'ext_cleanet_w', 'ext_cleanet_donors', 'ext_cleanet_test_donors'): args.pop(key)
+    elif not a.ext_cleanet_test_donors:
+        args.pop('ext_cleanet_test_donors')
+    if not EXT_LP:
+        for key in ('ext_lin_packs', 'ext_lin_packs_w', 'ext_bbbc_val_donors'): args.pop(key)
+    elif not a.ext_bbbc_val_donors:
+        args.pop('ext_bbbc_val_donors')
+    if not a.dataset_film:
+        for key in ('dataset_film', 'dataset_film_l2'): args.pop(key)
+    if not a.ext_anneal:
+        for key in ('ext_anneal', 'ext_anneal_min'): args.pop(key)
+    if not a.save_ext_eval: args.pop('save_ext_eval')
+    if not a.init_trunk_from: args.pop('init_trunk_from')
     if not COEXP:   # N132
         for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
     if not WF_GAR:
@@ -1095,6 +1235,8 @@ _NEW_DEFAULTS.update(lin_compl_w=0.0, lin_la_tau=0.0, lin_pos_w_cap=20.0, lin_re
 _NEW_DEFAULTS.update(head_mlp=0)   # N144
 _NEW_DEFAULTS.update(pair_mode='', pair_bag='1')   # N145
 _NEW_DEFAULTS.update(ext_lin_packs='', ext_lin_packs_w=0.0)   # N146
+_NEW_DEFAULTS.update(ext_cleanet_test_donors='', ext_bbbc_val_donors='', dataset_film=0, dataset_film_l2=1e-3,
+                     ext_anneal='', ext_anneal_min=0.15, save_ext_eval=0, init_trunk_from='')   # N149
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1113,6 +1255,7 @@ def _cfg():
     if a.ext_lin_w > 0: cfg['ifc_lin_meta'] = IFC_LIN_META   # N140
     if OOF is not None: cfg['oof_rows_sha'] = __import__('hashlib').sha256(np.asarray(OOF, np.int64).tobytes()).hexdigest()
     if PAIR_MODE: cfg['pair_meta'] = PAIR_PLAN.meta
+    if EXT_LP: cfg['ext_lin_packs_setup'] = {pk.name: dict(n=len(pk.rows), donors=pk.donor_names_used) for pk in _extlp_packs}
     return cfg
 ck = a.out + '/ckpt.pt'; ep0 = 0; log = []
 if os.path.exists(ck):
@@ -1258,9 +1401,10 @@ for ep in range(ep0, a.epochs):
             _sw = HT_ROW_W[g.to(DEVICE)] if a.ht_tail > 0 else None
             _sc = slide_coral_loss(_last_h[3], SLIDE_INDEX_TR[g.to(DEVICE)], sample_weight=_sw)
             loss = loss + a.slide_coral * _sc; sc_sum += float(_sc.detach())
-        if LIN:   # N140/N142: multi-label logit-adjusted focal / 7-class complementary softmax + within-slide AUROC
+        if LIN:   # N140/N142/N149: multi-label logit-adjusted focal / 7-class complementary softmax + within-slide AUROC
             _gg_lin = g.to(DEVICE); _lyb, _lmb = LIN_Y[_gg_lin], LIN_M[_gg_lin]
-            _llog = model['lin'](_last_h[3]); _llog6 = _llog[:, :6]; _lloss = _llog.sum() * 0.0
+            _llog = model['lin'](_last_h[3]) + (model['dataset_adapter'].lin_bias_for('bsccm') if a.dataset_film else 0)
+            _llog6 = _llog[:, :6]; _lloss = _llog.sum() * 0.0
             if a.lineage_w > 0:
                 if a.lin_la_tau > 0:
                     _lloss = _lloss + a.lineage_w * multilabel_logit_adjusted_focal(_llog6, _lyb, _lmb, LIN_PW, LIN_PI, tau_la=a.lin_la_tau)
@@ -1274,21 +1418,45 @@ for ep in range(ep0, a.epochs):
                     _lloss = _lloss + (a.lineage_auc_w * a.lin_reg_auc_mult) * within_slide_pairwise_auc_loss(p[:, LIN_REG_COLS], _lyb, _lmb)
             loss = loss + _lloss; lin_sum += float(_lloss.detach())
         if DECOMP: _dl2 = model['decomp'].l2(); loss = loss + a.delta_l2 * _dl2; dl2_sum += float(_dl2.detach())   # N128: all delta heads, in the BSCCM loss term
-        if EXT_CL:   # N132: sequential per-source backward keeps peak VRAM = 1 source while accumulating exact summed gradient
+        if a.dataset_film: _dfl2 = model['dataset_adapter'].l2(); loss = loss + a.dataset_film_l2 * _dfl2; dl2_sum += float(_dfl2.detach())   # N149
+        if EXT_CL or (EXT and EXT_LP):   # N132 / N149: sequential per-source backward keeps peak VRAM = 1 source while accumulating exact summed gradient
+            _ext_mult = float(a.ext_anneal_min + 0.5 * (1.0 - a.ext_anneal_min) * (1.0 + np.cos(np.pi * ep / max(a.epochs - 1, 1)))) if a.ext_anneal == 'cosine' else 1.0
             opt.zero_grad(set_to_none=True)
             loss.backward()
             step_loss = float(loss.detach())
             if EXT:
                 ext_x, ext_y, ext_m, ext_g = next_ext_batch()
-                ext_p = fwd_ifc(prep_ifc(ext_x, True), src=None)
+                if a.ext_lin_w > 0:
+                    ext_p, ext_h = fwd_ifc(prep_ifc(ext_x, True), src=None, return_h=True)
+                    _lin_ifc = model['lin'](ext_h)[:, :6] + (model['dataset_adapter'].lin_bias_for('sbiad452')[:6] if a.dataset_film else 0)
+                    ext_lin_ce = ext_lineage_ce(_lin_ifc, IFC_LIN_Y[ext_g.to(DEVICE)], IFC_LIN_W)
+                    el_lin += float(ext_lin_ce.detach())
+                else:
+                    ext_p = fwd_ifc(prep_ifc(ext_x, True), src=None)
+                    ext_lin_ce = ext_p.sum() * 0.0
                 ext_loss = ifc_mse(ext_p, ext_y.to(DEVICE), ext_m.to(DEVICE))
-                (a.ext_w * ext_loss).backward()
-                el += float(ext_loss.detach()); step_loss += float((a.ext_w * ext_loss).detach())
-            cl_x, cl_y, cl_m, _cl_g = next_cl_batch()
-            cl_p = fwd_cleanet(prep_cleanet(cl_x, True))
-            cl_loss = cleanet_mse(cl_p, cl_y.to(DEVICE), cl_m.to(DEVICE))
-            (a.ext_cleanet_w * cl_loss).backward()
-            cl_el += float(cl_loss.detach()); step_loss += float((a.ext_cleanet_w * cl_loss).detach())
+                _ext_tot = _ext_mult * (a.ext_w * ext_loss + a.ext_lin_w * ext_lin_ce)
+                _ext_tot.backward()
+                el += float(ext_loss.detach()); step_loss += float(_ext_tot.detach())
+            if EXT_CL:
+                cl_x, cl_y, cl_m, _cl_g = next_cl_batch()
+                cl_p = fwd_cleanet(prep_cleanet(cl_x, True))
+                cl_loss = cleanet_mse(cl_p, cl_y.to(DEVICE), cl_m.to(DEVICE))
+                (_ext_mult * a.ext_cleanet_w * cl_loss).backward()
+                cl_el += float(cl_loss.detach()); step_loss += float((_ext_mult * a.ext_cleanet_w * cl_loss).detach())
+            if EXT_LP and a.ext_lin_packs_w > 0:
+                _w_pk = float(_ext_mult * a.ext_lin_packs_w) / len(_extlp_packs)
+                for pk in _extlp_packs:
+                    _xp, _yp = pk.sample_batch(a.bs, _extlp_rngs[pk.name])
+                    _xp_dev = prep_and_augment(_xp.to(DEVICE, non_blocking=True), _extlp_scales[pk.name], _extlp_aug_gen, train=True, target_size=128)
+                    with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
+                        _hp = convnext_ifc_features(model['enc'], model[f'extlp_stem_{pk.name}'], _xp_dev)
+                    _hpf = _hp.float()
+                    if a.dataset_film: _hpf = model['dataset_adapter'].film(_hpf, pk.name)
+                    _lb_pk = model['dataset_adapter'].lin_bias_for(pk.name)[:6] if a.dataset_film else 0
+                    _lp_loss = masked_ext_lineage_ce(model['lin'](_hpf)[:, :6] + _lb_pk, _yp.to(DEVICE), pk.active_cols)
+                    (_w_pk * _lp_loss).backward()
+                    el_lin += float(_lp_loss.detach()); step_loss += float((_w_pk * _lp_loss).detach())
             gj = float(nn.utils.clip_grad_norm_(model.parameters(), 2.0))
             if EXT: gj_sum += gj; clip_count += int(gj > 2.0)
             opt.step(); sched.step()
@@ -1341,26 +1509,36 @@ for ep in range(ep0, a.epochs):
         if step % 200 == 0:
             print(f'ep {ep} step {step}/{steps} loss {tl/n:.4f} {time.time()-t0:.0f}s', flush=True)
             if run: run.log({'train/loss': tl / n}, step=step)
+    _save_final = (ep + 1 == a.epochs)
     if EMA is not None:
         with EMA.apply_to(model):
-            r = evaluate(save=(ep + 1 == a.epochs))
+            r = evaluate(save=_save_final)
+            if EXT: r['ifc'] = evaluate_ifc(save=_save_final)
+            if _save_final and a.save_ext_eval:
+                if EXT_CL and cl_dev is not None: r['cleanet_eval'] = evaluate_cleanet(save=True)
+                if EXT_LP and _extlp_eval_packs: r.update({f'{k}_eval': v for k, v in evaluate_lin_packs(save=True).items()})
     else:
-        r = evaluate(save=(ep + 1 == a.epochs))
+        r = evaluate(save=_save_final)
+        if EXT: r['ifc'] = evaluate_ifc(save=_save_final)
+        if _save_final and a.save_ext_eval:
+            if EXT_CL and cl_dev is not None: r['cleanet_eval'] = evaluate_cleanet(save=True)
+            if EXT_LP and _extlp_eval_packs: r.update({f'{k}_eval': v for k, v in evaluate_lin_packs(save=True).items()})
     r.update(epoch=ep + 1, train_loss=tl / n, secs=time.time() - t0)
     if EXT:
-        r['ifc'] = evaluate_ifc(save=(ep + 1 == a.epochs)); r['ifc_train_loss'] = el / max(n, 1)
+        r['ifc_train_loss'] = el / max(n, 1)
         r.update(grad_norm_bsccm=gb_sum / n, grad_norm_ifc_weighted=gi_sum / n,
                  grad_norm_joint=gj_sum / n, clip_count=clip_count, clip_fraction=clip_count / n)
     if DENSE: r['dense_loss'] = dl / max(n, 1)
     if a.rnc: r.update(rnc_loss=rl / max(n, 1), rnc_targets_per_step=rk / max(n, 1))
     if SHARED: r.update(align_loss=al_sum / max(n, 1), g_trainable=bool(ep >= a.g_freeze_epochs))
     if DECOMP: r.update(decomp_delta_sq=dl2_sum / max(n, 1), decomp_film_gamma_rms=float(model['decomp'].gamma.detach().square().mean().sqrt()))   # N128
+    if a.dataset_film: r.update(dataset_film_l2=dl2_sum / max(n, 1), dataset_film_gamma_rms=float(model['dataset_adapter'].gamma.detach().square().mean().sqrt()))   # N149
     if EXT_CL: r['cleanet_train_loss'] = cl_el / max(n, 1)
     if COEXP: r.update(coexp_loss=co_sum / max(co_cnt, 1), coexp_steps=co_cnt)
     if WF_GAR: r['wf_gar_loss'] = wf_sum / max(n, 1)
     if a.slide_coral > 0: r['slide_coral_loss'] = sc_sum / max(n, 1)
     if LIN: r['lin_loss'] = lin_sum / max(n, 1)
-    if a.ext_lin_w > 0: r['ext_lin_ce'] = el_lin / max(n, 1)
+    if a.ext_lin_w > 0 or EXT_LP: r['ext_lin_ce'] = el_lin / max(n, 1)
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
     _ckpt = {'m': model.state_dict(), 'o': opt.state_dict(), 's': sched.state_dict(), 'ep': ep + 1, 'log': log, 'tr': tr, 'ev': ev, 'cfg': _cfg()}

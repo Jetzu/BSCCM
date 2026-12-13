@@ -34,9 +34,18 @@ PACK_SPECS = {
 class ExtLineagePack:
     """In-memory or mmap-backed pure label-free external WBC classification source with class-balanced sampling."""
 
-    def __init__(self, name: str, work_dir: str | None = None):
+    def __init__(
+        self,
+        name: str,
+        work_dir: str | None = None,
+        exclude_donors: list[str] | tuple[str, ...] | None = None,
+        only_donors: list[str] | tuple[str, ...] | None = None,
+        eval_split: bool = False,
+    ):
         if name not in PACK_SPECS:
             raise ValueError(f"Unknown external lineage pack {name!r}; expected one of {tuple(PACK_SPECS)}")
+        if exclude_donors and only_donors:
+            raise ValueError("exclude_donors and only_donors are mutually exclusive")
         spec = PACK_SPECS[name]
         wdir = work_dir or os.environ.get("BSCCM_WORK", "/p/scratch/hai_1421/bsccm")
         root = os.path.join(wdir, "external", spec["subdir"])
@@ -47,20 +56,59 @@ class ExtLineagePack:
         keep = np.isin(labels_all, spec["active_cols"])
         if spec["use_split"]:
             split_all = np.load(os.path.join(root, "split.npy"))
-            keep &= split_all == 0
+            keep &= split_all == (1 if eval_split else 0)
+
+        self.donor_names_used: list[str] = []
+        self.excluded_donors: list[str] = sorted({d.strip() for d in (exclude_donors or []) if d.strip()})
+        only_clean = sorted({d.strip() for d in (only_donors or []) if d.strip()})
+        donor_names_arr = None
+        if self.excluded_donors or only_clean or "donor_names" in meta:
+            donor_path = os.path.join(root, "donor_ids.npy")
+            if os.path.exists(donor_path):
+                donor_ids = np.load(donor_path)
+                names_key = "donor_names" if "donor_names" in meta else ("sessions" if "sessions" in meta else None)
+                if names_key is not None:
+                    names_list = [str(x) for x in meta[names_key]]
+                    known = set(names_list)
+                    req = set(self.excluded_donors) | set(only_clean)
+                    if req - known:
+                        raise ValueError(f"Pack {name!r} unknown donors {sorted(req - known)}; known={sorted(known)}")
+                    donor_names_arr = np.asarray(names_list, dtype=object)[donor_ids]
+                    if self.excluded_donors:
+                        keep &= ~np.isin(donor_names_arr, self.excluded_donors)
+                    if only_clean:
+                        keep &= np.isin(donor_names_arr, only_clean)
+        elif (self.excluded_donors or only_clean):
+            raise ValueError(f"Pack {name!r} cannot filter donors without donor_ids.npy")
 
         self.name = name
+        self.eval_split = bool(eval_split)
         self.active_cols = tuple(spec["active_cols"])
         self.rows = np.flatnonzero(keep)
+        if len(self.rows) == 0:
+            raise ValueError(f"Pack {name!r} has 0 rows after filtering")
         self.labels = labels_all[self.rows].astype(np.int64)
+        if donor_names_arr is not None:
+            self.donor_names_used = sorted(set(str(x) for x in donor_names_arr[self.rows].tolist()))
+            if self.excluded_donors and (set(self.donor_names_used) & set(self.excluded_donors)):
+                raise AssertionError(f"Pack {name!r} donor leakage detected")
         self.imgs = np.load(os.path.join(root, "imgs.npy"), mmap_mode="r")
         self.chan_scale = torch.tensor(meta["chan_scale"], dtype=torch.float32).view(1, 3, 1, 1)
 
         self.by_class = {c: np.flatnonzero(self.labels == c) for c in self.active_cols}
         for c, idx in self.by_class.items():
-            if len(idx) == 0:
+            if len(idx) == 0 and not eval_split and not only_clean:
                 raise ValueError(f"Pack {name!r} has 0 rows for active class {c}")
         self.class_counts = {BSCCM_LIN_NAMES[c]: int(len(idx)) for c, idx in self.by_class.items()}
+
+    def iter_eval_batches(self, bs: int):
+        """Yield sequential `(x_raw_fp32, y_bsccm_int64, row_idx_np)` batches over `self.rows`."""
+        for start in range(0, len(self.rows), int(bs)):
+            end = min(start + int(bs), len(self.rows))
+            rows_b = self.rows[start:end]
+            y_b = self.labels[start:end]
+            x_np = np.array(self.imgs[rows_b], dtype=np.float32)
+            yield torch.from_numpy(x_np), torch.from_numpy(y_b), rows_b
 
     def sample_batch(self, bs: int, rng: np.random.Generator) -> tuple[torch.Tensor, torch.Tensor]:
         """Sample a class-balanced batch `(x_raw_fp32, y_bsccm_int64)` using private numpy RNG."""
