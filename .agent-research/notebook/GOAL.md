@@ -4,8 +4,8 @@ metric: MIN over the 8 single markers (CD45, CD123, CD19, CD56, CD14, CD16, HLA-
 direction: higher
 target: 0.80
 target_source: USER 2026-12-09 (chat): "the goal is to have a correlation of r = 0.8 for all markers when decoded from the shared latent space for a label-free image" (after "we are raising the goal to 0.8")
-best: 0.376
-best_item: N110
+best: 0.4128
+best_item: N144
 noise: 0.0175
 noise_source: .agent-research/results/N125-review-common-11-goal-after-n110-record/e14_per_marker_r.csv (E14 per-marker table) + sd of the min-marker score over 6 ConvNeXt-L plain seeds (n110/n112 cnxl_plain s0,s1,s4-s7; per-marker sd CD19 .0175, CD123 .0226, CD56 .0101); single-model noise used conservatively for ensembles
 constraints: SSL pretraining must EXCLUDE the held-out batch (inductive; N031: inductive ensemble .6527 vs transductive .6512 -- caveat resolved)

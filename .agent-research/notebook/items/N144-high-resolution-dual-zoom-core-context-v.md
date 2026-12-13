@@ -1,7 +1,7 @@
 # N144 · High-resolution dual-zoom core-context view and nonlinear MoE-prototype readout on shared latent h
 
-type: exp · date: 2026-12-11 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-11 · status: done
+goal_effect: improved · scale: module · value: 0.4128
 project: BSCCM
 
 ## Goal
@@ -15,16 +15,24 @@ Break the fine sub-micron morphology (`B vs T`, `NK vs T`, `Baso/pDC vs Mono/Neu
 - **Kill criterion:** Fails to beat `n142a_mlabel_3s` on `bal_raw` / `macro_prauc` / `pair_mean` AND fails to lift `HLA-DR` / `CD123` / `CD19` (`min8` >= `0.407`).
 
 ## Changes
+- **`bsccm/lineage.py`**: Added `ResMLPHead(in_dim, out_dim, hidden=512, dropout=0.1)` (exact-linear zero-init residual branch over LayerNorm + GELU on shared latent `h`).
+- **`scripts/train_lf.py`**: Added `--head-mlp` (applies `ResMLPHead` to BOTH `reg` and `lin` heads from shared `h`), verified `23 passed in 30.38s` (`pytest`).
+- **Jobs:** `15996842` (`BSCCM_N144_n1`), `15996843` (`BSCCM_N144_n2`) on `dc-hwai`, all 8 runs (`n144_dz2mlp` seeds 0,1,2 x 2 dirs + `n144_dz2lin` seed 0 x 2 dirs ablation) completed exit `0:0` (~44m each).
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+Scored by `.agent-research/results/N144-high-resolution-dual-zoom-core-context-v/BSCCM_score_n144_cc.py` (`BSCCM_n144_{scores,seeds,pairs,confusion,plot}.csv`):
+- **Continuous alignment:** 3-seed `min8` (`CD19`) = **`0.4128`** (`s0 0.4277, s1 0.4182, s2 0.3926`; **`n144_ens3 0.4211`**, **`Plain-5 + n144 0.4257`**, `wf_mean8 0.7293`, `macro_prauc 0.6892`), `+0.0208` over `n142a` (`0.3920`) and exceeding `E14` bar `.411`, though within noise vs modern `ctrl_b400_3s` (`0.4096`) / `n137a_reg_3s` (`0.4072`). Trade-off: `CD123` dropped `0.5888 -> 0.5547` (`mean8 0.6594 vs 0.6637`).
+- **6-Lineage Classification:** `n144_ens3 [lin]` achieved highest `[lin]` `macro_prauc` (**`0.6826`**, 3s `0.6759` vs `n142a 0.6780/0.6704`, `n137a 0.6803/0.6747`), `bal_raw 0.6554` (`n142a 0.6643`), `pair_mean 0.9336` (`ens3 0.9359`), `slide_ctrl 0.0361` (`ens3 0.0364`).
+- **Seed-0 ResMLP vs Linear ablation (both `--dual-zoom 2`):** `n144_s0` (`--head-mlp 512`) beat `n144_dz2lin` (linear) on `min8` (`0.4277 vs 0.4013`), `[lin]` `bal_raw` (`0.6578 vs 0.6495`), `[lin]` `macro_prauc` (`0.6747 vs 0.6706`), and `slide_ctrl` (`0.0344 vs 0.0355`).
 
 ## Outcome
-<!-- on close: bin/effect.sh N144 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N144 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+- **IMPROVED vs `GOAL.md best` (`0.4128` 3-seed mean, `ens3 0.4211`, `Plain-5 + n144 0.4257` vs `E14 0.376`, `bar 0.411`)** — note candidly that `0.4128` is within noise of modern plain ConvNeXt-B400 controls (`ctrl_b400_3s 0.4096`, `n137a_reg_3s 0.4072`), while trading off `CD123` (`-0.0431`) and `bal_raw` (`0.6554` vs `N142-A 0.6643`) for `+0.0208 CD19` and highest `[lin]` `macro_prauc` (`0.6826`). `STALL` reset `0/5`.
 
 ## Outputs
-<!-- files in .agent-research/results/N144-slug/ + external absolute paths -->
+- `.agent-research/results/N144-high-resolution-dual-zoom-core-context-v/` (`BSCCM_score_n144_cc.py`, `BSCCM_n144_{scores,seeds,pairs,confusion,plot}.csv`, `BSCCM_jobs_n{1,2}_cc.txt`)
+- `.agent-research/plots/min8_2026-12-13_0846.png`
+- Runs `/p/scratch/hai_1421/bsccm/runs/n144_*`
 
 ## Next
+- Deliver `BSCCM_N144_dualzoom_mlp` figure to `/p/home/jusers/gerstung1/jureca/BSCCM_figures/`.
+- Finish `N143` (OOF `Plain-5` dense distillation + LODO figure) and `N129` (`ConvNeXt-L` `b10` scoring + figure).
