@@ -141,3 +141,8 @@
 {"ts":"2026-12-09T17:32:43+01:00","event":"review_closed","item":"N133"}
 {"ts":"2026-12-11T13:35:08+01:00","event":"goal_effect","item":"N138","effect":"n/a","value":"-","scale":"?","why":"measurement"}
 {"ts":"2026-12-11T14:19:05+01:00","event":"goal_effect","item":"N139","effect":"n/a","value":"-","scale":"?","why":"measurement"}
+{"ts":"2026-12-11T18:17:27+01:00","event":"goal_effect","item":"N140","effect":"flat","value":"0.3721","scale":"paradigm","why":""}
+{"ts":"2026-12-11T18:31:46+01:00","event":"review_closed","item":"N141"}
+{"ts":"2026-12-11T19:15:20+01:00","event":"goal_effect","item":"N142","effect":"flat","value":"0.3920","scale":"paradigm","why":""}
+{"ts":"2026-12-13T08:46:59+01:00","event":"goal_effect","item":"N144","effect":"improved","value":"0.4128","scale":"module","why":""}
+{"ts":"2026-12-13T09:25:52+01:00","event":"goal_effect","item":"N129","effect":"flat","value":"0.3911","scale":"module","why":""}

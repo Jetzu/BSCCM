@@ -1,0 +1,113 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-13_0924.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-13_0924.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-13_0924.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-13_0924.md",
+ "created": "2026-12-13T09:24:55",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--csv",
+  ".agent-research/results/N129-ssl-corpus-diversification-member-convne/BSCCM_n129_plot.csv",
+  "--item",
+  "N129",
+  "--metric",
+  "min8",
+  "--baseline",
+  "n137a_reg",
+  "--noise",
+  "0.0175",
+  "--title",
+  "N129 Multi-Corpus SSL vs N137-A Control"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N129-ssl-corpus-diversification-member-convne/BSCCM_n129_plot.csv",
+ "notes": {
+  "item": "N129",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n137a_reg",
+    "n129l_reg",
+    "n129b_reg"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2"
+   ],
+   "n": [
+    3,
+    2,
+    3
+   ],
+   "mean": [
+    0.4072180020168017,
+    0.4021551243745311,
+    0.39110533728798486
+   ],
+   "sd": [
+    0.012284377687350918,
+    0.0003841806647441042,
+    0.013586358004873766
+   ],
+   "median": [
+    0.40321569062657314,
+    0.4021551243745311,
+    0.3915494952034011
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.549460965272242,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -0.3670126530395467,
+     "p_holm": 0.549460965272242,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n129l_reg",
+     "reference": "n137a_reg"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.20297326236381733,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Hedges g",
+     "effect": -0.9952433651163676,
+     "p_holm": 0.40594652472763465,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n129b_reg",
+     "reference": "n137a_reg"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}
