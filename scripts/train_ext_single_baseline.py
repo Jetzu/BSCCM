@@ -132,7 +132,7 @@ def main():
     enc = timm.create_model(a.arch, pretrained=False, num_classes=0, in_chans=48, drop_path_rate=a.timm_drop_path)
     enc.load_state_dict(torch.load(a.init_ssl, map_location="cpu", weights_only=True), strict=True)
     nf = enc.num_features
-    ch = chan_list("all", 1)
+    ch = chan_list("all")
     bf_rows = [i for i, c in enumerate(ch) if c == 0]
     stem = convnext_ifc_stem(enc)
     init_convnext_ifc_stem(stem, enc, bf_rows)

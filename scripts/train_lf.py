@@ -193,7 +193,7 @@ if a.lin_reg_auc_mult < 0 or not np.isfinite(a.lin_reg_auc_mult): ap.error('--li
 if a.ext_lin_w < 0 or not np.isfinite(a.ext_lin_w): ap.error('--ext-lin-w must be finite and nonnegative')
 if a.ext_lin_w > 0 and (not EXT or not LIN): ap.error('--ext-lin-w > 0 requires --ext-ifc and lineage head active')
 if a.head_mlp < 0: ap.error('--head-mlp must be >= 0')
-if a.head_mlp > 0 and (DECOMP or a.head != 'mse' or a.panel_head):
+if a.head_mlp > 0 and (bool(a.decomp_sources) or a.head != 'mse' or a.panel_head):
     ap.error('--head-mlp requires --head mse without --panel-head / --decomp-sources')
 if a.head_mlp > 0 or LIN:
     from bsccm.lineage import ResMLPHead
