@@ -1,0 +1,973 @@
+arm,label,split,truth,predicted,count,n_row,row_pct
+ctrl_s2,Paired ctrl,summed,T,T,398,781,50.960307298335465
+ctrl_s2,Paired ctrl,summed,T,B,71,781,9.090909090909092
+ctrl_s2,Paired ctrl,summed,T,NK,137,781,17.541613316261202
+ctrl_s2,Paired ctrl,summed,T,Mono,54,781,6.914212548015365
+ctrl_s2,Paired ctrl,summed,T,Neutro,117,781,14.98079385403329
+ctrl_s2,Paired ctrl,summed,T,Baso/pDC,4,781,0.5121638924455826
+ctrl_s2,Paired ctrl,summed,B,T,6,49,12.244897959183673
+ctrl_s2,Paired ctrl,summed,B,B,29,49,59.183673469387756
+ctrl_s2,Paired ctrl,summed,B,NK,2,49,4.081632653061225
+ctrl_s2,Paired ctrl,summed,B,Mono,3,49,6.122448979591836
+ctrl_s2,Paired ctrl,summed,B,Neutro,9,49,18.367346938775512
+ctrl_s2,Paired ctrl,summed,B,Baso/pDC,0,49,0.0
+ctrl_s2,Paired ctrl,summed,NK,T,32,146,21.91780821917808
+ctrl_s2,Paired ctrl,summed,NK,B,4,146,2.73972602739726
+ctrl_s2,Paired ctrl,summed,NK,NK,101,146,69.17808219178082
+ctrl_s2,Paired ctrl,summed,NK,Mono,3,146,2.0547945205479454
+ctrl_s2,Paired ctrl,summed,NK,Neutro,0,146,0.0
+ctrl_s2,Paired ctrl,summed,NK,Baso/pDC,6,146,4.109589041095891
+ctrl_s2,Paired ctrl,summed,Mono,T,5,607,0.8237232289950577
+ctrl_s2,Paired ctrl,summed,Mono,B,2,607,0.32948929159802304
+ctrl_s2,Paired ctrl,summed,Mono,NK,3,607,0.4942339373970346
+ctrl_s2,Paired ctrl,summed,Mono,Mono,528,607,86.9851729818781
+ctrl_s2,Paired ctrl,summed,Mono,Neutro,24,607,3.9538714991762767
+ctrl_s2,Paired ctrl,summed,Mono,Baso/pDC,45,607,7.413509060955519
+ctrl_s2,Paired ctrl,summed,Neutro,T,49,2237,2.1904336164506035
+ctrl_s2,Paired ctrl,summed,Neutro,B,39,2237,1.743406347787215
+ctrl_s2,Paired ctrl,summed,Neutro,NK,178,2237,7.957085382208315
+ctrl_s2,Paired ctrl,summed,Neutro,Mono,73,2237,3.2632990612427357
+ctrl_s2,Paired ctrl,summed,Neutro,Neutro,1861,2237,83.1917746982566
+ctrl_s2,Paired ctrl,summed,Neutro,Baso/pDC,37,2237,1.6540008940545374
+ctrl_s2,Paired ctrl,summed,Baso/pDC,T,3,99,3.0303030303030303
+ctrl_s2,Paired ctrl,summed,Baso/pDC,B,5,99,5.05050505050505
+ctrl_s2,Paired ctrl,summed,Baso/pDC,NK,2,99,2.0202020202020203
+ctrl_s2,Paired ctrl,summed,Baso/pDC,Mono,27,99,27.272727272727273
+ctrl_s2,Paired ctrl,summed,Baso/pDC,Neutro,18,99,18.181818181818183
+ctrl_s2,Paired ctrl,summed,Baso/pDC,Baso/pDC,44,99,44.44444444444444
+ctrl_s2,Paired ctrl,b10,T,T,77,89,86.51685393258427
+ctrl_s2,Paired ctrl,b10,T,B,2,89,2.247191011235955
+ctrl_s2,Paired ctrl,b10,T,NK,10,89,11.235955056179776
+ctrl_s2,Paired ctrl,b10,T,Mono,0,89,0.0
+ctrl_s2,Paired ctrl,b10,T,Neutro,0,89,0.0
+ctrl_s2,Paired ctrl,b10,T,Baso/pDC,0,89,0.0
+ctrl_s2,Paired ctrl,b10,B,T,4,39,10.256410256410257
+ctrl_s2,Paired ctrl,b10,B,B,26,39,66.66666666666667
+ctrl_s2,Paired ctrl,b10,B,NK,0,39,0.0
+ctrl_s2,Paired ctrl,b10,B,Mono,2,39,5.128205128205129
+ctrl_s2,Paired ctrl,b10,B,Neutro,7,39,17.94871794871795
+ctrl_s2,Paired ctrl,b10,B,Baso/pDC,0,39,0.0
+ctrl_s2,Paired ctrl,b10,NK,T,13,34,38.23529411764706
+ctrl_s2,Paired ctrl,b10,NK,B,0,34,0.0
+ctrl_s2,Paired ctrl,b10,NK,NK,20,34,58.8235294117647
+ctrl_s2,Paired ctrl,b10,NK,Mono,0,34,0.0
+ctrl_s2,Paired ctrl,b10,NK,Neutro,0,34,0.0
+ctrl_s2,Paired ctrl,b10,NK,Baso/pDC,1,34,2.9411764705882355
+ctrl_s2,Paired ctrl,b10,Mono,T,0,334,0.0
+ctrl_s2,Paired ctrl,b10,Mono,B,1,334,0.2994011976047904
+ctrl_s2,Paired ctrl,b10,Mono,NK,2,334,0.5988023952095808
+ctrl_s2,Paired ctrl,b10,Mono,Mono,279,334,83.53293413173652
+ctrl_s2,Paired ctrl,b10,Mono,Neutro,12,334,3.592814371257485
+ctrl_s2,Paired ctrl,b10,Mono,Baso/pDC,40,334,11.976047904191617
+ctrl_s2,Paired ctrl,b10,Neutro,T,8,504,1.5873015873015872
+ctrl_s2,Paired ctrl,b10,Neutro,B,3,504,0.5952380952380952
+ctrl_s2,Paired ctrl,b10,Neutro,NK,37,504,7.341269841269841
+ctrl_s2,Paired ctrl,b10,Neutro,Mono,36,504,7.142857142857143
+ctrl_s2,Paired ctrl,b10,Neutro,Neutro,405,504,80.35714285714286
+ctrl_s2,Paired ctrl,b10,Neutro,Baso/pDC,15,504,2.9761904761904763
+ctrl_s2,Paired ctrl,b10,Baso/pDC,T,1,50,2.0
+ctrl_s2,Paired ctrl,b10,Baso/pDC,B,1,50,2.0
+ctrl_s2,Paired ctrl,b10,Baso/pDC,NK,1,50,2.0
+ctrl_s2,Paired ctrl,b10,Baso/pDC,Mono,12,50,24.0
+ctrl_s2,Paired ctrl,b10,Baso/pDC,Neutro,12,50,24.0
+ctrl_s2,Paired ctrl,b10,Baso/pDC,Baso/pDC,23,50,46.0
+ctrl_s2,Paired ctrl,b01,T,T,321,692,46.38728323699422
+ctrl_s2,Paired ctrl,b01,T,B,69,692,9.971098265895954
+ctrl_s2,Paired ctrl,b01,T,NK,127,692,18.352601156069365
+ctrl_s2,Paired ctrl,b01,T,Mono,54,692,7.803468208092486
+ctrl_s2,Paired ctrl,b01,T,Neutro,117,692,16.90751445086705
+ctrl_s2,Paired ctrl,b01,T,Baso/pDC,4,692,0.5780346820809249
+ctrl_s2,Paired ctrl,b01,B,T,2,10,20.0
+ctrl_s2,Paired ctrl,b01,B,B,3,10,30.0
+ctrl_s2,Paired ctrl,b01,B,NK,2,10,20.0
+ctrl_s2,Paired ctrl,b01,B,Mono,1,10,10.0
+ctrl_s2,Paired ctrl,b01,B,Neutro,2,10,20.0
+ctrl_s2,Paired ctrl,b01,B,Baso/pDC,0,10,0.0
+ctrl_s2,Paired ctrl,b01,NK,T,19,112,16.964285714285715
+ctrl_s2,Paired ctrl,b01,NK,B,4,112,3.5714285714285716
+ctrl_s2,Paired ctrl,b01,NK,NK,81,112,72.32142857142857
+ctrl_s2,Paired ctrl,b01,NK,Mono,3,112,2.6785714285714284
+ctrl_s2,Paired ctrl,b01,NK,Neutro,0,112,0.0
+ctrl_s2,Paired ctrl,b01,NK,Baso/pDC,5,112,4.464285714285714
+ctrl_s2,Paired ctrl,b01,Mono,T,5,273,1.8315018315018314
+ctrl_s2,Paired ctrl,b01,Mono,B,1,273,0.3663003663003663
+ctrl_s2,Paired ctrl,b01,Mono,NK,1,273,0.3663003663003663
+ctrl_s2,Paired ctrl,b01,Mono,Mono,249,273,91.20879120879121
+ctrl_s2,Paired ctrl,b01,Mono,Neutro,12,273,4.395604395604396
+ctrl_s2,Paired ctrl,b01,Mono,Baso/pDC,5,273,1.8315018315018314
+ctrl_s2,Paired ctrl,b01,Neutro,T,41,1733,2.3658395845354874
+ctrl_s2,Paired ctrl,b01,Neutro,B,36,1733,2.07732256203116
+ctrl_s2,Paired ctrl,b01,Neutro,NK,141,1733,8.136180034622043
+ctrl_s2,Paired ctrl,b01,Neutro,Mono,37,1733,2.1350259665320253
+ctrl_s2,Paired ctrl,b01,Neutro,Neutro,1456,1733,84.01615695326024
+ctrl_s2,Paired ctrl,b01,Neutro,Baso/pDC,22,1733,1.269474899019042
+ctrl_s2,Paired ctrl,b01,Baso/pDC,T,2,49,4.081632653061225
+ctrl_s2,Paired ctrl,b01,Baso/pDC,B,4,49,8.16326530612245
+ctrl_s2,Paired ctrl,b01,Baso/pDC,NK,1,49,2.0408163265306123
+ctrl_s2,Paired ctrl,b01,Baso/pDC,Mono,15,49,30.612244897959183
+ctrl_s2,Paired ctrl,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+ctrl_s2,Paired ctrl,b01,Baso/pDC,Baso/pDC,21,49,42.857142857142854
+bag1,Bag 1 (paired),summed,T,T,374,781,47.88732394366197
+bag1,Bag 1 (paired),summed,T,B,87,781,11.139564660691422
+bag1,Bag 1 (paired),summed,T,NK,139,781,17.797695262483995
+bag1,Bag 1 (paired),summed,T,Mono,50,781,6.402048655569782
+bag1,Bag 1 (paired),summed,T,Neutro,118,781,15.108834827144687
+bag1,Bag 1 (paired),summed,T,Baso/pDC,13,781,1.6645326504481435
+bag1,Bag 1 (paired),summed,B,T,7,49,14.285714285714286
+bag1,Bag 1 (paired),summed,B,B,29,49,59.183673469387756
+bag1,Bag 1 (paired),summed,B,NK,2,49,4.081632653061225
+bag1,Bag 1 (paired),summed,B,Mono,3,49,6.122448979591836
+bag1,Bag 1 (paired),summed,B,Neutro,8,49,16.3265306122449
+bag1,Bag 1 (paired),summed,B,Baso/pDC,0,49,0.0
+bag1,Bag 1 (paired),summed,NK,T,31,146,21.232876712328768
+bag1,Bag 1 (paired),summed,NK,B,9,146,6.164383561643835
+bag1,Bag 1 (paired),summed,NK,NK,97,146,66.43835616438356
+bag1,Bag 1 (paired),summed,NK,Mono,3,146,2.0547945205479454
+bag1,Bag 1 (paired),summed,NK,Neutro,0,146,0.0
+bag1,Bag 1 (paired),summed,NK,Baso/pDC,6,146,4.109589041095891
+bag1,Bag 1 (paired),summed,Mono,T,2,607,0.32948929159802304
+bag1,Bag 1 (paired),summed,Mono,B,6,607,0.9884678747940692
+bag1,Bag 1 (paired),summed,Mono,NK,6,607,0.9884678747940692
+bag1,Bag 1 (paired),summed,Mono,Mono,526,607,86.65568369028007
+bag1,Bag 1 (paired),summed,Mono,Neutro,23,607,3.7891268533772653
+bag1,Bag 1 (paired),summed,Mono,Baso/pDC,44,607,7.248764415156508
+bag1,Bag 1 (paired),summed,Neutro,T,63,2237,2.8162717925793475
+bag1,Bag 1 (paired),summed,Neutro,B,32,2237,1.430487259722843
+bag1,Bag 1 (paired),summed,Neutro,NK,165,2237,7.375949932945909
+bag1,Bag 1 (paired),summed,Neutro,Mono,66,2237,2.950379973178364
+bag1,Bag 1 (paired),summed,Neutro,Neutro,1866,2237,83.41528833258829
+bag1,Bag 1 (paired),summed,Neutro,Baso/pDC,45,2237,2.0116227089852483
+bag1,Bag 1 (paired),summed,Baso/pDC,T,2,99,2.0202020202020203
+bag1,Bag 1 (paired),summed,Baso/pDC,B,7,99,7.070707070707071
+bag1,Bag 1 (paired),summed,Baso/pDC,NK,4,99,4.040404040404041
+bag1,Bag 1 (paired),summed,Baso/pDC,Mono,30,99,30.303030303030305
+bag1,Bag 1 (paired),summed,Baso/pDC,Neutro,19,99,19.19191919191919
+bag1,Bag 1 (paired),summed,Baso/pDC,Baso/pDC,37,99,37.37373737373738
+bag1,Bag 1 (paired),b10,T,T,80,89,89.88764044943821
+bag1,Bag 1 (paired),b10,T,B,1,89,1.1235955056179776
+bag1,Bag 1 (paired),b10,T,NK,8,89,8.98876404494382
+bag1,Bag 1 (paired),b10,T,Mono,0,89,0.0
+bag1,Bag 1 (paired),b10,T,Neutro,0,89,0.0
+bag1,Bag 1 (paired),b10,T,Baso/pDC,0,89,0.0
+bag1,Bag 1 (paired),b10,B,T,5,39,12.820512820512821
+bag1,Bag 1 (paired),b10,B,B,26,39,66.66666666666667
+bag1,Bag 1 (paired),b10,B,NK,0,39,0.0
+bag1,Bag 1 (paired),b10,B,Mono,2,39,5.128205128205129
+bag1,Bag 1 (paired),b10,B,Neutro,6,39,15.384615384615385
+bag1,Bag 1 (paired),b10,B,Baso/pDC,0,39,0.0
+bag1,Bag 1 (paired),b10,NK,T,10,34,29.41176470588235
+bag1,Bag 1 (paired),b10,NK,B,4,34,11.764705882352942
+bag1,Bag 1 (paired),b10,NK,NK,20,34,58.8235294117647
+bag1,Bag 1 (paired),b10,NK,Mono,0,34,0.0
+bag1,Bag 1 (paired),b10,NK,Neutro,0,34,0.0
+bag1,Bag 1 (paired),b10,NK,Baso/pDC,0,34,0.0
+bag1,Bag 1 (paired),b10,Mono,T,0,334,0.0
+bag1,Bag 1 (paired),b10,Mono,B,3,334,0.8982035928143712
+bag1,Bag 1 (paired),b10,Mono,NK,2,334,0.5988023952095808
+bag1,Bag 1 (paired),b10,Mono,Mono,284,334,85.02994011976048
+bag1,Bag 1 (paired),b10,Mono,Neutro,12,334,3.592814371257485
+bag1,Bag 1 (paired),b10,Mono,Baso/pDC,33,334,9.880239520958083
+bag1,Bag 1 (paired),b10,Neutro,T,12,504,2.380952380952381
+bag1,Bag 1 (paired),b10,Neutro,B,2,504,0.3968253968253968
+bag1,Bag 1 (paired),b10,Neutro,NK,34,504,6.746031746031746
+bag1,Bag 1 (paired),b10,Neutro,Mono,36,504,7.142857142857143
+bag1,Bag 1 (paired),b10,Neutro,Neutro,405,504,80.35714285714286
+bag1,Bag 1 (paired),b10,Neutro,Baso/pDC,15,504,2.9761904761904763
+bag1,Bag 1 (paired),b10,Baso/pDC,T,0,50,0.0
+bag1,Bag 1 (paired),b10,Baso/pDC,B,3,50,6.0
+bag1,Bag 1 (paired),b10,Baso/pDC,NK,0,50,0.0
+bag1,Bag 1 (paired),b10,Baso/pDC,Mono,16,50,32.0
+bag1,Bag 1 (paired),b10,Baso/pDC,Neutro,13,50,26.0
+bag1,Bag 1 (paired),b10,Baso/pDC,Baso/pDC,18,50,36.0
+bag1,Bag 1 (paired),b01,T,T,294,692,42.48554913294798
+bag1,Bag 1 (paired),b01,T,B,86,692,12.427745664739884
+bag1,Bag 1 (paired),b01,T,NK,131,692,18.930635838150287
+bag1,Bag 1 (paired),b01,T,Mono,50,692,7.22543352601156
+bag1,Bag 1 (paired),b01,T,Neutro,118,692,17.052023121387283
+bag1,Bag 1 (paired),b01,T,Baso/pDC,13,692,1.8786127167630058
+bag1,Bag 1 (paired),b01,B,T,2,10,20.0
+bag1,Bag 1 (paired),b01,B,B,3,10,30.0
+bag1,Bag 1 (paired),b01,B,NK,2,10,20.0
+bag1,Bag 1 (paired),b01,B,Mono,1,10,10.0
+bag1,Bag 1 (paired),b01,B,Neutro,2,10,20.0
+bag1,Bag 1 (paired),b01,B,Baso/pDC,0,10,0.0
+bag1,Bag 1 (paired),b01,NK,T,21,112,18.75
+bag1,Bag 1 (paired),b01,NK,B,5,112,4.464285714285714
+bag1,Bag 1 (paired),b01,NK,NK,77,112,68.75
+bag1,Bag 1 (paired),b01,NK,Mono,3,112,2.6785714285714284
+bag1,Bag 1 (paired),b01,NK,Neutro,0,112,0.0
+bag1,Bag 1 (paired),b01,NK,Baso/pDC,6,112,5.357142857142857
+bag1,Bag 1 (paired),b01,Mono,T,2,273,0.7326007326007326
+bag1,Bag 1 (paired),b01,Mono,B,3,273,1.098901098901099
+bag1,Bag 1 (paired),b01,Mono,NK,4,273,1.465201465201465
+bag1,Bag 1 (paired),b01,Mono,Mono,242,273,88.64468864468864
+bag1,Bag 1 (paired),b01,Mono,Neutro,11,273,4.029304029304029
+bag1,Bag 1 (paired),b01,Mono,Baso/pDC,11,273,4.029304029304029
+bag1,Bag 1 (paired),b01,Neutro,T,51,1733,2.942873629544143
+bag1,Bag 1 (paired),b01,Neutro,B,30,1733,1.7311021350259665
+bag1,Bag 1 (paired),b01,Neutro,NK,131,1733,7.559145989613387
+bag1,Bag 1 (paired),b01,Neutro,Mono,30,1733,1.7311021350259665
+bag1,Bag 1 (paired),b01,Neutro,Neutro,1461,1733,84.30467397576457
+bag1,Bag 1 (paired),b01,Neutro,Baso/pDC,30,1733,1.7311021350259665
+bag1,Bag 1 (paired),b01,Baso/pDC,T,2,49,4.081632653061225
+bag1,Bag 1 (paired),b01,Baso/pDC,B,4,49,8.16326530612245
+bag1,Bag 1 (paired),b01,Baso/pDC,NK,4,49,8.16326530612245
+bag1,Bag 1 (paired),b01,Baso/pDC,Mono,14,49,28.571428571428573
+bag1,Bag 1 (paired),b01,Baso/pDC,Neutro,6,49,12.244897959183673
+bag1,Bag 1 (paired),b01,Baso/pDC,Baso/pDC,19,49,38.775510204081634
+bag4,Bag 4,summed,T,T,338,781,43.27784891165173
+bag4,Bag 4,summed,T,B,122,781,15.620998719590268
+bag4,Bag 4,summed,T,NK,152,781,19.46222791293214
+bag4,Bag 4,summed,T,Mono,51,781,6.530089628681178
+bag4,Bag 4,summed,T,Neutro,107,781,13.700384122919335
+bag4,Bag 4,summed,T,Baso/pDC,11,781,1.408450704225352
+bag4,Bag 4,summed,B,T,4,49,8.16326530612245
+bag4,Bag 4,summed,B,B,29,49,59.183673469387756
+bag4,Bag 4,summed,B,NK,5,49,10.204081632653061
+bag4,Bag 4,summed,B,Mono,3,49,6.122448979591836
+bag4,Bag 4,summed,B,Neutro,8,49,16.3265306122449
+bag4,Bag 4,summed,B,Baso/pDC,0,49,0.0
+bag4,Bag 4,summed,NK,T,28,146,19.17808219178082
+bag4,Bag 4,summed,NK,B,7,146,4.794520547945205
+bag4,Bag 4,summed,NK,NK,99,146,67.8082191780822
+bag4,Bag 4,summed,NK,Mono,3,146,2.0547945205479454
+bag4,Bag 4,summed,NK,Neutro,3,146,2.0547945205479454
+bag4,Bag 4,summed,NK,Baso/pDC,6,146,4.109589041095891
+bag4,Bag 4,summed,Mono,T,3,607,0.4942339373970346
+bag4,Bag 4,summed,Mono,B,10,607,1.6474464579901154
+bag4,Bag 4,summed,Mono,NK,10,607,1.6474464579901154
+bag4,Bag 4,summed,Mono,Mono,519,607,85.50247116968698
+bag4,Bag 4,summed,Mono,Neutro,24,607,3.9538714991762767
+bag4,Bag 4,summed,Mono,Baso/pDC,41,607,6.754530477759473
+bag4,Bag 4,summed,Neutro,T,51,2237,2.2798390701832814
+bag4,Bag 4,summed,Neutro,B,110,2237,4.917299955297273
+bag4,Bag 4,summed,Neutro,NK,183,2237,8.18059901654001
+bag4,Bag 4,summed,Neutro,Mono,70,2237,3.129190880643719
+bag4,Bag 4,summed,Neutro,Neutro,1792,2237,80.10728654447921
+bag4,Bag 4,summed,Neutro,Baso/pDC,31,2237,1.3857845328565042
+bag4,Bag 4,summed,Baso/pDC,T,1,99,1.0101010101010102
+bag4,Bag 4,summed,Baso/pDC,B,7,99,7.070707070707071
+bag4,Bag 4,summed,Baso/pDC,NK,4,99,4.040404040404041
+bag4,Bag 4,summed,Baso/pDC,Mono,35,99,35.35353535353536
+bag4,Bag 4,summed,Baso/pDC,Neutro,19,99,19.19191919191919
+bag4,Bag 4,summed,Baso/pDC,Baso/pDC,33,99,33.333333333333336
+bag4,Bag 4,b10,T,T,72,89,80.89887640449439
+bag4,Bag 4,b10,T,B,4,89,4.49438202247191
+bag4,Bag 4,b10,T,NK,13,89,14.606741573033707
+bag4,Bag 4,b10,T,Mono,0,89,0.0
+bag4,Bag 4,b10,T,Neutro,0,89,0.0
+bag4,Bag 4,b10,T,Baso/pDC,0,89,0.0
+bag4,Bag 4,b10,B,T,4,39,10.256410256410257
+bag4,Bag 4,b10,B,B,26,39,66.66666666666667
+bag4,Bag 4,b10,B,NK,1,39,2.5641025641025643
+bag4,Bag 4,b10,B,Mono,2,39,5.128205128205129
+bag4,Bag 4,b10,B,Neutro,6,39,15.384615384615385
+bag4,Bag 4,b10,B,Baso/pDC,0,39,0.0
+bag4,Bag 4,b10,NK,T,13,34,38.23529411764706
+bag4,Bag 4,b10,NK,B,1,34,2.9411764705882355
+bag4,Bag 4,b10,NK,NK,18,34,52.94117647058823
+bag4,Bag 4,b10,NK,Mono,0,34,0.0
+bag4,Bag 4,b10,NK,Neutro,0,34,0.0
+bag4,Bag 4,b10,NK,Baso/pDC,2,34,5.882352941176471
+bag4,Bag 4,b10,Mono,T,1,334,0.2994011976047904
+bag4,Bag 4,b10,Mono,B,8,334,2.395209580838323
+bag4,Bag 4,b10,Mono,NK,4,334,1.1976047904191616
+bag4,Bag 4,b10,Mono,Mono,285,334,85.32934131736526
+bag4,Bag 4,b10,Mono,Neutro,12,334,3.592814371257485
+bag4,Bag 4,b10,Mono,Baso/pDC,24,334,7.18562874251497
+bag4,Bag 4,b10,Neutro,T,11,504,2.1825396825396823
+bag4,Bag 4,b10,Neutro,B,14,504,2.7777777777777777
+bag4,Bag 4,b10,Neutro,NK,35,504,6.944444444444445
+bag4,Bag 4,b10,Neutro,Mono,38,504,7.5396825396825395
+bag4,Bag 4,b10,Neutro,Neutro,395,504,78.37301587301587
+bag4,Bag 4,b10,Neutro,Baso/pDC,11,504,2.1825396825396823
+bag4,Bag 4,b10,Baso/pDC,T,0,50,0.0
+bag4,Bag 4,b10,Baso/pDC,B,3,50,6.0
+bag4,Bag 4,b10,Baso/pDC,NK,1,50,2.0
+bag4,Bag 4,b10,Baso/pDC,Mono,18,50,36.0
+bag4,Bag 4,b10,Baso/pDC,Neutro,13,50,26.0
+bag4,Bag 4,b10,Baso/pDC,Baso/pDC,15,50,30.0
+bag4,Bag 4,b01,T,T,266,692,38.4393063583815
+bag4,Bag 4,b01,T,B,118,692,17.052023121387283
+bag4,Bag 4,b01,T,NK,139,692,20.08670520231214
+bag4,Bag 4,b01,T,Mono,51,692,7.369942196531792
+bag4,Bag 4,b01,T,Neutro,107,692,15.46242774566474
+bag4,Bag 4,b01,T,Baso/pDC,11,692,1.5895953757225434
+bag4,Bag 4,b01,B,T,0,10,0.0
+bag4,Bag 4,b01,B,B,3,10,30.0
+bag4,Bag 4,b01,B,NK,4,10,40.0
+bag4,Bag 4,b01,B,Mono,1,10,10.0
+bag4,Bag 4,b01,B,Neutro,2,10,20.0
+bag4,Bag 4,b01,B,Baso/pDC,0,10,0.0
+bag4,Bag 4,b01,NK,T,15,112,13.392857142857142
+bag4,Bag 4,b01,NK,B,6,112,5.357142857142857
+bag4,Bag 4,b01,NK,NK,81,112,72.32142857142857
+bag4,Bag 4,b01,NK,Mono,3,112,2.6785714285714284
+bag4,Bag 4,b01,NK,Neutro,3,112,2.6785714285714284
+bag4,Bag 4,b01,NK,Baso/pDC,4,112,3.5714285714285716
+bag4,Bag 4,b01,Mono,T,2,273,0.7326007326007326
+bag4,Bag 4,b01,Mono,B,2,273,0.7326007326007326
+bag4,Bag 4,b01,Mono,NK,6,273,2.197802197802198
+bag4,Bag 4,b01,Mono,Mono,234,273,85.71428571428571
+bag4,Bag 4,b01,Mono,Neutro,12,273,4.395604395604396
+bag4,Bag 4,b01,Mono,Baso/pDC,17,273,6.227106227106227
+bag4,Bag 4,b01,Neutro,T,40,1733,2.308136180034622
+bag4,Bag 4,b01,Neutro,B,96,1733,5.539526832083093
+bag4,Bag 4,b01,Neutro,NK,148,1733,8.540103866128101
+bag4,Bag 4,b01,Neutro,Mono,32,1733,1.8465089440276976
+bag4,Bag 4,b01,Neutro,Neutro,1397,1733,80.61165608770918
+bag4,Bag 4,b01,Neutro,Baso/pDC,20,1733,1.154068090017311
+bag4,Bag 4,b01,Baso/pDC,T,1,49,2.0408163265306123
+bag4,Bag 4,b01,Baso/pDC,B,4,49,8.16326530612245
+bag4,Bag 4,b01,Baso/pDC,NK,3,49,6.122448979591836
+bag4,Bag 4,b01,Baso/pDC,Mono,17,49,34.69387755102041
+bag4,Bag 4,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+bag4,Bag 4,b01,Baso/pDC,Baso/pDC,18,49,36.734693877551024
+bag16,Bag 16,summed,T,T,307,781,39.30857874519846
+bag16,Bag 16,summed,T,B,128,781,16.389244558258643
+bag16,Bag 16,summed,T,NK,162,781,20.742637644046095
+bag16,Bag 16,summed,T,Mono,44,781,5.633802816901408
+bag16,Bag 16,summed,T,Neutro,117,781,14.98079385403329
+bag16,Bag 16,summed,T,Baso/pDC,23,781,2.9449423815621
+bag16,Bag 16,summed,B,T,6,49,12.244897959183673
+bag16,Bag 16,summed,B,B,26,49,53.06122448979592
+bag16,Bag 16,summed,B,NK,3,49,6.122448979591836
+bag16,Bag 16,summed,B,Mono,4,49,8.16326530612245
+bag16,Bag 16,summed,B,Neutro,8,49,16.3265306122449
+bag16,Bag 16,summed,B,Baso/pDC,2,49,4.081632653061225
+bag16,Bag 16,summed,NK,T,25,146,17.123287671232877
+bag16,Bag 16,summed,NK,B,17,146,11.643835616438356
+bag16,Bag 16,summed,NK,NK,89,146,60.95890410958904
+bag16,Bag 16,summed,NK,Mono,4,146,2.73972602739726
+bag16,Bag 16,summed,NK,Neutro,1,146,0.684931506849315
+bag16,Bag 16,summed,NK,Baso/pDC,10,146,6.8493150684931505
+bag16,Bag 16,summed,Mono,T,8,607,1.3179571663920921
+bag16,Bag 16,summed,Mono,B,11,607,1.812191103789127
+bag16,Bag 16,summed,Mono,NK,18,607,2.9654036243822075
+bag16,Bag 16,summed,Mono,Mono,474,607,78.08896210873147
+bag16,Bag 16,summed,Mono,Neutro,22,607,3.624382207578254
+bag16,Bag 16,summed,Mono,Baso/pDC,74,607,12.191103789126853
+bag16,Bag 16,summed,Neutro,T,46,2237,2.056325435851587
+bag16,Bag 16,summed,Neutro,B,53,2237,2.3692445239159587
+bag16,Bag 16,summed,Neutro,NK,231,2237,10.326329906124274
+bag16,Bag 16,summed,Neutro,Mono,66,2237,2.950379973178364
+bag16,Bag 16,summed,Neutro,Neutro,1706,2237,76.26285203397407
+bag16,Bag 16,summed,Neutro,Baso/pDC,135,2237,6.034868126955744
+bag16,Bag 16,summed,Baso/pDC,T,1,99,1.0101010101010102
+bag16,Bag 16,summed,Baso/pDC,B,10,99,10.1010101010101
+bag16,Bag 16,summed,Baso/pDC,NK,9,99,9.090909090909092
+bag16,Bag 16,summed,Baso/pDC,Mono,28,99,28.282828282828284
+bag16,Bag 16,summed,Baso/pDC,Neutro,17,99,17.171717171717173
+bag16,Bag 16,summed,Baso/pDC,Baso/pDC,34,99,34.343434343434346
+bag16,Bag 16,b10,T,T,65,89,73.03370786516854
+bag16,Bag 16,b10,T,B,11,89,12.359550561797754
+bag16,Bag 16,b10,T,NK,13,89,14.606741573033707
+bag16,Bag 16,b10,T,Mono,0,89,0.0
+bag16,Bag 16,b10,T,Neutro,0,89,0.0
+bag16,Bag 16,b10,T,Baso/pDC,0,89,0.0
+bag16,Bag 16,b10,B,T,6,39,15.384615384615385
+bag16,Bag 16,b10,B,B,22,39,56.41025641025641
+bag16,Bag 16,b10,B,NK,0,39,0.0
+bag16,Bag 16,b10,B,Mono,3,39,7.6923076923076925
+bag16,Bag 16,b10,B,Neutro,6,39,15.384615384615385
+bag16,Bag 16,b10,B,Baso/pDC,2,39,5.128205128205129
+bag16,Bag 16,b10,NK,T,10,34,29.41176470588235
+bag16,Bag 16,b10,NK,B,3,34,8.823529411764707
+bag16,Bag 16,b10,NK,NK,20,34,58.8235294117647
+bag16,Bag 16,b10,NK,Mono,1,34,2.9411764705882355
+bag16,Bag 16,b10,NK,Neutro,0,34,0.0
+bag16,Bag 16,b10,NK,Baso/pDC,0,34,0.0
+bag16,Bag 16,b10,Mono,T,5,334,1.4970059880239521
+bag16,Bag 16,b10,Mono,B,9,334,2.694610778443114
+bag16,Bag 16,b10,Mono,NK,3,334,0.8982035928143712
+bag16,Bag 16,b10,Mono,Mono,272,334,81.437125748503
+bag16,Bag 16,b10,Mono,Neutro,11,334,3.2934131736526946
+bag16,Bag 16,b10,Mono,Baso/pDC,34,334,10.179640718562874
+bag16,Bag 16,b10,Neutro,T,12,504,2.380952380952381
+bag16,Bag 16,b10,Neutro,B,9,504,1.7857142857142858
+bag16,Bag 16,b10,Neutro,NK,35,504,6.944444444444445
+bag16,Bag 16,b10,Neutro,Mono,40,504,7.936507936507937
+bag16,Bag 16,b10,Neutro,Neutro,369,504,73.21428571428571
+bag16,Bag 16,b10,Neutro,Baso/pDC,39,504,7.738095238095238
+bag16,Bag 16,b10,Baso/pDC,T,0,50,0.0
+bag16,Bag 16,b10,Baso/pDC,B,3,50,6.0
+bag16,Bag 16,b10,Baso/pDC,NK,4,50,8.0
+bag16,Bag 16,b10,Baso/pDC,Mono,18,50,36.0
+bag16,Bag 16,b10,Baso/pDC,Neutro,12,50,24.0
+bag16,Bag 16,b10,Baso/pDC,Baso/pDC,13,50,26.0
+bag16,Bag 16,b01,T,T,242,692,34.971098265895954
+bag16,Bag 16,b01,T,B,117,692,16.90751445086705
+bag16,Bag 16,b01,T,NK,149,692,21.53179190751445
+bag16,Bag 16,b01,T,Mono,44,692,6.358381502890174
+bag16,Bag 16,b01,T,Neutro,117,692,16.90751445086705
+bag16,Bag 16,b01,T,Baso/pDC,23,692,3.3236994219653178
+bag16,Bag 16,b01,B,T,0,10,0.0
+bag16,Bag 16,b01,B,B,4,10,40.0
+bag16,Bag 16,b01,B,NK,3,10,30.0
+bag16,Bag 16,b01,B,Mono,1,10,10.0
+bag16,Bag 16,b01,B,Neutro,2,10,20.0
+bag16,Bag 16,b01,B,Baso/pDC,0,10,0.0
+bag16,Bag 16,b01,NK,T,15,112,13.392857142857142
+bag16,Bag 16,b01,NK,B,14,112,12.5
+bag16,Bag 16,b01,NK,NK,69,112,61.607142857142854
+bag16,Bag 16,b01,NK,Mono,3,112,2.6785714285714284
+bag16,Bag 16,b01,NK,Neutro,1,112,0.8928571428571429
+bag16,Bag 16,b01,NK,Baso/pDC,10,112,8.928571428571429
+bag16,Bag 16,b01,Mono,T,3,273,1.098901098901099
+bag16,Bag 16,b01,Mono,B,2,273,0.7326007326007326
+bag16,Bag 16,b01,Mono,NK,15,273,5.4945054945054945
+bag16,Bag 16,b01,Mono,Mono,202,273,73.99267399267399
+bag16,Bag 16,b01,Mono,Neutro,11,273,4.029304029304029
+bag16,Bag 16,b01,Mono,Baso/pDC,40,273,14.652014652014651
+bag16,Bag 16,b01,Neutro,T,34,1733,1.9619157530294287
+bag16,Bag 16,b01,Neutro,B,44,1733,2.538949798038084
+bag16,Bag 16,b01,Neutro,NK,196,1733,11.309867282169648
+bag16,Bag 16,b01,Neutro,Mono,26,1733,1.5002885170225044
+bag16,Bag 16,b01,Neutro,Neutro,1337,1733,77.14945181765724
+bag16,Bag 16,b01,Neutro,Baso/pDC,96,1733,5.539526832083093
+bag16,Bag 16,b01,Baso/pDC,T,1,49,2.0408163265306123
+bag16,Bag 16,b01,Baso/pDC,B,7,49,14.285714285714286
+bag16,Bag 16,b01,Baso/pDC,NK,5,49,10.204081632653061
+bag16,Bag 16,b01,Baso/pDC,Mono,10,49,20.408163265306122
+bag16,Bag 16,b01,Baso/pDC,Neutro,5,49,10.204081632653061
+bag16,Bag 16,b01,Baso/pDC,Baso/pDC,21,49,42.857142857142854
+bagfov,Bag FOV (~8),summed,T,T,313,781,40.07682458386684
+bagfov,Bag FOV (~8),summed,T,B,130,781,16.645326504481435
+bagfov,Bag FOV (~8),summed,T,NK,159,781,20.358514724711906
+bagfov,Bag FOV (~8),summed,T,Mono,45,781,5.761843790012804
+bagfov,Bag FOV (~8),summed,T,Neutro,119,781,15.236875800256081
+bagfov,Bag FOV (~8),summed,T,Baso/pDC,15,781,1.9206145966709347
+bagfov,Bag FOV (~8),summed,B,T,7,49,14.285714285714286
+bagfov,Bag FOV (~8),summed,B,B,25,49,51.02040816326531
+bagfov,Bag FOV (~8),summed,B,NK,3,49,6.122448979591836
+bagfov,Bag FOV (~8),summed,B,Mono,3,49,6.122448979591836
+bagfov,Bag FOV (~8),summed,B,Neutro,9,49,18.367346938775512
+bagfov,Bag FOV (~8),summed,B,Baso/pDC,2,49,4.081632653061225
+bagfov,Bag FOV (~8),summed,NK,T,27,146,18.493150684931507
+bagfov,Bag FOV (~8),summed,NK,B,13,146,8.904109589041095
+bagfov,Bag FOV (~8),summed,NK,NK,92,146,63.013698630136986
+bagfov,Bag FOV (~8),summed,NK,Mono,3,146,2.0547945205479454
+bagfov,Bag FOV (~8),summed,NK,Neutro,0,146,0.0
+bagfov,Bag FOV (~8),summed,NK,Baso/pDC,11,146,7.534246575342466
+bagfov,Bag FOV (~8),summed,Mono,T,6,607,0.9884678747940692
+bagfov,Bag FOV (~8),summed,Mono,B,4,607,0.6589785831960461
+bagfov,Bag FOV (~8),summed,Mono,NK,9,607,1.4827018121911038
+bagfov,Bag FOV (~8),summed,Mono,Mono,512,607,84.3492586490939
+bagfov,Bag FOV (~8),summed,Mono,Neutro,23,607,3.7891268533772653
+bagfov,Bag FOV (~8),summed,Mono,Baso/pDC,53,607,8.731466227347612
+bagfov,Bag FOV (~8),summed,Neutro,T,51,2237,2.2798390701832814
+bagfov,Bag FOV (~8),summed,Neutro,B,65,2237,2.905677246312025
+bagfov,Bag FOV (~8),summed,Neutro,NK,185,2237,8.270004470272687
+bagfov,Bag FOV (~8),summed,Neutro,Mono,72,2237,3.218596334376397
+bagfov,Bag FOV (~8),summed,Neutro,Neutro,1820,2237,81.3589628967367
+bagfov,Bag FOV (~8),summed,Neutro,Baso/pDC,44,2237,1.9669199821189092
+bagfov,Bag FOV (~8),summed,Baso/pDC,T,2,99,2.0202020202020203
+bagfov,Bag FOV (~8),summed,Baso/pDC,B,8,99,8.080808080808081
+bagfov,Bag FOV (~8),summed,Baso/pDC,NK,10,99,10.1010101010101
+bagfov,Bag FOV (~8),summed,Baso/pDC,Mono,28,99,28.282828282828284
+bagfov,Bag FOV (~8),summed,Baso/pDC,Neutro,17,99,17.171717171717173
+bagfov,Bag FOV (~8),summed,Baso/pDC,Baso/pDC,34,99,34.343434343434346
+bagfov,Bag FOV (~8),b10,T,T,73,89,82.02247191011236
+bagfov,Bag FOV (~8),b10,T,B,5,89,5.617977528089888
+bagfov,Bag FOV (~8),b10,T,NK,11,89,12.359550561797754
+bagfov,Bag FOV (~8),b10,T,Mono,0,89,0.0
+bagfov,Bag FOV (~8),b10,T,Neutro,0,89,0.0
+bagfov,Bag FOV (~8),b10,T,Baso/pDC,0,89,0.0
+bagfov,Bag FOV (~8),b10,B,T,5,39,12.820512820512821
+bagfov,Bag FOV (~8),b10,B,B,22,39,56.41025641025641
+bagfov,Bag FOV (~8),b10,B,NK,1,39,2.5641025641025643
+bagfov,Bag FOV (~8),b10,B,Mono,2,39,5.128205128205129
+bagfov,Bag FOV (~8),b10,B,Neutro,7,39,17.94871794871795
+bagfov,Bag FOV (~8),b10,B,Baso/pDC,2,39,5.128205128205129
+bagfov,Bag FOV (~8),b10,NK,T,12,34,35.294117647058826
+bagfov,Bag FOV (~8),b10,NK,B,3,34,8.823529411764707
+bagfov,Bag FOV (~8),b10,NK,NK,19,34,55.88235294117647
+bagfov,Bag FOV (~8),b10,NK,Mono,0,34,0.0
+bagfov,Bag FOV (~8),b10,NK,Neutro,0,34,0.0
+bagfov,Bag FOV (~8),b10,NK,Baso/pDC,0,34,0.0
+bagfov,Bag FOV (~8),b10,Mono,T,3,334,0.8982035928143712
+bagfov,Bag FOV (~8),b10,Mono,B,1,334,0.2994011976047904
+bagfov,Bag FOV (~8),b10,Mono,NK,5,334,1.4970059880239521
+bagfov,Bag FOV (~8),b10,Mono,Mono,293,334,87.72455089820359
+bagfov,Bag FOV (~8),b10,Mono,Neutro,12,334,3.592814371257485
+bagfov,Bag FOV (~8),b10,Mono,Baso/pDC,20,334,5.9880239520958085
+bagfov,Bag FOV (~8),b10,Neutro,T,13,504,2.5793650793650795
+bagfov,Bag FOV (~8),b10,Neutro,B,16,504,3.1746031746031744
+bagfov,Bag FOV (~8),b10,Neutro,NK,39,504,7.738095238095238
+bagfov,Bag FOV (~8),b10,Neutro,Mono,41,504,8.134920634920634
+bagfov,Bag FOV (~8),b10,Neutro,Neutro,387,504,76.78571428571429
+bagfov,Bag FOV (~8),b10,Neutro,Baso/pDC,8,504,1.5873015873015872
+bagfov,Bag FOV (~8),b10,Baso/pDC,T,1,50,2.0
+bagfov,Bag FOV (~8),b10,Baso/pDC,B,3,50,6.0
+bagfov,Bag FOV (~8),b10,Baso/pDC,NK,4,50,8.0
+bagfov,Bag FOV (~8),b10,Baso/pDC,Mono,17,50,34.0
+bagfov,Bag FOV (~8),b10,Baso/pDC,Neutro,11,50,22.0
+bagfov,Bag FOV (~8),b10,Baso/pDC,Baso/pDC,14,50,28.0
+bagfov,Bag FOV (~8),b01,T,T,240,692,34.68208092485549
+bagfov,Bag FOV (~8),b01,T,B,125,692,18.063583815028903
+bagfov,Bag FOV (~8),b01,T,NK,148,692,21.387283236994218
+bagfov,Bag FOV (~8),b01,T,Mono,45,692,6.502890173410405
+bagfov,Bag FOV (~8),b01,T,Neutro,119,692,17.196531791907514
+bagfov,Bag FOV (~8),b01,T,Baso/pDC,15,692,2.167630057803468
+bagfov,Bag FOV (~8),b01,B,T,2,10,20.0
+bagfov,Bag FOV (~8),b01,B,B,3,10,30.0
+bagfov,Bag FOV (~8),b01,B,NK,2,10,20.0
+bagfov,Bag FOV (~8),b01,B,Mono,1,10,10.0
+bagfov,Bag FOV (~8),b01,B,Neutro,2,10,20.0
+bagfov,Bag FOV (~8),b01,B,Baso/pDC,0,10,0.0
+bagfov,Bag FOV (~8),b01,NK,T,15,112,13.392857142857142
+bagfov,Bag FOV (~8),b01,NK,B,10,112,8.928571428571429
+bagfov,Bag FOV (~8),b01,NK,NK,73,112,65.17857142857143
+bagfov,Bag FOV (~8),b01,NK,Mono,3,112,2.6785714285714284
+bagfov,Bag FOV (~8),b01,NK,Neutro,0,112,0.0
+bagfov,Bag FOV (~8),b01,NK,Baso/pDC,11,112,9.821428571428571
+bagfov,Bag FOV (~8),b01,Mono,T,3,273,1.098901098901099
+bagfov,Bag FOV (~8),b01,Mono,B,3,273,1.098901098901099
+bagfov,Bag FOV (~8),b01,Mono,NK,4,273,1.465201465201465
+bagfov,Bag FOV (~8),b01,Mono,Mono,219,273,80.21978021978022
+bagfov,Bag FOV (~8),b01,Mono,Neutro,11,273,4.029304029304029
+bagfov,Bag FOV (~8),b01,Mono,Baso/pDC,33,273,12.087912087912088
+bagfov,Bag FOV (~8),b01,Neutro,T,38,1733,2.192729371032891
+bagfov,Bag FOV (~8),b01,Neutro,B,49,1733,2.827466820542412
+bagfov,Bag FOV (~8),b01,Neutro,NK,146,1733,8.424697057126371
+bagfov,Bag FOV (~8),b01,Neutro,Mono,31,1733,1.788805539526832
+bagfov,Bag FOV (~8),b01,Neutro,Neutro,1433,1733,82.68897864974033
+bagfov,Bag FOV (~8),b01,Neutro,Baso/pDC,36,1733,2.07732256203116
+bagfov,Bag FOV (~8),b01,Baso/pDC,T,1,49,2.0408163265306123
+bagfov,Bag FOV (~8),b01,Baso/pDC,B,5,49,10.204081632653061
+bagfov,Bag FOV (~8),b01,Baso/pDC,NK,6,49,12.244897959183673
+bagfov,Bag FOV (~8),b01,Baso/pDC,Mono,11,49,22.448979591836736
+bagfov,Bag FOV (~8),b01,Baso/pDC,Neutro,6,49,12.244897959183673
+bagfov,Bag FOV (~8),b01,Baso/pDC,Baso/pDC,20,49,40.816326530612244
+bag64,Bag 64,summed,T,T,51,781,6.530089628681178
+bag64,Bag 64,summed,T,B,37,781,4.7375160051216385
+bag64,Bag 64,summed,T,NK,54,781,6.914212548015365
+bag64,Bag 64,summed,T,Mono,496,781,63.508322663252244
+bag64,Bag 64,summed,T,Neutro,131,781,16.77336747759283
+bag64,Bag 64,summed,T,Baso/pDC,12,781,1.5364916773367479
+bag64,Bag 64,summed,B,T,15,49,30.612244897959183
+bag64,Bag 64,summed,B,B,7,49,14.285714285714286
+bag64,Bag 64,summed,B,NK,10,49,20.408163265306122
+bag64,Bag 64,summed,B,Mono,8,49,16.3265306122449
+bag64,Bag 64,summed,B,Neutro,7,49,14.285714285714286
+bag64,Bag 64,summed,B,Baso/pDC,2,49,4.081632653061225
+bag64,Bag 64,summed,NK,T,18,146,12.32876712328767
+bag64,Bag 64,summed,NK,B,11,146,7.534246575342466
+bag64,Bag 64,summed,NK,NK,12,146,8.219178082191782
+bag64,Bag 64,summed,NK,Mono,73,146,50.0
+bag64,Bag 64,summed,NK,Neutro,26,146,17.80821917808219
+bag64,Bag 64,summed,NK,Baso/pDC,6,146,4.109589041095891
+bag64,Bag 64,summed,Mono,T,34,607,5.601317957166392
+bag64,Bag 64,summed,Mono,B,82,607,13.509060955518946
+bag64,Bag 64,summed,Mono,NK,6,607,0.9884678747940692
+bag64,Bag 64,summed,Mono,Mono,453,607,74.62932454695222
+bag64,Bag 64,summed,Mono,Neutro,22,607,3.624382207578254
+bag64,Bag 64,summed,Mono,Baso/pDC,10,607,1.6474464579901154
+bag64,Bag 64,summed,Neutro,T,24,2237,1.0728654447921324
+bag64,Bag 64,summed,Neutro,B,260,2237,11.6227089852481
+bag64,Bag 64,summed,Neutro,NK,193,2237,8.627626285203398
+bag64,Bag 64,summed,Neutro,Mono,275,2237,12.293249888243183
+bag64,Bag 64,summed,Neutro,Neutro,1377,2237,61.55565489494859
+bag64,Bag 64,summed,Neutro,Baso/pDC,108,2237,4.827894501564596
+bag64,Bag 64,summed,Baso/pDC,T,6,99,6.0606060606060606
+bag64,Bag 64,summed,Baso/pDC,B,19,99,19.19191919191919
+bag64,Bag 64,summed,Baso/pDC,NK,3,99,3.0303030303030303
+bag64,Bag 64,summed,Baso/pDC,Mono,53,99,53.535353535353536
+bag64,Bag 64,summed,Baso/pDC,Neutro,14,99,14.141414141414142
+bag64,Bag 64,summed,Baso/pDC,Baso/pDC,4,99,4.040404040404041
+bag64,Bag 64,b10,T,T,44,89,49.438202247191015
+bag64,Bag 64,b10,T,B,4,89,4.49438202247191
+bag64,Bag 64,b10,T,NK,36,89,40.449438202247194
+bag64,Bag 64,b10,T,Mono,1,89,1.1235955056179776
+bag64,Bag 64,b10,T,Neutro,2,89,2.247191011235955
+bag64,Bag 64,b10,T,Baso/pDC,2,89,2.247191011235955
+bag64,Bag 64,b10,B,T,15,39,38.46153846153846
+bag64,Bag 64,b10,B,B,6,39,15.384615384615385
+bag64,Bag 64,b10,B,NK,9,39,23.076923076923077
+bag64,Bag 64,b10,B,Mono,1,39,2.5641025641025643
+bag64,Bag 64,b10,B,Neutro,7,39,17.94871794871795
+bag64,Bag 64,b10,B,Baso/pDC,1,39,2.5641025641025643
+bag64,Bag 64,b10,NK,T,17,34,50.0
+bag64,Bag 64,b10,NK,B,0,34,0.0
+bag64,Bag 64,b10,NK,NK,11,34,32.35294117647059
+bag64,Bag 64,b10,NK,Mono,0,34,0.0
+bag64,Bag 64,b10,NK,Neutro,5,34,14.705882352941176
+bag64,Bag 64,b10,NK,Baso/pDC,1,34,2.9411764705882355
+bag64,Bag 64,b10,Mono,T,4,334,1.1976047904191616
+bag64,Bag 64,b10,Mono,B,81,334,24.251497005988025
+bag64,Bag 64,b10,Mono,NK,4,334,1.1976047904191616
+bag64,Bag 64,b10,Mono,Mono,223,334,66.76646706586827
+bag64,Bag 64,b10,Mono,Neutro,15,334,4.491017964071856
+bag64,Bag 64,b10,Mono,Baso/pDC,7,334,2.095808383233533
+bag64,Bag 64,b10,Neutro,T,20,504,3.9682539682539684
+bag64,Bag 64,b10,Neutro,B,72,504,14.285714285714286
+bag64,Bag 64,b10,Neutro,NK,26,504,5.158730158730159
+bag64,Bag 64,b10,Neutro,Mono,34,504,6.746031746031746
+bag64,Bag 64,b10,Neutro,Neutro,323,504,64.08730158730158
+bag64,Bag 64,b10,Neutro,Baso/pDC,29,504,5.753968253968254
+bag64,Bag 64,b10,Baso/pDC,T,2,50,4.0
+bag64,Bag 64,b10,Baso/pDC,B,11,50,22.0
+bag64,Bag 64,b10,Baso/pDC,NK,2,50,4.0
+bag64,Bag 64,b10,Baso/pDC,Mono,21,50,42.0
+bag64,Bag 64,b10,Baso/pDC,Neutro,11,50,22.0
+bag64,Bag 64,b10,Baso/pDC,Baso/pDC,3,50,6.0
+bag64,Bag 64,b01,T,T,7,692,1.0115606936416186
+bag64,Bag 64,b01,T,B,33,692,4.76878612716763
+bag64,Bag 64,b01,T,NK,18,692,2.601156069364162
+bag64,Bag 64,b01,T,Mono,495,692,71.53179190751445
+bag64,Bag 64,b01,T,Neutro,129,692,18.641618497109828
+bag64,Bag 64,b01,T,Baso/pDC,10,692,1.4450867052023122
+bag64,Bag 64,b01,B,T,0,10,0.0
+bag64,Bag 64,b01,B,B,1,10,10.0
+bag64,Bag 64,b01,B,NK,1,10,10.0
+bag64,Bag 64,b01,B,Mono,7,10,70.0
+bag64,Bag 64,b01,B,Neutro,0,10,0.0
+bag64,Bag 64,b01,B,Baso/pDC,1,10,10.0
+bag64,Bag 64,b01,NK,T,1,112,0.8928571428571429
+bag64,Bag 64,b01,NK,B,11,112,9.821428571428571
+bag64,Bag 64,b01,NK,NK,1,112,0.8928571428571429
+bag64,Bag 64,b01,NK,Mono,73,112,65.17857142857143
+bag64,Bag 64,b01,NK,Neutro,21,112,18.75
+bag64,Bag 64,b01,NK,Baso/pDC,5,112,4.464285714285714
+bag64,Bag 64,b01,Mono,T,30,273,10.989010989010989
+bag64,Bag 64,b01,Mono,B,1,273,0.3663003663003663
+bag64,Bag 64,b01,Mono,NK,2,273,0.7326007326007326
+bag64,Bag 64,b01,Mono,Mono,230,273,84.24908424908425
+bag64,Bag 64,b01,Mono,Neutro,7,273,2.5641025641025643
+bag64,Bag 64,b01,Mono,Baso/pDC,3,273,1.098901098901099
+bag64,Bag 64,b01,Neutro,T,4,1733,0.2308136180034622
+bag64,Bag 64,b01,Neutro,B,188,1733,10.848240046162724
+bag64,Bag 64,b01,Neutro,NK,167,1733,9.636468551644548
+bag64,Bag 64,b01,Neutro,Mono,241,1733,13.906520484708597
+bag64,Bag 64,b01,Neutro,Neutro,1054,1733,60.819388343912294
+bag64,Bag 64,b01,Neutro,Baso/pDC,79,1733,4.558568955568378
+bag64,Bag 64,b01,Baso/pDC,T,4,49,8.16326530612245
+bag64,Bag 64,b01,Baso/pDC,B,8,49,16.3265306122449
+bag64,Bag 64,b01,Baso/pDC,NK,1,49,2.0408163265306123
+bag64,Bag 64,b01,Baso/pDC,Mono,32,49,65.3061224489796
+bag64,Bag 64,b01,Baso/pDC,Neutro,3,49,6.122448979591836
+bag64,Bag 64,b01,Baso/pDC,Baso/pDC,1,49,2.0408163265306123
+bag256,Bag 256,summed,T,T,101,781,12.93213828425096
+bag256,Bag 256,summed,T,B,135,781,17.285531370038413
+bag256,Bag 256,summed,T,NK,110,781,14.084507042253522
+bag256,Bag 256,summed,T,Mono,31,781,3.9692701664532652
+bag256,Bag 256,summed,T,Neutro,375,781,48.015364916773365
+bag256,Bag 256,summed,T,Baso/pDC,29,781,3.7131882202304736
+bag256,Bag 256,summed,B,T,2,49,4.081632653061225
+bag256,Bag 256,summed,B,B,15,49,30.612244897959183
+bag256,Bag 256,summed,B,NK,1,49,2.0408163265306123
+bag256,Bag 256,summed,B,Mono,16,49,32.6530612244898
+bag256,Bag 256,summed,B,Neutro,9,49,18.367346938775512
+bag256,Bag 256,summed,B,Baso/pDC,6,49,12.244897959183673
+bag256,Bag 256,summed,NK,T,16,146,10.95890410958904
+bag256,Bag 256,summed,NK,B,28,146,19.17808219178082
+bag256,Bag 256,summed,NK,NK,13,146,8.904109589041095
+bag256,Bag 256,summed,NK,Mono,7,146,4.794520547945205
+bag256,Bag 256,summed,NK,Neutro,65,146,44.52054794520548
+bag256,Bag 256,summed,NK,Baso/pDC,17,146,11.643835616438356
+bag256,Bag 256,summed,Mono,T,6,607,0.9884678747940692
+bag256,Bag 256,summed,Mono,B,344,607,56.672158154859964
+bag256,Bag 256,summed,Mono,NK,75,607,12.355848434925864
+bag256,Bag 256,summed,Mono,Mono,152,607,25.041186161449755
+bag256,Bag 256,summed,Mono,Neutro,10,607,1.6474464579901154
+bag256,Bag 256,summed,Mono,Baso/pDC,20,607,3.2948929159802307
+bag256,Bag 256,summed,Neutro,T,138,2237,6.168976307554761
+bag256,Bag 256,summed,Neutro,B,489,2237,21.859633437639697
+bag256,Bag 256,summed,Neutro,NK,831,2237,37.14796602592758
+bag256,Bag 256,summed,Neutro,Mono,30,2237,1.3410818059901655
+bag256,Bag 256,summed,Neutro,Neutro,577,2237,25.793473401877513
+bag256,Bag 256,summed,Neutro,Baso/pDC,172,2237,7.688869021010282
+bag256,Bag 256,summed,Baso/pDC,T,4,99,4.040404040404041
+bag256,Bag 256,summed,Baso/pDC,B,47,99,47.474747474747474
+bag256,Bag 256,summed,Baso/pDC,NK,11,99,11.11111111111111
+bag256,Bag 256,summed,Baso/pDC,Mono,21,99,21.21212121212121
+bag256,Bag 256,summed,Baso/pDC,Neutro,5,99,5.05050505050505
+bag256,Bag 256,summed,Baso/pDC,Baso/pDC,11,99,11.11111111111111
+bag256,Bag 256,b10,T,T,2,89,2.247191011235955
+bag256,Bag 256,b10,T,B,47,89,52.80898876404494
+bag256,Bag 256,b10,T,NK,2,89,2.247191011235955
+bag256,Bag 256,b10,T,Mono,10,89,11.235955056179776
+bag256,Bag 256,b10,T,Neutro,28,89,31.46067415730337
+bag256,Bag 256,b10,T,Baso/pDC,0,89,0.0
+bag256,Bag 256,b10,B,T,1,39,2.5641025641025643
+bag256,Bag 256,b10,B,B,14,39,35.8974358974359
+bag256,Bag 256,b10,B,NK,0,39,0.0
+bag256,Bag 256,b10,B,Mono,16,39,41.02564102564103
+bag256,Bag 256,b10,B,Neutro,3,39,7.6923076923076925
+bag256,Bag 256,b10,B,Baso/pDC,5,39,12.820512820512821
+bag256,Bag 256,b10,NK,T,4,34,11.764705882352942
+bag256,Bag 256,b10,NK,B,14,34,41.1764705882353
+bag256,Bag 256,b10,NK,NK,1,34,2.9411764705882355
+bag256,Bag 256,b10,NK,Mono,5,34,14.705882352941176
+bag256,Bag 256,b10,NK,Neutro,9,34,26.470588235294116
+bag256,Bag 256,b10,NK,Baso/pDC,1,34,2.9411764705882355
+bag256,Bag 256,b10,Mono,T,2,334,0.5988023952095808
+bag256,Bag 256,b10,Mono,B,115,334,34.4311377245509
+bag256,Bag 256,b10,Mono,NK,60,334,17.964071856287426
+bag256,Bag 256,b10,Mono,Mono,152,334,45.50898203592814
+bag256,Bag 256,b10,Mono,Neutro,3,334,0.8982035928143712
+bag256,Bag 256,b10,Mono,Baso/pDC,2,334,0.5988023952095808
+bag256,Bag 256,b10,Neutro,T,111,504,22.023809523809526
+bag256,Bag 256,b10,Neutro,B,263,504,52.182539682539684
+bag256,Bag 256,b10,Neutro,NK,23,504,4.563492063492063
+bag256,Bag 256,b10,Neutro,Mono,21,504,4.166666666666667
+bag256,Bag 256,b10,Neutro,Neutro,15,504,2.9761904761904763
+bag256,Bag 256,b10,Neutro,Baso/pDC,71,504,14.087301587301587
+bag256,Bag 256,b10,Baso/pDC,T,3,50,6.0
+bag256,Bag 256,b10,Baso/pDC,B,18,50,36.0
+bag256,Bag 256,b10,Baso/pDC,NK,1,50,2.0
+bag256,Bag 256,b10,Baso/pDC,Mono,21,50,42.0
+bag256,Bag 256,b10,Baso/pDC,Neutro,0,50,0.0
+bag256,Bag 256,b10,Baso/pDC,Baso/pDC,7,50,14.0
+bag256,Bag 256,b01,T,T,99,692,14.306358381502891
+bag256,Bag 256,b01,T,B,88,692,12.716763005780347
+bag256,Bag 256,b01,T,NK,108,692,15.606936416184972
+bag256,Bag 256,b01,T,Mono,21,692,3.0346820809248554
+bag256,Bag 256,b01,T,Neutro,347,692,50.14450867052023
+bag256,Bag 256,b01,T,Baso/pDC,29,692,4.190751445086705
+bag256,Bag 256,b01,B,T,1,10,10.0
+bag256,Bag 256,b01,B,B,1,10,10.0
+bag256,Bag 256,b01,B,NK,1,10,10.0
+bag256,Bag 256,b01,B,Mono,0,10,0.0
+bag256,Bag 256,b01,B,Neutro,6,10,60.0
+bag256,Bag 256,b01,B,Baso/pDC,1,10,10.0
+bag256,Bag 256,b01,NK,T,12,112,10.714285714285714
+bag256,Bag 256,b01,NK,B,14,112,12.5
+bag256,Bag 256,b01,NK,NK,12,112,10.714285714285714
+bag256,Bag 256,b01,NK,Mono,2,112,1.7857142857142858
+bag256,Bag 256,b01,NK,Neutro,56,112,50.0
+bag256,Bag 256,b01,NK,Baso/pDC,16,112,14.285714285714286
+bag256,Bag 256,b01,Mono,T,4,273,1.465201465201465
+bag256,Bag 256,b01,Mono,B,229,273,83.88278388278388
+bag256,Bag 256,b01,Mono,NK,15,273,5.4945054945054945
+bag256,Bag 256,b01,Mono,Mono,0,273,0.0
+bag256,Bag 256,b01,Mono,Neutro,7,273,2.5641025641025643
+bag256,Bag 256,b01,Mono,Baso/pDC,18,273,6.593406593406593
+bag256,Bag 256,b01,Neutro,T,27,1733,1.55799192152337
+bag256,Bag 256,b01,Neutro,B,226,1733,13.040969417195615
+bag256,Bag 256,b01,Neutro,NK,808,1733,46.624350836699364
+bag256,Bag 256,b01,Neutro,Mono,9,1733,0.51933064050779
+bag256,Bag 256,b01,Neutro,Neutro,562,1733,32.42931332948644
+bag256,Bag 256,b01,Neutro,Baso/pDC,101,1733,5.8280438545874205
+bag256,Bag 256,b01,Baso/pDC,T,1,49,2.0408163265306123
+bag256,Bag 256,b01,Baso/pDC,B,29,49,59.183673469387756
+bag256,Bag 256,b01,Baso/pDC,NK,10,49,20.408163265306122
+bag256,Bag 256,b01,Baso/pDC,Mono,0,49,0.0
+bag256,Bag 256,b01,Baso/pDC,Neutro,5,49,10.204081632653061
+bag256,Bag 256,b01,Baso/pDC,Baso/pDC,4,49,8.16326530612245
+bagslide,Bag slide (~26k),summed,T,T,29,781,3.7131882202304736
+bagslide,Bag slide (~26k),summed,T,B,88,781,11.267605633802816
+bagslide,Bag slide (~26k),summed,T,NK,91,781,11.651728553137003
+bagslide,Bag slide (~26k),summed,T,Mono,41,781,5.249679897567222
+bagslide,Bag slide (~26k),summed,T,Neutro,459,781,58.7708066581306
+bagslide,Bag slide (~26k),summed,T,Baso/pDC,73,781,9.346991037131883
+bagslide,Bag slide (~26k),summed,B,T,2,49,4.081632653061225
+bagslide,Bag slide (~26k),summed,B,B,5,49,10.204081632653061
+bagslide,Bag slide (~26k),summed,B,NK,13,49,26.53061224489796
+bagslide,Bag slide (~26k),summed,B,Mono,3,49,6.122448979591836
+bagslide,Bag slide (~26k),summed,B,Neutro,19,49,38.775510204081634
+bagslide,Bag slide (~26k),summed,B,Baso/pDC,7,49,14.285714285714286
+bagslide,Bag slide (~26k),summed,NK,T,9,146,6.164383561643835
+bagslide,Bag slide (~26k),summed,NK,B,24,146,16.438356164383563
+bagslide,Bag slide (~26k),summed,NK,NK,21,146,14.383561643835616
+bagslide,Bag slide (~26k),summed,NK,Mono,10,146,6.8493150684931505
+bagslide,Bag slide (~26k),summed,NK,Neutro,66,146,45.205479452054796
+bagslide,Bag slide (~26k),summed,NK,Baso/pDC,16,146,10.95890410958904
+bagslide,Bag slide (~26k),summed,Mono,T,64,607,10.543657331136737
+bagslide,Bag slide (~26k),summed,Mono,B,143,607,23.55848434925865
+bagslide,Bag slide (~26k),summed,Mono,NK,180,607,29.654036243822077
+bagslide,Bag slide (~26k),summed,Mono,Mono,23,607,3.7891268533772653
+bagslide,Bag slide (~26k),summed,Mono,Neutro,181,607,29.818780889621088
+bagslide,Bag slide (~26k),summed,Mono,Baso/pDC,16,607,2.6359143327841843
+bagslide,Bag slide (~26k),summed,Neutro,T,114,2237,5.096110862762629
+bagslide,Bag slide (~26k),summed,Neutro,B,696,2237,31.113097898971837
+bagslide,Bag slide (~26k),summed,Neutro,NK,415,2237,18.55163164953062
+bagslide,Bag slide (~26k),summed,Neutro,Mono,59,2237,2.637460885113992
+bagslide,Bag slide (~26k),summed,Neutro,Neutro,257,2237,11.488600804649083
+bagslide,Bag slide (~26k),summed,Neutro,Baso/pDC,696,2237,31.113097898971837
+bagslide,Bag slide (~26k),summed,Baso/pDC,T,11,99,11.11111111111111
+bagslide,Bag slide (~26k),summed,Baso/pDC,B,21,99,21.21212121212121
+bagslide,Bag slide (~26k),summed,Baso/pDC,NK,19,99,19.19191919191919
+bagslide,Bag slide (~26k),summed,Baso/pDC,Mono,8,99,8.080808080808081
+bagslide,Bag slide (~26k),summed,Baso/pDC,Neutro,30,99,30.303030303030305
+bagslide,Bag slide (~26k),summed,Baso/pDC,Baso/pDC,10,99,10.1010101010101
+bagslide,Bag slide (~26k),b10,T,T,1,89,1.1235955056179776
+bagslide,Bag slide (~26k),b10,T,B,1,89,1.1235955056179776
+bagslide,Bag slide (~26k),b10,T,NK,45,89,50.561797752808985
+bagslide,Bag slide (~26k),b10,T,Mono,1,89,1.1235955056179776
+bagslide,Bag slide (~26k),b10,T,Neutro,37,89,41.57303370786517
+bagslide,Bag slide (~26k),b10,T,Baso/pDC,4,89,4.49438202247191
+bagslide,Bag slide (~26k),b10,B,T,1,39,2.5641025641025643
+bagslide,Bag slide (~26k),b10,B,B,3,39,7.6923076923076925
+bagslide,Bag slide (~26k),b10,B,NK,13,39,33.333333333333336
+bagslide,Bag slide (~26k),b10,B,Mono,2,39,5.128205128205129
+bagslide,Bag slide (~26k),b10,B,Neutro,13,39,33.333333333333336
+bagslide,Bag slide (~26k),b10,B,Baso/pDC,7,39,17.94871794871795
+bagslide,Bag slide (~26k),b10,NK,T,0,34,0.0
+bagslide,Bag slide (~26k),b10,NK,B,2,34,5.882352941176471
+bagslide,Bag slide (~26k),b10,NK,NK,13,34,38.23529411764706
+bagslide,Bag slide (~26k),b10,NK,Mono,2,34,5.882352941176471
+bagslide,Bag slide (~26k),b10,NK,Neutro,10,34,29.41176470588235
+bagslide,Bag slide (~26k),b10,NK,Baso/pDC,7,34,20.58823529411765
+bagslide,Bag slide (~26k),b10,Mono,T,2,334,0.5988023952095808
+bagslide,Bag slide (~26k),b10,Mono,B,94,334,28.143712574850298
+bagslide,Bag slide (~26k),b10,Mono,NK,172,334,51.49700598802395
+bagslide,Bag slide (~26k),b10,Mono,Mono,16,334,4.790419161676646
+bagslide,Bag slide (~26k),b10,Mono,Neutro,38,334,11.377245508982035
+bagslide,Bag slide (~26k),b10,Mono,Baso/pDC,12,334,3.592814371257485
+bagslide,Bag slide (~26k),b10,Neutro,T,58,504,11.507936507936508
+bagslide,Bag slide (~26k),b10,Neutro,B,99,504,19.642857142857142
+bagslide,Bag slide (~26k),b10,Neutro,NK,55,504,10.912698412698413
+bagslide,Bag slide (~26k),b10,Neutro,Mono,45,504,8.928571428571429
+bagslide,Bag slide (~26k),b10,Neutro,Neutro,31,504,6.150793650793651
+bagslide,Bag slide (~26k),b10,Neutro,Baso/pDC,216,504,42.857142857142854
+bagslide,Bag slide (~26k),b10,Baso/pDC,T,5,50,10.0
+bagslide,Bag slide (~26k),b10,Baso/pDC,B,11,50,22.0
+bagslide,Bag slide (~26k),b10,Baso/pDC,NK,16,50,32.0
+bagslide,Bag slide (~26k),b10,Baso/pDC,Mono,5,50,10.0
+bagslide,Bag slide (~26k),b10,Baso/pDC,Neutro,8,50,16.0
+bagslide,Bag slide (~26k),b10,Baso/pDC,Baso/pDC,5,50,10.0
+bagslide,Bag slide (~26k),b01,T,T,28,692,4.046242774566474
+bagslide,Bag slide (~26k),b01,T,B,87,692,12.572254335260116
+bagslide,Bag slide (~26k),b01,T,NK,46,692,6.6473988439306355
+bagslide,Bag slide (~26k),b01,T,Mono,40,692,5.780346820809249
+bagslide,Bag slide (~26k),b01,T,Neutro,422,692,60.982658959537574
+bagslide,Bag slide (~26k),b01,T,Baso/pDC,69,692,9.971098265895954
+bagslide,Bag slide (~26k),b01,B,T,1,10,10.0
+bagslide,Bag slide (~26k),b01,B,B,2,10,20.0
+bagslide,Bag slide (~26k),b01,B,NK,0,10,0.0
+bagslide,Bag slide (~26k),b01,B,Mono,1,10,10.0
+bagslide,Bag slide (~26k),b01,B,Neutro,6,10,60.0
+bagslide,Bag slide (~26k),b01,B,Baso/pDC,0,10,0.0
+bagslide,Bag slide (~26k),b01,NK,T,9,112,8.035714285714286
+bagslide,Bag slide (~26k),b01,NK,B,22,112,19.642857142857142
+bagslide,Bag slide (~26k),b01,NK,NK,8,112,7.142857142857143
+bagslide,Bag slide (~26k),b01,NK,Mono,8,112,7.142857142857143
+bagslide,Bag slide (~26k),b01,NK,Neutro,56,112,50.0
+bagslide,Bag slide (~26k),b01,NK,Baso/pDC,9,112,8.035714285714286
+bagslide,Bag slide (~26k),b01,Mono,T,62,273,22.71062271062271
+bagslide,Bag slide (~26k),b01,Mono,B,49,273,17.94871794871795
+bagslide,Bag slide (~26k),b01,Mono,NK,8,273,2.93040293040293
+bagslide,Bag slide (~26k),b01,Mono,Mono,7,273,2.5641025641025643
+bagslide,Bag slide (~26k),b01,Mono,Neutro,143,273,52.38095238095238
+bagslide,Bag slide (~26k),b01,Mono,Baso/pDC,4,273,1.465201465201465
+bagslide,Bag slide (~26k),b01,Neutro,T,56,1733,3.231390652048471
+bagslide,Bag slide (~26k),b01,Neutro,B,597,1733,34.448932487016734
+bagslide,Bag slide (~26k),b01,Neutro,NK,360,1733,20.7732256203116
+bagslide,Bag slide (~26k),b01,Neutro,Mono,14,1733,0.8078476630121177
+bagslide,Bag slide (~26k),b01,Neutro,Neutro,226,1733,13.040969417195615
+bagslide,Bag slide (~26k),b01,Neutro,Baso/pDC,480,1733,27.697634160415465
+bagslide,Bag slide (~26k),b01,Baso/pDC,T,6,49,12.244897959183673
+bagslide,Bag slide (~26k),b01,Baso/pDC,B,10,49,20.408163265306122
+bagslide,Bag slide (~26k),b01,Baso/pDC,NK,3,49,6.122448979591836
+bagslide,Bag slide (~26k),b01,Baso/pDC,Mono,3,49,6.122448979591836
+bagslide,Bag slide (~26k),b01,Baso/pDC,Neutro,22,49,44.89795918367347
+bagslide,Bag slide (~26k),b01,Baso/pDC,Baso/pDC,5,49,10.204081632653061
+b1disjoint,B1 disjoint (1:2),summed,T,T,59,781,7.554417413572343
+b1disjoint,B1 disjoint (1:2),summed,T,B,83,781,10.627400768245838
+b1disjoint,B1 disjoint (1:2),summed,T,NK,40,781,5.121638924455826
+b1disjoint,B1 disjoint (1:2),summed,T,Mono,68,781,8.706786171574905
+b1disjoint,B1 disjoint (1:2),summed,T,Neutro,518,781,66.32522407170295
+b1disjoint,B1 disjoint (1:2),summed,T,Baso/pDC,13,781,1.6645326504481435
+b1disjoint,B1 disjoint (1:2),summed,B,T,3,49,6.122448979591836
+b1disjoint,B1 disjoint (1:2),summed,B,B,8,49,16.3265306122449
+b1disjoint,B1 disjoint (1:2),summed,B,NK,6,49,12.244897959183673
+b1disjoint,B1 disjoint (1:2),summed,B,Mono,3,49,6.122448979591836
+b1disjoint,B1 disjoint (1:2),summed,B,Neutro,21,49,42.857142857142854
+b1disjoint,B1 disjoint (1:2),summed,B,Baso/pDC,8,49,16.3265306122449
+b1disjoint,B1 disjoint (1:2),summed,NK,T,21,146,14.383561643835616
+b1disjoint,B1 disjoint (1:2),summed,NK,B,10,146,6.8493150684931505
+b1disjoint,B1 disjoint (1:2),summed,NK,NK,7,146,4.794520547945205
+b1disjoint,B1 disjoint (1:2),summed,NK,Mono,17,146,11.643835616438356
+b1disjoint,B1 disjoint (1:2),summed,NK,Neutro,82,146,56.16438356164384
+b1disjoint,B1 disjoint (1:2),summed,NK,Baso/pDC,9,146,6.164383561643835
+b1disjoint,B1 disjoint (1:2),summed,Mono,T,96,607,15.815485996705107
+b1disjoint,B1 disjoint (1:2),summed,Mono,B,80,607,13.179571663920923
+b1disjoint,B1 disjoint (1:2),summed,Mono,NK,83,607,13.673805601317957
+b1disjoint,B1 disjoint (1:2),summed,Mono,Mono,48,607,7.907742998352553
+b1disjoint,B1 disjoint (1:2),summed,Mono,Neutro,289,607,47.61120263591433
+b1disjoint,B1 disjoint (1:2),summed,Mono,Baso/pDC,11,607,1.812191103789127
+b1disjoint,B1 disjoint (1:2),summed,Neutro,T,631,2237,28.207420652659813
+b1disjoint,B1 disjoint (1:2),summed,Neutro,B,768,2237,34.33169423334824
+b1disjoint,B1 disjoint (1:2),summed,Neutro,NK,280,2237,12.516763522574877
+b1disjoint,B1 disjoint (1:2),summed,Neutro,Mono,74,2237,3.308001788109075
+b1disjoint,B1 disjoint (1:2),summed,Neutro,Neutro,290,2237,12.963790791238265
+b1disjoint,B1 disjoint (1:2),summed,Neutro,Baso/pDC,194,2237,8.672329012069737
+b1disjoint,B1 disjoint (1:2),summed,Baso/pDC,T,15,99,15.151515151515152
+b1disjoint,B1 disjoint (1:2),summed,Baso/pDC,B,17,99,17.171717171717173
+b1disjoint,B1 disjoint (1:2),summed,Baso/pDC,NK,11,99,11.11111111111111
+b1disjoint,B1 disjoint (1:2),summed,Baso/pDC,Mono,5,99,5.05050505050505
+b1disjoint,B1 disjoint (1:2),summed,Baso/pDC,Neutro,46,99,46.464646464646464
+b1disjoint,B1 disjoint (1:2),summed,Baso/pDC,Baso/pDC,5,99,5.05050505050505
+b1disjoint,B1 disjoint (1:2),b10,T,T,5,89,5.617977528089888
+b1disjoint,B1 disjoint (1:2),b10,T,B,2,89,2.247191011235955
+b1disjoint,B1 disjoint (1:2),b10,T,NK,1,89,1.1235955056179776
+b1disjoint,B1 disjoint (1:2),b10,T,Mono,0,89,0.0
+b1disjoint,B1 disjoint (1:2),b10,T,Neutro,75,89,84.26966292134831
+b1disjoint,B1 disjoint (1:2),b10,T,Baso/pDC,6,89,6.741573033707865
+b1disjoint,B1 disjoint (1:2),b10,B,T,3,39,7.6923076923076925
+b1disjoint,B1 disjoint (1:2),b10,B,B,6,39,15.384615384615385
+b1disjoint,B1 disjoint (1:2),b10,B,NK,6,39,15.384615384615385
+b1disjoint,B1 disjoint (1:2),b10,B,Mono,1,39,2.5641025641025643
+b1disjoint,B1 disjoint (1:2),b10,B,Neutro,15,39,38.46153846153846
+b1disjoint,B1 disjoint (1:2),b10,B,Baso/pDC,8,39,20.512820512820515
+b1disjoint,B1 disjoint (1:2),b10,NK,T,2,34,5.882352941176471
+b1disjoint,B1 disjoint (1:2),b10,NK,B,4,34,11.764705882352942
+b1disjoint,B1 disjoint (1:2),b10,NK,NK,2,34,5.882352941176471
+b1disjoint,B1 disjoint (1:2),b10,NK,Mono,0,34,0.0
+b1disjoint,B1 disjoint (1:2),b10,NK,Neutro,20,34,58.8235294117647
+b1disjoint,B1 disjoint (1:2),b10,NK,Baso/pDC,6,34,17.647058823529413
+b1disjoint,B1 disjoint (1:2),b10,Mono,T,93,334,27.84431137724551
+b1disjoint,B1 disjoint (1:2),b10,Mono,B,68,334,20.35928143712575
+b1disjoint,B1 disjoint (1:2),b10,Mono,NK,75,334,22.45508982035928
+b1disjoint,B1 disjoint (1:2),b10,Mono,Mono,1,334,0.2994011976047904
+b1disjoint,B1 disjoint (1:2),b10,Mono,Neutro,87,334,26.047904191616766
+b1disjoint,B1 disjoint (1:2),b10,Mono,Baso/pDC,10,334,2.9940119760479043
+b1disjoint,B1 disjoint (1:2),b10,Neutro,T,31,504,6.150793650793651
+b1disjoint,B1 disjoint (1:2),b10,Neutro,B,254,504,50.3968253968254
+b1disjoint,B1 disjoint (1:2),b10,Neutro,NK,29,504,5.753968253968254
+b1disjoint,B1 disjoint (1:2),b10,Neutro,Mono,14,504,2.7777777777777777
+b1disjoint,B1 disjoint (1:2),b10,Neutro,Neutro,81,504,16.071428571428573
+b1disjoint,B1 disjoint (1:2),b10,Neutro,Baso/pDC,95,504,18.849206349206348
+b1disjoint,B1 disjoint (1:2),b10,Baso/pDC,T,13,50,26.0
+b1disjoint,B1 disjoint (1:2),b10,Baso/pDC,B,13,50,26.0
+b1disjoint,B1 disjoint (1:2),b10,Baso/pDC,NK,7,50,14.0
+b1disjoint,B1 disjoint (1:2),b10,Baso/pDC,Mono,0,50,0.0
+b1disjoint,B1 disjoint (1:2),b10,Baso/pDC,Neutro,15,50,30.0
+b1disjoint,B1 disjoint (1:2),b10,Baso/pDC,Baso/pDC,2,50,4.0
+b1disjoint,B1 disjoint (1:2),b01,T,T,54,692,7.803468208092486
+b1disjoint,B1 disjoint (1:2),b01,T,B,81,692,11.705202312138729
+b1disjoint,B1 disjoint (1:2),b01,T,NK,39,692,5.635838150289017
+b1disjoint,B1 disjoint (1:2),b01,T,Mono,68,692,9.826589595375722
+b1disjoint,B1 disjoint (1:2),b01,T,Neutro,443,692,64.01734104046243
+b1disjoint,B1 disjoint (1:2),b01,T,Baso/pDC,7,692,1.0115606936416186
+b1disjoint,B1 disjoint (1:2),b01,B,T,0,10,0.0
+b1disjoint,B1 disjoint (1:2),b01,B,B,2,10,20.0
+b1disjoint,B1 disjoint (1:2),b01,B,NK,0,10,0.0
+b1disjoint,B1 disjoint (1:2),b01,B,Mono,2,10,20.0
+b1disjoint,B1 disjoint (1:2),b01,B,Neutro,6,10,60.0
+b1disjoint,B1 disjoint (1:2),b01,B,Baso/pDC,0,10,0.0
+b1disjoint,B1 disjoint (1:2),b01,NK,T,19,112,16.964285714285715
+b1disjoint,B1 disjoint (1:2),b01,NK,B,6,112,5.357142857142857
+b1disjoint,B1 disjoint (1:2),b01,NK,NK,5,112,4.464285714285714
+b1disjoint,B1 disjoint (1:2),b01,NK,Mono,17,112,15.178571428571429
+b1disjoint,B1 disjoint (1:2),b01,NK,Neutro,62,112,55.357142857142854
+b1disjoint,B1 disjoint (1:2),b01,NK,Baso/pDC,3,112,2.6785714285714284
+b1disjoint,B1 disjoint (1:2),b01,Mono,T,3,273,1.098901098901099
+b1disjoint,B1 disjoint (1:2),b01,Mono,B,12,273,4.395604395604396
+b1disjoint,B1 disjoint (1:2),b01,Mono,NK,8,273,2.93040293040293
+b1disjoint,B1 disjoint (1:2),b01,Mono,Mono,47,273,17.216117216117215
+b1disjoint,B1 disjoint (1:2),b01,Mono,Neutro,202,273,73.99267399267399
+b1disjoint,B1 disjoint (1:2),b01,Mono,Baso/pDC,1,273,0.3663003663003663
+b1disjoint,B1 disjoint (1:2),b01,Neutro,T,600,1733,34.62204270051933
+b1disjoint,B1 disjoint (1:2),b01,Neutro,B,514,1733,29.659549913444895
+b1disjoint,B1 disjoint (1:2),b01,Neutro,NK,251,1733,14.483554529717253
+b1disjoint,B1 disjoint (1:2),b01,Neutro,Mono,60,1733,3.462204270051933
+b1disjoint,B1 disjoint (1:2),b01,Neutro,Neutro,209,1733,12.0600115406809
+b1disjoint,B1 disjoint (1:2),b01,Neutro,Baso/pDC,99,1733,5.71263704558569
+b1disjoint,B1 disjoint (1:2),b01,Baso/pDC,T,2,49,4.081632653061225
+b1disjoint,B1 disjoint (1:2),b01,Baso/pDC,B,4,49,8.16326530612245
+b1disjoint,B1 disjoint (1:2),b01,Baso/pDC,NK,4,49,8.16326530612245
+b1disjoint,B1 disjoint (1:2),b01,Baso/pDC,Mono,5,49,10.204081632653061
+b1disjoint,B1 disjoint (1:2),b01,Baso/pDC,Neutro,31,49,63.265306122448976
+b1disjoint,B1 disjoint (1:2),b01,Baso/pDC,Baso/pDC,3,49,6.122448979591836
