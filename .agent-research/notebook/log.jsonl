@@ -150,3 +150,4 @@
 {"ts":"2026-12-13T09:57:47+01:00","event":"goal_effect","item":"N143","effect":"flat","value":"0.4016","scale":"paradigm","why":""}
 {"ts":"2026-12-13T10:08:09+01:00","event":"goal_effect","item":"N147","effect":"n/a","value":"-","scale":"paradigm","why":"infra"}
 {"ts":"2026-12-13T10:59:50+01:00","event":"goal_effect","item":"N145","effect":"n/a","value":"-","scale":"paradigm","why":"measurement"}
+{"ts":"2026-12-13T12:43:30+01:00","event":"goal_effect","item":"N148","effect":"flat","value":"0.4154","scale":"module","why":""}

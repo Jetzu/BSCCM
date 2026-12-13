@@ -16,13 +16,17 @@ sys.path.insert(0, os.path.expanduser("~/.claude/skills/paper-figures"))
 import pfig
 
 ROOT = Path("/p/project1/hai_1421/gerstung1/code/BSCCM")
-SC_CSV = ROOT / ".agent-research/results/N143-strict-source-oof-plain-5-dense-distilla/BSCCM_n143_scores.csv"
+SC143 = ROOT / ".agent-research/results/N143-strict-source-oof-plain-5-dense-distilla/BSCCM_n143_scores.csv"
+SC148 = ROOT / ".agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_n148_scores.csv"
 OUT = Path("/p/home/jusers/gerstung1/jureca/BSCCM_figures")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def main():
-    sc = pd.read_csv(SC_CSV).set_index("arm")
+    sc143 = pd.read_csv(SC143).set_index("arm")
+    sc = pd.read_csv(SC148).set_index("arm")
+    # Ensure OOF distillation row is present alongside N148 rows
+    sc = pd.concat([sc, sc143.loc[["n143_ens3 [lin]"]]])
 
     models = [
         ("E14-wcls0", "14-model baseline"),
@@ -31,6 +35,8 @@ def main():
         ("n142a_ens3 [lin]", "Logit-adj. multi-label"),
         ("n144_ens3 [lin]", "Dual-zoom + ResMLP"),
         ("n143_ens3 [lin]", "OOF distillation"),
+        ("N148-ConvNeXt3 [lin]", "3-ConvNeXt MLP"),
+        ("Calib-All (N142+N144+N148) [lin]", "Calib. combined"),
     ]
     arm_keys = [k for k, _ in models]
     arm_lbls = [lbl for _, lbl in models]
@@ -100,13 +106,13 @@ def main():
         stem=str(OUT / "BSCCM_lineage_progress_summary"),
         venue="nature",
         fig_no="13",
-        source=[str(SC_CSV.relative_to(ROOT))],
-        title="Logit-adjusted multi-label calibration lifts unseen-draw six-lineage balanced accuracy to 67.5%, led by rare-lineage recall gains.",
+        source=[str(SC143.relative_to(ROOT)), str(SC148.relative_to(ROOT))],
+        title="Calibrated multi-label and multi-backbone residual MLP models raise unseen-draw six-lineage balanced accuracy to 67.5% and macro PR-AUC to 0.695.",
         claim=(
             "Evaluated without target-draw calibration on unseen blood-draw slides, the logit-adjusted multi-label ensemble "
             "raises six-lineage balanced accuracy from 65.1% (14-model baseline) and 64.3% (Regularized ConvNeXt-B) to "
-            "67.5%, boosting B-cell recall by +10.1 percentage points (34.4% to 44.5%), Baso/pDC by +4.0 pp (39.4% to 43.4%), "
-            "and NK by +3.6 pp (61.3% to 64.9%) while preserving Neutrophil recall (82.8%)."
+            "67.5% (B-cell recall +10.1 pp, Baso/pDC +4.0 pp, NK +3.6 pp), while extending residual MLP heads across "
+            "ConvNeXt-Large/Base/Small lifts macro PR-AUC to 0.6931 (and 0.6947 when combined across calibrated ensembles)."
         ),
         method=(
             "Ensembles are evaluated on held-out split-2 cells averaged across both blood-draw transfer directions "
@@ -115,8 +121,8 @@ def main():
             "spikes). Predictions take uncalibrated argmax over six lineage outputs without target-batch Z-scoring."
         ),
         params={
-            "6-lineage balanced accuracy": "14-model baseline 65.1%, 5-model plain 66.4%, Reg. ConvNeXt-B 64.3%, Logit-adj. multi-label 67.5%, Dual-zoom+ResMLP 65.1%, OOF distillation 65.5%",
-            "Macro PR-AUC (6 lineages)": "5-model plain 0.685, Dual-zoom+ResMLP 0.683, 14-model baseline 0.681, Reg. ConvNeXt-B 0.680, Logit-adj. multi-label 0.678",
+            "6-lineage balanced accuracy": "14-model baseline 65.1%, 5-model plain 66.4%, Reg. ConvNeXt-B 64.3%, Logit-adj. multi-label 67.5%, 3-ConvNeXt MLP 67.0%, Calib. combined 65.5%",
+            "Macro PR-AUC (6 lineages)": "Calib. combined 0.695, 3-ConvNeXt MLP 0.693, 5-model plain 0.685, Dual-zoom+ResMLP 0.683, 14-model baseline 0.681",
             "Per-lineage recall shift (pp)": f"T {deltas_pp[0]:+.1f}, B {deltas_pp[1]:+.1f}, NK {deltas_pp[2]:+.1f}, Mono {deltas_pp[3]:+.1f}, Neutro {deltas_pp[4]:+.1f}, Baso/pDC {deltas_pp[5]:+.1f}",
         },
         panels={

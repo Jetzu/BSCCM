@@ -1,7 +1,7 @@
 # N148 · Multi-architecture calibrated lineage and full-FOV ResMLP ensemble (ConvNeXt-L/B/S + ResNet-50) for alignment, accuracy, and precision
 
-type: exp · date: 2026-12-13 · status: open
-goal_effect: pending · scale: ?
+type: exp · date: 2026-12-13 · status: done
+goal_effect: flat · scale: module · value: 0.4154
 project: BSCCM
 
 ## Goal
@@ -34,16 +34,35 @@ Improve surface-marker alignment (`min8`, `mean8`), 6-lineage classification bal
 <!-- exp: hypothesis + expected result · several changes allowed · baseline = current best · kill criterion · novelty: what is new vs prior work (a mere replication: warn the user unless the project declares `replication`) -->
 
 ## Changes
+- Verified all 4 SSL checkpoints (`convnext_base`, `convnext_large`, `convnext_small`, `resnet50`) load `strict=True` into `timm.create_model`.
+- Created and ran 20 training runs across `BSCCM_n148_j{1..5}_cc.cmds` (full-FOV `--head-mlp 512` + logit-adjusted multi-label lineage head + `N137-A` regularization across all 4 SSL backbones).
+- Created `.agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_score_n148_cc.py` and `BSCCM_make_n148_fig_cc.py`.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- SLURM jobs `16001148`–`16001152` all `COMPLETED exit 0:0`; scored across all 20 runs and ensembles in `.agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_n148_{scores,confusion,per_lineage,plot}.csv`, plot `.agent-research/plots/min8_2026-12-13_1243.png`.
+- **Full-FOV `ResMLPHead(512)` vs `N144` Dual-zoom `ResMLPHead`:**
+  - Removing center-crop truncation eliminates `N144`'s `CD123` periphery loss (`n148_cnxl_ens3` `CD123 = 0.6474`, `n148_cnxb_ens3` `0.5974` vs `N144` `0.5691`) and lifts `mean8` (`0.6730` `cnxl_ens3`, `0.6691` `cnxb_ens3` vs `0.6653` `N144`).
+  - `n148_cnxb_s1 [lin]` single run hits `CD19 = 0.4355` (`b01 CD19 = 0.4633`); `n148_cnxl_s1 [lin]` hits `min8 = 0.4282`, `bal_raw = 0.6714`, `macro_prauc = 0.6926`.
+  - 3-seed single `cnxl` mean `min8 = 0.4154` (SD `0.0125`), `ens3` `0.4257`; 3-seed `cnxb` `min8 = 0.4120`, `ens3` `0.4258`.
+- **Multi-architecture calibrated ensemble records:**
+  - **`N148-ConvNeXt3`** (`ConvNeXt-L + ConvNeXt-B + ConvNeXt-S` calibrated): new all-time **`min8 = 0.4335`** (beating `N144` `0.4211`, `Plain-5` `0.4195`, `Plain-5+n143+n144` `0.4257`), `mean8 = 0.6753`, `bal_raw = 0.6704`, `macro_prec = 0.6802`, `macro_f1 = 0.6584`, **`macro_prauc = 0.6931`**, `B AP = 0.4675` (`+4.9 pp` vs `E14-wcls0 0.4181`), `Baso/pDC AP = 0.4095` (`+3.1 pp`), `Mono AP = 0.9461`, `Neutro AP = 0.9811`.
+  - **`Calib-All (N142+N144+N148) [lin]`**: new all-time **`macro_prauc = 0.6947`**, `min8 = 0.4240`, `mean8 = 0.6762`, `pair_mean = 0.9373`, lowest `slide_ctrl = 0.0358`.
+  - **`Plain-5 + N148`:** `GOAL = 0.7075`, `mean8 = 0.6801`, `wf_mean8 = 0.7285`, `min8 = 0.4237`.
+  - Including `ResNet-50` (`n031_ssl_aug`, 64-ep SSL, `min8 = 0.3496`, `macro_prauc = 0.6562`) in `N148-Arch4` slightly dilutes `ConvNeXt3` (`min8 0.4253`, `bal_raw 0.6613`, `macro_prauc 0.6909`).
 
 ## Outcome
-<!-- on close: bin/effect.sh N148 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N148 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+- `FLAT` on strict `GOAL.md` single-model `+2*noise` bar (`0.4154 < 0.4478`, `effect.sh N148 flat --value 0.4154 --scale module`), while setting new BSCCM records across alignment (`N148-ConvNeXt3 min8 = 0.4335`), calibrated precision-recall (`Calib-All macro_prauc = 0.6947`; `N148-ConvNeXt3 0.6931`; `B AP = 0.4675`), and preserving `CD123` (`0.6474` on `ConvNeXt-L`).
 
 ## Outputs
-<!-- files in .agent-research/results/N148-slug/ + external absolute paths -->
+- `.agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_n148_{j1..j5}_cc.cmds`
+- `.agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_score_n148_cc.py`
+- `.agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_make_n148_fig_cc.py`
+- `.agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_n148_{scores,confusion,per_lineage,plot}.csv`
+- `.agent-research/plots/min8_2026-12-13_1243.png`
+- Figures in `/p/home/jusers/gerstung1/jureca/BSCCM_figures/`:
+  - `BSCCM_N148_multiarch_calibrated`
+  - `BSCCM_new_models_confusion_matrices` (updated 2x4 with `Full-FOV MLP L` and `3-ConvNeXt MLP`)
+  - `BSCCM_lineage_progress_summary` (updated with `3-ConvNeXt MLP` and `Calib. combined`)
 
 ## Next
+- Closed cleanly. Wait for final `N146` run `16001165` (`BSCCM_N146_s1b10`) to complete.
