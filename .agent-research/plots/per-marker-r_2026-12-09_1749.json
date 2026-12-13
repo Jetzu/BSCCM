@@ -1,0 +1,172 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1749.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1749.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1749.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_1749.md",
+ "created": "2026-12-09T17:49:29",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--csv",
+  ".agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_plot.csv",
+  "--item",
+  "N135",
+  "--baseline",
+  "E14-wcls0_raw",
+  "--metric",
+  "per-marker-r",
+  "--direction",
+  "higher",
+  "--noise",
+  "0.0175",
+  "--title",
+  "N135 Stage 1: All-leukocyte 8D GMM Bayes decoding (per-marker r)"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N135-all-leukocyte-8d-cytometry-mixture-clean/BSCCM_n135_plot.csv",
+ "notes": {
+  "item": "N135",
+  "metric": "per-marker-r",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "E14-wcls0_raw",
+    "Plain-5_raw",
+    "Plain-5_Bayes_locked(quantile,t=0.5)",
+    "E14-wcls0_Bayes_locked(quantile,t=0.5)",
+    "Plain-5_Bayes_affine(t=1.0)",
+    "E14-wcls0_Bayes_affine(t=1.0)"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "mean": [
+    0.6765606225530745,
+    0.6786592971018324,
+    0.6658526372982257,
+    0.66339845558078,
+    0.6616702876302988,
+    0.656435356935591
+   ],
+   "sd": [
+    0.18462390039191254,
+    0.1798079051722194,
+    0.19349404177462412,
+    0.1996507574437858,
+    0.18935613431352039,
+    0.19641417152491064
+   ],
+   "median": [
+    0.7150150038421912,
+    0.7119736895156032,
+    0.7036640844157803,
+    0.7113911215341426,
+    0.6873032929413425,
+    0.6850440128453792
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.6103500261337116,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.1885404023674739,
+     "p_holm": 0.6103500261337116,
+     "stars": "ns",
+     "a": "E14-wcls0_raw",
+     "b": "Plain-5_raw",
+     "reference": "E14-wcls0_raw"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.01874736057751721,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -1.0761308921229762,
+     "p_holm": 0.09373680288758604,
+     "stars": "ns",
+     "a": "E14-wcls0_raw",
+     "b": "Plain-5_Bayes_locked(quantile,t=0.5)",
+     "reference": "E14-wcls0_raw"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.06394452380819975,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.7770163860474717,
+     "p_holm": 0.1278890476163995,
+     "stars": "ns",
+     "a": "E14-wcls0_raw",
+     "b": "E14-wcls0_Bayes_locked(quantile,t=0.5)",
+     "reference": "E14-wcls0_raw"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.026428253987144684,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.990841569424057,
+     "p_holm": 0.10571301594857874,
+     "stars": "ns",
+     "a": "E14-wcls0_raw",
+     "b": "Plain-5_Bayes_affine(t=1.0)",
+     "reference": "E14-wcls0_raw"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.030842580788160278,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.9529764960726765,
+     "p_holm": 0.10571301594857874,
+     "stars": "ns",
+     "a": "E14-wcls0_raw",
+     "b": "E14-wcls0_Bayes_affine(t=1.0)",
+     "reference": "E14-wcls0_raw"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "per-marker-r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

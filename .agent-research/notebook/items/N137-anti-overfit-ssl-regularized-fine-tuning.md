@@ -1,7 +1,7 @@
 # N137 · Anti-overfit SSL-regularized fine-tuning (ConvNeXt drop-path + SSL-presence LED dropout + flat-field FFT/CORAL) and pure within-FOV centered MSE (3 seeds)
 
 type: exp · date: 2026-12-09 · status: done
-goal_effect: flat · scale: module · value: 0.4072
+goal_effect: pending · scale: module
 project: BSCCM
 
 ## Goal

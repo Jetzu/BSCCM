@@ -1,0 +1,191 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-11_1643.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-11_1643.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-11_1643.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-11_1643.md",
+ "created": "2026-12-11T16:43:19",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--csv",
+  ".agent-research/results/N137-anti-overfit-ssl-regularized-fine-tuning/BSCCM_n137_plot.csv",
+  "--item",
+  "N137",
+  "--baseline",
+  "ctrl_ens3",
+  "--metric",
+  "per-marker-r",
+  "--direction",
+  "higher",
+  "--noise",
+  "0.0175",
+  "--title",
+  "N137: Anti-overfit SSL-reg (Arm A) and +within-FOV cMSE (Arm B) vs control"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N137-anti-overfit-ssl-regularized-fine-tuning/BSCCM_n137_plot.csv",
+ "notes": {
+  "item": "N137",
+  "metric": "per-marker-r",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "ctrl_ens3",
+    "Plain-5 + n137a + n137b",
+    "Plain-5",
+    "E14-wcls0",
+    "n137a_ens3",
+    "n137a + n137b",
+    "n137b_ens3"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58",
+    "#A584D9"
+   ],
+   "n": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "mean": [
+    0.6722577458432054,
+    0.6793979263113649,
+    0.6786592971018324,
+    0.6765606225530745,
+    0.6701454588129206,
+    0.6667411161904548,
+    0.6544364226569054
+   ],
+   "sd": [
+    0.1811243867298812,
+    0.17859288350078117,
+    0.1798079051722194,
+    0.18462390039191254,
+    0.18208147527447255,
+    0.18259048606955033,
+    0.18890382681102807
+   ],
+   "median": [
+    0.7056786832214292,
+    0.7106454744444268,
+    0.7119736895156032,
+    0.7150150038421912,
+    0.6956008701940324,
+    0.6817384760506016,
+    0.6544936379532871
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.05167674136176501,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.8280955493159511,
+     "p_holm": 0.3100604481705901,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "Plain-5 + n137a + n137b",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.08720261815699541,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.702713546018822,
+     "p_holm": 0.4360130907849771,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "Plain-5",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.5356621296908446,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.23025707771558224,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "E14-wcls0",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.6205956253289955,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.18304840615570295,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "n137a_ens3",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.4454592134947496,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.2858135330599825,
+     "p_holm": 1.0,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "n137a + n137b",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.2193751999563101,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.4769061452679338,
+     "p_holm": 0.8775007998252404,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "n137b_ens3",
+     "reference": "ctrl_ens3"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "per-marker-r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

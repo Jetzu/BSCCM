@@ -1,0 +1,191 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_2105.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_2105.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_2105.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/per-marker-r_2026-12-09_2105.md",
+ "created": "2026-12-09T21:05:27",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--csv",
+  ".agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_plot.csv",
+  "--item",
+  "N134",
+  "--baseline",
+  "ctrl_ens3",
+  "--metric",
+  "per-marker-r",
+  "--direction",
+  "higher",
+  "--noise",
+  "0.0175",
+  "--title",
+  "N134: Within-FOV GAR + EMA (3 seeds) vs paired B400 control"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N134-within-fov-gar-pairwise-and-demeaned-los/BSCCM_n134_plot.csv",
+ "notes": {
+  "item": "N134",
+  "metric": "per-marker-r",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "ctrl_ens3",
+    "Plain-5 + n134_ens3",
+    "Plain-5",
+    "E14-wcls0",
+    "Plain-5(cnxb4->n134)",
+    "ctrl_ema_s0",
+    "n134_ens3"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58",
+    "#A584D9"
+   ],
+   "n": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "mean": [
+    0.6722577458432054,
+    0.6792395227161085,
+    0.6786592971018324,
+    0.6765606225530745,
+    0.6757051232975766,
+    0.661678536983536,
+    0.6515977042289873
+   ],
+   "sd": [
+    0.1811243867298812,
+    0.17909298369363755,
+    0.1798079051722194,
+    0.18462390039191254,
+    0.18032893382015658,
+    0.1902990920353767,
+    0.19434535937947503
+   ],
+   "median": [
+    0.7056786832214292,
+    0.7116111536593634,
+    0.7119736895156032,
+    0.7150150038421912,
+    0.7046354785251505,
+    0.7053944001670824,
+    0.6502557151855566
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.07107014558324445,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.7517175372476161,
+     "p_holm": 0.4264208734994667,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "Plain-5 + n134_ens3",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.08720261815699541,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.702713546018822,
+     "p_holm": 0.4264208734994667,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "Plain-5",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.5356621296908446,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.23025707771558224,
+     "p_holm": 0.8699740966052044,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "E14-wcls0",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.4349870483026022,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": 0.2927426368816437,
+     "p_holm": 0.8699740966052044,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "Plain-5(cnxb4->n134)",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.08030359984420055,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.7224667787512183,
+     "p_holm": 0.4264208734994667,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "ctrl_ema_s0",
+     "reference": "ctrl_ens3"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.18855019140997306,
+     "n_i": 8,
+     "n_j": 8,
+     "effect_name": "Cohen d_z",
+     "effect": -0.5150132956628144,
+     "p_holm": 0.5656505742299192,
+     "stars": "ns",
+     "a": "ctrl_ens3",
+     "b": "n134_ens3",
+     "reference": "ctrl_ens3"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "per-marker-r",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

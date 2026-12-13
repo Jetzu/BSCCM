@@ -1,0 +1,178 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-11_1914.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-11_1914.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-11_1914.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-11_1914.md",
+ "created": "2026-12-11T19:14:22",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "min8",
+  "--csv",
+  ".agent-research/results/N142-uncensored-inductive-multi-label-vs-7-cl/BSCCM_n142_plot.csv",
+  "--item",
+  "N142",
+  "--baseline",
+  "n137a_reg",
+  "--direction",
+  "higher",
+  "--noise",
+  "0.0175",
+  "--arm",
+  "arm",
+  "--value",
+  "value",
+  "--seed",
+  "seed",
+  "--title",
+  "N142: multi-label vs 7-class complementary lineage (min8)"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N142-uncensored-inductive-multi-label-vs-7-cl/BSCCM_n142_plot.csv",
+ "notes": {
+  "item": "N142",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n137a_reg",
+    "n142a_mlabel_reg",
+    "n142a_mlabel_lin",
+    "n142b_compl7_reg",
+    "n142b_compl7_lin",
+    "n140a_lin"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "mean": [
+    0.4072180020168017,
+    0.39198449140664104,
+    0.39198449140664104,
+    0.39089720454502297,
+    0.39089720454502297,
+    0.37214873879568927
+   ],
+   "sd": [
+    0.012284377687350918,
+    0.0030161331276130584,
+    0.0030161331276130584,
+    0.010807352909974605,
+    0.010807352909974605,
+    0.004793883602075814
+   ],
+   "median": [
+    0.40321569062657314,
+    0.39353515622455193,
+    0.39353515622455193,
+    0.3947558352849385,
+    0.3947558352849385,
+    0.3741753337326196
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "paired t-test",
+     "p": 0.22456243188198688,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Cohen d_z",
+     "effect": -1.0027206390752381,
+     "p_holm": 0.44912486376397376,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n142a_mlabel_reg",
+     "reference": "n137a_reg"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.22456243188198688,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Cohen d_z",
+     "effect": -1.0027206390752381,
+     "p_holm": 0.44912486376397376,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n142a_mlabel_lin",
+     "reference": "n137a_reg"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.055797545047698585,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Cohen d_z",
+     "effect": -2.340675484058079,
+     "p_holm": 0.22319018019079434,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n142b_compl7_reg",
+     "reference": "n137a_reg"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.055797545047698585,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Cohen d_z",
+     "effect": -2.340675484058079,
+     "p_holm": 0.22319018019079434,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n142b_compl7_lin",
+     "reference": "n137a_reg"
+    },
+    {
+     "test": "paired t-test",
+     "p": 0.021232112559624577,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Cohen d_z",
+     "effect": -3.898881643474114,
+     "p_holm": 0.10616056279812289,
+     "stars": "ns",
+     "a": "n137a_reg",
+     "b": "n140a_lin",
+     "reference": "n137a_reg"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

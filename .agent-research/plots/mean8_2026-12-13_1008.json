@@ -1,0 +1,175 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/mean8_2026-12-13_1008.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/mean8_2026-12-13_1008.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/mean8_2026-12-13_1008.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/mean8_2026-12-13_1008.md",
+ "created": "2026-12-13T10:08:23",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "mean8",
+  "--csv",
+  ".agent-research/results/N145-pairing-study-unpaired-1-1-bag-matching/BSCCM_n145_bsccm_plot6_cc.csv",
+  "--item",
+  "N145",
+  "--baseline",
+  "bag1",
+  "--noise",
+  "0.015",
+  "--direction",
+  "higher"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N145-pairing-study-unpaired-1-1-bag-matching/BSCCM_n145_bsccm_plot6_cc.csv",
+ "notes": {
+  "item": "N145",
+  "metric": "mean8",
+  "direction": "higher",
+  "noise_sd": 0.015,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "bag1",
+    "bagfov",
+    "bag16",
+    "bag64",
+    "bagslide",
+    "b1disjoint"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "mean": [
+    0.645851496556126,
+    0.5826652102214424,
+    0.5526645758409084,
+    0.32720426825658666,
+    -0.0019074535782312857,
+    -0.06506073472070334
+   ],
+   "sd": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "median": [
+    0.645851496556126,
+    0.5826652102214424,
+    0.5526645758409084,
+    0.32720426825658666,
+    -0.0019074535782312857,
+    -0.06506073472070334
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "bag1",
+     "b": "bagfov",
+     "reference": "bag1"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "bag1",
+     "b": "bag16",
+     "reference": "bag1"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "bag1",
+     "b": "bag64",
+     "reference": "bag1"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "bag1",
+     "b": "bagslide",
+     "reference": "bag1"
+    },
+    {
+     "test": null,
+     "p": null,
+     "n_i": 1,
+     "n_j": 1,
+     "effect_name": null,
+     "effect": null,
+     "p_holm": null,
+     "stars": "",
+     "note": "test undefined (n < 2 or zero variance)",
+     "a": "bag1",
+     "b": "b1disjoint",
+     "reference": "bag1"
+    }
+   ],
+   "no_stats_reason": "no testable comparison (n < 2 per group)",
+   "xlabel": "",
+   "ylabel": "mean8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}
