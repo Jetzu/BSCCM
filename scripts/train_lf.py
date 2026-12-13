@@ -96,6 +96,8 @@ ap.add_argument('--lin-la-tau', type=float, default=0.0, help='N142: Menon logit
 ap.add_argument('--lin-pos-w-cap', type=float, default=20.0, help='N142: max positive class weight cap on source lineage gates (default 20.0)')
 ap.add_argument('--lin-reg-auc-mult', type=float, default=0.5, help='N142: multiplier on continuous reg within-slide AUROC loss relative to --lineage-auc-w (0.0 decouples reg)')
 ap.add_argument('--head-mlp', type=int, default=0, help='N144: residual GELU-MLP hidden dim on shared latent reg and lin heads (0 = linear)')
+ap.add_argument('--pair-mode', default='', choices=['', 'bag', 'b1_disjoint'], help='N145: bag/distribution matching mode on single-stain slides')
+ap.add_argument('--pair-bag', default='1', choices=['1', '4', '16', 'fov', '64', '256', 'slide'], help='N145: bag size for --pair-mode bag')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -263,9 +265,25 @@ if a.holdout_split >= 0:   # N114: source-draw out-of-fold rows for a source-fit
 if a.train_panel:   # N076: multi-marker fine-tune = training-draw cells of the given antibody conditions only (evaluation rows unchanged)
     import pandas as _pd; _ab = _pd.read_parquet(os.path.join(W, 'bsccm_index.parquet'), columns=['antibodies']).antibodies.to_numpy()
     tr = tr[np.isin(_ab[tr], a.train_panel.split(','))]; print(f'N076 train panel {a.train_panel}: {len(tr)} training rows', flush=True)
+PAIR_MODE = bool(a.pair_mode)
+if PAIR_MODE:
+    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.head != 'mse' or a.panel_head:
+        ap.error('--pair-mode requires single-draw source-only plain --head mse')
+    if (NNEW or DENSE or EXT or EXT_CL or COEXP or WF_GAR or SLIDE_INV or a.ht_tail > 0 or LIN
+            or DECOMP or MORPH or PHYS or a.consist > 0 or a.pseudo or a.aux_label or a.censor_loss
+            or a.tail_weight > 0 or a.field_balance or a.rnc or a.dsu > 0 or a.holdout_split >= 0
+            or a.train_rows or a.train_panel or a.max_train or a.shared_latent or a.head_mlp > 0):
+        ap.error('--pair-mode supports only the plain recipe without auxiliary heads/losses/samplers')
 if a.max_train: tr = np.random.default_rng(0).permutation(tr)[:a.max_train]
 if DENSE:
     dense_targets = DenseTargets(a.dense_aux, tr, b, sp, os.path.join(W, 'bsccm_index.parquet'))
+PAIR_PLAN = None; PAIR_TENSORS = None
+if PAIR_MODE:
+    from bsccm.pairing import build_bsccm_bags, BagBatchSampler, prepare_pairing_tensors, bag_ot_loss
+    PAIR_PLAN = build_bsccm_bags(tr, Y, Mk, T['slide'], T['fov'], a.pair_mode, a.pair_bag, seed=a.seed, bs=a.bs)
+    tr = PAIR_PLAN.train_rows
+    PAIR_TENSORS = prepare_pairing_tensors(PAIR_PLAN, DEVICE)
+    print('N145 pairing plan:', json.dumps(PAIR_PLAN.meta), flush=True)
 print(f'train {len(tr)} eval {len(ev)} protocol {a.protocol}', flush=True)
 if len(tr) < a.bs: ap.error('--max-train / source rows must supply at least one full batch')
 from bsccm.heads import HLGauss, TwoPart, PanelHead, TrainAdapters, FOVBatchSampler, masked_mean, pair_difference_loss
@@ -330,7 +348,10 @@ if LIN:   # N140/N142: strictly source-draw 6-lineage binary gates
     LIN_PI7 = torch.as_tensor(_lpi7, dtype=torch.float32, device=DEVICE)
     LIN_REG_COLS = torch.as_tensor(_lcols, dtype=torch.long, device=DEVICE)
     print('N140/N142 source lineage gates:', {k: (v['n_pos'], v['n_neg'], round(v['pos_weight'], 2), round(v['prev'], 3)) for k, v in LIN_META.items()}, flush=True)
-LAB = {'Y': Y, 'M': Mk, 'c3': c3.astype(np.int64), 'c10': c10.astype(np.int64), 'W': Wt_}
+_Y_tr_lab = Y
+if a.pair_mode == 'b1_disjoint':   # N145: wipe image-row labels in training tensor so only label-half quantiles can enter loss
+    _Y_tr_lab = Y.copy(); _Y_tr_lab[tr] = 0.0
+LAB = {'Y': _Y_tr_lab, 'M': Mk, 'c3': c3.astype(np.int64), 'c10': c10.astype(np.int64), 'W': Wt_}
 if a.censor_loss:   # N073: carried as the first extra batch element (pz[0]); --pseudo also uses pz -> not combinable
     if a.pseudo: ap.error('--censor-loss is not combinable with --pseudo')
     LAB['C'] = T['censored'].astype(bool)
@@ -360,6 +381,9 @@ if a.pseudo:   # N040 noisy student: teacher predictions as extra targets ONLY w
 def mk(rows, train):
     kw = dict(num_workers=a.workers, pin_memory=DEVICE == 'cuda')
     if a.workers: kw.update(persistent_workers=True, prefetch_factor=8)
+    if train and PAIR_MODE:
+        sampler = BagBatchSampler(PAIR_PLAN, a.bs, a.seed)
+        return torch.utils.data.DataLoader(RawSet(rows, LAB), batch_sampler=sampler, **kw)
     if train and a.fov_batch:
         sampler = FOVBatchSampler(T['fov'][rows], T['slide'][rows], a.bs, a.fov_batch, a.seed)
         return torch.utils.data.DataLoader(RawSet(rows, LAB), batch_sampler=sampler, **kw)
@@ -1043,6 +1067,7 @@ _NEW_DEFAULTS.update(wf_gar=0.0, wf_cos=0.5, timm_drop_path=0.0, led_drop=0.0, e
 _NEW_DEFAULTS.update(lineage_w=0.0, lineage_auc_w=0.0, ext_lin_w=0.0)   # N140
 _NEW_DEFAULTS.update(lin_compl_w=0.0, lin_la_tau=0.0, lin_pos_w_cap=20.0, lin_reg_auc_mult=0.5)   # N142
 _NEW_DEFAULTS.update(head_mlp=0)   # N144
+_NEW_DEFAULTS.update(pair_mode='', pair_bag='1')   # N145
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1060,6 +1085,7 @@ def _cfg():
     if LIN: cfg['lin_gates'] = LIN_META   # N140
     if a.ext_lin_w > 0: cfg['ifc_lin_meta'] = IFC_LIN_META   # N140
     if OOF is not None: cfg['oof_rows_sha'] = __import__('hashlib').sha256(np.asarray(OOF, np.int64).tobytes()).hexdigest()
+    if PAIR_MODE: cfg['pair_meta'] = PAIR_PLAN.meta
     return cfg
 ck = a.out + '/ckpt.pt'; ep0 = 0; log = []
 if os.path.exists(ck):
@@ -1115,6 +1141,7 @@ for ep in range(ep0, a.epochs):
     wf_sum = 0.0; sc_sum = 0.0; lin_sum = 0.0; el_lin = 0.0   # N134/N136/N140
     if a.fov_batch: dtr.batch_sampler.epoch = ep
     if a.ht_tail > 0: dtr.batch_sampler.epoch = ep
+    if PAIR_MODE: dtr.batch_sampler.epoch = ep
     if a.fft_mix > 0: FFT_GEN.manual_seed(a.seed + 13650 + ep)
     for raw, ph, g, y, m, k3, k10, wt, *pz in dtr:
         if a.consist > 0:   # transfer once; both prep calls independently sample raw-count nuisances and the existing translation
@@ -1131,7 +1158,9 @@ for ep in range(ep0, a.epochs):
             y, m, k3, k10, wt = y.to(DEVICE), m.to(DEVICE), k3.to(DEVICE), k10.to(DEVICE), wt.to(DEVICE); _last_h = fwd(prep(raw, ph, g, True), src=SRC_OF_ROW[g.to(DEVICE)] if DECOMP else None); p, l3, l10, _ = _last_h
         if a.censor_loss:   # true value <= label on censored cells: replace the target by the (detached) prediction where it is already below
             cz = pz[0].to(DEVICE); y = torch.where(cz & (p.detach() < y), p.detach().to(y.dtype), y)
-        if not NNEW:  # legacy arithmetic and model state layout remain unchanged at defaults
+        if PAIR_MODE:
+            reg = bag_ot_loss(p, g.to(DEVICE), y, PAIR_PLAN, PAIR_TENSORS)
+        elif not NNEW:  # legacy arithmetic and model state layout remain unchanged at defaults
             # N100 (red-team #1, reproduced): with --field-balance divide by the number of measured cells, not the weight sum, so the
             # per-batch estimate is unbiased for the field-balanced objective (sum-normalisation halved singleton fields' share)
             _den = m.sum(0) if a.field_balance else (m * wt).sum(0)

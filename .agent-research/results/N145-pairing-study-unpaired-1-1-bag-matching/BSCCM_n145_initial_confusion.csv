@@ -1,0 +1,541 @@
+arm,split,truth,predicted,count,n_row,row_pct
+E12 cross-draw,summed,T,T,373,781,47.75928297055058
+E12 cross-draw,summed,T,B,94,781,12.03585147247119
+E12 cross-draw,summed,T,NK,137,781,17.541613316261202
+E12 cross-draw,summed,T,Mono,47,781,6.017925736235595
+E12 cross-draw,summed,T,Neutro,118,781,15.108834827144687
+E12 cross-draw,summed,T,Baso/pDC,12,781,1.5364916773367479
+E12 cross-draw,summed,B,T,6,49,12.244897959183673
+E12 cross-draw,summed,B,B,28,49,57.142857142857146
+E12 cross-draw,summed,B,NK,2,49,4.081632653061225
+E12 cross-draw,summed,B,Mono,3,49,6.122448979591836
+E12 cross-draw,summed,B,Neutro,9,49,18.367346938775512
+E12 cross-draw,summed,B,Baso/pDC,1,49,2.0408163265306123
+E12 cross-draw,summed,NK,T,24,146,16.438356164383563
+E12 cross-draw,summed,NK,B,7,146,4.794520547945205
+E12 cross-draw,summed,NK,NK,101,146,69.17808219178082
+E12 cross-draw,summed,NK,Mono,3,146,2.0547945205479454
+E12 cross-draw,summed,NK,Neutro,0,146,0.0
+E12 cross-draw,summed,NK,Baso/pDC,11,146,7.534246575342466
+E12 cross-draw,summed,Mono,T,3,607,0.4942339373970346
+E12 cross-draw,summed,Mono,B,0,607,0.0
+E12 cross-draw,summed,Mono,NK,4,607,0.6589785831960461
+E12 cross-draw,summed,Mono,Mono,533,607,87.80889621087314
+E12 cross-draw,summed,Mono,Neutro,23,607,3.7891268533772653
+E12 cross-draw,summed,Mono,Baso/pDC,44,607,7.248764415156508
+E12 cross-draw,summed,Neutro,T,44,2237,1.9669199821189092
+E12 cross-draw,summed,Neutro,B,29,2237,1.2963790791238265
+E12 cross-draw,summed,Neutro,NK,175,2237,7.822977201609298
+E12 cross-draw,summed,Neutro,Mono,64,2237,2.860974519445686
+E12 cross-draw,summed,Neutro,Neutro,1866,2237,83.41528833258829
+E12 cross-draw,summed,Neutro,Baso/pDC,59,2237,2.637460885113992
+E12 cross-draw,summed,Baso/pDC,T,2,99,2.0202020202020203
+E12 cross-draw,summed,Baso/pDC,B,5,99,5.05050505050505
+E12 cross-draw,summed,Baso/pDC,NK,2,99,2.0202020202020203
+E12 cross-draw,summed,Baso/pDC,Mono,27,99,27.272727272727273
+E12 cross-draw,summed,Baso/pDC,Neutro,19,99,19.19191919191919
+E12 cross-draw,summed,Baso/pDC,Baso/pDC,44,99,44.44444444444444
+E12 cross-draw,b10,T,T,77,89,86.51685393258427
+E12 cross-draw,b10,T,B,4,89,4.49438202247191
+E12 cross-draw,b10,T,NK,8,89,8.98876404494382
+E12 cross-draw,b10,T,Mono,0,89,0.0
+E12 cross-draw,b10,T,Neutro,0,89,0.0
+E12 cross-draw,b10,T,Baso/pDC,0,89,0.0
+E12 cross-draw,b10,B,T,3,39,7.6923076923076925
+E12 cross-draw,b10,B,B,26,39,66.66666666666667
+E12 cross-draw,b10,B,NK,0,39,0.0
+E12 cross-draw,b10,B,Mono,2,39,5.128205128205129
+E12 cross-draw,b10,B,Neutro,7,39,17.94871794871795
+E12 cross-draw,b10,B,Baso/pDC,1,39,2.5641025641025643
+E12 cross-draw,b10,NK,T,11,34,32.35294117647059
+E12 cross-draw,b10,NK,B,2,34,5.882352941176471
+E12 cross-draw,b10,NK,NK,20,34,58.8235294117647
+E12 cross-draw,b10,NK,Mono,0,34,0.0
+E12 cross-draw,b10,NK,Neutro,0,34,0.0
+E12 cross-draw,b10,NK,Baso/pDC,1,34,2.9411764705882355
+E12 cross-draw,b10,Mono,T,0,334,0.0
+E12 cross-draw,b10,Mono,B,0,334,0.0
+E12 cross-draw,b10,Mono,NK,1,334,0.2994011976047904
+E12 cross-draw,b10,Mono,Mono,291,334,87.12574850299401
+E12 cross-draw,b10,Mono,Neutro,12,334,3.592814371257485
+E12 cross-draw,b10,Mono,Baso/pDC,30,334,8.982035928143713
+E12 cross-draw,b10,Neutro,T,9,504,1.7857142857142858
+E12 cross-draw,b10,Neutro,B,2,504,0.3968253968253968
+E12 cross-draw,b10,Neutro,NK,35,504,6.944444444444445
+E12 cross-draw,b10,Neutro,Mono,36,504,7.142857142857143
+E12 cross-draw,b10,Neutro,Neutro,407,504,80.75396825396825
+E12 cross-draw,b10,Neutro,Baso/pDC,15,504,2.9761904761904763
+E12 cross-draw,b10,Baso/pDC,T,1,50,2.0
+E12 cross-draw,b10,Baso/pDC,B,2,50,4.0
+E12 cross-draw,b10,Baso/pDC,NK,2,50,4.0
+E12 cross-draw,b10,Baso/pDC,Mono,12,50,24.0
+E12 cross-draw,b10,Baso/pDC,Neutro,13,50,26.0
+E12 cross-draw,b10,Baso/pDC,Baso/pDC,20,50,40.0
+E12 cross-draw,b01,T,T,296,692,42.774566473988436
+E12 cross-draw,b01,T,B,90,692,13.00578034682081
+E12 cross-draw,b01,T,NK,129,692,18.641618497109828
+E12 cross-draw,b01,T,Mono,47,692,6.791907514450867
+E12 cross-draw,b01,T,Neutro,118,692,17.052023121387283
+E12 cross-draw,b01,T,Baso/pDC,12,692,1.7341040462427746
+E12 cross-draw,b01,B,T,3,10,30.0
+E12 cross-draw,b01,B,B,2,10,20.0
+E12 cross-draw,b01,B,NK,2,10,20.0
+E12 cross-draw,b01,B,Mono,1,10,10.0
+E12 cross-draw,b01,B,Neutro,2,10,20.0
+E12 cross-draw,b01,B,Baso/pDC,0,10,0.0
+E12 cross-draw,b01,NK,T,13,112,11.607142857142858
+E12 cross-draw,b01,NK,B,5,112,4.464285714285714
+E12 cross-draw,b01,NK,NK,81,112,72.32142857142857
+E12 cross-draw,b01,NK,Mono,3,112,2.6785714285714284
+E12 cross-draw,b01,NK,Neutro,0,112,0.0
+E12 cross-draw,b01,NK,Baso/pDC,10,112,8.928571428571429
+E12 cross-draw,b01,Mono,T,3,273,1.098901098901099
+E12 cross-draw,b01,Mono,B,0,273,0.0
+E12 cross-draw,b01,Mono,NK,3,273,1.098901098901099
+E12 cross-draw,b01,Mono,Mono,242,273,88.64468864468864
+E12 cross-draw,b01,Mono,Neutro,11,273,4.029304029304029
+E12 cross-draw,b01,Mono,Baso/pDC,14,273,5.128205128205129
+E12 cross-draw,b01,Neutro,T,35,1733,2.019619157530294
+E12 cross-draw,b01,Neutro,B,27,1733,1.55799192152337
+E12 cross-draw,b01,Neutro,NK,140,1733,8.078476630121177
+E12 cross-draw,b01,Neutro,Mono,28,1733,1.6156953260242355
+E12 cross-draw,b01,Neutro,Neutro,1459,1733,84.18926716676283
+E12 cross-draw,b01,Neutro,Baso/pDC,44,1733,2.538949798038084
+E12 cross-draw,b01,Baso/pDC,T,1,49,2.0408163265306123
+E12 cross-draw,b01,Baso/pDC,B,3,49,6.122448979591836
+E12 cross-draw,b01,Baso/pDC,NK,0,49,0.0
+E12 cross-draw,b01,Baso/pDC,Mono,15,49,30.612244897959183
+E12 cross-draw,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+E12 cross-draw,b01,Baso/pDC,Baso/pDC,24,49,48.97959183673469
+N106 both-draw s0,summed,T,T,383,781,49.039692701664535
+N106 both-draw s0,summed,T,B,106,781,13.572343149807939
+N106 both-draw s0,summed,T,NK,116,781,14.852752880921894
+N106 both-draw s0,summed,T,Mono,46,781,5.8898847631242
+N106 both-draw s0,summed,T,Neutro,118,781,15.108834827144687
+N106 both-draw s0,summed,T,Baso/pDC,12,781,1.5364916773367479
+N106 both-draw s0,summed,B,T,6,49,12.244897959183673
+N106 both-draw s0,summed,B,B,28,49,57.142857142857146
+N106 both-draw s0,summed,B,NK,2,49,4.081632653061225
+N106 both-draw s0,summed,B,Mono,2,49,4.081632653061225
+N106 both-draw s0,summed,B,Neutro,9,49,18.367346938775512
+N106 both-draw s0,summed,B,Baso/pDC,2,49,4.081632653061225
+N106 both-draw s0,summed,NK,T,31,146,21.232876712328768
+N106 both-draw s0,summed,NK,B,8,146,5.47945205479452
+N106 both-draw s0,summed,NK,NK,99,146,67.8082191780822
+N106 both-draw s0,summed,NK,Mono,3,146,2.0547945205479454
+N106 both-draw s0,summed,NK,Neutro,0,146,0.0
+N106 both-draw s0,summed,NK,Baso/pDC,5,146,3.4246575342465753
+N106 both-draw s0,summed,Mono,T,4,607,0.6589785831960461
+N106 both-draw s0,summed,Mono,B,0,607,0.0
+N106 both-draw s0,summed,Mono,NK,4,607,0.6589785831960461
+N106 both-draw s0,summed,Mono,Mono,514,607,84.67874794069193
+N106 both-draw s0,summed,Mono,Neutro,23,607,3.7891268533772653
+N106 both-draw s0,summed,Mono,Baso/pDC,62,607,10.214168039538714
+N106 both-draw s0,summed,Neutro,T,55,2237,2.4586499776486366
+N106 both-draw s0,summed,Neutro,B,36,2237,1.6092981671881985
+N106 both-draw s0,summed,Neutro,NK,169,2237,7.554760840411265
+N106 both-draw s0,summed,Neutro,Mono,73,2237,3.2632990612427357
+N106 both-draw s0,summed,Neutro,Neutro,1859,2237,83.10236924452391
+N106 both-draw s0,summed,Neutro,Baso/pDC,45,2237,2.0116227089852483
+N106 both-draw s0,summed,Baso/pDC,T,2,99,2.0202020202020203
+N106 both-draw s0,summed,Baso/pDC,B,6,99,6.0606060606060606
+N106 both-draw s0,summed,Baso/pDC,NK,3,99,3.0303030303030303
+N106 both-draw s0,summed,Baso/pDC,Mono,27,99,27.272727272727273
+N106 both-draw s0,summed,Baso/pDC,Neutro,19,99,19.19191919191919
+N106 both-draw s0,summed,Baso/pDC,Baso/pDC,42,99,42.42424242424242
+N106 both-draw s0,b10,T,T,64,89,71.91011235955057
+N106 both-draw s0,b10,T,B,14,89,15.730337078651685
+N106 both-draw s0,b10,T,NK,10,89,11.235955056179776
+N106 both-draw s0,b10,T,Mono,0,89,0.0
+N106 both-draw s0,b10,T,Neutro,0,89,0.0
+N106 both-draw s0,b10,T,Baso/pDC,1,89,1.1235955056179776
+N106 both-draw s0,b10,B,T,2,39,5.128205128205129
+N106 both-draw s0,b10,B,B,26,39,66.66666666666667
+N106 both-draw s0,b10,B,NK,1,39,2.5641025641025643
+N106 both-draw s0,b10,B,Mono,2,39,5.128205128205129
+N106 both-draw s0,b10,B,Neutro,7,39,17.94871794871795
+N106 both-draw s0,b10,B,Baso/pDC,1,39,2.5641025641025643
+N106 both-draw s0,b10,NK,T,11,34,32.35294117647059
+N106 both-draw s0,b10,NK,B,3,34,8.823529411764707
+N106 both-draw s0,b10,NK,NK,20,34,58.8235294117647
+N106 both-draw s0,b10,NK,Mono,0,34,0.0
+N106 both-draw s0,b10,NK,Neutro,0,34,0.0
+N106 both-draw s0,b10,NK,Baso/pDC,0,34,0.0
+N106 both-draw s0,b10,Mono,T,0,334,0.0
+N106 both-draw s0,b10,Mono,B,0,334,0.0
+N106 both-draw s0,b10,Mono,NK,1,334,0.2994011976047904
+N106 both-draw s0,b10,Mono,Mono,272,334,81.437125748503
+N106 both-draw s0,b10,Mono,Neutro,12,334,3.592814371257485
+N106 both-draw s0,b10,Mono,Baso/pDC,49,334,14.67065868263473
+N106 both-draw s0,b10,Neutro,T,13,504,2.5793650793650795
+N106 both-draw s0,b10,Neutro,B,3,504,0.5952380952380952
+N106 both-draw s0,b10,Neutro,NK,32,504,6.349206349206349
+N106 both-draw s0,b10,Neutro,Mono,37,504,7.341269841269841
+N106 both-draw s0,b10,Neutro,Neutro,405,504,80.35714285714286
+N106 both-draw s0,b10,Neutro,Baso/pDC,14,504,2.7777777777777777
+N106 both-draw s0,b10,Baso/pDC,T,0,50,0.0
+N106 both-draw s0,b10,Baso/pDC,B,2,50,4.0
+N106 both-draw s0,b10,Baso/pDC,NK,2,50,4.0
+N106 both-draw s0,b10,Baso/pDC,Mono,13,50,26.0
+N106 both-draw s0,b10,Baso/pDC,Neutro,13,50,26.0
+N106 both-draw s0,b10,Baso/pDC,Baso/pDC,20,50,40.0
+N106 both-draw s0,b01,T,T,319,692,46.09826589595376
+N106 both-draw s0,b01,T,B,92,692,13.294797687861271
+N106 both-draw s0,b01,T,NK,106,692,15.31791907514451
+N106 both-draw s0,b01,T,Mono,46,692,6.6473988439306355
+N106 both-draw s0,b01,T,Neutro,118,692,17.052023121387283
+N106 both-draw s0,b01,T,Baso/pDC,11,692,1.5895953757225434
+N106 both-draw s0,b01,B,T,4,10,40.0
+N106 both-draw s0,b01,B,B,2,10,20.0
+N106 both-draw s0,b01,B,NK,1,10,10.0
+N106 both-draw s0,b01,B,Mono,0,10,0.0
+N106 both-draw s0,b01,B,Neutro,2,10,20.0
+N106 both-draw s0,b01,B,Baso/pDC,1,10,10.0
+N106 both-draw s0,b01,NK,T,20,112,17.857142857142858
+N106 both-draw s0,b01,NK,B,5,112,4.464285714285714
+N106 both-draw s0,b01,NK,NK,79,112,70.53571428571429
+N106 both-draw s0,b01,NK,Mono,3,112,2.6785714285714284
+N106 both-draw s0,b01,NK,Neutro,0,112,0.0
+N106 both-draw s0,b01,NK,Baso/pDC,5,112,4.464285714285714
+N106 both-draw s0,b01,Mono,T,4,273,1.465201465201465
+N106 both-draw s0,b01,Mono,B,0,273,0.0
+N106 both-draw s0,b01,Mono,NK,3,273,1.098901098901099
+N106 both-draw s0,b01,Mono,Mono,242,273,88.64468864468864
+N106 both-draw s0,b01,Mono,Neutro,11,273,4.029304029304029
+N106 both-draw s0,b01,Mono,Baso/pDC,13,273,4.761904761904762
+N106 both-draw s0,b01,Neutro,T,42,1733,2.423542989036353
+N106 both-draw s0,b01,Neutro,B,33,1733,1.9042123485285631
+N106 both-draw s0,b01,Neutro,NK,137,1733,7.90536641661858
+N106 both-draw s0,b01,Neutro,Mono,36,1733,2.07732256203116
+N106 both-draw s0,b01,Neutro,Neutro,1454,1733,83.90075014425851
+N106 both-draw s0,b01,Neutro,Baso/pDC,31,1733,1.788805539526832
+N106 both-draw s0,b01,Baso/pDC,T,2,49,4.081632653061225
+N106 both-draw s0,b01,Baso/pDC,B,4,49,8.16326530612245
+N106 both-draw s0,b01,Baso/pDC,NK,1,49,2.0408163265306123
+N106 both-draw s0,b01,Baso/pDC,Mono,14,49,28.571428571428573
+N106 both-draw s0,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+N106 both-draw s0,b01,Baso/pDC,Baso/pDC,22,49,44.89795918367347
+N106 both-draw 2s,summed,T,T,382,781,48.91165172855314
+N106 both-draw 2s,summed,T,B,110,781,14.084507042253522
+N106 both-draw 2s,summed,T,NK,115,781,14.7247119078105
+N106 both-draw 2s,summed,T,Mono,47,781,6.017925736235595
+N106 both-draw 2s,summed,T,Neutro,118,781,15.108834827144687
+N106 both-draw 2s,summed,T,Baso/pDC,9,781,1.1523687580025608
+N106 both-draw 2s,summed,B,T,7,49,14.285714285714286
+N106 both-draw 2s,summed,B,B,28,49,57.142857142857146
+N106 both-draw 2s,summed,B,NK,1,49,2.0408163265306123
+N106 both-draw 2s,summed,B,Mono,3,49,6.122448979591836
+N106 both-draw 2s,summed,B,Neutro,9,49,18.367346938775512
+N106 both-draw 2s,summed,B,Baso/pDC,1,49,2.0408163265306123
+N106 both-draw 2s,summed,NK,T,30,146,20.54794520547945
+N106 both-draw 2s,summed,NK,B,9,146,6.164383561643835
+N106 both-draw 2s,summed,NK,NK,99,146,67.8082191780822
+N106 both-draw 2s,summed,NK,Mono,3,146,2.0547945205479454
+N106 both-draw 2s,summed,NK,Neutro,0,146,0.0
+N106 both-draw 2s,summed,NK,Baso/pDC,5,146,3.4246575342465753
+N106 both-draw 2s,summed,Mono,T,3,607,0.4942339373970346
+N106 both-draw 2s,summed,Mono,B,1,607,0.16474464579901152
+N106 both-draw 2s,summed,Mono,NK,8,607,1.3179571663920921
+N106 both-draw 2s,summed,Mono,Mono,520,607,85.667215815486
+N106 both-draw 2s,summed,Mono,Neutro,23,607,3.7891268533772653
+N106 both-draw 2s,summed,Mono,Baso/pDC,52,607,8.566721581548599
+N106 both-draw 2s,summed,Neutro,T,48,2237,2.145730889584265
+N106 both-draw 2s,summed,Neutro,B,37,2237,1.6540008940545374
+N106 both-draw 2s,summed,Neutro,NK,177,2237,7.912382655341976
+N106 both-draw 2s,summed,Neutro,Mono,71,2237,3.1738936075100583
+N106 both-draw 2s,summed,Neutro,Neutro,1863,2237,83.28118015198928
+N106 both-draw 2s,summed,Neutro,Baso/pDC,41,2237,1.8328118015198926
+N106 both-draw 2s,summed,Baso/pDC,T,2,99,2.0202020202020203
+N106 both-draw 2s,summed,Baso/pDC,B,4,99,4.040404040404041
+N106 both-draw 2s,summed,Baso/pDC,NK,5,99,5.05050505050505
+N106 both-draw 2s,summed,Baso/pDC,Mono,31,99,31.31313131313131
+N106 both-draw 2s,summed,Baso/pDC,Neutro,19,99,19.19191919191919
+N106 both-draw 2s,summed,Baso/pDC,Baso/pDC,38,99,38.38383838383838
+N106 both-draw 2s,b10,T,T,68,89,76.40449438202248
+N106 both-draw 2s,b10,T,B,13,89,14.606741573033707
+N106 both-draw 2s,b10,T,NK,8,89,8.98876404494382
+N106 both-draw 2s,b10,T,Mono,0,89,0.0
+N106 both-draw 2s,b10,T,Neutro,0,89,0.0
+N106 both-draw 2s,b10,T,Baso/pDC,0,89,0.0
+N106 both-draw 2s,b10,B,T,3,39,7.6923076923076925
+N106 both-draw 2s,b10,B,B,26,39,66.66666666666667
+N106 both-draw 2s,b10,B,NK,0,39,0.0
+N106 both-draw 2s,b10,B,Mono,2,39,5.128205128205129
+N106 both-draw 2s,b10,B,Neutro,7,39,17.94871794871795
+N106 both-draw 2s,b10,B,Baso/pDC,1,39,2.5641025641025643
+N106 both-draw 2s,b10,NK,T,10,34,29.41176470588235
+N106 both-draw 2s,b10,NK,B,4,34,11.764705882352942
+N106 both-draw 2s,b10,NK,NK,20,34,58.8235294117647
+N106 both-draw 2s,b10,NK,Mono,0,34,0.0
+N106 both-draw 2s,b10,NK,Neutro,0,34,0.0
+N106 both-draw 2s,b10,NK,Baso/pDC,0,34,0.0
+N106 both-draw 2s,b10,Mono,T,0,334,0.0
+N106 both-draw 2s,b10,Mono,B,0,334,0.0
+N106 both-draw 2s,b10,Mono,NK,4,334,1.1976047904191616
+N106 both-draw 2s,b10,Mono,Mono,277,334,82.93413173652695
+N106 both-draw 2s,b10,Mono,Neutro,12,334,3.592814371257485
+N106 both-draw 2s,b10,Mono,Baso/pDC,41,334,12.275449101796408
+N106 both-draw 2s,b10,Neutro,T,13,504,2.5793650793650795
+N106 both-draw 2s,b10,Neutro,B,2,504,0.3968253968253968
+N106 both-draw 2s,b10,Neutro,NK,34,504,6.746031746031746
+N106 both-draw 2s,b10,Neutro,Mono,35,504,6.944444444444445
+N106 both-draw 2s,b10,Neutro,Neutro,406,504,80.55555555555556
+N106 both-draw 2s,b10,Neutro,Baso/pDC,14,504,2.7777777777777777
+N106 both-draw 2s,b10,Baso/pDC,T,0,50,0.0
+N106 both-draw 2s,b10,Baso/pDC,B,1,50,2.0
+N106 both-draw 2s,b10,Baso/pDC,NK,3,50,6.0
+N106 both-draw 2s,b10,Baso/pDC,Mono,14,50,28.0
+N106 both-draw 2s,b10,Baso/pDC,Neutro,13,50,26.0
+N106 both-draw 2s,b10,Baso/pDC,Baso/pDC,19,50,38.0
+N106 both-draw 2s,b01,T,T,314,692,45.3757225433526
+N106 both-draw 2s,b01,T,B,97,692,14.017341040462428
+N106 both-draw 2s,b01,T,NK,107,692,15.46242774566474
+N106 both-draw 2s,b01,T,Mono,47,692,6.791907514450867
+N106 both-draw 2s,b01,T,Neutro,118,692,17.052023121387283
+N106 both-draw 2s,b01,T,Baso/pDC,9,692,1.300578034682081
+N106 both-draw 2s,b01,B,T,4,10,40.0
+N106 both-draw 2s,b01,B,B,2,10,20.0
+N106 both-draw 2s,b01,B,NK,1,10,10.0
+N106 both-draw 2s,b01,B,Mono,1,10,10.0
+N106 both-draw 2s,b01,B,Neutro,2,10,20.0
+N106 both-draw 2s,b01,B,Baso/pDC,0,10,0.0
+N106 both-draw 2s,b01,NK,T,20,112,17.857142857142858
+N106 both-draw 2s,b01,NK,B,5,112,4.464285714285714
+N106 both-draw 2s,b01,NK,NK,79,112,70.53571428571429
+N106 both-draw 2s,b01,NK,Mono,3,112,2.6785714285714284
+N106 both-draw 2s,b01,NK,Neutro,0,112,0.0
+N106 both-draw 2s,b01,NK,Baso/pDC,5,112,4.464285714285714
+N106 both-draw 2s,b01,Mono,T,3,273,1.098901098901099
+N106 both-draw 2s,b01,Mono,B,1,273,0.3663003663003663
+N106 both-draw 2s,b01,Mono,NK,4,273,1.465201465201465
+N106 both-draw 2s,b01,Mono,Mono,243,273,89.01098901098901
+N106 both-draw 2s,b01,Mono,Neutro,11,273,4.029304029304029
+N106 both-draw 2s,b01,Mono,Baso/pDC,11,273,4.029304029304029
+N106 both-draw 2s,b01,Neutro,T,35,1733,2.019619157530294
+N106 both-draw 2s,b01,Neutro,B,35,1733,2.019619157530294
+N106 both-draw 2s,b01,Neutro,NK,143,1733,8.251586843623773
+N106 both-draw 2s,b01,Neutro,Mono,36,1733,2.07732256203116
+N106 both-draw 2s,b01,Neutro,Neutro,1457,1733,84.0738603577611
+N106 both-draw 2s,b01,Neutro,Baso/pDC,27,1733,1.55799192152337
+N106 both-draw 2s,b01,Baso/pDC,T,2,49,4.081632653061225
+N106 both-draw 2s,b01,Baso/pDC,B,3,49,6.122448979591836
+N106 both-draw 2s,b01,Baso/pDC,NK,2,49,4.081632653061225
+N106 both-draw 2s,b01,Baso/pDC,Mono,17,49,34.69387755102041
+N106 both-draw 2s,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+N106 both-draw 2s,b01,Baso/pDC,Baso/pDC,19,49,38.775510204081634
+E14-wcls0 cross-draw,summed,T,T,391,781,50.0640204865557
+E14-wcls0 cross-draw,summed,T,B,80,781,10.243277848911651
+E14-wcls0 cross-draw,summed,T,NK,134,781,17.157490396927017
+E14-wcls0 cross-draw,summed,T,Mono,49,781,6.274007682458387
+E14-wcls0 cross-draw,summed,T,Neutro,118,781,15.108834827144687
+E14-wcls0 cross-draw,summed,T,Baso/pDC,9,781,1.1523687580025608
+E14-wcls0 cross-draw,summed,B,T,6,49,12.244897959183673
+E14-wcls0 cross-draw,summed,B,B,28,49,57.142857142857146
+E14-wcls0 cross-draw,summed,B,NK,2,49,4.081632653061225
+E14-wcls0 cross-draw,summed,B,Mono,3,49,6.122448979591836
+E14-wcls0 cross-draw,summed,B,Neutro,9,49,18.367346938775512
+E14-wcls0 cross-draw,summed,B,Baso/pDC,1,49,2.0408163265306123
+E14-wcls0 cross-draw,summed,NK,T,26,146,17.80821917808219
+E14-wcls0 cross-draw,summed,NK,B,5,146,3.4246575342465753
+E14-wcls0 cross-draw,summed,NK,NK,103,146,70.54794520547945
+E14-wcls0 cross-draw,summed,NK,Mono,3,146,2.0547945205479454
+E14-wcls0 cross-draw,summed,NK,Neutro,0,146,0.0
+E14-wcls0 cross-draw,summed,NK,Baso/pDC,9,146,6.164383561643835
+E14-wcls0 cross-draw,summed,Mono,T,3,607,0.4942339373970346
+E14-wcls0 cross-draw,summed,Mono,B,1,607,0.16474464579901152
+E14-wcls0 cross-draw,summed,Mono,NK,4,607,0.6589785831960461
+E14-wcls0 cross-draw,summed,Mono,Mono,542,607,89.29159802306425
+E14-wcls0 cross-draw,summed,Mono,Neutro,23,607,3.7891268533772653
+E14-wcls0 cross-draw,summed,Mono,Baso/pDC,34,607,5.601317957166392
+E14-wcls0 cross-draw,summed,Neutro,T,55,2237,2.4586499776486366
+E14-wcls0 cross-draw,summed,Neutro,B,28,2237,1.2516763522574876
+E14-wcls0 cross-draw,summed,Neutro,NK,168,2237,7.510058113544926
+E14-wcls0 cross-draw,summed,Neutro,Mono,74,2237,3.308001788109075
+E14-wcls0 cross-draw,summed,Neutro,Neutro,1869,2237,83.5493965131873
+E14-wcls0 cross-draw,summed,Neutro,Baso/pDC,43,2237,1.9222172552525705
+E14-wcls0 cross-draw,summed,Baso/pDC,T,2,99,2.0202020202020203
+E14-wcls0 cross-draw,summed,Baso/pDC,B,6,99,6.0606060606060606
+E14-wcls0 cross-draw,summed,Baso/pDC,NK,2,99,2.0202020202020203
+E14-wcls0 cross-draw,summed,Baso/pDC,Mono,32,99,32.323232323232325
+E14-wcls0 cross-draw,summed,Baso/pDC,Neutro,19,99,19.19191919191919
+E14-wcls0 cross-draw,summed,Baso/pDC,Baso/pDC,38,99,38.38383838383838
+E14-wcls0 cross-draw,b10,T,T,78,89,87.64044943820225
+E14-wcls0 cross-draw,b10,T,B,3,89,3.3707865168539324
+E14-wcls0 cross-draw,b10,T,NK,8,89,8.98876404494382
+E14-wcls0 cross-draw,b10,T,Mono,0,89,0.0
+E14-wcls0 cross-draw,b10,T,Neutro,0,89,0.0
+E14-wcls0 cross-draw,b10,T,Baso/pDC,0,89,0.0
+E14-wcls0 cross-draw,b10,B,T,3,39,7.6923076923076925
+E14-wcls0 cross-draw,b10,B,B,26,39,66.66666666666667
+E14-wcls0 cross-draw,b10,B,NK,0,39,0.0
+E14-wcls0 cross-draw,b10,B,Mono,2,39,5.128205128205129
+E14-wcls0 cross-draw,b10,B,Neutro,7,39,17.94871794871795
+E14-wcls0 cross-draw,b10,B,Baso/pDC,1,39,2.5641025641025643
+E14-wcls0 cross-draw,b10,NK,T,11,34,32.35294117647059
+E14-wcls0 cross-draw,b10,NK,B,1,34,2.9411764705882355
+E14-wcls0 cross-draw,b10,NK,NK,21,34,61.76470588235294
+E14-wcls0 cross-draw,b10,NK,Mono,0,34,0.0
+E14-wcls0 cross-draw,b10,NK,Neutro,0,34,0.0
+E14-wcls0 cross-draw,b10,NK,Baso/pDC,1,34,2.9411764705882355
+E14-wcls0 cross-draw,b10,Mono,T,0,334,0.0
+E14-wcls0 cross-draw,b10,Mono,B,1,334,0.2994011976047904
+E14-wcls0 cross-draw,b10,Mono,NK,2,334,0.5988023952095808
+E14-wcls0 cross-draw,b10,Mono,Mono,292,334,87.42514970059881
+E14-wcls0 cross-draw,b10,Mono,Neutro,12,334,3.592814371257485
+E14-wcls0 cross-draw,b10,Mono,Baso/pDC,27,334,8.083832335329342
+E14-wcls0 cross-draw,b10,Neutro,T,9,504,1.7857142857142858
+E14-wcls0 cross-draw,b10,Neutro,B,2,504,0.3968253968253968
+E14-wcls0 cross-draw,b10,Neutro,NK,35,504,6.944444444444445
+E14-wcls0 cross-draw,b10,Neutro,Mono,37,504,7.341269841269841
+E14-wcls0 cross-draw,b10,Neutro,Neutro,407,504,80.75396825396825
+E14-wcls0 cross-draw,b10,Neutro,Baso/pDC,14,504,2.7777777777777777
+E14-wcls0 cross-draw,b10,Baso/pDC,T,1,50,2.0
+E14-wcls0 cross-draw,b10,Baso/pDC,B,1,50,2.0
+E14-wcls0 cross-draw,b10,Baso/pDC,NK,2,50,4.0
+E14-wcls0 cross-draw,b10,Baso/pDC,Mono,14,50,28.0
+E14-wcls0 cross-draw,b10,Baso/pDC,Neutro,13,50,26.0
+E14-wcls0 cross-draw,b10,Baso/pDC,Baso/pDC,19,50,38.0
+E14-wcls0 cross-draw,b01,T,T,313,692,45.23121387283237
+E14-wcls0 cross-draw,b01,T,B,77,692,11.127167630057803
+E14-wcls0 cross-draw,b01,T,NK,126,692,18.208092485549134
+E14-wcls0 cross-draw,b01,T,Mono,49,692,7.08092485549133
+E14-wcls0 cross-draw,b01,T,Neutro,118,692,17.052023121387283
+E14-wcls0 cross-draw,b01,T,Baso/pDC,9,692,1.300578034682081
+E14-wcls0 cross-draw,b01,B,T,3,10,30.0
+E14-wcls0 cross-draw,b01,B,B,2,10,20.0
+E14-wcls0 cross-draw,b01,B,NK,2,10,20.0
+E14-wcls0 cross-draw,b01,B,Mono,1,10,10.0
+E14-wcls0 cross-draw,b01,B,Neutro,2,10,20.0
+E14-wcls0 cross-draw,b01,B,Baso/pDC,0,10,0.0
+E14-wcls0 cross-draw,b01,NK,T,15,112,13.392857142857142
+E14-wcls0 cross-draw,b01,NK,B,4,112,3.5714285714285716
+E14-wcls0 cross-draw,b01,NK,NK,82,112,73.21428571428571
+E14-wcls0 cross-draw,b01,NK,Mono,3,112,2.6785714285714284
+E14-wcls0 cross-draw,b01,NK,Neutro,0,112,0.0
+E14-wcls0 cross-draw,b01,NK,Baso/pDC,8,112,7.142857142857143
+E14-wcls0 cross-draw,b01,Mono,T,3,273,1.098901098901099
+E14-wcls0 cross-draw,b01,Mono,B,0,273,0.0
+E14-wcls0 cross-draw,b01,Mono,NK,2,273,0.7326007326007326
+E14-wcls0 cross-draw,b01,Mono,Mono,250,273,91.57509157509158
+E14-wcls0 cross-draw,b01,Mono,Neutro,11,273,4.029304029304029
+E14-wcls0 cross-draw,b01,Mono,Baso/pDC,7,273,2.5641025641025643
+E14-wcls0 cross-draw,b01,Neutro,T,46,1733,2.6543566070398152
+E14-wcls0 cross-draw,b01,Neutro,B,26,1733,1.5002885170225044
+E14-wcls0 cross-draw,b01,Neutro,NK,133,1733,7.674552798615118
+E14-wcls0 cross-draw,b01,Neutro,Mono,37,1733,2.1350259665320253
+E14-wcls0 cross-draw,b01,Neutro,Neutro,1462,1733,84.36237738026544
+E14-wcls0 cross-draw,b01,Neutro,Baso/pDC,29,1733,1.673398730525101
+E14-wcls0 cross-draw,b01,Baso/pDC,T,1,49,2.0408163265306123
+E14-wcls0 cross-draw,b01,Baso/pDC,B,5,49,10.204081632653061
+E14-wcls0 cross-draw,b01,Baso/pDC,NK,0,49,0.0
+E14-wcls0 cross-draw,b01,Baso/pDC,Mono,18,49,36.734693877551024
+E14-wcls0 cross-draw,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+E14-wcls0 cross-draw,b01,Baso/pDC,Baso/pDC,19,49,38.775510204081634
+Ctrl B400 s2,summed,T,T,398,781,50.960307298335465
+Ctrl B400 s2,summed,T,B,71,781,9.090909090909092
+Ctrl B400 s2,summed,T,NK,137,781,17.541613316261202
+Ctrl B400 s2,summed,T,Mono,54,781,6.914212548015365
+Ctrl B400 s2,summed,T,Neutro,117,781,14.98079385403329
+Ctrl B400 s2,summed,T,Baso/pDC,4,781,0.5121638924455826
+Ctrl B400 s2,summed,B,T,6,49,12.244897959183673
+Ctrl B400 s2,summed,B,B,29,49,59.183673469387756
+Ctrl B400 s2,summed,B,NK,2,49,4.081632653061225
+Ctrl B400 s2,summed,B,Mono,3,49,6.122448979591836
+Ctrl B400 s2,summed,B,Neutro,9,49,18.367346938775512
+Ctrl B400 s2,summed,B,Baso/pDC,0,49,0.0
+Ctrl B400 s2,summed,NK,T,32,146,21.91780821917808
+Ctrl B400 s2,summed,NK,B,4,146,2.73972602739726
+Ctrl B400 s2,summed,NK,NK,101,146,69.17808219178082
+Ctrl B400 s2,summed,NK,Mono,3,146,2.0547945205479454
+Ctrl B400 s2,summed,NK,Neutro,0,146,0.0
+Ctrl B400 s2,summed,NK,Baso/pDC,6,146,4.109589041095891
+Ctrl B400 s2,summed,Mono,T,5,607,0.8237232289950577
+Ctrl B400 s2,summed,Mono,B,2,607,0.32948929159802304
+Ctrl B400 s2,summed,Mono,NK,3,607,0.4942339373970346
+Ctrl B400 s2,summed,Mono,Mono,528,607,86.9851729818781
+Ctrl B400 s2,summed,Mono,Neutro,24,607,3.9538714991762767
+Ctrl B400 s2,summed,Mono,Baso/pDC,45,607,7.413509060955519
+Ctrl B400 s2,summed,Neutro,T,49,2237,2.1904336164506035
+Ctrl B400 s2,summed,Neutro,B,39,2237,1.743406347787215
+Ctrl B400 s2,summed,Neutro,NK,178,2237,7.957085382208315
+Ctrl B400 s2,summed,Neutro,Mono,73,2237,3.2632990612427357
+Ctrl B400 s2,summed,Neutro,Neutro,1861,2237,83.1917746982566
+Ctrl B400 s2,summed,Neutro,Baso/pDC,37,2237,1.6540008940545374
+Ctrl B400 s2,summed,Baso/pDC,T,3,99,3.0303030303030303
+Ctrl B400 s2,summed,Baso/pDC,B,5,99,5.05050505050505
+Ctrl B400 s2,summed,Baso/pDC,NK,2,99,2.0202020202020203
+Ctrl B400 s2,summed,Baso/pDC,Mono,27,99,27.272727272727273
+Ctrl B400 s2,summed,Baso/pDC,Neutro,18,99,18.181818181818183
+Ctrl B400 s2,summed,Baso/pDC,Baso/pDC,44,99,44.44444444444444
+Ctrl B400 s2,b10,T,T,77,89,86.51685393258427
+Ctrl B400 s2,b10,T,B,2,89,2.247191011235955
+Ctrl B400 s2,b10,T,NK,10,89,11.235955056179776
+Ctrl B400 s2,b10,T,Mono,0,89,0.0
+Ctrl B400 s2,b10,T,Neutro,0,89,0.0
+Ctrl B400 s2,b10,T,Baso/pDC,0,89,0.0
+Ctrl B400 s2,b10,B,T,4,39,10.256410256410257
+Ctrl B400 s2,b10,B,B,26,39,66.66666666666667
+Ctrl B400 s2,b10,B,NK,0,39,0.0
+Ctrl B400 s2,b10,B,Mono,2,39,5.128205128205129
+Ctrl B400 s2,b10,B,Neutro,7,39,17.94871794871795
+Ctrl B400 s2,b10,B,Baso/pDC,0,39,0.0
+Ctrl B400 s2,b10,NK,T,13,34,38.23529411764706
+Ctrl B400 s2,b10,NK,B,0,34,0.0
+Ctrl B400 s2,b10,NK,NK,20,34,58.8235294117647
+Ctrl B400 s2,b10,NK,Mono,0,34,0.0
+Ctrl B400 s2,b10,NK,Neutro,0,34,0.0
+Ctrl B400 s2,b10,NK,Baso/pDC,1,34,2.9411764705882355
+Ctrl B400 s2,b10,Mono,T,0,334,0.0
+Ctrl B400 s2,b10,Mono,B,1,334,0.2994011976047904
+Ctrl B400 s2,b10,Mono,NK,2,334,0.5988023952095808
+Ctrl B400 s2,b10,Mono,Mono,279,334,83.53293413173652
+Ctrl B400 s2,b10,Mono,Neutro,12,334,3.592814371257485
+Ctrl B400 s2,b10,Mono,Baso/pDC,40,334,11.976047904191617
+Ctrl B400 s2,b10,Neutro,T,8,504,1.5873015873015872
+Ctrl B400 s2,b10,Neutro,B,3,504,0.5952380952380952
+Ctrl B400 s2,b10,Neutro,NK,37,504,7.341269841269841
+Ctrl B400 s2,b10,Neutro,Mono,36,504,7.142857142857143
+Ctrl B400 s2,b10,Neutro,Neutro,405,504,80.35714285714286
+Ctrl B400 s2,b10,Neutro,Baso/pDC,15,504,2.9761904761904763
+Ctrl B400 s2,b10,Baso/pDC,T,1,50,2.0
+Ctrl B400 s2,b10,Baso/pDC,B,1,50,2.0
+Ctrl B400 s2,b10,Baso/pDC,NK,1,50,2.0
+Ctrl B400 s2,b10,Baso/pDC,Mono,12,50,24.0
+Ctrl B400 s2,b10,Baso/pDC,Neutro,12,50,24.0
+Ctrl B400 s2,b10,Baso/pDC,Baso/pDC,23,50,46.0
+Ctrl B400 s2,b01,T,T,321,692,46.38728323699422
+Ctrl B400 s2,b01,T,B,69,692,9.971098265895954
+Ctrl B400 s2,b01,T,NK,127,692,18.352601156069365
+Ctrl B400 s2,b01,T,Mono,54,692,7.803468208092486
+Ctrl B400 s2,b01,T,Neutro,117,692,16.90751445086705
+Ctrl B400 s2,b01,T,Baso/pDC,4,692,0.5780346820809249
+Ctrl B400 s2,b01,B,T,2,10,20.0
+Ctrl B400 s2,b01,B,B,3,10,30.0
+Ctrl B400 s2,b01,B,NK,2,10,20.0
+Ctrl B400 s2,b01,B,Mono,1,10,10.0
+Ctrl B400 s2,b01,B,Neutro,2,10,20.0
+Ctrl B400 s2,b01,B,Baso/pDC,0,10,0.0
+Ctrl B400 s2,b01,NK,T,19,112,16.964285714285715
+Ctrl B400 s2,b01,NK,B,4,112,3.5714285714285716
+Ctrl B400 s2,b01,NK,NK,81,112,72.32142857142857
+Ctrl B400 s2,b01,NK,Mono,3,112,2.6785714285714284
+Ctrl B400 s2,b01,NK,Neutro,0,112,0.0
+Ctrl B400 s2,b01,NK,Baso/pDC,5,112,4.464285714285714
+Ctrl B400 s2,b01,Mono,T,5,273,1.8315018315018314
+Ctrl B400 s2,b01,Mono,B,1,273,0.3663003663003663
+Ctrl B400 s2,b01,Mono,NK,1,273,0.3663003663003663
+Ctrl B400 s2,b01,Mono,Mono,249,273,91.20879120879121
+Ctrl B400 s2,b01,Mono,Neutro,12,273,4.395604395604396
+Ctrl B400 s2,b01,Mono,Baso/pDC,5,273,1.8315018315018314
+Ctrl B400 s2,b01,Neutro,T,41,1733,2.3658395845354874
+Ctrl B400 s2,b01,Neutro,B,36,1733,2.07732256203116
+Ctrl B400 s2,b01,Neutro,NK,141,1733,8.136180034622043
+Ctrl B400 s2,b01,Neutro,Mono,37,1733,2.1350259665320253
+Ctrl B400 s2,b01,Neutro,Neutro,1456,1733,84.01615695326024
+Ctrl B400 s2,b01,Neutro,Baso/pDC,22,1733,1.269474899019042
+Ctrl B400 s2,b01,Baso/pDC,T,2,49,4.081632653061225
+Ctrl B400 s2,b01,Baso/pDC,B,4,49,8.16326530612245
+Ctrl B400 s2,b01,Baso/pDC,NK,1,49,2.0408163265306123
+Ctrl B400 s2,b01,Baso/pDC,Mono,15,49,30.612244897959183
+Ctrl B400 s2,b01,Baso/pDC,Neutro,6,49,12.244897959183673
+Ctrl B400 s2,b01,Baso/pDC,Baso/pDC,21,49,42.857142857142854
