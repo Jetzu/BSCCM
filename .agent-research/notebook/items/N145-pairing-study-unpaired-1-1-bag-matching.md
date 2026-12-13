@@ -88,6 +88,7 @@ Side study (collaborator request, not a GOAL.md attempt; closes via `effect.sh N
   - `BSCCM_N145_pairing_confusion_grid`
   - `BSCCM_pairing_regimes_overview`
   - `BSCCM_unpaired_not1to1_confusion`
+  - `BSCCM_unpaired_not1to1_effect_matrix`
 
 ## Next
 - Closed cleanly (`n/a --why measurement`). Continue monitoring `N146`.
