@@ -65,8 +65,8 @@ def main():
         fig, (ax_a, ax_b, ax_c) = pfig.figure(1, 3, height_mm=92, slide_mm="full", width_ratios=(1.15, 1.0, 1.0))
 
         x_a = np.arange(len(a_order))
-        ax_a.axvspan(-0.4, 3.4, color="#e6f4ea", alpha=0.60, zorder=0, label="Usable FOV bags (~90% kept)")
-        ax_a.axvspan(3.6, 7.4, color="#fde8e8", alpha=0.50, zorder=0, label="Insufficient variation")
+        ax_a.axvspan(-0.4, 3.4, color="#edf7f0", zorder=0, label="Usable FOV bags (~90% kept)")
+        ax_a.axvspan(3.6, 7.4, color="#fdf0f0", zorder=0, label="Insufficient variation")
         ax_a.axhline(0.0, ls=":", lw=0.75, color="#777777")
         ax_a.axhline(0.80 * a_mean8[0], ls="--", lw=0.8, color="#555555", label=f"80% paired bar ({0.8*a_mean8[0]:.2f})")
         ax_a.plot(x_a[:7], a_mean8[:7], "-o", color=c_r, lw=1.6, ms=4.5, label="Mean 8-marker r")
