@@ -78,6 +78,8 @@ def prauc(a, b):
 
 def load_run(name):
     p = f"{W}/runs/{name}/eval_preds.npz"
+    if not os.path.exists(p) and os.path.exists(f"{W}/runs/{name}_v2/eval_preds.npz"):
+        p = f"{W}/runs/{name}_v2/eval_preds.npz"
     assert os.path.exists(p), f"missing {p}"
     return np.load(p)
 

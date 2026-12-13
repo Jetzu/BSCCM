@@ -1,7 +1,7 @@
 # N146 · Multi-donor external lineage expansion (BBBC045 13 donors + Guck OSF 3zkvw 100 sessions -> BSCCM 6-lineage & 15-donor ImageStream LODO)
 
-type: exp · date: 2026-12-13 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-13 · status: done
+goal_effect: flat · scale: paradigm · value: 0.3748
 project: BSCCM
 
 ## Goal
@@ -21,16 +21,24 @@ PRE-REGISTERED 2026-12-13 (paradigm) BEFORE any `N146` SLURM submission.
   - **Compute:** Part 1 = 6 runs on 2 `dc-hwai` nodes (`~0.8` node-h); Part 2 = 6 runs on 2 `dc-hwai` nodes (`~0.25` node-h).
 
 ## Changes
+- Implemented multi-donor external lineage dataset loader/trainer (`bsccm/ext_lineage.py` + `--ext-lin-packs bbbc045,guck --ext-lin-packs-w 0.3` in `scripts/train_lf.py`), ImageStream 15-donor LODO trainer `BSCCM_train_imagestream_15donor_cc.py`, scorer `BSCCM_score_n146_cc.py`, and figure builder `BSCCM_make_n146_fig_cc.py`.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- All 12 SLURM runs completed (`exit 0:0`, jobs `16000972`, `16000977`, `16000978`, `16001165` after clearing stale partial `s1_b10` checkpoint -> `n146_p1_s1_b10_v2`); scored in `.agent-research/results/N146-multi-donor-external-lineage-expansion-b/BSCCM_n146_{scores,seeds,confusion,pairs,plot,lodo_summary}.csv`, plot `.agent-research/plots/min8_2026-12-13_1316.png`.
+- **Part 1 (`BSCCM + BBBC045 + Guck 3zkvw`, `n = 3` matched seeds):**
+  - `N146[lin]` 3-seed mean: `min8 = 0.3748` (vs `N142-A = 0.3920`), `mean8 = 0.6588` (`0.6637`), `CD123 = 0.6006` (`0.5978`), `bal_raw = 0.6565` (vs `N142-A = 0.6643`), `macro_prauc = 0.6598` (`0.6704`), `pair_mean = 0.9263` (`0.9376`). Fails both BSCCM alignment and classification improvement bars (`ens3 [lin]`: `min8 0.3851`, `bal_raw 0.6481`, `macro_prauc 0.6716`; `Plain-5 + n146`: `GOAL 0.7072`, `mean8 0.6797`).
+- **Part 2 (`ImageStream 15-donor LODO`, `ifc_only` 2 donors vs `ifc_bbbc045` 15 donors across `d0..d2`):**
+  - 3-donor unseen mean (`ifc_only -> ifc_bbbc045`): `bal4_raw = 0.8303 -> 0.8334`, `prauc4 = 0.7809 -> 0.7894`, `bal5_raw = 0.7313 -> 0.7324`, `prauc5 = 0.6556 -> 0.6642`, `macro_r = 0.6773 -> 0.6812`, `auc_tb = 0.8280 -> 0.8221` (lifts `d0` `prauc5 +0.0357`, `bal4 +0.0144` & `d1` `bal4 +0.0078`; below `+0.030` mean bar due to shifted `d2`).
 
 ## Outcome
-<!-- on close: bin/effect.sh N146 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N146 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+- `FLAT` on strict `GOAL.md` (`value = 0.3748`, `effect.sh N146 flat --value 0.3748 --scale paradigm`). Confirms that adding `13` external ImageStream donors + `100` RT-DC sessions helps same-modality donor PR-AUC modestly (`0.7809 -> 0.7894`), but cross-instrument morphology shifts do not lift BSCCM cross-draw `min8` or `6-lineage bal. acc.` over BSCCM-only `N142-A` / `N148` calibration.
 
 ## Outputs
-<!-- files in .agent-research/results/N146-slug/ + external absolute paths -->
+- `bsccm/ext_lineage.py`, `scripts/train_lf.py`, `tests/test_BSCCM_ext_lineage_cc.py`
+- `.agent-research/results/N146-multi-donor-external-lineage-expansion-b/BSCCM_{train_imagestream_15donor,score_n146,make_n146_fig}_cc.py`
+- `.agent-research/results/N146-multi-donor-external-lineage-expansion-b/BSCCM_n146_{scores,seeds,confusion,pairs,plot,lodo_summary}.csv`
+- `.agent-research/plots/min8_2026-12-13_1316.png`
+- `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N146_multidonor_expansion/`
 
 ## Next
+- Closed cleanly. No running SLURM jobs remain. See `N141` / `N148` for next steps (re-scope `GOAL.md` around `CD19`/`CD56` label ceilings vs clinical 6-lineage classification + external multi-donor cohorts).
