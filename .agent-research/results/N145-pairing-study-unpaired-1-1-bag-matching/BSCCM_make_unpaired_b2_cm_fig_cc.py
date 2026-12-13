@@ -1,12 +1,7 @@
-"""Origin: cc (Claude Code, 2026-12-13) - 5-lineage unseen-donor confusion matrices for not-1-to-1 unpaired S-BIAD452 LODO.
-Purpose: Deliver BSCCM_unpaired_not1to1_confusion to /p/home/jusers/gerstung1/jureca/BSCCM_figures/ showing 2x3
-row-normalised 5-lineage confusion matrices summed across all 3 unseen S-BIAD452 donors for:
-  a) Paired (1-to-1)
-  b) Unpaired, constant mix (K=1)
-  c) Unpaired, K=4 shifted aliquots
-  d) Unpaired, K=16 shifted aliquots
-  e) Unpaired, K=16 + 1% paired anchors
-  f) Unpaired, K=16 + 5% paired anchors
+"""Origin: cc (Claude Code, 2026-12-13) - Complete 2x4 confusion-matrix grid for ALL 7 not-1-to-1 unpaired S-BIAD452 LODO regimes.
+Purpose: Deliver BSCCM_unpaired_not1to1_confusion to /p/home/jusers/gerstung1/jureca/BSCCM_figures/ showing ALL 7
+row-normalised 5-lineage confusion matrices summed across all 3 unseen S-BIAD452 donors:
+  Paired (1-to-1), Constant mix (K=1), Varied K=4, K=16, K=64 aliquots, K=16 + 1% paired, and K=16 + 5% paired.
 """
 import os
 import sys
@@ -33,15 +28,16 @@ def main():
 
     panels = [
         ("paired", "Paired 1-to-1"),
-        ("k1", "Unpaired, const. mix (K=1)"),
-        ("k4", "Unpaired, K=4 aliquots"),
-        ("k16", "Unpaired, K=16 aliquots"),
-        ("k16_a1", "Unpaired, K=16 + 1% paired"),
-        ("k16_a5", "Unpaired, K=16 + 5% paired"),
+        ("k1", "Const. mix (K=1)"),
+        ("k4", "Unpaired K=4 aliq."),
+        ("k16", "Unpaired K=16 aliq."),
+        ("k64", "Unpaired K=64 aliq."),
+        ("k16_a1", "K=16 + 1% paired"),
+        ("k16_a5", "K=16 + 5% paired"),
     ]
     mats = {}
     bals = {}
-    for arm, label in panels:
+    for arm, _ in panels:
         sub = df[df["arm"] == arm]
         M = np.zeros((5, 5), dtype=float)
         for i, t in enumerate(LIN5):
@@ -52,12 +48,18 @@ def main():
         bals[arm] = 100.0 * float(sc.loc[arm, "bal_acc5"])
 
     def build():
-        fig, axes = pfig.figure(2, 3, height_mm=138, slide_mm="full")
-        axes_flat = axes.ravel()
+        fig, placeholder = pfig.figure(height_mm=132, slide_mm="full")
+        placeholder.remove()
+        grid = fig.add_gridspec(2, 4)
+
+        axes = []
         for k, (arm, label) in enumerate(panels):
-            ax = axes_flat[k]
-            row_labels = LIN5 if (k % 3 == 0) else [""] * 5
-            col_labels = LIN5 if (k >= 3) else [""] * 5
+            r, c = divmod(k, 4)
+            ax = fig.add_subplot(grid[r, c])
+            axes.append(ax)
+            row_labels = LIN5 if c == 0 else [""] * 5
+            col_labels = LIN5 if (r == 1 or k == 3) else [""] * 5
+            show_cb = (c == 3) or (k == len(panels) - 1)
             cb = pfig.heatmap(
                 ax,
                 mats[arm],
@@ -66,15 +68,30 @@ def main():
                 cmap=pfig.cmap("house", kind="seq"),
                 vmin=0.0,
                 vmax=100.0,
-                label="Row %" if (k % 3 == 2) else None,
+                label="Row %" if show_cb else None,
                 values="{:.1f}",
             )
-            if k % 3 != 2 and cb is not None:
+            if not show_cb and cb is not None:
                 cb.remove()
             ax.set_xlabel(f"{label} ({bals[arm]:.1f}%)")
-            if k % 3 == 0:
+            if c == 0:
                 ax.set_ylabel("True gated lineage")
+            if col_labels[0]:
+                ax.tick_params(axis="x", labelrotation=28)
+
+        for lt, ax in zip("abcdefg", axes, strict=True):
+            if pfig.PAGE == "letter":
+                pfig.panel_label(ax, lt)
+            else:
+                ax._pfig_letter = lt
         return fig
+
+    panels_meta = {}
+    for lt, (arm, label) in zip("abcdefg", panels, strict=True):
+        panels_meta[lt] = {
+            "legend": f"Row-normalised 5-lineage unseen-donor confusion matrix for {label} ({bals[arm]:.1f}% balanced acc., summed across 3 held-out donors).",
+            "why": f"Shows complete unseen-donor class breakdown under {label}.",
+        }
 
     pfig.deliver(
         build,
@@ -82,35 +99,23 @@ def main():
         venue="nature",
         fig_no="15",
         source=[str(CM_CSV.relative_to(ROOT)), str(SUM_CSV.relative_to(ROOT))],
-        title="Composition-shifted aliquots and sparse paired anchors restore five-lineage diagonal structure under completely unpaired training.",
+        title="All seven unseen-donor S-BIAD452 confusion matrices trace recovery from constant-mix failure to shifted aliquots and sparse paired anchors.",
         claim=(
-            f"Under leave-one-donor-out evaluation across three ImageStream donors (S-BIAD452, completely disjoint label-free "
-            f"and fluorescence cell pools), single-pool constant-mix unpaired training (K = 1) achieves only {bals['k1']:.1f}% "
-            f"five-lineage balanced accuracy (vs {bals['paired']:.1f}% paired), whereas splitting training cells into K = 16 "
-            f"composition-varying aliquots restores {bals['k16']:.1f}% balanced accuracy and adding 5% paired cells recovers {bals['k16_a5']:.1f}%."
+            f"Showing all seven evaluated S-BIAD452 leave-one-donor-out cases (disjoint cell pools across n = 3 unseen donors): "
+            f"constant-mix K=1 collapses ({bals['k1']:.1f}% vs {bals['paired']:.1f}% paired), pure aliquot shifts recover across "
+            f"K=4 ({bals['k4']:.1f}%), K=16 ({bals['k16']:.1f}%), and K=64 ({bals['k64']:.1f}%), and adding 1%-5% paired anchors "
+            f"restores crisp five-lineage diagonal structure ({bals['k16_a1']:.1f}% and {bals['k16_a5']:.1f}%)."
         ),
         method=(
             "ConvNeXt-B models trained with leave-one-donor-out cross-validation across all three S-BIAD452 donors (brightfield, "
             "side scatter, darkfield; 9 markers) under 100% paired supervision or Sinkhorn optimal-transport matching between "
-            "disjoint image and marker pools across K composition-shifted aliquots (0%, 1%, or 5% paired anchors). Confusion "
+            "disjoint image and marker pools across K = 1, 4, 16, or 64 aliquots (with 0%, 1%, or 5% paired anchors). Confusion "
             "counts sum unseen-donor predictions across all three held-out donors using source-frozen GMM valley gates and "
             "standardized argmax over T (CD3), B (CD19), NK (CD56), Mono (CD14), and Neutro (CD15)."
         ),
-        params={
-            "Paired 1-to-1": f"5-lineage bal. acc.={bals['paired']:.1f}%",
-            "Constant mix (K=1)": f"5-lineage bal. acc.={bals['k1']:.1f}%",
-            "K=4 / K=16 aliquots": f"5-lineage bal. acc.={bals['k4']:.1f}% / {bals['k16']:.1f}%",
-            "K=16 + 1% / +5% paired": f"5-lineage bal. acc.={bals['k16_a1']:.1f}% / {bals['k16_a5']:.1f}%",
-        },
-        panels={
-            "a": {"legend": "Row-normalised 5-lineage unseen-donor confusion matrix for 100% paired supervision across 3 S-BIAD452 donors.", "why": "Sets the supervised leave-one-donor-out upper bound."},
-            "b": {"legend": "Row-normalised 5-lineage confusion matrix for completely unpaired disjoint pools with constant cell-type mix (K = 1).", "why": "Illustrates severe non-identifiability when cell pools share identical composition."},
-            "c": {"legend": "Row-normalised 5-lineage confusion matrix for unpaired matching across K = 4 composition-shifted aliquots.", "why": "Shows emergence of major Neutrophil, Monocyte, and T-cell diagonals from mild aliquot variation."},
-            "d": {"legend": "Row-normalised 5-lineage confusion matrix for unpaired matching across K = 16 composition-shifted aliquots.", "why": "Shows further sharpening across B and NK cells without paired anchors."},
-            "e": {"legend": "Row-normalised 5-lineage confusion matrix for K = 16 unpaired aliquots plus 1% paired anchor cells.", "why": "Tests whether a minimal 1% paired calibration sample anchors rare lineages."},
-            "f": {"legend": "Row-normalised 5-lineage confusion matrix for K = 16 unpaired aliquots plus 5% paired anchor cells.", "why": "Demonstrates near-paired recovery using mostly unpaired disjoint data."},
-        },
-        arrangement="Top row (a-c) spans Paired 1-to-1 through K=4 aliquots; bottom row (d-f) tracks recovery across K=16 aliquots and sparse 1%-5% paired anchors.",
+        params={label: f"5-lineage bal. acc.={bals[arm]:.1f}%" for arm, label in panels},
+        panels=panels_meta,
+        arrangement="Top row (a-d) spans Paired 1-to-1, Constant K=1, K=4, and K=16; bottom row (e-g) covers K=64, K=16+1% paired, and K=16+5% paired.",
     )
     print("DELIVERED:", OUT / "BSCCM_unpaired_not1to1_confusion")
 

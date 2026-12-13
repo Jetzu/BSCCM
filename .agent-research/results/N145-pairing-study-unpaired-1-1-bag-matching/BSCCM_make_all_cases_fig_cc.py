@@ -1,9 +1,9 @@
-"""Origin: cc (Claude Code, 2026-12-13) - Unified 1-figure overview across all pairing cases and confusion matrices.
+"""Origin: cc (Claude Code, 2026-12-13) - Complete 3x5 master confusion-matrix figure covering ALL 15 pairing cases.
 Purpose: Deliver BSCCM_all_pairing_cases_summary to /p/home/jusers/gerstung1/jureca/BSCCM_figures/:
-  - Panel a: BSCCM (1:1 unpaired bags & constant-mix disjoint halves) Mean 8-marker r and 6-lineage recall.
-  - Panel b: S-BIAD452 (Not 1:1 & unpaired, 3 unseen donors) Mean 9-marker r and 5-lineage balanced accuracy.
-  - Panels c-d: BSCCM 6x6 confusion matrices for 1:1 Unpaired FOV (~8 cells) vs Not 1:1 Constant mix.
-  - Panels e-f: S-BIAD452 5x5 confusion matrices for Not 1:1 Varied (K=16, 0% paired) vs K=16 + 5% paired anchors.
+  - Panels a-h: All 8 BSCCM 6x6 lineage confusion matrices (Paired 1-cell, Unpaired Bag 4, FOV ~8,
+    Bag 16, Bag 64, Bag 256, Whole slide ~26k, Disjoint halves not 1:1).
+  - Panels i-o: All 7 S-BIAD452 LODO 5x5 lineage confusion matrices (Paired 1:1, Constant mix K=1,
+    Varied K=4, K=16, K=64, K=16 + 1% paired, K=16 + 5% paired).
 """
 import os
 import sys
@@ -28,8 +28,8 @@ LIN6 = ["T", "B", "NK", "Mono", "Neutro", "Baso/pDC"]
 LIN5 = ["T", "B", "NK", "Mono", "Neutro"]
 
 
-def _load_cm(df, col_arm, arm, lin_order, val_col="row_pct", tcol="true", pcol="pred"):
-    sub = df[df[col_arm] == arm]
+def _load_cm(df, arm, lin_order, val_col, tcol, pcol):
+    sub = df[df["arm"] == arm]
     M = np.zeros((len(lin_order), len(lin_order)), dtype=float)
     for i, t in enumerate(lin_order):
         for j, p in enumerate(lin_order):
@@ -45,84 +45,60 @@ def main():
     sc_b = pd.read_csv(B2_SC).set_index("arm")
     cm_b = pd.read_csv(B2_CM)
 
-    # Panel a: 5 BSCCM cases
-    a_arms = ["bag1", "bagfov", "bag64", "bagslide", "b1disjoint"]
-    a_lbls = ["Paired\n(1:1)", "1:1 Unp.\nFOV (~8)", "1:1 Unp.\nBag (64)", "1:1 Unp.\nSlide", "Not 1:1\nConst."]
-    a_r = np.array([float(sc_a.loc[k, "mean8"]) for k in a_arms])
-    a_rec = np.array([float(sc_a.loc[k, "helma_rec_sum"]) for k in a_arms])
+    all_cases = [
+        ("BSCCM", "bag1", "BSCCM: Paired", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "bag4", "BSCCM: Bag 4", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "bagfov", "BSCCM: FOV ~8", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "bag16", "BSCCM: Bag 16", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "bag64", "BSCCM: Bag 64", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "bag256", "BSCCM: Bag 256", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "bagslide", "BSCCM: Slide", LIN6, "row_pct", "truth", "predicted"),
+        ("BSCCM", "b1disjoint", "BSCCM: Disjoint", LIN6, "row_pct", "truth", "predicted"),
+        ("SBIAD", "paired", "S-BIAD: Paired", LIN5, "row_pct", "true", "pred"),
+        ("SBIAD", "k1", "S-BIAD: Const. K=1", LIN5, "row_pct", "true", "pred"),
+        ("SBIAD", "k4", "S-BIAD: K=4", LIN5, "row_pct", "true", "pred"),
+        ("SBIAD", "k16", "S-BIAD: K=16", LIN5, "row_pct", "true", "pred"),
+        ("SBIAD", "k64", "S-BIAD: K=64", LIN5, "row_pct", "true", "pred"),
+        ("SBIAD", "k16_a1", "S-BIAD: K=16+1%", LIN5, "row_pct", "true", "pred"),
+        ("SBIAD", "k16_a5", "S-BIAD: K=16+5%", LIN5, "row_pct", "true", "pred"),
+    ]
 
-    # Panel b: 5 S-BIAD452 LODO cases
-    b_arms = ["paired", "k1", "k16", "k16_a1", "k16_a5"]
-    b_lbls = ["Paired\n(1:1)", "Not 1:1\nConst. K=1", "Not 1:1\nVaried K=16", "K=16\n+1% pair", "K=16\n+5% pair"]
-    b_r = np.array([float(sc_b.loc[k, "macro_r"]) for k in b_arms])
-    b_acc = np.array([float(sc_b.loc[k, "bal_acc5"]) for k in b_arms])
+    mats, scores = [], []
+    for ds, arm, _, lins, vcol, tcol, pcol in all_cases:
+        mats.append(_load_cm(cm_a if ds == "BSCCM" else cm_b, arm, lins, vcol, tcol, pcol))
+        scores.append(100.0 * float(sc_a.loc[arm, "helma_rec_sum"] if ds == "BSCCM" else sc_b.loc[arm, "bal_acc5"]))
 
-    # Panels c-f: 4 confusion matrices
-    m_fov = _load_cm(cm_a, "arm", "bagfov", LIN6, val_col="row_pct", tcol="truth", pcol="predicted")
-    m_disj = _load_cm(cm_a, "arm", "b1disjoint", LIN6, val_col="row_pct", tcol="truth", pcol="predicted")
-    m_k16 = _load_cm(cm_b, "arm", "k16", LIN5, val_col="row_pct", tcol="true", pcol="pred")
-    m_a5 = _load_cm(cm_b, "arm", "k16_a5", LIN5, val_col="row_pct", tcol="true", pcol="pred")
-
-    pal = pfig.colors(["Marker r", "Lineage accuracy"], baseline=[], primary="Marker r", root=ROOT, persist=False)
-    c_r, c_acc = pal[0], pal[1]
     cmap_seq = pfig.cmap("house", kind="seq")
 
     def build():
-        fig, placeholder = pfig.figure(height_mm=148, slide_mm="full")
-        placeholder.remove()
-        grid = fig.add_gridspec(2, 4, height_ratios=(0.88, 1.05), width_ratios=(1.0, 1.0, 1.0, 1.0))
-
-        ax_a = fig.add_subplot(grid[0, 0:2])
-        ax_b = fig.add_subplot(grid[0, 2:4])
-        ax_c = fig.add_subplot(grid[1, 0])
-        ax_d = fig.add_subplot(grid[1, 1])
-        ax_e = fig.add_subplot(grid[1, 2])
-        ax_f = fig.add_subplot(grid[1, 3])
-
-        x = np.arange(5)
-        w = 0.36
-        ax_a.bar(x - w / 2, a_r, width=w, color=c_r, edgecolor="black", linewidth=0.55 * pfig.K, label="Mean 8-marker r (BSCCM)")
-        ax_a.bar(x + w / 2, a_rec, width=w, color=c_acc, edgecolor="black", linewidth=0.55 * pfig.K, label="6-lineage recall (BSCCM)")
-        ax_a.axhline(0.0, ls=":", lw=0.75, color="#666666")
-        ax_a.set(ylabel="BSCCM score", ylim=(-0.15, 0.78), xticks=x)
-        ax_a.set_xticklabels(a_lbls)
-        ax_a.legend(loc="upper right", frameon=False)
-        ax_a.spines["top"].set_visible(False)
-        ax_a.spines["right"].set_visible(False)
-
-        ax_b.bar(x - w / 2, b_r, width=w, color=c_r, edgecolor="black", linewidth=0.55 * pfig.K, label="Mean 9-marker r (S-BIAD452)")
-        ax_b.bar(x + w / 2, b_acc, width=w, color=c_acc, edgecolor="black", linewidth=0.55 * pfig.K, label="5-lin. bal. acc. (S-BIAD452)")
-        ax_b.axhline(0.20, ls="--", lw=0.75, color="#888888", label="5-lin. chance (0.20)")
-        ax_b.set(ylabel="Unseen-donor S-BIAD452 score", ylim=(0.0, 0.98), xticks=x)
-        ax_b.set_xticklabels(b_lbls)
-        ax_b.legend(loc="upper right", frameon=False)
-        ax_b.spines["top"].set_visible(False)
-        ax_b.spines["right"].set_visible(False)
-
-        cm_specs = [
-            (ax_c, m_fov, LIN6, f"1:1 Unp. FOV ({100*a_rec[1]:.1f}%)", "True lineage (BSCCM)", False),
-            (ax_d, m_disj, LIN6, f"Not 1:1 Const. ({100*a_rec[4]:.1f}%)", "", False),
-            (ax_e, m_k16, LIN5, f"Not 1:1 Varied K=16 ({100*b_acc[2]:.1f}%)", "True lineage (S-BIAD452)", False),
-            (ax_f, m_a5, LIN5, f"Not 1:1 K=16+5% ({100*b_acc[4]:.1f}%)", "", True),
-        ]
-        for ax, M, lins, xl, yl, show_cb in cm_specs:
+        fig, axes = pfig.figure(3, 5, height_mm=164, slide_mm="full")
+        axes_flat = axes.ravel()
+        for idx, (ds, arm, lbl, lins, _, _, _) in enumerate(all_cases):
+            ax = axes_flat[idx]
+            r, c = divmod(idx, 5)
+            row_lbls = lins if (c == 0 or idx == 8) else [""] * len(lins)
+            col_lbls = lins if (r == 2 or idx in (3, 4)) else [""] * len(lins)
             cb = pfig.heatmap(
-                ax, M, lins, lins,
+                ax, mats[idx], row_lbls, col_lbls,
                 cmap=cmap_seq, vmin=0.0, vmax=100.0,
-                label="Row %" if show_cb else None,
+                label="Row %" if c == 4 else None,
                 values="{:.0f}",
             )
-            if not show_cb and cb is not None:
+            if c != 4 and cb is not None:
                 cb.remove()
-            ax.set(xlabel=xl, ylabel=yl)
-            ax.tick_params(axis="x", labelrotation=28)
-
-        for lt, ax in zip("abcdef", (ax_a, ax_b, ax_c, ax_d, ax_e, ax_f), strict=True):
-            if pfig.PAGE == "letter":
-                pfig.panel_label(ax, lt)
-            else:
-                ax._pfig_letter = lt
+            ax.set_xlabel(f"{lbl}\n({scores[idx]:.1f}%)")
+            if c == 0:
+                ax.set_ylabel("True gated lineage")
+            if col_lbls[0]:
+                ax.tick_params(axis="x", labelrotation=32)
         return fig
+
+    panels_meta = {}
+    for lt, (ds, _, lbl, _, _, _, _), scv in zip("abcdefghijklmno", all_cases, scores, strict=True):
+        panels_meta[lt] = {
+            "legend": f"Row-normalised confusion matrix for {lbl} ({scv:.1f}% balanced accuracy/recall).",
+            "why": f"Displays complete class-level prediction distribution for {lbl}.",
+        }
 
     pfig.deliver(
         build,
@@ -130,33 +106,26 @@ def main():
         venue="nature",
         fig_no="17",
         source=[str(BSCCM_SC.relative_to(ROOT)), str(BSCCM_CM.relative_to(ROOT)), str(B2_SC.relative_to(ROOT)), str(B2_CM.relative_to(ROOT))],
-        title="Unified comparison of paired, 1:1 unpaired FOV, and not-1:1 unpaired supervision regimes across marker recovery and lineage confusion.",
+        title="Complete lineage confusion matrices across all 15 pairing regimes spanning BSCCM and unseen-donor S-BIAD452.",
         claim=(
-            f"Across every pairing case: 1:1 unpaired matching within natural FOVs keeps 90.2% of paired BSCCM correlation "
-            f"({a_r[1]:.3f} vs {a_r[0]:.3f}; 6-lineage recall {100*a_rec[1]:.1f}%) before collapsing at >=64 cells ({a_r[2]:.3f}) "
-            f"and constant-mix disjoint pools ({a_r[4]:.3f}, {100*a_rec[4]:.1f}%); on separate S-BIAD452 donor pools, "
-            f"varying cell composition across K = 16 aliquots lifts unseen-donor r from {b_r[1]:.3f} (const. mix K = 1, "
-            f"{100*b_acc[1]:.1f}% acc.) to {b_r[2]:.3f} ({100*b_acc[2]:.1f}% acc.) and adding 5% paired cells reaches {b_r[4]:.3f} "
-            f"({100*b_acc[4]:.1f}% acc., vs paired {b_r[0]:.3f} / {100*b_acc[0]:.1f}%)."
+            f"Showing all 15 tested pairing cases side by side: on BSCCM, 6-lineage diagonal structure persists from Paired "
+            f"({scores[0]:.1f}%) through Bag 4 ({scores[1]:.1f}%), FOV ~8 ({scores[2]:.1f}%), and Bag 16 ({scores[3]:.1f}%) "
+            f"before washing out at Bag 64 ({scores[4]:.1f}%), Bag 256 ({scores[5]:.1f}%), Whole slide ({scores[6]:.1f}%), "
+            f"and Not-1:1 constant disjoint halves ({scores[7]:.1f}%); on S-BIAD452 unseen donors, constant-mix K=1 collapses "
+            f"({scores[9]:.1f}% vs {scores[8]:.1f}% Paired), pure composition shifts restore diagonal structure across K=4 ({scores[10]:.1f}%), "
+            f"K=16 ({scores[11]:.1f}%), and K=64 ({scores[12]:.1f}%), and 1%-5% paired anchors recover {scores[13]:.1f}%-{scores[14]:.1f}% balanced accuracy."
         ),
         method=(
-            "Top panels summarize cross-draw BSCCM (8 markers, 6 lineages) and unseen-donor S-BIAD452 LODO (9 markers, "
-            "5 lineages) across paired, 1:1 unpaired bag, and not-1:1 disjoint pool regimes. Bottom panels display "
-            "row-normalised lineage confusion matrices (%) for key BSCCM and S-BIAD452 regimes."
+            "Panels a-h display all eight BSCCM single-stain cross-draw ConvNeXt-B regimes evaluated on split-2 held-out cells "
+            "(6 lineages, summed across Test Draw 0 and Test Draw 1). Panels i-o display all seven S-BIAD452 leave-one-donor-out "
+            "ConvNeXt-B regimes summed across three held-out donors (5 lineages, source-frozen GMM gates)."
         ),
         params={
-            "BSCCM cases": f"Paired {a_r[0]:.3f}/{100*a_rec[0]:.1f}%, FOV {a_r[1]:.3f}/{100*a_rec[1]:.1f}%, Bag64 {a_r[2]:.3f}, Slide {a_r[3]:.3f}, ConstDisj {a_r[4]:.3f}/{100*a_rec[4]:.1f}%",
-            "S-BIAD452 LODO cases": f"Paired {b_r[0]:.3f}/{100*b_acc[0]:.1f}%, K=1 {b_r[1]:.3f}/{100*b_acc[1]:.1f}%, K=16 {b_r[2]:.3f}/{100*b_acc[2]:.1f}%, +1% {b_r[3]:.3f}/{100*b_acc[3]:.1f}%, +5% {b_r[4]:.3f}/{100*b_acc[4]:.1f}%",
+            "BSCCM 8 cases recall": ", ".join(f"{lbl}={scores[i]:.1f}%" for i, (_, _, lbl, _, _, _, _) in enumerate(all_cases[:8])),
+            "S-BIAD452 7 cases acc.": ", ".join(f"{lbl}={scores[i+8]:.1f}%" for i, (_, _, lbl, _, _, _, _) in enumerate(all_cases[8:])),
         },
-        panels={
-            "a": {"legend": "BSCCM cross-draw 8-marker correlation and 6-lineage recall from Paired (1:1) through FOV bags (~8 cells), 64-cell bags, whole slides, and constant-mix disjoint halves.", "why": "Shows the 1:1 unpaired FOV sweet spot vs large-bag/constant-mix failure."},
-            "b": {"legend": "S-BIAD452 unseen-donor 9-marker correlation and 5-lineage balanced accuracy comparing Paired (1:1), Not 1:1 constant mix (K=1), Varied aliquots (K=16), and K=16 + 1%/5% paired anchors.", "why": "Quantifies rescue of completely separate unpaired pools via composition shifts and sparse anchors."},
-            "c": {"legend": "BSCCM 6-lineage confusion matrix for 1:1 unpaired FOV bags (~8 cells).", "why": "Confirms all 6 lineages stay diagonal without cell-level correspondence."},
-            "d": {"legend": "BSCCM 6-lineage confusion matrix for Not 1:1 constant-mix disjoint halves.", "why": "Visualizes complete non-identifiability when cell mix does not vary."},
-            "e": {"legend": "S-BIAD452 5-lineage confusion matrix for Not 1:1 varied aliquots (K=16, 0% paired).", "why": "Shows all 5 diagonals re-emerging purely from composition shifts."},
-            "f": {"legend": "S-BIAD452 5-lineage confusion matrix for Not 1:1 K=16 + 5% paired anchors.", "why": "Demonstrates clean diagonal recovery matching near-paired performance."},
-        },
-        arrangement="Top row (a-b) summarizes quantitative recovery across every case on both benchmarks; bottom row (c-f) contrasts the corresponding confusion matrices.",
+        panels=panels_meta,
+        arrangement="Panels a-h show all eight BSCCM 6-lineage regimes; panels i-o show all seven S-BIAD452 5-lineage regimes.",
     )
     print("DELIVERED:", OUT / "BSCCM_all_pairing_cases_summary")
 
