@@ -98,6 +98,8 @@ ap.add_argument('--lin-reg-auc-mult', type=float, default=0.5, help='N142: multi
 ap.add_argument('--head-mlp', type=int, default=0, help='N144: residual GELU-MLP hidden dim on shared latent reg and lin heads (0 = linear)')
 ap.add_argument('--pair-mode', default='', choices=['', 'bag', 'b1_disjoint'], help='N145: bag/distribution matching mode on single-stain slides')
 ap.add_argument('--pair-bag', default='1', choices=['1', '4', '16', 'fov', '64', '256', 'slide'], help='N145: bag size for --pair-mode bag')
+ap.add_argument('--ext-lin-packs', default='', help='N146: comma-separated external lineage packs (bbbc045,guck) supervising shared lin head; empty = off')
+ap.add_argument('--ext-lin-packs-w', type=float, default=0.0, help='N146: total loss weight across --ext-lin-packs (0 = off)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -191,6 +193,13 @@ if LIN:
     if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.head != 'mse' or a.panel_head:
         ap.error('--lineage-w / --lineage-auc-w / --lin-compl-w require single-draw source-only plain --head mse')
     from bsccm.lineage import LINEAGE_NAMES, LINEAGE_MARKERS, compute_bsccm_lineage_gates, compute_ifc_lineage_labels, masked_focal_bce, within_slide_pairwise_auc_loss, ext_lineage_ce, multilabel_logit_adjusted_focal, complementary_lineage_nll
+EXT_LP = bool(a.ext_lin_packs)   # N146
+if not np.isfinite(a.ext_lin_packs_w) or a.ext_lin_packs_w < 0: ap.error('--ext-lin-packs-w must be finite and nonnegative')
+if EXT_LP:
+    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or not LIN or EXT or EXT_CL or a.dual_zoom > 1 or a.head != 'mse' or a.panel_head or a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
+        ap.error('--ext-lin-packs requires ConvNeXt+SSL single-draw LIN recipe (no gs/dann/adabn/ext-ifc/ext-cleanet/dual-zoom)')
+    from bsccm.ext_lineage import ExtLineagePack, prep_and_augment, masked_ext_lineage_ce
+    from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
 DECOMP = bool(a.decomp_sources)   # N128 stage 2
 if DECOMP:
     if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
@@ -737,6 +746,23 @@ if EXT_CL:   # N132: Cleanet A8 3-ch stem (LightLoss, FSC, SSC) + 7-marker per-d
         'offset': nn.Parameter(torch.tensor([s['offset'] for s in _cl_affine], device=DEVICE))})
     cl_data.identity['affine_init'] = _cl_affine
     print('N132 Cleanet affine init:', json.dumps(_cl_affine), flush=True)
+if EXT_LP:   # N146: external multi-donor lineage packs (e.g. bbbc045,guck) via per-pack 3-ch stems on shared trunk + model['lin']
+    _extlp_names = [s.strip() for s in a.ext_lin_packs.split(',') if s.strip()]
+    _extlp_packs = [ExtLineagePack(pn) for pn in _extlp_names]
+    _extlp_scales = {pk.name: pk.chan_scale.to(DEVICE) for pk in _extlp_packs}
+    _extlp_init_gen = torch.Generator().manual_seed(a.seed + 14600)
+    _extlp_aug_gen = torch.Generator().manual_seed(a.seed + 14601)
+    _extlp_rngs = {pk.name: np.random.default_rng(a.seed + 14610 + idx) for idx, pk in enumerate(_extlp_packs)}
+    _bf_rows_lp = [i for i, c in enumerate(CH) if c == 0]
+    with torch.random.fork_rng(devices=[]):
+        torch.set_rng_state(_extlp_init_gen.get_state())
+        for pk in _extlp_packs:
+            _sk = f'extlp_stem_{pk.name}'
+            model[_sk] = convnext_ifc_stem(net).to(DEVICE)
+            with torch.no_grad():
+                init_convnext_ifc_stem(model[_sk], net, _bf_rows_lp)
+        _extlp_init_gen.set_state(torch.get_rng_state())
+    print('N146 ext lineage packs:', {pk.name: pk.class_counts for pk in _extlp_packs}, flush=True)
 if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('bs') + S-BIAD452 training samples ('ifc'); private RNG
     from bsccm.decomp import SourceDecomposed, bsccm_heads
     DEC_SLIDES = np.unique(T['slide'][tr]); DEC_SAMPLES = sorted(set(ifc.sample[ifc.tr]))
@@ -1068,6 +1094,7 @@ _NEW_DEFAULTS.update(lineage_w=0.0, lineage_auc_w=0.0, ext_lin_w=0.0)   # N140
 _NEW_DEFAULTS.update(lin_compl_w=0.0, lin_la_tau=0.0, lin_pos_w_cap=20.0, lin_reg_auc_mult=0.5)   # N142
 _NEW_DEFAULTS.update(head_mlp=0)   # N144
 _NEW_DEFAULTS.update(pair_mode='', pair_bag='1')   # N145
+_NEW_DEFAULTS.update(ext_lin_packs='', ext_lin_packs_w=0.0)   # N146
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1139,6 +1166,9 @@ for ep in range(ep0, a.epochs):
     if COEXP:
         co_sum = 0.0; co_cnt = 0
     wf_sum = 0.0; sc_sum = 0.0; lin_sum = 0.0; el_lin = 0.0   # N134/N136/N140
+    if EXT_LP:
+        _extlp_aug_gen.manual_seed(a.seed + 14601 + ep)
+        _extlp_rngs = {pk.name: np.random.default_rng(a.seed + 14610 + idx + ep * 31) for idx, pk in enumerate(_extlp_packs)}
     if a.fov_batch: dtr.batch_sampler.epoch = ep
     if a.ht_tail > 0: dtr.batch_sampler.epoch = ep
     if PAIR_MODE: dtr.batch_sampler.epoch = ep
@@ -1292,6 +1322,18 @@ for ep in range(ep0, a.epochs):
         if DENSE and not EXT:   # N074 red-team MINOR-2: clip decoder separately so the scalar path keeps the control's effective step size
             nn.utils.clip_grad_norm_([q for k_, q in model.named_parameters() if not k_.startswith('dense.')], 2.0); nn.utils.clip_grad_norm_(model['dense'].parameters(), 2.0)
             dl += float(dense_loss.detach())
+        elif EXT_LP and not EXT:
+            if a.ext_lin_packs_w > 0:
+                _w_pk = float(a.ext_lin_packs_w) / len(_extlp_packs)
+                for pk in _extlp_packs:
+                    _xp, _yp = pk.sample_batch(a.bs, _extlp_rngs[pk.name])
+                    _xp_dev = prep_and_augment(_xp.to(DEVICE, non_blocking=True), _extlp_scales[pk.name], _extlp_aug_gen, train=True, target_size=128)
+                    with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
+                        _hp = convnext_ifc_features(model['enc'], model[f'extlp_stem_{pk.name}'], _xp_dev)
+                    _lp_loss = masked_ext_lineage_ce(model['lin'](_hp.float())[:, :6], _yp.to(DEVICE), pk.active_cols)
+                    (_w_pk * _lp_loss).backward()
+                    el_lin += float(_lp_loss.detach())
+            nn.utils.clip_grad_norm_(model.parameters(), 2.0)
         elif not EXT: nn.utils.clip_grad_norm_(model.parameters(), 2.0)
         opt.step(); sched.step()
         if EMA is not None: EMA.update(model)
