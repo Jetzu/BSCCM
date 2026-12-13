@@ -1307,7 +1307,8 @@ if a.adabn:   # unsupervised test-time BN recalibration on target-batch images f
     json.dump({'args': _run_args(), 'n_adabn': len(tgt), 'final': ra}, open(a.out + '/result_adabn.json', 'w'), indent=1, default=float)
 if OOF is not None:   # N114: predictions for the held-out SOURCE rows (never trained on), written before result.json
     model.eval(); _PP, _GG = [], []
-    with torch.no_grad():
+    _ema_ctx = EMA.apply_to(model) if EMA is not None else __import__('contextlib').nullcontext()
+    with _ema_ctx, torch.no_grad():
         for raw, ph, g, *_ in mk(OOF, False): _p = fwd(prep(raw, ph, g, False))[0]; _PP.append(_p.float().cpu().numpy()); _GG.append(g.numpy())
     _GG = np.concatenate(_GG); assert np.array_equal(np.sort(_GG), np.sort(OOF))
     np.savez(a.out + '/oof_preds.npz', P=np.concatenate(_PP), G=_GG, names=np.array([str(n) for n in names]), split=a.holdout_split); print('N114: wrote', a.out + '/oof_preds.npz', len(OOF), flush=True)
