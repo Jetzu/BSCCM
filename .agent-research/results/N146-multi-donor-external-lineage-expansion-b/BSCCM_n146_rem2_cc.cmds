@@ -1,0 +1,1 @@
+.agent-research/results/N146-multi-donor-external-lineage-expansion-b/BSCCM_train_imagestream_15donor_cc.py --out /p/scratch/hai_1421/bsccm/runs/n146_p2_ifconly_d0 --test-donor 0 --arm ifc_only --epochs 15 --bs 256 --lr 3e-4 --drop-path 0.3 --ema 0.995 --seed 0

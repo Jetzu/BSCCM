@@ -205,9 +205,9 @@ def main():
     full_labels = [x[2] for x in LINEAGES]
 
     pal = pfig.colors(
-        ["E12 b10", "E12 b01", "N106 b10", "N106 b01"],
-        baseline=["E12 b10"],
-        primary="E12 b01",
+        ["12-model cross-draw (Test Draw 0)", "12-model cross-draw (Test Draw 1)", "Both-draw oracle (Test Draw 0)", "Both-draw oracle (Test Draw 1)"],
+        baseline=["12-model cross-draw (Test Draw 0)"],
+        primary="12-model cross-draw (Test Draw 1)",
         root=ROOT,
         persist=False,
     )
@@ -222,21 +222,21 @@ def main():
         ax2 = fig.add_subplot(grid[1, :])
 
         pfig.heatmap(ax0, e12_r["pct_total"], short_labels, short_labels, vmin=0, vmax=100, label="Row %", values="{:.1f}")
-        ax0.set(xlabel="Predicted lineage (E12 cross-draw)", ylabel="True gated lineage", aspect="equal")
+        ax0.set(xlabel="Predicted lineage (12-model cross-draw)", ylabel="True gated lineage", aspect="equal")
         for tk in ax0.get_xticklabels():
             tk.set(rotation=25, ha="right", rotation_mode="anchor")
 
         pfig.heatmap(ax1, n106_r["pct_total"], short_labels, short_labels, vmin=0, vmax=100, label="Row %", values="{:.1f}")
-        ax1.set(xlabel="Predicted lineage (N106 both-draw s0)", ylabel="", aspect="equal")
+        ax1.set(xlabel="Predicted lineage (Both-draw oracle, 1 seed)", ylabel="", aspect="equal")
         for tk in ax1.get_xticklabels():
             tk.set(rotation=25, ha="right", rotation_mode="anchor")
 
         x = np.arange(len(LINEAGES))
         w = 0.19
-        ax2.bar(x - 1.5 * w, e12_r["dirs"]["b10"]["recall"] * 100.0, width=w, color=c_e12_b10, edgecolor="black", linewidth=0.5 * pfig.K, label="E12 b10 (test draw 0)")
-        ax2.bar(x - 0.5 * w, e12_r["dirs"]["b01"]["recall"] * 100.0, width=w, color=c_e12_b01, edgecolor="black", linewidth=0.5 * pfig.K, label="E12 b01 (test draw 1)")
-        ax2.bar(x + 0.5 * w, n106_r["dirs"]["b10"]["recall"] * 100.0, width=w, color=c_n106_b10, edgecolor="black", linewidth=0.5 * pfig.K, label="N106 b10 (both-draw)")
-        ax2.bar(x + 1.5 * w, n106_r["dirs"]["b01"]["recall"] * 100.0, width=w, color=c_n106_b01, edgecolor="black", linewidth=0.5 * pfig.K, label="N106 b01 (both-draw)")
+        ax2.bar(x - 1.5 * w, e12_r["dirs"]["b10"]["recall"] * 100.0, width=w, color=c_e12_b10, edgecolor="black", linewidth=0.5 * pfig.K, label="12-model cross-draw (Test Draw 0)")
+        ax2.bar(x - 0.5 * w, e12_r["dirs"]["b01"]["recall"] * 100.0, width=w, color=c_e12_b01, edgecolor="black", linewidth=0.5 * pfig.K, label="12-model cross-draw (Test Draw 1)")
+        ax2.bar(x + 0.5 * w, n106_r["dirs"]["b10"]["recall"] * 100.0, width=w, color=c_n106_b10, edgecolor="black", linewidth=0.5 * pfig.K, label="Both-draw oracle (Test Draw 0)")
+        ax2.bar(x + 1.5 * w, n106_r["dirs"]["b01"]["recall"] * 100.0, width=w, color=c_n106_b01, edgecolor="black", linewidth=0.5 * pfig.K, label="Both-draw oracle (Test Draw 1)")
         ax2.axhline(100.0 / 6.0, linestyle="--", linewidth=0.9 * pfig.K, color="#555555", label="Chance (16.7%)")
         ax2.set(ylabel="Lineage recall (%)", ylim=(0, 108), xticks=x, xlim=(-0.55, len(LINEAGES) - 0.45))
         ax2.set_xticklabels(full_labels)
@@ -257,43 +257,43 @@ def main():
             str((RES / "BSCCM_n145_initial_confusion.csv").relative_to(ROOT)),
             str((RES / "BSCCM_n145_initial_recalls.csv").relative_to(ROOT)),
         ],
-        title="Cross-draw E12 and both-draw N106 six-lineage confusion matrices exhibit a draw-1 T-cell recall drop.",
+        title="Cross-draw and both-draw six-lineage confusion matrices exhibit a Draw-1 T-cell recall drop.",
         claim=(
-            f"Using z-scored argmax across six single-marker outputs on split-2 test cells, cross-draw E12 averages "
-            f"{e12_r['mean_recall_total']*100:.1f}% lineage recall (summed diagonal) and both-draw N106 seed 0 averages "
-            f"{n106_r['mean_recall_total']*100:.1f}%, with draw-1 T-cell recall falling to {e12_r['dirs']['b01']['recall'][0]*100:.1f}% "
-            f"in E12 and {n106_r['dirs']['b01']['recall'][0]*100:.1f}% in N106."
+            f"Using z-scored argmax across six single-marker outputs on split-2 test cells, the 12-model cross-draw ensemble averages "
+            f"{e12_r['mean_recall_total']*100:.1f}% lineage recall (summed diagonal) and the single-seed both-draw oracle averages "
+            f"{n106_r['mean_recall_total']*100:.1f}%, with Test Draw 1 T-cell recall falling to {e12_r['dirs']['b01']['recall'][0]*100:.1f}% "
+            f"in cross-draw and {n106_r['dirs']['b01']['recall'][0]*100:.1f}% in the both-draw oracle."
         ),
         method=(
             "Per test draw (split 2), each of the six predicted lineage outputs (CD3, CD19, CD56, CD14, CD16, CD123) "
             "is z-scored across all split-2 evaluation cells of that draw, and predicted lineage is argmax over the six "
             "z-scores without fitting a classifier. True lineage positives on each single-stain slide are gated by the "
             "density minimum of a 2-component GaussianMixture (random_state=0), raised to median + 3 * 1.4826 * MAD for "
-            "all markers except CD16. Raw count matrices are summed across b10 (train draw 1, test draw 0) and b01 "
-            "(train draw 0, test draw 1) and row-normalised to 100%."
+            "all markers except CD16. Raw count matrices are summed across Test Draw 0 (train Draw 1) and Test Draw 1 "
+            "(train Draw 0) and row-normalised to 100%."
         ),
         params={
-            "E12 summed recall": f"mean {e12_r['mean_recall_total']*100:.1f}% (T {e12_r['recall_total'][0]*100:.1f}%, B {e12_r['recall_total'][1]*100:.1f}%, NK {e12_r['recall_total'][2]*100:.1f}%, Mono {e12_r['recall_total'][3]*100:.1f}%, Neutro {e12_r['recall_total'][4]*100:.1f}%, Baso/pDC {e12_r['recall_total'][5]*100:.1f}%)",
-            "N106 s0 summed recall": f"mean {n106_r['mean_recall_total']*100:.1f}% (T {n106_r['recall_total'][0]*100:.1f}%, B {n106_r['recall_total'][1]*100:.1f}%, NK {n106_r['recall_total'][2]*100:.1f}%, Mono {n106_r['recall_total'][3]*100:.1f}%, Neutro {n106_r['recall_total'][4]*100:.1f}%, Baso/pDC {n106_r['recall_total'][5]*100:.1f}%)",
-            "row counts b10": f"T={int(e12_r['dirs']['b10']['n'][0])}, B={int(e12_r['dirs']['b10']['n'][1])}, NK={int(e12_r['dirs']['b10']['n'][2])}, Mono={int(e12_r['dirs']['b10']['n'][3])}, Neutro={int(e12_r['dirs']['b10']['n'][4])}, Baso/pDC={int(e12_r['dirs']['b10']['n'][5])}",
-            "row counts b01": f"T={int(e12_r['dirs']['b01']['n'][0])}, B={int(e12_r['dirs']['b01']['n'][1])}, NK={int(e12_r['dirs']['b01']['n'][2])}, Mono={int(e12_r['dirs']['b01']['n'][3])}, Neutro={int(e12_r['dirs']['b01']['n'][4])}, Baso/pDC={int(e12_r['dirs']['b01']['n'][5])}",
-            "b01 T recall": f"E12 {e12_r['dirs']['b01']['recall'][0]*100:.1f}%, N106 {n106_r['dirs']['b01']['recall'][0]*100:.1f}%",
+            "12-model cross-draw recall": f"mean {e12_r['mean_recall_total']*100:.1f}% (T {e12_r['recall_total'][0]*100:.1f}%, B {e12_r['recall_total'][1]*100:.1f}%, NK {e12_r['recall_total'][2]*100:.1f}%, Mono {e12_r['recall_total'][3]*100:.1f}%, Neutro {e12_r['recall_total'][4]*100:.1f}%, Baso/pDC {e12_r['recall_total'][5]*100:.1f}%)",
+            "Both-draw oracle recall": f"mean {n106_r['mean_recall_total']*100:.1f}% (T {n106_r['recall_total'][0]*100:.1f}%, B {n106_r['recall_total'][1]*100:.1f}%, NK {n106_r['recall_total'][2]*100:.1f}%, Mono {n106_r['recall_total'][3]*100:.1f}%, Neutro {n106_r['recall_total'][4]*100:.1f}%, Baso/pDC {n106_r['recall_total'][5]*100:.1f}%)",
+            "row counts Test Draw 0": f"T={int(e12_r['dirs']['b10']['n'][0])}, B={int(e12_r['dirs']['b10']['n'][1])}, NK={int(e12_r['dirs']['b10']['n'][2])}, Mono={int(e12_r['dirs']['b10']['n'][3])}, Neutro={int(e12_r['dirs']['b10']['n'][4])}, Baso/pDC={int(e12_r['dirs']['b10']['n'][5])}",
+            "row counts Test Draw 1": f"T={int(e12_r['dirs']['b01']['n'][0])}, B={int(e12_r['dirs']['b01']['n'][1])}, NK={int(e12_r['dirs']['b01']['n'][2])}, Mono={int(e12_r['dirs']['b01']['n'][3])}, Neutro={int(e12_r['dirs']['b01']['n'][4])}, Baso/pDC={int(e12_r['dirs']['b01']['n'][5])}",
+            "Test Draw 1 T recall": f"Cross-draw {e12_r['dirs']['b01']['recall'][0]*100:.1f}%, Both-draw oracle {n106_r['dirs']['b01']['recall'][0]*100:.1f}%",
         },
         panels={
             "a": {
-                "legend": "Cross-draw E12 row-normalised 6-lineage confusion matrix (summed across b10 and b01).",
+                "legend": "12-model cross-draw ensemble row-normalised 6-lineage confusion matrix (summed across both test draws).",
                 "why": "Aggregating both directions establishes the baseline cross-draw lineage confusion pattern before pairing perturbations.",
             },
             "b": {
-                "legend": "Both-draw N106 seed-0 row-normalised 6-lineage confusion matrix.",
-                "why": "Comparing N106 against E12 shows that training on both draws leaves the same summed 64% recall bottleneck.",
+                "legend": "Both-draw oracle (1 seed) row-normalised 6-lineage confusion matrix.",
+                "why": "Comparing the both-draw oracle against cross-draw shows that training on both draws leaves the same summed 64% recall bottleneck.",
             },
             "c": {
-                "legend": "Per-direction lineage recall percentages for E12 and N106 s0 on test draw 0 (b10) and test draw 1 (b01).",
-                "why": "Splitting directions reveals that draw-1 T-cell recall drops to 43-46% even in the both-draw N106 model.",
+                "legend": "Per-direction lineage recall percentages for the 12-model cross-draw ensemble and both-draw oracle on Test Draw 0 and Test Draw 1.",
+                "why": "Splitting directions reveals that Test Draw 1 T-cell recall drops to 43-46% even in the both-draw oracle model.",
             },
         },
-        arrangement="Panel a shows cross-draw E12 confusion, panel b shows both-draw N106 confusion, and panel c resolves draw-specific recall per lineage.",
+        arrangement="Panel a shows 12-model cross-draw confusion, panel b shows both-draw oracle confusion, and panel c resolves draw-specific recall per lineage.",
     )
     print("DELIVERED:", OUT / "BSCCM_N145_initial_confusion", flush=True)
 

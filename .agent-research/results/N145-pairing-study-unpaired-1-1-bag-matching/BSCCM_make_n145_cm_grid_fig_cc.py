@@ -25,12 +25,12 @@ def main():
     df = df[df["split"] == "summed"].copy()
 
     panels = [
-        ("bag1", "Bag 1 (paired, 63.5%)"),
-        ("bagfov", "Bag FOV (~8, 59.0%)"),
-        ("bag16", "Bag 16 (57.0%)"),
-        ("bag64", "Bag 64 (28.2%)"),
-        ("bagslide", "Whole slide (9.0%)"),
-        ("b1disjoint", "B1 disjoint (9.1%)"),
+        ("bag1", "Paired (1 cell, 63.5%)"),
+        ("bagfov", "Unpaired FOV (~8, 59.0%)"),
+        ("bag16", "Unpaired bag (16, 57.0%)"),
+        ("bag64", "Unpaired bag (64, 28.2%)"),
+        ("bagslide", "Whole slide (~26k, 9.0%)"),
+        ("b1disjoint", "Disjoint halves (not 1-1, 9.1%)"),
     ]
     mats = {}
     for arm, _ in panels:
@@ -73,31 +73,31 @@ def main():
         venue="nature",
         fig_no="11",
         source=[str(CM_CSV.relative_to(ROOT))],
-        title="Unpaired FOV bag matching preserves all six leukocyte lineages before collapsing between bag 64 and disjoint halves.",
+        title="Unpaired FOV bag matching preserves all six leukocyte lineages before collapsing between 64-cell bags and disjoint halves.",
         claim=(
             "Natural FOV bags (~8 cells) maintain clean diagonal structure across all six leukocyte lineages (mean recall "
-            "59.0% vs 63.5% for paired Bag 1), Bag 16 holds 57.0%, Bag 64 drops to 28.2%, and both whole-slide (~26k cells) "
-            "and disjoint FOV-half Scenario B1 collapse to 9.0%-9.1% summed diagonal recall."
+            "59.0% vs 63.5% for Paired 1-cell), 16-cell bags hold 57.0%, 64-cell bags drop to 28.2%, and both whole-slide "
+            "(~26k cells) and unpaired disjoint FOV halves (not 1-1) collapse to 9.0%-9.1% summed diagonal recall."
         ),
         method=(
-            "Helma 6-lineage z-scored argmax confusion matrices evaluated on held-out Draw-0/Draw-1 split-2 cells (raw counts "
-            "summed across b10 and b01, row-normalised to 100%) for single-stain BSCCM ConvNeXt-B400 models trained under exact "
-            "1-D Wasserstein-2 plus bag-mean loss."
+            "Standardized-argmax 6-lineage confusion matrices (all-stained protocol) evaluated on held-out Draw-0/Draw-1 "
+            "split-2 cells (raw counts summed across Test Draw 0 and Test Draw 1, row-normalised to 100%) for single-stain "
+            "BSCCM ConvNeXt-B models trained under exact 1-D Wasserstein-2 plus bag-mean loss."
         ),
         params={
-            "Bag 1 diagonal recall": f"{np.diag(mats['bag1']).mean():.1f}% (" + ", ".join(f"{LINEAGES[i]} {mats['bag1'][i, i]:.1f}%" for i in range(6)) + ")",
-            "Bag FOV diagonal recall": f"{np.diag(mats['bagfov']).mean():.1f}% ({100.0 * np.diag(mats['bagfov']).mean() / np.diag(mats['bag1']).mean():.1f}% of Bag 1)",
-            "Bag 64 -> B1 disjoint": f"{np.diag(mats['bag64']).mean():.1f}% -> {np.diag(mats['bagslide']).mean():.1f}% (slide) / {np.diag(mats['b1disjoint']).mean():.1f}% (disjoint)",
+            "Paired (1 cell) recall": f"{np.diag(mats['bag1']).mean():.1f}% (" + ", ".join(f"{LINEAGES[i]} {mats['bag1'][i, i]:.1f}%" for i in range(6)) + ")",
+            "Unpaired FOV recall": f"{np.diag(mats['bagfov']).mean():.1f}% ({100.0 * np.diag(mats['bagfov']).mean() / np.diag(mats['bag1']).mean():.1f}% of Paired 1-cell)",
+            "64-cell bag -> disjoint": f"{np.diag(mats['bag64']).mean():.1f}% -> {np.diag(mats['bagslide']).mean():.1f}% (slide) / {np.diag(mats['b1disjoint']).mean():.1f}% (disjoint)",
         },
         panels={
-            "a": {"legend": "Row-normalised 6-lineage confusion matrix for paired Bag 1 baseline (summed across b10 and b01).", "why": "Establishes single-stain paired baseline."},
-            "b": {"legend": "Row-normalised 6-lineage confusion matrix for natural FOV bags (~8 cells per FOV, summed).", "why": "Shows 93.0% lineage-recall retention without per-cell labels."},
-            "c": {"legend": "Row-normalised 6-lineage confusion matrix for random Bag 16 groups (summed b10 and b01).", "why": "Tests moderate random pooling beyond FOV structure."},
-            "d": {"legend": "Row-normalised 6-lineage confusion matrix for Bag 64 showing cross-lineage washout.", "why": "Marks onset of cross-lineage washout (28.2% recall)."},
-            "e": {"legend": "Row-normalised 6-lineage confusion matrix for whole-slide bags (~26k cells per slide).", "why": "Demonstrates trivial prior prediction on whole slides."},
-            "f": {"legend": "Row-normalised 6-lineage confusion matrix for Scenario B1 disjoint FOV-half pools (1:2 ratio).", "why": "Verifies non-identifiability under constant single-donor composition."},
+            "a": {"legend": "Row-normalised 6-lineage confusion matrix for Paired (1-cell) baseline (summed across Test Draw 0 and Draw 1).", "why": "Establishes single-stain paired baseline."},
+            "b": {"legend": "Row-normalised 6-lineage confusion matrix for Unpaired natural FOV bags (~8 cells per FOV, summed).", "why": "Shows 93.0% lineage-recall retention without per-cell labels."},
+            "c": {"legend": "Row-normalised 6-lineage confusion matrix for Unpaired 16-cell bags (summed across both test draws).", "why": "Tests moderate random pooling beyond FOV structure."},
+            "d": {"legend": "Row-normalised 6-lineage confusion matrix for Unpaired 64-cell bags showing cross-lineage washout.", "why": "Marks onset of cross-lineage washout (28.2% recall)."},
+            "e": {"legend": "Row-normalised 6-lineage confusion matrix for Unpaired whole-slide bags (~26k cells per slide).", "why": "Demonstrates trivial prior prediction on whole slides."},
+            "f": {"legend": "Row-normalised 6-lineage confusion matrix for Unpaired disjoint FOV-half pools (not 1-1, 1:2 cell ratio).", "why": "Verifies non-identifiability under constant single-donor composition."},
         },
-        arrangement="Top row (a-c) tracks intact recovery from Bag 1 through Bag 16; bottom row (d-f) tracks regime collapse through disjoint B1.",
+        arrangement="Top row (a-c) tracks intact recovery from Paired (1 cell) through 16-cell bags; bottom row (d-f) tracks regime collapse through disjoint halves (not 1-1).",
     )
     print("DELIVERED N145 CONFUSION GRID TO:", OUT / "BSCCM_N145_pairing_confusion_grid")
 

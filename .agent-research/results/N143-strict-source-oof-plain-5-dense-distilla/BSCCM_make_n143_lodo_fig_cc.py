@@ -26,7 +26,7 @@ def main():
     df_s = pd.read_csv(SUM_CSV)
     df_p = pd.read_csv(PM_CSV)
 
-    stages = ["In-session", "Same-donor s2", "Unseen donor"]
+    stages = ["In-session", "Same-donor session 2", "Unseen donor"]
     r50_s = df_s[df_s["arch"] == "resnet50"][["r_in_session", "r_other_session", "r_other_donor"]].mean().to_numpy(float)
     cb_s = df_s[df_s["arch"] == "cnxb_reg"][["r_in_session", "r_other_session", "r_other_donor"]].mean().to_numpy(float)
     r50_sd = df_s[df_s["arch"] == "resnet50"][["r_in_session", "r_other_session", "r_other_donor"]].std(ddof=1).to_numpy(float)
@@ -38,7 +38,7 @@ def main():
     lin_r50 = df_s[df_s["arch"] == "resnet50"][["lin5_bal_in", "lin5_bal_other_donor"]].mean().to_numpy(float)
     lin_cb = df_s[df_s["arch"] == "cnxb_reg"][["lin5_bal_in", "lin5_bal_other_donor"]].mean().to_numpy(float)
 
-    pal = pfig.colors(["ResNet50", "ConvNeXt-B reg"], baseline=["ResNet50"], primary="ConvNeXt-B reg", root=ROOT, persist=False)
+    pal = pfig.colors(["ResNet-50", "Reg. ConvNeXt-B"], baseline=["ResNet-50"], primary="Reg. ConvNeXt-B", root=ROOT, persist=False)
     c_r50, c_cb = pal[0], pal[1]
 
     def build():
@@ -46,8 +46,8 @@ def main():
 
         x0 = np.arange(len(stages))
         w = 0.34
-        ax0.bar(x0 - w / 2, r50_s, yerr=r50_sd, width=w, color=c_r50, edgecolor="black", linewidth=0.6, label="ResNet50", capsize=2.5)
-        ax0.bar(x0 + w / 2, cb_s, yerr=cb_sd, width=w, color=c_cb, edgecolor="black", linewidth=0.6, label="ConvNeXt-B reg", capsize=2.5)
+        ax0.bar(x0 - w / 2, r50_s, yerr=r50_sd, width=w, color=c_r50, edgecolor="black", linewidth=0.6, label="ResNet-50", capsize=2.5)
+        ax0.bar(x0 + w / 2, cb_s, yerr=cb_sd, width=w, color=c_cb, edgecolor="black", linewidth=0.6, label="Reg. ConvNeXt-B", capsize=2.5)
         ax0.axhline(0.80, ls="--", lw=0.9, color="#666666")
         ax0.set(xticks=x0, xticklabels=stages, ylabel="Macro Pearson r (9 markers)", ylim=(0.0, 1.0))
         ax0.tick_params(axis="x", labelrotation=12)
@@ -56,7 +56,7 @@ def main():
 
         x1 = np.arange(len(mk_order))
         ax1.bar(x1 - w / 2, pv["resnet50"].to_numpy(float), width=w, color=c_r50, edgecolor="black", linewidth=0.6)
-        ax1.bar(x1 + w / 2, pv["cnxb_reg"].to_numpy(float), width=w, color=c_cb, edgecolor="black", linewidth=0.6)
+        ax1.bar(x1 + w / 2, pv["cnxb_reg"].to_numpy(dtype=float) if False else pv["cnxb_reg"].to_numpy(float), width=w, color=c_cb, edgecolor="black", linewidth=0.6)
         ax1.axhline(0.80, ls="--", lw=0.9, color="#666666")
         ax1.set(xticks=x1, xticklabels=mk_order, ylabel="Unseen-donor Pearson r", ylim=(0.0, 1.0))
         ax1.tick_params(axis="x", labelrotation=28)
@@ -79,21 +79,21 @@ def main():
         title="Dense multi-marker S-BIAD452 imaging still drops across donors, confirming an instrumental biological barrier below 0.80.",
         claim=(
             "Even on S-BIAD452 with dense nine-marker joint ground truth and zero FOV background noise, unseen-donor "
-            "macro Pearson r drops from 0.8878 to 0.4955 for ResNet50 and reaches 0.5235 for regularized ConvNeXt-B "
+            "macro Pearson r drops from 0.8878 to 0.4955 for ResNet-50 and reaches 0.5235 for Regularized ConvNeXt-B "
             "(DropPath 0.3, EMA 0.995; gaining on 7 of 9 markers), while unseen-donor 5-lineage balanced accuracy reaches 0.6007."
         ),
         method=(
-            "Two independent early-session donor runs (sample1_early, sample2_early) of S-BIAD452 brightfield plus scatter "
+            "Two independent early-session donor runs (donor 1 early, donor 2 early) of S-BIAD452 brightfield plus scatter "
             "plus darkfield (274,050 total packed cells, dense 9-marker supervision) were trained for 15 epochs with either "
-            "ResNet50 or ConvNeXt-B (drop_path 0.3, EMA 0.995) and evaluated on in-session 20% held-out cells, same-donor "
+            "ResNet-50 or Regularized ConvNeXt-B (drop_path 0.3, EMA 0.995) and evaluated on in-session 20% held-out cells, same-donor "
             "second acquisition sessions, and completely unseen donor samples. Five-lineage evaluation applies GMM valley "
             "thresholds frozen strictly on the training sample."
         ),
         params={
             "dataset": "S-BIAD452 ImageStream (9 markers jointly measured per cell)",
-            "training donors evaluated": "2 (sample1_early, sample2_early)",
-            "ConvNeXt-B regularization": "drop_path=0.3, EMA=0.995, 15 epochs",
-            "unseen-donor macro r": "0.5235 ConvNeXt-B reg vs 0.4955 ResNet50 (0.5874 on sample1_early)",
+            "training donors evaluated": "2 (donor 1 early, donor 2 early)",
+            "Reg. ConvNeXt-B settings": "drop_path=0.3, EMA=0.995, 15 epochs",
+            "unseen-donor macro r": "0.5235 Reg. ConvNeXt-B vs 0.4955 ResNet-50 (0.5874 on donor 1)",
             "CD19 / CD4 unseen-donor r": "CD19 0.2880 / 0.2891; CD4 0.2048 vs 0.0896",
         },
         panels={
@@ -109,11 +109,11 @@ def main():
             },
             "b": {
                 "legend": (
-                    "Mean unseen-donor Pearson r per surface marker for ResNet50 and regularized ConvNeXt-B (n = 2 training "
+                    "Mean unseen-donor Pearson r per surface marker for ResNet-50 and Regularized ConvNeXt-B (n = 2 training "
                     "donors). Dashed line marks r = 0.80."
                 ),
                 "why": (
-                    "Per-marker bars show regularized ConvNeXt-B improves 7 of 9 markers across donors while CD19 stays at "
+                    "Per-marker bars show Regularized ConvNeXt-B improves 7 of 9 markers across donors while CD19 stays at "
                     "0.288 even without FOV background error."
                 ),
             },

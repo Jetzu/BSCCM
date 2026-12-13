@@ -31,12 +31,12 @@ def main():
     sc = pd.read_csv(SC_CSV).set_index("arm")
 
     panels = [
-        ("E14-wcls0", "reg", "E14-wcls0", "E14-wcls0 [reg]"),
-        ("Plain-5", "reg", "Plain-5", "Plain-5 [reg]"),
-        ("n137a_ens3", "reg", "n137a_ens3", "N137-A ens3 [reg]"),
-        ("n142a_ens3", "lin", "n142a_ens3 [lin]", "N142-A ens3 [lin]"),
-        ("n144_ens3", "lin", "n144_ens3 [lin]", "N144 ens3 [lin]"),
-        ("n143_ens3", "lin", "n143_ens3 [lin]", "N143 ens3 [lin]"),
+        ("E14-wcls0", "reg", "E14-wcls0", "14-model baseline (reg.)"),
+        ("Plain-5", "reg", "Plain-5", "5-model plain ens. (reg.)"),
+        ("n137a_ens3", "reg", "n137a_ens3", "Reg. ConvNeXt-B (reg.)"),
+        ("n142a_ens3", "lin", "n142a_ens3 [lin]", "Logit-adj. multi-label (lin.)"),
+        ("n144_ens3", "lin", "n144_ens3 [lin]", "Dual-zoom + ResMLP (lin.)"),
+        ("n143_ens3", "lin", "n143_ens3 [lin]", "OOF distillation (lin.)"),
     ]
     mats = {}
     bals = {}
@@ -83,31 +83,31 @@ def main():
         source=[str(CM_CSV.relative_to(ROOT)), str(SC_CSV.relative_to(ROOT))],
         title="Uncensored logit-adjusted multi-label training raises calibrated six-lineage balanced accuracy without target-draw Z-scoring.",
         claim=(
-            "Evaluated strictly without test-batch Z-scoring under floor-spike-filtered inductive GMM gates, the N142-A "
-            "multi-label 3-seed ensemble raises 6-lineage raw balanced accuracy from 64.3% (N137-A) and 65.1% (E14-wcls0) "
-            "to 67.5% (raising rare B-cell recall 34.4% -> 44.5% and Baso/pDC 39.4% -> 43.4%), while N144 dual-zoom "
-            "ResMLP reaches 65.1% with record macro PR-AUC (0.6826)."
+            "Evaluated strictly without test-batch Z-scoring under floor-spike-filtered inductive GMM gates, the logit-adjusted "
+            "multi-label 3-seed ensemble raises 6-lineage balanced accuracy from 64.3% (Regularized ConvNeXt-B) and 65.1% "
+            "(14-model baseline) to 67.5% (raising rare B-cell recall 34.4% -> 44.5% and Baso/pDC 39.4% -> 43.4%), while "
+            "Dual-zoom + ResMLP reaches 65.1% with record macro PR-AUC (0.6826)."
         ),
         method=(
-            "Per-direction (b10, b01) confusion matrices on held-out split-2 cells are row-normalised to percentages over "
-            "uncensored single-stain GMM valley positives (floor-clamp spike filter 0.15; MAD guard for non-CD16) and "
-            "averaged across directions using raw uncalibrated argmax over six lineage outputs."
+            "Per-direction (Test Draw 0 and Test Draw 1) confusion matrices on held-out split-2 cells are row-normalised to "
+            "percentages over uncensored single-stain GMM valley positives (floor-clamp spike filter 0.15; MAD guard for non-CD16) "
+            "and averaged across both transfer directions using raw uncalibrated argmax over six lineage outputs."
         ),
         params={
-            "E14-wcls0 [reg]": f"bal_raw={bals['E14-wcls0 [reg]']:.1f}%",
-            "Plain-5 / N137-A": f"bal_raw={bals['Plain-5 [reg]']:.1f}% / {bals['N137-A ens3 [reg]']:.1f}%",
-            "N142-A ens3 [lin]": f"bal_raw={bals['N142-A ens3 [lin]']:.1f}% (B={mats['N142-A ens3 [lin]'][1,1]:.1f}%, NK={mats['N142-A ens3 [lin]'][2,2]:.1f}%, Baso={mats['N142-A ens3 [lin]'][5,5]:.1f}%)",
-            "N144 / N143 [lin]": f"bal_raw={bals['N144 ens3 [lin]']:.1f}% / {bals['N143 ens3 [lin]']:.1f}%",
+            "14-model baseline (reg.)": f"6-lineage bal. acc.={bals['14-model baseline (reg.)']:.1f}%",
+            "5-model plain / Reg. ConvNeXt-B": f"6-lineage bal. acc.={bals['5-model plain ens. (reg.)']:.1f}% / {bals['Reg. ConvNeXt-B (reg.)']:.1f}%",
+            "Logit-adj. multi-label (lin.)": f"6-lineage bal. acc.={bals['Logit-adj. multi-label (lin.)']:.1f}% (B={mats['Logit-adj. multi-label (lin.)'][1,1]:.1f}%, NK={mats['Logit-adj. multi-label (lin.)'][2,2]:.1f}%, Baso={mats['Logit-adj. multi-label (lin.)'][5,5]:.1f}%)",
+            "Dual-zoom + ResMLP / OOF distil. (lin.)": f"6-lineage bal. acc.={bals['Dual-zoom + ResMLP (lin.)']:.1f}% / {bals['OOF distillation (lin.)']:.1f}%",
         },
         panels={
-            "a": {"legend": "Uncensored 6-lineage confusion matrix for E14-wcls0 ensemble regression outputs (b10/b01 mean).", "why": "Establishes the legacy cross-draw ensemble baseline under raw argmax."},
-            "b": {"legend": "Uncensored 6-lineage confusion matrix for Plain-5 plain ConvNeXt/ResNet ensemble.", "why": "Shows unregularized multi-architecture continuous regression baseline (66.4%)."},
-            "c": {"legend": "Uncensored 6-lineage confusion matrix for 3-seed N137-A regularized ConvNeXt-B400 baseline.", "why": "Serves as exact backbone baseline before N142-A lineage calibration."},
-            "d": {"legend": "Uncensored 6-lineage confusion matrix for 3-seed N142-A logit-adjusted multi-label lineage head.", "why": "Demonstrates balanced calibrated recall gains on B, NK, and Baso/pDC (67.5%)."},
-            "e": {"legend": "Uncensored 6-lineage confusion matrix for 3-seed N144 dual-zoom core-context plus ResMLPHead.", "why": "Highlights B-cell PR-AUC gain alongside peripheral CD123/Baso trade-off."},
-            "f": {"legend": "Uncensored 6-lineage confusion matrix for 3-seed N143 strict source-OOF Plain-5 distilled student.", "why": "Shows OOF distillation leaves T/Mono/Neutro intact while lowering Baso/pDC."},
+            "a": {"legend": "Uncensored 6-lineage confusion matrix for the 14-model baseline marker-regression outputs (two-draw mean).", "why": "Establishes the cross-draw ensemble baseline under raw argmax."},
+            "b": {"legend": "Uncensored 6-lineage confusion matrix for the 5-model plain multi-architecture regression ensemble.", "why": "Shows unregularized multi-architecture continuous regression baseline (66.4%)."},
+            "c": {"legend": "Uncensored 6-lineage confusion matrix for the 3-seed Regularized ConvNeXt-B baseline (400-epoch SSL).", "why": "Serves as exact backbone baseline before logit-adjusted lineage calibration."},
+            "d": {"legend": "Uncensored 6-lineage confusion matrix for the 3-seed Logit-adjusted multi-label lineage head.", "why": "Demonstrates balanced calibrated recall gains on B, NK, and Baso/pDC (67.5%)."},
+            "e": {"legend": "Uncensored 6-lineage confusion matrix for the 3-seed Dual-zoom + ResMLP head.", "why": "Highlights B-cell PR-AUC gain alongside peripheral CD123/Baso trade-off."},
+            "f": {"legend": "Uncensored 6-lineage confusion matrix for the 3-seed strict source OOF teacher distilled student.", "why": "Shows OOF distillation leaves T/Mono/Neutro intact while lowering Baso/pDC."},
         },
-        arrangement="Top row (a-c) displays continuous-regression baselines; bottom row (d-f) compares calibrated N142-A, N144, and N143 lineage heads.",
+        arrangement="Top row (a-c) displays continuous-regression baselines; bottom row (d-f) compares calibrated multi-label, dual-zoom ResMLP, and OOF-distilled lineage heads.",
     )
     print("DELIVERED:", OUT / "BSCCM_new_models_confusion_matrices")
 

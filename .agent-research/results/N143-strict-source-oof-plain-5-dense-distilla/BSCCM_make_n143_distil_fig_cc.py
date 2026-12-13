@@ -24,15 +24,15 @@ def main():
     sc = pd.read_csv(SC_CSV).set_index("arm")
 
     arm_specs = [
-        ("N137-A", [f"n137a_s{s}" for s in range(3)]),
-        ("N142-A lin", [f"n142a_s{s} [lin]" for s in range(3)]),
-        ("N143 OOF stud", [f"n143_s{s} [lin]" for s in range(3)]),
+        ("Reg. ConvNeXt-B", [f"n137a_s{s}" for s in range(3)]),
+        ("Logit-adj. multi-label", [f"n142a_s{s} [lin]" for s in range(3)]),
+        ("OOF distillation", [f"n143_s{s} [lin]" for s in range(3)]),
     ]
     names = [a for a, _ in arm_specs]
     g_min8 = [sc.loc[k, "min8"].to_numpy(dtype=float) for _, k in arm_specs]
     g_mean8 = [sc.loc[k, "mean8"].to_numpy(dtype=float) for _, k in arm_specs]
     g_bal = [sc.loc[k, "bal_raw"].to_numpy(dtype=float) for _, k in arm_specs]
-    cols = pfig.colors(names, baseline=["N137-A"], primary="N143 OOF stud", root=ROOT, persist=False)
+    cols = pfig.colors(names, baseline=["Reg. ConvNeXt-B"], primary="OOF distillation", root=ROOT, persist=False)
 
     markers = ["CD16", "CD14", "CD3", "CD45", "CD56", "HLADR", "CD19", "CD123"]
     disp = ["CD16", "CD14", "CD3", "CD45", "CD56", "HLA-DR", "CD19", "CD123"]
@@ -48,14 +48,14 @@ def main():
 
         pfig.bar(ax0, g_min8, cols, names=names, err="sd")
         ax0.axhline(0.415, ls="--", lw=0.9, color="#666666")
-        ax0.set(ylabel="Single-model min8 (CD19 r)", ylim=(0.35, 0.45))
+        ax0.set(ylabel="Worst-marker Pearson r (CD19)", ylim=(0.35, 0.45))
         ax0.tick_params(axis="x", labelrotation=15)
-        pfig.stats_vs_ref(ax0, "N137-A", paired=True)
+        pfig.stats_vs_ref(ax0, "Reg. ConvNeXt-B", paired=True)
 
         pfig.bar(ax1, g_bal, cols, names=names, err="sd")
-        ax1.set(ylabel="6-lineage raw bal. acc.", ylim=(0.60, 0.70))
+        ax1.set(ylabel="6-lineage balanced accuracy", ylim=(0.60, 0.70))
         ax1.tick_params(axis="x", labelrotation=15)
-        pfig.stats_vs_ref(ax1, "N137-A", paired=True)
+        pfig.stats_vs_ref(ax1, "Reg. ConvNeXt-B", paired=True)
 
         y = np.arange(len(disp))
         bcols = [cmap_div(0.82) if d >= 0 else cmap_div(0.18) for d in deltas]
@@ -64,7 +64,7 @@ def main():
         ax2.set_yticks(y)
         ax2.set_yticklabels(disp)
         ax2.invert_yaxis()
-        ax2.set(xlabel="Delta r vs N137-A (3-seed mean)", xlim=(-0.055, 0.025))
+        ax2.set(xlabel="Delta r vs Reg. ConvNeXt-B", xlim=(-0.055, 0.025))
         ax2.spines["top"].set_visible(False)
         ax2.spines["right"].set_visible(False)
         return fig
@@ -75,48 +75,48 @@ def main():
         venue="nature",
         fig_no="7",
         source=[str(SC_CSV.relative_to(ROOT))],
-        title="Strict source-OOF Plain-5 distillation into one encoder remains below N137-A on sparse single-marker supervision.",
+        title="Strict source-OOF ensemble distillation into one encoder remains below Regularized ConvNeXt-B on sparse single-marker supervision.",
         claim=(
-            "Distilling strict 3-fold source-OOF Plain-5 consensus predictions into a single regularized ConvNeXt-B400 student "
-            "with N142-A lineage supervision achieves 3-seed mean min8 = 0.4016, mean8 = 0.6592, and raw balanced accuracy "
-            "= 0.6548 versus 0.4072 / 0.6636 for N137-A (failing >0.671 mean8), while Plain-5 + N143 + N144 lifts ensemble "
+            "Distilling strict 3-fold source-OOF 5-model plain ensemble consensus predictions into a single regularized ConvNeXt-B student "
+            "with logit-adjusted multi-label supervision achieves 3-seed worst-marker r = 0.4016, mean 8-marker r = 0.6592, and 6-lineage balanced accuracy "
+            "= 0.6548 versus 0.4072 / 0.6636 for Regularized ConvNeXt-B (failing >0.671 mean 8-marker r), while combining 5-model plain + OOF distillation + Dual-zoom ResMLP lifts ensemble "
             "macro PR-AUC to 0.6905."
         ),
         method=(
-            "Twelve out-of-fold Plain-5 teachers (ConvNeXt-B400, ConvNeXt-L200, ResNet50 SSL across split 0, 1, 2 holdouts "
-            "within each training draw) exported dense 13-target EMA consensus maps. Regularized ConvNeXt-B400 students "
-            "(n = 3 matched seeds) trained with weight 0.5 pseudo-label loss plus N142-A logit-adjusted lineage loss and were "
+            "Twelve out-of-fold teacher models (ConvNeXt-B, ConvNeXt-L, ResNet50 SSL across split 0, 1, 2 holdouts "
+            "within each training draw) exported dense 13-target EMA consensus maps. Regularized ConvNeXt-B students "
+            "(n = 3 matched seeds) trained with weight 0.5 pseudo-label loss plus logit-adjusted lineage loss and were "
             "evaluated on held-out Draw-0/Draw-1 split-2 cells."
         ),
         params={
             "seeds per arm": 3,
-            "OOF teachers": "12 runs (ConvNeXt-B400, ConvNeXt-L200, ResNet50 SSL across splits 0/1/2)",
-            "student single 3s": "min8=0.4016, mean8=0.6592, bal_raw=0.6548",
-            "Plain-5 + N143 + N144": "min8=0.4257, mean8=0.6801, GOAL=0.7078, macro_prauc=0.6905",
+            "OOF teachers": "12 runs (ConvNeXt-B, ConvNeXt-L, ResNet50 SSL across splits 0/1/2)",
+            "student single 3s": "Worst-marker r=0.4016, Mean 8-marker r=0.6592, 6-lineage bal. acc.=0.6548",
+            "5-model plain + OOF distil. + Dual-zoom": "Worst-marker r=0.4257, Mean 8-marker r=0.6801, 11-target r=0.7078, Macro PR-AUC=0.6905",
         },
         panels={
             "a": {
                 "legend": (
-                    "Single-model min8 Pearson r (CD19) across n = 3 matched seeds per arm (mean +/- s.d., open circles "
-                    "individual seeds). Dashed line marks the pre-registered 0.415 kill bar. Paired t-tests vs N137-A "
+                    "Single-model worst-marker Pearson r (CD19) across n = 3 matched seeds per arm (mean +/- s.d., open circles "
+                    "individual seeds). Dashed line marks the pre-registered 0.415 target bar. Paired t-tests vs Reg. ConvNeXt-B "
                     "with Holm adjustment."
                 ),
-                "why": "Tests whether strict out-of-fold Plain-5 dense consensus removes FOV memorisation and lifts CD19.",
+                "why": "Tests whether strict out-of-fold ensemble dense consensus removes FOV memorisation and lifts CD19.",
             },
             "b": {
                 "legend": (
-                    "Uncensored inductive 6-lineage raw balanced accuracy across n = 3 matched seeds (mean +/- s.d.). "
-                    "Paired t-tests vs N137-A with Holm adjustment."
+                    "Uncensored inductive 6-lineage balanced accuracy across n = 3 matched seeds (mean +/- s.d.). "
+                    "Paired t-tests vs Reg. ConvNeXt-B with Holm adjustment."
                 ),
-                "why": "Compares downstream 6-lineage classification against N142-A without and with OOF distillation.",
+                "why": "Compares downstream 6-lineage classification against Logit-adjusted multi-label without and with OOF distillation.",
             },
             "c": {
-                "legend": "Per-marker 3-seed mean Pearson r difference between N143 student [lin] and N137-A baseline.",
+                "legend": "Per-marker 3-seed mean Pearson r difference between OOF distillation student and Regularized ConvNeXt-B baseline.",
                 "why": "Identifies CD123 (-0.0451) as the primary regression under single-draw consensus pseudo-labels.",
             },
         },
         arrangement=(
-            "Panels a and b compare single-model CD19 min8 and 6-lineage raw balanced accuracy against N137-A and N142-A, "
+            "Panels a and b compare single-model worst-marker correlation (CD19) and 6-lineage balanced accuracy against Regularized ConvNeXt-B and Logit-adjusted multi-label training, "
             "and panel c resolves the per-marker shift across all eight surface targets."
         ),
     )

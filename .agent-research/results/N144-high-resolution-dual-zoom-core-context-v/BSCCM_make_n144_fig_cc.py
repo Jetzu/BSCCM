@@ -27,24 +27,24 @@ def main():
     sc = pd.read_csv(SC_CSV).set_index("arm")
 
     arm_specs = [
-        ("N137-A", [f"n137a_s{s}" for s in range(3)]),
-        ("N142-A lin", [f"n142a_s{s} [lin]" for s in range(3)]),
-        ("N144 DZ+MLP", [f"n144_s{s} [lin]" for s in range(3)]),
+        ("Reg. ConvNeXt-B", [f"n137a_s{s}" for s in range(3)]),
+        ("Logit-adj. multi-label", [f"n142a_s{s} [lin]" for s in range(3)]),
+        ("Dual-zoom + ResMLP", [f"n144_s{s} [lin]" for s in range(3)]),
     ]
     arm_names = [a for a, _ in arm_specs]
     g_min8 = [sc.loc[keys, "min8"].to_numpy(dtype=float) for _, keys in arm_specs]
     g_prauc = [sc.loc[keys, "macro_prauc"].to_numpy(dtype=float) for _, keys in arm_specs]
-    cols = pfig.colors(arm_names, baseline=["N137-A"], primary="N144 DZ+MLP", root=ROOT, persist=False)
+    cols = pfig.colors(arm_names, baseline=["Reg. ConvNeXt-B"], primary="Dual-zoom + ResMLP", root=ROOT, persist=False)
 
-    # Panel c: delta vs N142-A (3-seed mean) across metrics
+    # Panel c: delta vs Logit-adjusted multi-label (3-seed mean) across metrics
     metrics = [
-        ("CD19 (min8)", "min8"),
-        ("macro PR-AUC", "macro_prauc"),
-        ("pair b01", "pair_b01"),
-        ("mean8", "mean8"),
-        ("HLA-DR", "HLADR"),
-        ("bal_raw", "bal_raw"),
-        ("CD123", "CD123"),
+        ("Worst-marker r (CD19)", "min8"),
+        ("Macro PR-AUC (6 lin.)", "macro_prauc"),
+        ("Test Draw 1 pair AUROC", "pair_b01"),
+        ("Mean 8-marker r", "mean8"),
+        ("HLA-DR r", "HLADR"),
+        ("6-lin. balanced acc.", "bal_raw"),
+        ("CD123 r", "CD123"),
     ]
     d_vals = []
     m_labels = []
@@ -60,14 +60,14 @@ def main():
 
         pfig.bar(ax0, g_min8, cols, names=arm_names, err="sd")
         ax0.axhline(0.411, ls="--", lw=0.9, color="#666666")
-        ax0.set(ylabel="Single-model min8 (CD19 r)", ylim=(0.35, 0.455))
+        ax0.set(ylabel="Worst-marker Pearson r (CD19)", ylim=(0.35, 0.455))
         ax0.tick_params(axis="x", labelrotation=15)
-        pfig.stats_vs_ref(ax0, "N142-A lin", paired=True)
+        pfig.stats_vs_ref(ax0, "Logit-adj. multi-label", paired=True)
 
         pfig.bar(ax1, g_prauc, cols, names=arm_names, err="sd")
         ax1.set(ylabel="6-lineage macro PR-AUC", ylim=(0.66, 0.688))
         ax1.tick_params(axis="x", labelrotation=15)
-        pfig.stats_vs_ref(ax1, "N142-A lin", paired=True)
+        pfig.stats_vs_ref(ax1, "Logit-adj. multi-label", paired=True)
 
         y_pos = np.arange(len(m_labels))
         bar_cols = [cmap_div(0.82) if v >= 0 else cmap_div(0.18) for v in d_vals]
@@ -76,7 +76,7 @@ def main():
         ax2.set_yticks(y_pos)
         ax2.set_yticklabels(m_labels)
         ax2.invert_yaxis()
-        ax2.set(xlabel="Delta vs N142-A (3-seed mean)", xlim=(-0.052, 0.030))
+        ax2.set(xlabel="Delta vs Logit-adj. multi-label", xlim=(-0.052, 0.030))
         ax2.spines["top"].set_visible(False)
         ax2.spines["right"].set_visible(False)
         return fig
@@ -89,13 +89,13 @@ def main():
         source=[str(SC_CSV.relative_to(ROOT))],
         title="Dual-zoom core-context encoding with residual MLP heads lifts CD19 and macro PR-AUC while trading off rare CD123 recall.",
         claim=(
-            "Adding weight-tied 64-by-64 cell-core zoom (--dual-zoom 2) and zero-initialized residual GELU-MLP heads "
-            "(ResMLPHead, hidden 512) raises single-model CD19 min8 by +0.0208 over N142-A to 0.4128 (ensemble 0.4211; "
-            "Plain-5 + N144 0.4257) and lifts lineage macro PR-AUC to 0.6759 (ensemble 0.6826) while lowering CD123 (-0.0431)."
+            "Adding weight-tied 64-by-64 cell-core zoom and zero-initialized residual GELU-MLP heads "
+            "raises single-model CD19 Pearson r by +0.0208 over Logit-adjusted multi-label training to 0.4128 (ensemble 0.4211; "
+            "combined with 5-model plain ensemble 0.4257) and lifts lineage macro PR-AUC to 0.6759 (ensemble 0.6826) while lowering CD123 (-0.0431)."
         ),
         method=(
             "Shared latent h (2048-dim) concatenates 128-by-128 full-FOV and bilinearly upsampled 64-by-64 center-core "
-            "representations through a weight-tied ConvNeXt-B400 encoder trained with N137-A regularization and N142-A "
+            "representations through a weight-tied ConvNeXt-B encoder trained with stochastic-depth regularization and "
             "logit-adjusted multi-label supervision. Residual MLP branches start at zero weights over linear projections. "
             "All metrics evaluate uncensored held-out Draw-0/Draw-1 split-2 cells across n = 3 matched seeds."
         ),
@@ -103,34 +103,34 @@ def main():
             "seeds per arm": 3,
             "dual_zoom": 2,
             "head_mlp": "ResMLPHead(2048 -> 512 -> out, dropout=0.1, zero-init residual)",
-            "seed-0 ResMLP vs Linear min8": "0.4277 vs 0.4013 (macro PR-AUC 0.6747 vs 0.6706)",
-            "Plain-5 + N144": "min8=0.4257, mean8=0.6803, wf_mean8=0.7293, macro_prauc=0.6892",
+            "seed-0 ResMLP vs Linear worst-marker r": "0.4277 vs 0.4013 (macro PR-AUC 0.6747 vs 0.6706)",
+            "5-model plain + Dual-zoom ResMLP": "Worst-marker r=0.4257, Mean 8-marker r=0.6803, Within-FOV mean r=0.7293, Macro PR-AUC=0.6892",
         },
         panels={
             "a": {
                 "legend": (
-                    "Single-model min8 Pearson r (bottlenecked by CD19) across three matched seeds per arm (mean ± s.d., "
-                    "open circles individual seeds, n = 3). Dashed line marks the 0.411 GOAL.md improvement bar over E14 (0.376). "
-                    "Two-sided paired t-tests versus N142-A lin with Holm adjustment (k = 2); *P < 0.05; ns, not significant."
+                    "Single-model worst-marker Pearson r (bottlenecked by CD19) across three matched seeds per arm (mean ± s.d., "
+                    "open circles individual seeds, n = 3). Dashed line marks the 0.411 improvement bar (+2x noise over the 14-model baseline at 0.376). "
+                    "Two-sided paired t-tests versus Logit-adj. multi-label with Holm adjustment (k = 2); *P < 0.05; ns, not significant."
                 ),
                 "why": (
-                    "Direct min8 bars establish whether core zoom recovers fine B-cell CD19 features lost in single-view "
+                    "Direct worst-marker bars establish whether core zoom recovers fine B-cell CD19 features lost in single-view "
                     "stride-4 pooling."
                 ),
             },
             "b": {
                 "legend": (
                     "Uncensored 6-lineage macro PR-AUC across matched seeds (mean ± s.d., n = 3). Two-sided paired t-tests "
-                    "versus N142-A lin with Holm adjustment (k = 2)."
+                    "versus Logit-adj. multi-label with Holm adjustment (k = 2)."
                 ),
                 "why": (
                     "Macro PR-AUC weights rare-lineage precision without post-hoc threshold tuning and confirms improvement "
-                    "over single-view N142-A."
+                    "over single-view Logit-adjusted multi-label training."
                 ),
             },
             "c": {
                 "legend": (
-                    "Difference in 3-seed mean performance (N144 DZ+MLP minus single-view N142-A) across marker correlation "
+                    "Difference in 3-seed mean performance (Dual-zoom + ResMLP minus single-view Logit-adj. multi-label) across marker correlation "
                     "and lineage metrics; blue denotes gains and red denotes trade-offs."
                 ),
                 "why": (
@@ -140,8 +140,8 @@ def main():
             },
         },
         arrangement=(
-            "Panels a and b compare per-seed min8 and 6-lineage macro PR-AUC against N137-A and N142-A, whereas panel c "
-            "summarizes the resulting marker and classification trade-off vector."
+            "Panels a and b compare per-seed worst-marker correlation (CD19) and 6-lineage macro PR-AUC against Regularized ConvNeXt-B and "
+            "Logit-adjusted multi-label training, whereas panel c summarizes the resulting marker and classification trade-off vector."
         ),
     )
     print("DELIVERED N144 FIGURE TO:", OUT / "BSCCM_N144_dualzoom_mlp")
