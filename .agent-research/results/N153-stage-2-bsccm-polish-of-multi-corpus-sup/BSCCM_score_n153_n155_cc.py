@@ -483,6 +483,8 @@ def main():
     # Seed plot CSV for plot-compare compatibility
     plot_rows = []
     for grp_lbl, tmpl, hk, n_s in [
+        ("n148_cnxb_lin", "n148_cnxb_s{s}", "lin", 3),
+        ("n151_sbl_lin", "n151_sbl_s{s}", "lin", 2),
         ("n153_s2_sbl_lin", "n153_s2_sbl_s{s}", "lin", 2),
         ("n154_sbl352_lin", "n154_sbl352_s{s}", "lin", 2),
         ("n155_cnxb_lin", "n155_cnxb_s{s}", "lin", 2),

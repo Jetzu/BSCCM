@@ -1,0 +1,2053 @@
+arm,head,true,pred,recall
+Plain-5,reg,T,T,0.8294241573033708
+Plain-5,reg,T,B,0.03165964419475656
+Plain-5,reg,T,NK,0.128499531835206
+Plain-5,reg,T,Mono,0.007291666666666667
+Plain-5,reg,T,Neutro,0.0010416666666666667
+Plain-5,reg,T,Baso/pDC,0.0020833333333333333
+Plain-5,reg,B,T,0.25256410256410255
+Plain-5,reg,B,B,0.36923076923076925
+Plain-5,reg,B,NK,0.05
+Plain-5,reg,B,Mono,0.07564102564102565
+Plain-5,reg,B,Neutro,0.18974358974358974
+Plain-5,reg,B,Baso/pDC,0.06282051282051282
+Plain-5,reg,NK,T,0.31880252100840334
+Plain-5,reg,NK,B,0.004464285714285714
+Plain-5,reg,NK,NK,0.6129201680672269
+Plain-5,reg,NK,Mono,0.013392857142857142
+Plain-5,reg,NK,Neutro,0.0
+Plain-5,reg,NK,Baso/pDC,0.05042016806722689
+Plain-5,reg,Mono,T,0.007326007326007326
+Plain-5,reg,Mono,B,0.0
+Plain-5,reg,Mono,NK,0.0033285078195257837
+Plain-5,reg,Mono,Mono,0.8873407032089666
+Plain-5,reg,Mono,Neutro,0.04143909982233336
+Plain-5,reg,Mono,Baso/pDC,0.06056568182316685
+Plain-5,reg,Neutro,T,0.030784880792093718
+Plain-5,reg,Neutro,B,0.004869297209170262
+Plain-5,reg,Neutro,NK,0.0676841471345222
+Plain-5,reg,Neutro,Mono,0.04862656738017384
+Plain-5,reg,Neutro,Neutro,0.8274393427307449
+Plain-5,reg,Neutro,Baso/pDC,0.020595764753295047
+Plain-5,reg,Baso/pDC,T,0.03040816326530612
+Plain-5,reg,Baso/pDC,B,0.0
+Plain-5,reg,Baso/pDC,NK,0.02020408163265306
+Plain-5,reg,Baso/pDC,Mono,0.3030612244897959
+Plain-5,reg,Baso/pDC,Neutro,0.19122448979591838
+Plain-5,reg,Baso/pDC,Baso/pDC,0.45510204081632655
+n148_cnxb_s0,reg,T,T,0.8200491573033708
+n148_cnxb_s0,reg,T,B,0.03686797752808989
+n148_cnxb_s0,reg,T,NK,0.12433286516853932
+n148_cnxb_s0,reg,T,Mono,0.007291666666666667
+n148_cnxb_s0,reg,T,Neutro,0.0010416666666666667
+n148_cnxb_s0,reg,T,Baso/pDC,0.010416666666666666
+n148_cnxb_s0,reg,B,T,0.2653846153846154
+n148_cnxb_s0,reg,B,B,0.35641025641025637
+n148_cnxb_s0,reg,B,NK,0.1
+n148_cnxb_s0,reg,B,Mono,0.07564102564102565
+n148_cnxb_s0,reg,B,Neutro,0.18974358974358974
+n148_cnxb_s0,reg,B,Baso/pDC,0.01282051282051282
+n148_cnxb_s0,reg,NK,T,0.34112394957983194
+n148_cnxb_s0,reg,NK,B,0.014705882352941176
+n148_cnxb_s0,reg,NK,NK,0.59375
+n148_cnxb_s0,reg,NK,Mono,0.013392857142857142
+n148_cnxb_s0,reg,NK,Neutro,0.0
+n148_cnxb_s0,reg,NK,Baso/pDC,0.03702731092436975
+n148_cnxb_s0,reg,Mono,T,0.005494505494505495
+n148_cnxb_s0,reg,Mono,B,0.0014970059880239522
+n148_cnxb_s0,reg,Mono,NK,0.0018315018315018315
+n148_cnxb_s0,reg,Mono,Mono,0.9054802482946196
+n148_cnxb_s0,reg,Mono,Neutro,0.04293610581035731
+n148_cnxb_s0,reg,Mono,Baso/pDC,0.04276063258099186
+n148_cnxb_s0,reg,Neutro,T,0.03206546130666153
+n148_cnxb_s0,reg,Neutro,B,0.005319818829628408
+n148_cnxb_s0,reg,Neutro,NK,0.06710711308951355
+n148_cnxb_s0,reg,Neutro,Mono,0.05035766951519981
+n148_cnxb_s0,reg,Neutro,Neutro,0.8271508257082406
+n148_cnxb_s0,reg,Neutro,Baso/pDC,0.0179991115507561
+n148_cnxb_s0,reg,Baso/pDC,T,0.02040816326530612
+n148_cnxb_s0,reg,Baso/pDC,B,0.030204081632653063
+n148_cnxb_s0,reg,Baso/pDC,NK,0.040612244897959185
+n148_cnxb_s0,reg,Baso/pDC,Mono,0.35346938775510206
+n148_cnxb_s0,reg,Baso/pDC,Neutro,0.21122448979591835
+n148_cnxb_s0,reg,Baso/pDC,Baso/pDC,0.34408163265306124
+n148_cnxb_s0 [lin],lin,T,T,0.7985838014981272
+n148_cnxb_s0 [lin],lin,T,B,0.06707631086142321
+n148_cnxb_s0 [lin],lin,T,NK,0.12496488764044944
+n148_cnxb_s0 [lin],lin,T,Mono,0.00625
+n148_cnxb_s0 [lin],lin,T,Neutro,0.0010416666666666667
+n148_cnxb_s0 [lin],lin,T,Baso/pDC,0.0020833333333333333
+n148_cnxb_s0 [lin],lin,B,T,0.18974358974358974
+n148_cnxb_s0 [lin],lin,B,B,0.43205128205128207
+n148_cnxb_s0 [lin],lin,B,NK,0.1
+n148_cnxb_s0 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxb_s0 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxb_s0 [lin],lin,B,Baso/pDC,0.01282051282051282
+n148_cnxb_s0 [lin],lin,NK,T,0.3392857142857143
+n148_cnxb_s0 [lin],lin,NK,B,0.028098739495798317
+n148_cnxb_s0 [lin],lin,NK,NK,0.5732668067226891
+n148_cnxb_s0 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxb_s0 [lin],lin,NK,Neutro,0.004464285714285714
+n148_cnxb_s0 [lin],lin,NK,Baso/pDC,0.04149159663865546
+n148_cnxb_s0 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxb_s0 [lin],lin,Mono,B,0.0
+n148_cnxb_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxb_s0 [lin],lin,Mono,Mono,0.8883441907394003
+n148_cnxb_s0 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxb_s0 [lin],lin,Mono,Baso/pDC,0.06621920993178479
+n148_cnxb_s0 [lin],lin,Neutro,T,0.02921578325502157
+n148_cnxb_s0 [lin],lin,Neutro,B,0.009323564971285687
+n148_cnxb_s0 [lin],lin,Neutro,NK,0.06723362551406406
+n148_cnxb_s0 [lin],lin,Neutro,Mono,0.041105088890720745
+n148_cnxb_s0 [lin],lin,Neutro,Neutro,0.8248781817016093
+n148_cnxb_s0 [lin],lin,Neutro,Baso/pDC,0.028243755667298656
+n148_cnxb_s0 [lin],lin,Baso/pDC,T,0.02040816326530612
+n148_cnxb_s0 [lin],lin,Baso/pDC,B,0.04040816326530612
+n148_cnxb_s0 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n148_cnxb_s0 [lin],lin,Baso/pDC,Mono,0.26285714285714284
+n148_cnxb_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxb_s0 [lin],lin,Baso/pDC,Baso/pDC,0.4648979591836735
+n148_cnxb_s1,reg,T,T,0.8256671348314606
+n148_cnxb_s1,reg,T,B,0.035826310861423225
+n148_cnxb_s1,reg,T,NK,0.12808988764044943
+n148_cnxb_s1,reg,T,Mono,0.00625
+n148_cnxb_s1,reg,T,Neutro,0.0020833333333333333
+n148_cnxb_s1,reg,T,Baso/pDC,0.0020833333333333333
+n148_cnxb_s1,reg,B,T,0.2653846153846154
+n148_cnxb_s1,reg,B,B,0.36923076923076925
+n148_cnxb_s1,reg,B,NK,0.05
+n148_cnxb_s1,reg,B,Mono,0.07564102564102565
+n148_cnxb_s1,reg,B,Neutro,0.18974358974358974
+n148_cnxb_s1,reg,B,Baso/pDC,0.05
+n148_cnxb_s1,reg,NK,T,0.34690126050420167
+n148_cnxb_s1,reg,NK,B,0.0
+n148_cnxb_s1,reg,NK,NK,0.5982142857142857
+n148_cnxb_s1,reg,NK,Mono,0.013392857142857142
+n148_cnxb_s1,reg,NK,Neutro,0.008928571428571428
+n148_cnxb_s1,reg,NK,Baso/pDC,0.03256302521008403
+n148_cnxb_s1,reg,Mono,T,0.0069915114825294476
+n148_cnxb_s1,reg,Mono,B,0.0
+n148_cnxb_s1,reg,Mono,NK,0.007326007326007326
+n148_cnxb_s1,reg,Mono,Mono,0.898823232655568
+n148_cnxb_s1,reg,Mono,Neutro,0.04143909982233336
+n148_cnxb_s1,reg,Mono,Baso/pDC,0.04542014871356189
+n148_cnxb_s1,reg,Neutro,T,0.0327690077762207
+n148_cnxb_s1,reg,Neutro,B,0.003300199672098114
+n148_cnxb_s1,reg,Neutro,NK,0.06698060066496303
+n148_cnxb_s1,reg,Neutro,Mono,0.05250380109728062
+n148_cnxb_s1,reg,Neutro,Neutro,0.8292969572903214
+n148_cnxb_s1,reg,Neutro,Baso/pDC,0.01514943349911613
+n148_cnxb_s1,reg,Baso/pDC,T,0.02040816326530612
+n148_cnxb_s1,reg,Baso/pDC,B,0.030204081632653063
+n148_cnxb_s1,reg,Baso/pDC,NK,0.050816326530612244
+n148_cnxb_s1,reg,Baso/pDC,Mono,0.3638775510204082
+n148_cnxb_s1,reg,Baso/pDC,Neutro,0.24142857142857144
+n148_cnxb_s1,reg,Baso/pDC,Baso/pDC,0.29326530612244894
+n148_cnxb_s1 [lin],lin,T,T,0.7969101123595506
+n148_cnxb_s1 [lin],lin,T,B,0.07061095505617977
+n148_cnxb_s1 [lin],lin,T,NK,0.122062265917603
+n148_cnxb_s1 [lin],lin,T,Mono,0.00625
+n148_cnxb_s1 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxb_s1 [lin],lin,T,Baso/pDC,0.0020833333333333333
+n148_cnxb_s1 [lin],lin,B,T,0.23974358974358972
+n148_cnxb_s1 [lin],lin,B,B,0.382051282051282
+n148_cnxb_s1 [lin],lin,B,NK,0.05
+n148_cnxb_s1 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxb_s1 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxb_s1 [lin],lin,B,Baso/pDC,0.06282051282051282
+n148_cnxb_s1 [lin],lin,NK,T,0.290703781512605
+n148_cnxb_s1 [lin],lin,NK,B,0.038340336134453784
+n148_cnxb_s1 [lin],lin,NK,NK,0.592436974789916
+n148_cnxb_s1 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxb_s1 [lin],lin,NK,Neutro,0.013392857142857142
+n148_cnxb_s1 [lin],lin,NK,Baso/pDC,0.05173319327731092
+n148_cnxb_s1 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxb_s1 [lin],lin,Mono,B,0.0018315018315018315
+n148_cnxb_s1 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxb_s1 [lin],lin,Mono,Mono,0.8690421355092014
+n148_cnxb_s1 [lin],lin,Mono,Neutro,0.04110460397885547
+n148_cnxb_s1 [lin],lin,Mono,Baso/pDC,0.08069575135443399
+n148_cnxb_s1 [lin],lin,Neutro,T,0.028765261634563423
+n148_cnxb_s1 [lin],lin,Neutro,B,0.00887304335082754
+n148_cnxb_s1 [lin],lin,Neutro,NK,0.06797266415702653
+n148_cnxb_s1 [lin],lin,Neutro,Mono,0.04027502999661107
+n148_cnxb_s1 [lin],lin,Neutro,Neutro,0.8256172203445717
+n148_cnxb_s1 [lin],lin,Neutro,Baso/pDC,0.028496780516399672
+n148_cnxb_s1 [lin],lin,Baso/pDC,T,0.02040816326530612
+n148_cnxb_s1 [lin],lin,Baso/pDC,B,0.04040816326530612
+n148_cnxb_s1 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n148_cnxb_s1 [lin],lin,Baso/pDC,Mono,0.2730612244897959
+n148_cnxb_s1 [lin],lin,Baso/pDC,Neutro,0.2012244897959184
+n148_cnxb_s1 [lin],lin,Baso/pDC,Baso/pDC,0.43448979591836734
+n148_cnxb_s2,reg,T,T,0.8137991573033708
+n148_cnxb_s2,reg,T,B,0.03895131086142322
+n148_cnxb_s2,reg,T,NK,0.13579119850187266
+n148_cnxb_s2,reg,T,Mono,0.007291666666666667
+n148_cnxb_s2,reg,T,Neutro,0.0020833333333333333
+n148_cnxb_s2,reg,T,Baso/pDC,0.0020833333333333333
+n148_cnxb_s2,reg,B,T,0.23974358974358972
+n148_cnxb_s2,reg,B,B,0.382051282051282
+n148_cnxb_s2,reg,B,NK,0.05
+n148_cnxb_s2,reg,B,Mono,0.07564102564102565
+n148_cnxb_s2,reg,B,Neutro,0.17692307692307693
+n148_cnxb_s2,reg,B,Baso/pDC,0.07564102564102565
+n148_cnxb_s2,reg,NK,T,0.3526785714285714
+n148_cnxb_s2,reg,NK,B,0.004464285714285714
+n148_cnxb_s2,reg,NK,NK,0.5835084033613445
+n148_cnxb_s2,reg,NK,Mono,0.013392857142857142
+n148_cnxb_s2,reg,NK,Neutro,0.0
+n148_cnxb_s2,reg,NK,Baso/pDC,0.04595588235294118
+n148_cnxb_s2,reg,Mono,T,0.0069915114825294476
+n148_cnxb_s2,reg,Mono,B,0.0
+n148_cnxb_s2,reg,Mono,NK,0.005494505494505495
+n148_cnxb_s2,reg,Mono,Mono,0.8994922243425237
+n148_cnxb_s2,reg,Mono,Neutro,0.04742712377442916
+n148_cnxb_s2,reg,Mono,Baso/pDC,0.04059463490601215
+n148_cnxb_s2,reg,Neutro,T,0.034049588290788524
+n148_cnxb_s2,reg,Neutro,B,0.004454267762115425
+n148_cnxb_s2,reg,Neutro,NK,0.06512298610538657
+n148_cnxb_s2,reg,Neutro,Mono,0.05006915249269548
+n148_cnxb_s2,reg,Neutro,Neutro,0.8291349526923676
+n148_cnxb_s2,reg,Neutro,Baso/pDC,0.017169052656646422
+n148_cnxb_s2,reg,Baso/pDC,T,0.02040816326530612
+n148_cnxb_s2,reg,Baso/pDC,B,0.02
+n148_cnxb_s2,reg,Baso/pDC,NK,0.040612244897959185
+n148_cnxb_s2,reg,Baso/pDC,Mono,0.3536734693877551
+n148_cnxb_s2,reg,Baso/pDC,Neutro,0.21122448979591835
+n148_cnxb_s2,reg,Baso/pDC,Baso/pDC,0.35408163265306125
+n148_cnxb_s2 [lin],lin,T,T,0.7794241573033708
+n148_cnxb_s2 [lin],lin,T,B,0.07727059925093632
+n148_cnxb_s2 [lin],lin,T,NK,0.13393024344569288
+n148_cnxb_s2 [lin],lin,T,Mono,0.007291666666666667
+n148_cnxb_s2 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxb_s2 [lin],lin,T,Baso/pDC,0.0
+n148_cnxb_s2 [lin],lin,B,T,0.18974358974358974
+n148_cnxb_s2 [lin],lin,B,B,0.43205128205128207
+n148_cnxb_s2 [lin],lin,B,NK,0.1
+n148_cnxb_s2 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxb_s2 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxb_s2 [lin],lin,B,Baso/pDC,0.01282051282051282
+n148_cnxb_s2 [lin],lin,NK,T,0.31565126050420167
+n148_cnxb_s2 [lin],lin,NK,B,0.03256302521008403
+n148_cnxb_s2 [lin],lin,NK,NK,0.5879726890756303
+n148_cnxb_s2 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxb_s2 [lin],lin,NK,Neutro,0.013392857142857142
+n148_cnxb_s2 [lin],lin,NK,Baso/pDC,0.03702731092436975
+n148_cnxb_s2 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxb_s2 [lin],lin,Mono,B,0.0018315018315018315
+n148_cnxb_s2 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxb_s2 [lin],lin,Mono,Mono,0.8753646553047751
+n148_cnxb_s2 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxb_s2 [lin],lin,Mono,Baso/pDC,0.0773672435349082
+n148_cnxb_s2 [lin],lin,Neutro,T,0.03260700317826688
+n148_cnxb_s2 [lin],lin,Neutro,B,0.007880979858764047
+n148_cnxb_s2 [lin],lin,Neutro,NK,0.06570002015039522
+n148_cnxb_s2 [lin],lin,Neutro,Mono,0.04308921587484773
+n148_cnxb_s2 [lin],lin,Neutro,Neutro,0.8235976011870415
+n148_cnxb_s2 [lin],lin,Neutro,Baso/pDC,0.027125179750684653
+n148_cnxb_s2 [lin],lin,Baso/pDC,T,0.02040816326530612
+n148_cnxb_s2 [lin],lin,Baso/pDC,B,0.05061224489795918
+n148_cnxb_s2 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n148_cnxb_s2 [lin],lin,Baso/pDC,Mono,0.2830612244897959
+n148_cnxb_s2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxb_s2 [lin],lin,Baso/pDC,Baso/pDC,0.42428571428571427
+n148_cnxb_ens3,reg,T,T,0.8148408239700375
+n148_cnxb_ens3,reg,T,B,0.035826310861423225
+n148_cnxb_ens3,reg,T,NK,0.13579119850187266
+n148_cnxb_ens3,reg,T,Mono,0.00625
+n148_cnxb_ens3,reg,T,Neutro,0.0010416666666666667
+n148_cnxb_ens3,reg,T,Baso/pDC,0.00625
+n148_cnxb_ens3,reg,B,T,0.2653846153846154
+n148_cnxb_ens3,reg,B,B,0.35641025641025637
+n148_cnxb_ens3,reg,B,NK,0.05
+n148_cnxb_ens3,reg,B,Mono,0.07564102564102565
+n148_cnxb_ens3,reg,B,Neutro,0.18974358974358974
+n148_cnxb_ens3,reg,B,Baso/pDC,0.06282051282051282
+n148_cnxb_ens3,reg,NK,T,0.3602941176470588
+n148_cnxb_ens3,reg,NK,B,0.014705882352941176
+n148_cnxb_ens3,reg,NK,NK,0.5701155462184874
+n148_cnxb_ens3,reg,NK,Mono,0.013392857142857142
+n148_cnxb_ens3,reg,NK,Neutro,0.0
+n148_cnxb_ens3,reg,NK,Baso/pDC,0.04149159663865546
+n148_cnxb_ens3,reg,Mono,T,0.005494505494505495
+n148_cnxb_ens3,reg,Mono,B,0.0
+n148_cnxb_ens3,reg,Mono,NK,0.003663003663003663
+n148_cnxb_ens3,reg,Mono,Mono,0.9009892303305477
+n148_cnxb_ens3,reg,Mono,Neutro,0.04143909982233336
+n148_cnxb_ens3,reg,Mono,Baso/pDC,0.04841416068960979
+n148_cnxb_ens3,reg,Neutro,T,0.03462662233579718
+n148_cnxb_ens3,reg,Neutro,B,0.00259665320253895
+n148_cnxb_ens3,reg,Neutro,NK,0.06669208364245871
+n148_cnxb_ens3,reg,Neutro,Mono,0.05035766951519981
+n148_cnxb_ens3,reg,Neutro,Neutro,0.8284314062228084
+n148_cnxb_ens3,reg,Neutro,Baso/pDC,0.017295565081196933
+n148_cnxb_ens3,reg,Baso/pDC,T,0.02040816326530612
+n148_cnxb_ens3,reg,Baso/pDC,B,0.030204081632653063
+n148_cnxb_ens3,reg,Baso/pDC,NK,0.040612244897959185
+n148_cnxb_ens3,reg,Baso/pDC,Mono,0.37387755102040815
+n148_cnxb_ens3,reg,Baso/pDC,Neutro,0.21122448979591835
+n148_cnxb_ens3,reg,Baso/pDC,Baso/pDC,0.3236734693877551
+n148_cnxb_ens3 [lin],lin,T,T,0.7954588014981273
+n148_cnxb_ens3 [lin],lin,T,B,0.06852762172284643
+n148_cnxb_ens3 [lin],lin,T,NK,0.12663857677902624
+n148_cnxb_ens3 [lin],lin,T,Mono,0.007291666666666667
+n148_cnxb_ens3 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxb_ens3 [lin],lin,T,Baso/pDC,0.0
+n148_cnxb_ens3 [lin],lin,B,T,0.17692307692307693
+n148_cnxb_ens3 [lin],lin,B,B,0.44487179487179485
+n148_cnxb_ens3 [lin],lin,B,NK,0.1
+n148_cnxb_ens3 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxb_ens3 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxb_ens3 [lin],lin,B,Baso/pDC,0.01282051282051282
+n148_cnxb_ens3 [lin],lin,NK,T,0.3009453781512605
+n148_cnxb_ens3 [lin],lin,NK,B,0.028098739495798317
+n148_cnxb_ens3 [lin],lin,NK,NK,0.6116071428571428
+n148_cnxb_ens3 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxb_ens3 [lin],lin,NK,Neutro,0.008928571428571428
+n148_cnxb_ens3 [lin],lin,NK,Baso/pDC,0.03702731092436975
+n148_cnxb_ens3 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxb_ens3 [lin],lin,Mono,B,0.0018315018315018315
+n148_cnxb_ens3 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxb_ens3 [lin],lin,Mono,Mono,0.8750301594612973
+n148_cnxb_ens3 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxb_ens3 [lin],lin,Mono,Baso/pDC,0.07770173937838609
+n148_cnxb_ens3 [lin],lin,Neutro,T,0.030911393216644226
+n148_cnxb_ens3 [lin],lin,Neutro,B,0.00903504794878136
+n148_cnxb_ens3 [lin],lin,Neutro,NK,0.06582653257494572
+n148_cnxb_ens3 [lin],lin,Neutro,Mono,0.04267418642779289
+n148_cnxb_ens3 [lin],lin,Neutro,Neutro,0.8248781817016093
+n148_cnxb_ens3 [lin],lin,Neutro,Baso/pDC,0.026674658130226507
+n148_cnxb_ens3 [lin],lin,Baso/pDC,T,0.02040816326530612
+n148_cnxb_ens3 [lin],lin,Baso/pDC,B,0.06061224489795918
+n148_cnxb_ens3 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n148_cnxb_ens3 [lin],lin,Baso/pDC,Mono,0.28326530612244893
+n148_cnxb_ens3 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxb_ens3 [lin],lin,Baso/pDC,Baso/pDC,0.42428571428571427
+n148_cnxl_s0,reg,T,T,0.8231741573033708
+n148_cnxl_s0,reg,T,B,0.03686797752808989
+n148_cnxl_s0,reg,T,NK,0.12537453183520597
+n148_cnxl_s0,reg,T,Mono,0.007291666666666667
+n148_cnxl_s0,reg,T,Neutro,0.0020833333333333333
+n148_cnxl_s0,reg,T,Baso/pDC,0.005208333333333333
+n148_cnxl_s0,reg,B,T,0.3153846153846154
+n148_cnxl_s0,reg,B,B,0.3435897435897436
+n148_cnxl_s0,reg,B,NK,0.05
+n148_cnxl_s0,reg,B,Mono,0.07564102564102565
+n148_cnxl_s0,reg,B,Neutro,0.18974358974358974
+n148_cnxl_s0,reg,B,Baso/pDC,0.02564102564102564
+n148_cnxl_s0,reg,NK,T,0.3392857142857143
+n148_cnxl_s0,reg,NK,B,0.023634453781512604
+n148_cnxl_s0,reg,NK,NK,0.5866596638655461
+n148_cnxl_s0,reg,NK,Mono,0.013392857142857142
+n148_cnxl_s0,reg,NK,Neutro,0.0
+n148_cnxl_s0,reg,NK,Baso/pDC,0.03702731092436975
+n148_cnxl_s0,reg,Mono,T,0.008823013314031278
+n148_cnxl_s0,reg,Mono,B,0.0
+n148_cnxl_s0,reg,Mono,NK,0.0018315018315018315
+n148_cnxl_s0,reg,Mono,Mono,0.9011482529446602
+n148_cnxl_s0,reg,Mono,Neutro,0.04143909982233336
+n148_cnxl_s0,reg,Mono,Baso/pDC,0.046758132087473404
+n148_cnxl_s0,reg,Neutro,T,0.03466211450920049
+n148_cnxl_s0,reg,Neutro,B,0.004454267762115425
+n148_cnxl_s0,reg,Neutro,NK,0.06537601095448758
+n148_cnxl_s0,reg,Neutro,Mono,0.051926767052271956
+n148_cnxl_s0,reg,Neutro,Neutro,0.8284314062228084
+n148_cnxl_s0,reg,Neutro,Baso/pDC,0.01514943349911613
+n148_cnxl_s0,reg,Baso/pDC,T,0.01020408163265306
+n148_cnxl_s0,reg,Baso/pDC,B,0.030204081632653063
+n148_cnxl_s0,reg,Baso/pDC,NK,0.040612244897959185
+n148_cnxl_s0,reg,Baso/pDC,Mono,0.34346938775510205
+n148_cnxl_s0,reg,Baso/pDC,Neutro,0.21122448979591835
+n148_cnxl_s0,reg,Baso/pDC,Baso/pDC,0.36428571428571427
+n148_cnxl_s0 [lin],lin,T,T,0.7981741573033708
+n148_cnxl_s0 [lin],lin,T,B,0.06019428838951311
+n148_cnxl_s0 [lin],lin,T,NK,0.13121488764044942
+n148_cnxl_s0 [lin],lin,T,Mono,0.00625
+n148_cnxl_s0 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxl_s0 [lin],lin,T,Baso/pDC,0.0020833333333333333
+n148_cnxl_s0 [lin],lin,B,T,0.2012820512820513
+n148_cnxl_s0 [lin],lin,B,B,0.4076923076923077
+n148_cnxl_s0 [lin],lin,B,NK,0.1
+n148_cnxl_s0 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxl_s0 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxl_s0 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxl_s0 [lin],lin,NK,T,0.34059873949579833
+n148_cnxl_s0 [lin],lin,NK,B,0.03256302521008403
+n148_cnxl_s0 [lin],lin,NK,NK,0.5764180672268908
+n148_cnxl_s0 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxl_s0 [lin],lin,NK,Neutro,0.013392857142857142
+n148_cnxl_s0 [lin],lin,NK,Baso/pDC,0.023634453781512604
+n148_cnxl_s0 [lin],lin,Mono,T,0.008823013314031278
+n148_cnxl_s0 [lin],lin,Mono,B,0.0
+n148_cnxl_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxl_s0 [lin],lin,Mono,Mono,0.879855673268847
+n148_cnxl_s0 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxl_s0 [lin],lin,Mono,Baso/pDC,0.0713792195828124
+n148_cnxl_s0 [lin],lin,Neutro,T,0.03437359748669616
+n148_cnxl_s0 [lin],lin,Neutro,B,0.00647388691964572
+n148_cnxl_s0 [lin],lin,Neutro,NK,0.06653007904450489
+n148_cnxl_s0 [lin],lin,Neutro,Mono,0.039535991353648596
+n148_cnxl_s0 [lin],lin,Neutro,Neutro,0.8238506260361425
+n148_cnxl_s0 [lin],lin,Neutro,Baso/pDC,0.029235819159362148
+n148_cnxl_s0 [lin],lin,Baso/pDC,T,0.01020408163265306
+n148_cnxl_s0 [lin],lin,Baso/pDC,B,0.030204081632653063
+n148_cnxl_s0 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n148_cnxl_s0 [lin],lin,Baso/pDC,Mono,0.2826530612244898
+n148_cnxl_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxl_s0 [lin],lin,Baso/pDC,Baso/pDC,0.4553061224489796
+n148_cnxl_s1,reg,T,T,0.7988061797752809
+n148_cnxl_s1,reg,T,B,0.049367977528089885
+n148_cnxl_s1,reg,T,NK,0.13932584269662923
+n148_cnxl_s1,reg,T,Mono,0.007291666666666667
+n148_cnxl_s1,reg,T,Neutro,0.0020833333333333333
+n148_cnxl_s1,reg,T,Baso/pDC,0.003125
+n148_cnxl_s1,reg,B,T,0.22692307692307692
+n148_cnxl_s1,reg,B,B,0.3948717948717949
+n148_cnxl_s1,reg,B,NK,0.1
+n148_cnxl_s1,reg,B,Mono,0.07564102564102565
+n148_cnxl_s1,reg,B,Neutro,0.17692307692307693
+n148_cnxl_s1,reg,B,Baso/pDC,0.02564102564102564
+n148_cnxl_s1,reg,NK,T,0.29516806722689076
+n148_cnxl_s1,reg,NK,B,0.023634453781512604
+n148_cnxl_s1,reg,NK,NK,0.6397058823529411
+n148_cnxl_s1,reg,NK,Mono,0.013392857142857142
+n148_cnxl_s1,reg,NK,Neutro,0.0
+n148_cnxl_s1,reg,NK,Baso/pDC,0.028098739495798317
+n148_cnxl_s1,reg,Mono,T,0.005494505494505495
+n148_cnxl_s1,reg,Mono,B,0.0
+n148_cnxl_s1,reg,Mono,NK,0.005160009651027616
+n148_cnxl_s1,reg,Mono,Mono,0.8983132635827247
+n148_cnxl_s1,reg,Mono,Neutro,0.04143909982233336
+n148_cnxl_s1,reg,Mono,Baso/pDC,0.049593121449408875
+n148_cnxl_s1,reg,Neutro,T,0.03392307586623801
+n148_cnxl_s1,reg,Neutro,B,0.004039238315060588
+n148_cnxl_s1,reg,Neutro,NK,0.06809917658157705
+n148_cnxl_s1,reg,Neutro,Mono,0.05019566491724599
+n148_cnxl_s1,reg,Neutro,Neutro,0.8274393427307449
+n148_cnxl_s1,reg,Neutro,Baso/pDC,0.01630350158913344
+n148_cnxl_s1,reg,Baso/pDC,T,0.01020408163265306
+n148_cnxl_s1,reg,Baso/pDC,B,0.01
+n148_cnxl_s1,reg,Baso/pDC,NK,0.040612244897959185
+n148_cnxl_s1,reg,Baso/pDC,Mono,0.33285714285714285
+n148_cnxl_s1,reg,Baso/pDC,Neutro,0.2012244897959184
+n148_cnxl_s1,reg,Baso/pDC,Baso/pDC,0.4051020408163265
+n148_cnxl_s1 [lin],lin,T,T,0.7538272471910112
+n148_cnxl_s1 [lin],lin,T,B,0.09371488764044944
+n148_cnxl_s1 [lin],lin,T,NK,0.14308286516853932
+n148_cnxl_s1 [lin],lin,T,Mono,0.00625
+n148_cnxl_s1 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxl_s1 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n148_cnxl_s1 [lin],lin,B,T,0.08846153846153847
+n148_cnxl_s1 [lin],lin,B,B,0.4833333333333333
+n148_cnxl_s1 [lin],lin,B,NK,0.15
+n148_cnxl_s1 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxl_s1 [lin],lin,B,Neutro,0.17692307692307693
+n148_cnxl_s1 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxl_s1 [lin],lin,NK,T,0.27862394957983194
+n148_cnxl_s1 [lin],lin,NK,B,0.028098739495798317
+n148_cnxl_s1 [lin],lin,NK,NK,0.6460084033613445
+n148_cnxl_s1 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxl_s1 [lin],lin,NK,Neutro,0.0
+n148_cnxl_s1 [lin],lin,NK,Baso/pDC,0.033876050420168065
+n148_cnxl_s1 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxl_s1 [lin],lin,Mono,B,0.0
+n148_cnxl_s1 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxl_s1 [lin],lin,Mono,Mono,0.8763516922199557
+n148_cnxl_s1 [lin],lin,Mono,Neutro,0.03960759799083152
+n148_cnxl_s1 [lin],lin,Mono,Baso/pDC,0.07671470246320546
+n148_cnxl_s1 [lin],lin,Neutro,T,0.0306228761941399
+n148_cnxl_s1 [lin],lin,Neutro,B,0.008169496881268376
+n148_cnxl_s1 [lin],lin,Neutro,NK,0.0697037662920525
+n148_cnxl_s1 [lin],lin,Neutro,Mono,0.04152011833777558
+n148_cnxl_s1 [lin],lin,Neutro,Neutro,0.8235976011870415
+n148_cnxl_s1 [lin],lin,Neutro,Baso/pDC,0.02638614110772218
+n148_cnxl_s1 [lin],lin,Baso/pDC,T,0.01020408163265306
+n148_cnxl_s1 [lin],lin,Baso/pDC,B,0.050408163265306116
+n148_cnxl_s1 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n148_cnxl_s1 [lin],lin,Baso/pDC,Mono,0.2724489795918367
+n148_cnxl_s1 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxl_s1 [lin],lin,Baso/pDC,Baso/pDC,0.4453061224489796
+n148_cnxl_s2,reg,T,T,0.8046465355805243
+n148_cnxl_s2,reg,T,B,0.044159644194756556
+n148_cnxl_s2,reg,T,NK,0.14286048689138575
+n148_cnxl_s2,reg,T,Mono,0.00625
+n148_cnxl_s2,reg,T,Neutro,0.0020833333333333333
+n148_cnxl_s2,reg,T,Baso/pDC,0.0
+n148_cnxl_s2,reg,B,T,0.2153846153846154
+n148_cnxl_s2,reg,B,B,0.4192307692307692
+n148_cnxl_s2,reg,B,NK,0.1
+n148_cnxl_s2,reg,B,Mono,0.07564102564102565
+n148_cnxl_s2,reg,B,Neutro,0.17692307692307693
+n148_cnxl_s2,reg,B,Baso/pDC,0.01282051282051282
+n148_cnxl_s2,reg,NK,T,0.2817752100840336
+n148_cnxl_s2,reg,NK,B,0.023634453781512604
+n148_cnxl_s2,reg,NK,NK,0.6486344537815126
+n148_cnxl_s2,reg,NK,Mono,0.013392857142857142
+n148_cnxl_s2,reg,NK,Neutro,0.0
+n148_cnxl_s2,reg,NK,Baso/pDC,0.03256302521008403
+n148_cnxl_s2,reg,Mono,T,0.005494505494505495
+n148_cnxl_s2,reg,Mono,B,0.0
+n148_cnxl_s2,reg,Mono,NK,0.0069915114825294476
+n148_cnxl_s2,reg,Mono,Mono,0.8923252396306288
+n148_cnxl_s2,reg,Mono,Neutro,0.039942093834309404
+n148_cnxl_s2,reg,Mono,Baso/pDC,0.0552466495580268
+n148_cnxl_s2,reg,Neutro,T,0.03549217340331016
+n148_cnxl_s2,reg,Neutro,B,0.003462204270051933
+n148_cnxl_s2,reg,Neutro,NK,0.06640356661995439
+n148_cnxl_s2,reg,Neutro,Mono,0.05147624543181381
+n148_cnxl_s2,reg,Neutro,Neutro,0.8294234697148719
+n148_cnxl_s2,reg,Neutro,Baso/pDC,0.0137423405599978
+n148_cnxl_s2,reg,Baso/pDC,T,0.02020408163265306
+n148_cnxl_s2,reg,Baso/pDC,B,0.01020408163265306
+n148_cnxl_s2,reg,Baso/pDC,NK,0.05061224489795918
+n148_cnxl_s2,reg,Baso/pDC,Mono,0.35346938775510206
+n148_cnxl_s2,reg,Baso/pDC,Neutro,0.2012244897959184
+n148_cnxl_s2,reg,Baso/pDC,Baso/pDC,0.36428571428571427
+n148_cnxl_s2 [lin],lin,T,T,0.7694522471910112
+n148_cnxl_s2 [lin],lin,T,B,0.07976357677902621
+n148_cnxl_s2 [lin],lin,T,NK,0.14140917602996256
+n148_cnxl_s2 [lin],lin,T,Mono,0.00625
+n148_cnxl_s2 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxl_s2 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n148_cnxl_s2 [lin],lin,B,T,0.18974358974358974
+n148_cnxl_s2 [lin],lin,B,B,0.4192307692307692
+n148_cnxl_s2 [lin],lin,B,NK,0.1
+n148_cnxl_s2 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxl_s2 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxl_s2 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxl_s2 [lin],lin,NK,T,0.2862394957983193
+n148_cnxl_s2 [lin],lin,NK,B,0.04726890756302521
+n148_cnxl_s2 [lin],lin,NK,NK,0.6205357142857143
+n148_cnxl_s2 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxl_s2 [lin],lin,NK,Neutro,0.004464285714285714
+n148_cnxl_s2 [lin],lin,NK,Baso/pDC,0.028098739495798317
+n148_cnxl_s2 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxl_s2 [lin],lin,Mono,B,0.0
+n148_cnxl_s2 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxl_s2 [lin],lin,Mono,Mono,0.8813526792568709
+n148_cnxl_s2 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxl_s2 [lin],lin,Mono,Baso/pDC,0.07321072141431423
+n148_cnxl_s2 [lin],lin,Neutro,T,0.03321952939667885
+n148_cnxl_s2 [lin],lin,Neutro,B,0.005319818829628408
+n148_cnxl_s2 [lin],lin,Neutro,NK,0.06710711308951355
+n148_cnxl_s2 [lin],lin,Neutro,Mono,0.041105088890720745
+n148_cnxl_s2 [lin],lin,Neutro,Neutro,0.8258702451936728
+n148_cnxl_s2 [lin],lin,Neutro,Baso/pDC,0.027378204599785672
+n148_cnxl_s2 [lin],lin,Baso/pDC,T,0.01020408163265306
+n148_cnxl_s2 [lin],lin,Baso/pDC,B,0.06061224489795918
+n148_cnxl_s2 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n148_cnxl_s2 [lin],lin,Baso/pDC,Mono,0.26285714285714284
+n148_cnxl_s2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxl_s2 [lin],lin,Baso/pDC,Baso/pDC,0.4446938775510204
+n148_cnxl_ens3,reg,T,T,0.8098548689138576
+n148_cnxl_ens3,reg,T,B,0.035826310861423225
+n148_cnxl_ens3,reg,T,NK,0.13973548689138576
+n148_cnxl_ens3,reg,T,Mono,0.007291666666666667
+n148_cnxl_ens3,reg,T,Neutro,0.0020833333333333333
+n148_cnxl_ens3,reg,T,Baso/pDC,0.005208333333333333
+n148_cnxl_ens3,reg,B,T,0.25256410256410255
+n148_cnxl_ens3,reg,B,B,0.36923076923076925
+n148_cnxl_ens3,reg,B,NK,0.1
+n148_cnxl_ens3,reg,B,Mono,0.07564102564102565
+n148_cnxl_ens3,reg,B,Neutro,0.17692307692307693
+n148_cnxl_ens3,reg,B,Baso/pDC,0.02564102564102564
+n148_cnxl_ens3,reg,NK,T,0.290703781512605
+n148_cnxl_ens3,reg,NK,B,0.023634453781512604
+n148_cnxl_ens3,reg,NK,NK,0.6352415966386555
+n148_cnxl_ens3,reg,NK,Mono,0.013392857142857142
+n148_cnxl_ens3,reg,NK,Neutro,0.0
+n148_cnxl_ens3,reg,NK,Baso/pDC,0.03702731092436975
+n148_cnxl_ens3,reg,Mono,T,0.0069915114825294476
+n148_cnxl_ens3,reg,Mono,B,0.0
+n148_cnxl_ens3,reg,Mono,NK,0.005160009651027616
+n148_cnxl_ens3,reg,Mono,Mono,0.8971507534381786
+n148_cnxl_ens3,reg,Mono,Neutro,0.039942093834309404
+n148_cnxl_ens3,reg,Mono,Baso/pDC,0.05075563159395495
+n148_cnxl_ens3,reg,Neutro,T,0.03280449994962401
+n148_cnxl_ens3,reg,Neutro,B,0.004742784784619753
+n148_cnxl_ens3,reg,Neutro,NK,0.06781065955907271
+n148_cnxl_ens3,reg,Neutro,Mono,0.05147624543181381
+n148_cnxl_ens3,reg,Neutro,Neutro,0.8284314062228084
+n148_cnxl_ens3,reg,Neutro,Baso/pDC,0.014734404052061292
+n148_cnxl_ens3,reg,Baso/pDC,T,0.01020408163265306
+n148_cnxl_ens3,reg,Baso/pDC,B,0.01
+n148_cnxl_ens3,reg,Baso/pDC,NK,0.040612244897959185
+n148_cnxl_ens3,reg,Baso/pDC,Mono,0.32285714285714284
+n148_cnxl_ens3,reg,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxl_ens3,reg,Baso/pDC,Baso/pDC,0.4251020408163265
+n148_cnxl_ens3 [lin],lin,T,T,0.7765215355805244
+n148_cnxl_ens3 [lin],lin,T,B,0.07373595505617977
+n148_cnxl_ens3 [lin],lin,T,NK,0.1403675093632959
+n148_cnxl_ens3 [lin],lin,T,Mono,0.00625
+n148_cnxl_ens3 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxl_ens3 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n148_cnxl_ens3 [lin],lin,B,T,0.1641025641025641
+n148_cnxl_ens3 [lin],lin,B,B,0.44487179487179485
+n148_cnxl_ens3 [lin],lin,B,NK,0.1
+n148_cnxl_ens3 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxl_ens3 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxl_ens3 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxl_ens3 [lin],lin,NK,T,0.29201680672268904
+n148_cnxl_ens3 [lin],lin,NK,B,0.03256302521008403
+n148_cnxl_ens3 [lin],lin,NK,NK,0.6294642857142857
+n148_cnxl_ens3 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxl_ens3 [lin],lin,NK,Neutro,0.008928571428571428
+n148_cnxl_ens3 [lin],lin,NK,Baso/pDC,0.023634453781512604
+n148_cnxl_ens3 [lin],lin,Mono,T,0.005494505494505495
+n148_cnxl_ens3 [lin],lin,Mono,B,0.0
+n148_cnxl_ens3 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxl_ens3 [lin],lin,Mono,Mono,0.8800146958829593
+n148_cnxl_ens3 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxl_ens3 [lin],lin,Mono,Baso/pDC,0.07454870478822576
+n148_cnxl_ens3 [lin],lin,Neutro,T,0.031235402412551863
+n148_cnxl_ens3 [lin],lin,Neutro,B,0.006600399344196228
+n148_cnxl_ens3 [lin],lin,Neutro,NK,0.06880272305113622
+n148_cnxl_ens3 [lin],lin,Neutro,Mono,0.039535991353648596
+n148_cnxl_ens3 [lin],lin,Neutro,Neutro,0.824589664679105
+n148_cnxl_ens3 [lin],lin,Neutro,Baso/pDC,0.029235819159362148
+n148_cnxl_ens3 [lin],lin,Baso/pDC,T,0.01020408163265306
+n148_cnxl_ens3 [lin],lin,Baso/pDC,B,0.05061224489795918
+n148_cnxl_ens3 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n148_cnxl_ens3 [lin],lin,Baso/pDC,Mono,0.28285714285714286
+n148_cnxl_ens3 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxl_ens3 [lin],lin,Baso/pDC,Baso/pDC,0.4448979591836735
+n148_cnxs_s0,reg,T,T,0.8021535580524344
+n148_cnxs_s0,reg,T,B,0.04810393258426966
+n148_cnxs_s0,reg,T,NK,0.13932584269662923
+n148_cnxs_s0,reg,T,Mono,0.00625
+n148_cnxs_s0,reg,T,Neutro,0.0020833333333333333
+n148_cnxs_s0,reg,T,Baso/pDC,0.0020833333333333333
+n148_cnxs_s0,reg,B,T,0.20256410256410257
+n148_cnxs_s0,reg,B,B,0.36923076923076925
+n148_cnxs_s0,reg,B,NK,0.1
+n148_cnxs_s0,reg,B,Mono,0.07564102564102565
+n148_cnxs_s0,reg,B,Neutro,0.17692307692307693
+n148_cnxs_s0,reg,B,Baso/pDC,0.07564102564102565
+n148_cnxs_s0,reg,NK,T,0.27914915966386555
+n148_cnxs_s0,reg,NK,B,0.019170168067226892
+n148_cnxs_s0,reg,NK,NK,0.6423319327731092
+n148_cnxs_s0,reg,NK,Mono,0.013392857142857142
+n148_cnxs_s0,reg,NK,Neutro,0.0
+n148_cnxs_s0,reg,NK,Baso/pDC,0.04595588235294118
+n148_cnxs_s0,reg,Mono,T,0.0084885174705534
+n148_cnxs_s0,reg,Mono,B,0.0
+n148_cnxs_s0,reg,Mono,NK,0.003663003663003663
+n148_cnxs_s0,reg,Mono,Mono,0.8993167511131583
+n148_cnxs_s0,reg,Mono,Neutro,0.043270601653835186
+n148_cnxs_s0,reg,Mono,Baso/pDC,0.045261126099449454
+n148_cnxs_s0,reg,Neutro,T,0.03347255424577987
+n148_cnxs_s0,reg,Neutro,B,0.0028851702250432777
+n148_cnxs_s0,reg,Neutro,NK,0.06813466875498035
+n148_cnxs_s0,reg,Neutro,Mono,0.054325923483453775
+n148_cnxs_s0,reg,Neutro,Neutro,0.8258702451936728
+n148_cnxs_s0,reg,Neutro,Baso/pDC,0.01531143809706995
+n148_cnxs_s0,reg,Baso/pDC,T,0.030612244897959183
+n148_cnxs_s0,reg,Baso/pDC,B,0.0
+n148_cnxs_s0,reg,Baso/pDC,NK,0.01
+n148_cnxs_s0,reg,Baso/pDC,Mono,0.35306122448979593
+n148_cnxs_s0,reg,Baso/pDC,Neutro,0.22163265306122448
+n148_cnxs_s0,reg,Baso/pDC,Baso/pDC,0.3846938775510204
+n148_cnxs_s0 [lin],lin,T,T,0.761938202247191
+n148_cnxs_s0 [lin],lin,T,B,0.07935393258426966
+n148_cnxs_s0 [lin],lin,T,NK,0.150374531835206
+n148_cnxs_s0 [lin],lin,T,Mono,0.005208333333333333
+n148_cnxs_s0 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxs_s0 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n148_cnxs_s0 [lin],lin,B,T,0.17692307692307693
+n148_cnxs_s0 [lin],lin,B,B,0.382051282051282
+n148_cnxs_s0 [lin],lin,B,NK,0.15
+n148_cnxs_s0 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxs_s0 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxs_s0 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxs_s0 [lin],lin,NK,T,0.2626050420168067
+n148_cnxs_s0 [lin],lin,NK,B,0.07536764705882354
+n148_cnxs_s0 [lin],lin,NK,NK,0.6071428571428572
+n148_cnxs_s0 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxs_s0 [lin],lin,NK,Neutro,0.013392857142857142
+n148_cnxs_s0 [lin],lin,NK,Baso/pDC,0.028098739495798317
+n148_cnxs_s0 [lin],lin,Mono,T,0.0069915114825294476
+n148_cnxs_s0 [lin],lin,Mono,B,0.0
+n148_cnxs_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxs_s0 [lin],lin,Mono,Mono,0.8573841328332347
+n148_cnxs_s0 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxs_s0 [lin],lin,Mono,Baso/pDC,0.09568226184992652
+n148_cnxs_s0 [lin],lin,Neutro,T,0.02818822758955477
+n148_cnxs_s0 [lin],lin,Neutro,B,0.007303945813755392
+n148_cnxs_s0 [lin],lin,Neutro,NK,0.07172338544958279
+n148_cnxs_s0 [lin],lin,Neutro,Mono,0.042512181829839076
+n148_cnxs_s0 [lin],lin,Neutro,Neutro,0.824589664679105
+n148_cnxs_s0 [lin],lin,Neutro,Baso/pDC,0.025682594638163015
+n148_cnxs_s0 [lin],lin,Baso/pDC,T,0.02040816326530612
+n148_cnxs_s0 [lin],lin,Baso/pDC,B,0.02040816326530612
+n148_cnxs_s0 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n148_cnxs_s0 [lin],lin,Baso/pDC,Mono,0.24204081632653063
+n148_cnxs_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxs_s0 [lin],lin,Baso/pDC,Baso/pDC,0.4955102040816326
+n148_cnxs_s1,reg,T,T,0.8031952247191011
+n148_cnxs_s1,reg,T,B,0.048735955056179774
+n148_cnxs_s1,reg,T,NK,0.1386938202247191
+n148_cnxs_s1,reg,T,Mono,0.00625
+n148_cnxs_s1,reg,T,Neutro,0.0020833333333333333
+n148_cnxs_s1,reg,T,Baso/pDC,0.0010416666666666667
+n148_cnxs_s1,reg,B,T,0.3653846153846154
+n148_cnxs_s1,reg,B,B,0.3192307692307692
+n148_cnxs_s1,reg,B,NK,0.05
+n148_cnxs_s1,reg,B,Mono,0.07564102564102565
+n148_cnxs_s1,reg,B,Neutro,0.17692307692307693
+n148_cnxs_s1,reg,B,Baso/pDC,0.01282051282051282
+n148_cnxs_s1,reg,NK,T,0.321953781512605
+n148_cnxs_s1,reg,NK,B,0.028098739495798317
+n148_cnxs_s1,reg,NK,NK,0.595063025210084
+n148_cnxs_s1,reg,NK,Mono,0.013392857142857142
+n148_cnxs_s1,reg,NK,Neutro,0.0
+n148_cnxs_s1,reg,NK,Baso/pDC,0.04149159663865546
+n148_cnxs_s1,reg,Mono,T,0.0084885174705534
+n148_cnxs_s1,reg,Mono,B,0.0033285078195257837
+n148_cnxs_s1,reg,Mono,NK,0.005494505494505495
+n148_cnxs_s1,reg,Mono,Mono,0.8969917308240661
+n148_cnxs_s1,reg,Mono,Neutro,0.043270601653835186
+n148_cnxs_s1,reg,Mono,Baso/pDC,0.042426136737513984
+n148_cnxs_s1,reg,Neutro,T,0.03504165178285201
+n148_cnxs_s1,reg,Neutro,B,0.005608335852132736
+n148_cnxs_s1,reg,Neutro,NK,0.06499647368083605
+n148_cnxs_s1,reg,Neutro,Mono,0.050646186537704134
+n148_cnxs_s1,reg,Neutro,Neutro,0.8261587622161771
+n148_cnxs_s1,reg,Neutro,Baso/pDC,0.01754858993029795
+n148_cnxs_s1,reg,Baso/pDC,T,0.02040816326530612
+n148_cnxs_s1,reg,Baso/pDC,B,0.02020408163265306
+n148_cnxs_s1,reg,Baso/pDC,NK,0.02020408163265306
+n148_cnxs_s1,reg,Baso/pDC,Mono,0.33285714285714285
+n148_cnxs_s1,reg,Baso/pDC,Neutro,0.21142857142857144
+n148_cnxs_s1,reg,Baso/pDC,Baso/pDC,0.39489795918367343
+n148_cnxs_s1 [lin],lin,T,T,0.7625702247191011
+n148_cnxs_s1 [lin],lin,T,B,0.08913857677902622
+n148_cnxs_s1 [lin],lin,T,NK,0.1399578651685393
+n148_cnxs_s1 [lin],lin,T,Mono,0.00625
+n148_cnxs_s1 [lin],lin,T,Neutro,0.0010416666666666667
+n148_cnxs_s1 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n148_cnxs_s1 [lin],lin,B,T,0.1512820512820513
+n148_cnxs_s1 [lin],lin,B,B,0.4205128205128206
+n148_cnxs_s1 [lin],lin,B,NK,0.15
+n148_cnxs_s1 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxs_s1 [lin],lin,B,Neutro,0.17692307692307693
+n148_cnxs_s1 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxs_s1 [lin],lin,NK,T,0.2964810924369748
+n148_cnxs_s1 [lin],lin,NK,B,0.06066176470588235
+n148_cnxs_s1 [lin],lin,NK,NK,0.592436974789916
+n148_cnxs_s1 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxs_s1 [lin],lin,NK,Neutro,0.004464285714285714
+n148_cnxs_s1 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n148_cnxs_s1 [lin],lin,Mono,T,0.008823013314031278
+n148_cnxs_s1 [lin],lin,Mono,B,0.0033285078195257837
+n148_cnxs_s1 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxs_s1 [lin],lin,Mono,Mono,0.8623851198701498
+n148_cnxs_s1 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxs_s1 [lin],lin,Mono,Baso/pDC,0.08552126516198372
+n148_cnxs_s1 [lin],lin,Neutro,T,0.03215648155780874
+n148_cnxs_s1 [lin],lin,Neutro,B,0.007754467434213539
+n148_cnxs_s1 [lin],lin,Neutro,NK,0.06586202474834904
+n148_cnxs_s1 [lin],lin,Neutro,Mono,0.04325122047280154
+n148_cnxs_s1 [lin],lin,Neutro,Neutro,0.8251666987241136
+n148_cnxs_s1 [lin],lin,Neutro,Baso/pDC,0.025809107062713527
+n148_cnxs_s1 [lin],lin,Baso/pDC,T,0.01020408163265306
+n148_cnxs_s1 [lin],lin,Baso/pDC,B,0.06081632653061224
+n148_cnxs_s1 [lin],lin,Baso/pDC,NK,0.040612244897959185
+n148_cnxs_s1 [lin],lin,Baso/pDC,Mono,0.2826530612244898
+n148_cnxs_s1 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxs_s1 [lin],lin,Baso/pDC,Baso/pDC,0.4144897959183673
+n148_cnxs_ens2,reg,T,T,0.8073618913857677
+n148_cnxs_ens2,reg,T,B,0.043527621722846445
+n148_cnxs_ens2,reg,T,NK,0.1386938202247191
+n148_cnxs_ens2,reg,T,Mono,0.00625
+n148_cnxs_ens2,reg,T,Neutro,0.0020833333333333333
+n148_cnxs_ens2,reg,T,Baso/pDC,0.0020833333333333333
+n148_cnxs_ens2,reg,B,T,0.25256410256410255
+n148_cnxs_ens2,reg,B,B,0.3192307692307692
+n148_cnxs_ens2,reg,B,NK,0.1
+n148_cnxs_ens2,reg,B,Mono,0.07564102564102565
+n148_cnxs_ens2,reg,B,Neutro,0.17692307692307693
+n148_cnxs_ens2,reg,B,Baso/pDC,0.07564102564102565
+n148_cnxs_ens2,reg,NK,T,0.29831932773109243
+n148_cnxs_ens2,reg,NK,B,0.028098739495798317
+n148_cnxs_ens2,reg,NK,NK,0.6231617647058824
+n148_cnxs_ens2,reg,NK,Mono,0.013392857142857142
+n148_cnxs_ens2,reg,NK,Neutro,0.0
+n148_cnxs_ens2,reg,NK,Baso/pDC,0.03702731092436975
+n148_cnxs_ens2,reg,Mono,T,0.0084885174705534
+n148_cnxs_ens2,reg,Mono,B,0.0018315018315018315
+n148_cnxs_ens2,reg,Mono,NK,0.005494505494505495
+n148_cnxs_ens2,reg,Mono,Mono,0.8963227391371105
+n148_cnxs_ens2,reg,Mono,Neutro,0.04143909982233336
+n148_cnxs_ens2,reg,Mono,Baso/pDC,0.04642363624399552
+n148_cnxs_ens2,reg,Neutro,T,0.03148842726165288
+n148_cnxs_ens2,reg,Neutro,B,0.003588716694602442
+n148_cnxs_ens2,reg,Neutro,NK,0.06854969820203519
+n148_cnxs_ens2,reg,Neutro,Mono,0.05490295752846243
+n148_cnxs_ens2,reg,Neutro,Neutro,0.8274393427307449
+n148_cnxs_ens2,reg,Neutro,Baso/pDC,0.014030857582502129
+n148_cnxs_ens2,reg,Baso/pDC,T,0.02040816326530612
+n148_cnxs_ens2,reg,Baso/pDC,B,0.01
+n148_cnxs_ens2,reg,Baso/pDC,NK,0.02020408163265306
+n148_cnxs_ens2,reg,Baso/pDC,Mono,0.3326530612244898
+n148_cnxs_ens2,reg,Baso/pDC,Neutro,0.22163265306122448
+n148_cnxs_ens2,reg,Baso/pDC,Baso/pDC,0.39510204081632655
+n148_cnxs_ens2 [lin],lin,T,T,0.7727645131086143
+n148_cnxs_ens2 [lin],lin,T,B,0.07581928838951311
+n148_cnxs_ens2 [lin],lin,T,NK,0.14308286516853932
+n148_cnxs_ens2 [lin],lin,T,Mono,0.00625
+n148_cnxs_ens2 [lin],lin,T,Neutro,0.0020833333333333333
+n148_cnxs_ens2 [lin],lin,T,Baso/pDC,0.0
+n148_cnxs_ens2 [lin],lin,B,T,0.1641025641025641
+n148_cnxs_ens2 [lin],lin,B,B,0.3948717948717949
+n148_cnxs_ens2 [lin],lin,B,NK,0.15
+n148_cnxs_ens2 [lin],lin,B,Mono,0.07564102564102565
+n148_cnxs_ens2 [lin],lin,B,Neutro,0.18974358974358974
+n148_cnxs_ens2 [lin],lin,B,Baso/pDC,0.02564102564102564
+n148_cnxs_ens2 [lin],lin,NK,T,0.2817752100840336
+n148_cnxs_ens2 [lin],lin,NK,B,0.07536764705882354
+n148_cnxs_ens2 [lin],lin,NK,NK,0.592436974789916
+n148_cnxs_ens2 [lin],lin,NK,Mono,0.013392857142857142
+n148_cnxs_ens2 [lin],lin,NK,Neutro,0.004464285714285714
+n148_cnxs_ens2 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n148_cnxs_ens2 [lin],lin,Mono,T,0.0069915114825294476
+n148_cnxs_ens2 [lin],lin,Mono,B,0.0018315018315018315
+n148_cnxs_ens2 [lin],lin,Mono,NK,0.0018315018315018315
+n148_cnxs_ens2 [lin],lin,Mono,Mono,0.8632131341712179
+n148_cnxs_ens2 [lin],lin,Mono,Neutro,0.03811059200280757
+n148_cnxs_ens2 [lin],lin,Mono,Baso/pDC,0.08802175868044132
+n148_cnxs_ens2 [lin],lin,Neutro,T,0.02773770596909662
+n148_cnxs_ens2 [lin],lin,Neutro,B,0.007177433389204884
+n148_cnxs_ens2 [lin],lin,Neutro,NK,0.07143486842707847
+n148_cnxs_ens2 [lin],lin,Neutro,Mono,0.04366624991985638
+n148_cnxs_ens2 [lin],lin,Neutro,Neutro,0.8251666987241136
+n148_cnxs_ens2 [lin],lin,Neutro,Baso/pDC,0.02481704357065003
+n148_cnxs_ens2 [lin],lin,Baso/pDC,T,0.01020408163265306
+n148_cnxs_ens2 [lin],lin,Baso/pDC,B,0.06081632653061224
+n148_cnxs_ens2 [lin],lin,Baso/pDC,NK,0.040612244897959185
+n148_cnxs_ens2 [lin],lin,Baso/pDC,Mono,0.26224489795918365
+n148_cnxs_ens2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n148_cnxs_ens2 [lin],lin,Baso/pDC,Baso/pDC,0.43489795918367347
+n149_s1_cnxb_s0,reg,T,T,0.7827715355805243
+n149_s1_cnxb_s0,reg,T,B,0.05665964419475655
+n149_s1_cnxb_s0,reg,T,NK,0.15223548689138577
+n149_s1_cnxb_s0,reg,T,Mono,0.00625
+n149_s1_cnxb_s0,reg,T,Neutro,0.0020833333333333333
+n149_s1_cnxb_s0,reg,T,Baso/pDC,0.0
+n149_s1_cnxb_s0,reg,B,T,0.291025641025641
+n149_s1_cnxb_s0,reg,B,B,0.3307692307692308
+n149_s1_cnxb_s0,reg,B,NK,0.1
+n149_s1_cnxb_s0,reg,B,Mono,0.07564102564102565
+n149_s1_cnxb_s0,reg,B,Neutro,0.18974358974358974
+n149_s1_cnxb_s0,reg,B,Baso/pDC,0.01282051282051282
+n149_s1_cnxb_s0,reg,NK,T,0.3392857142857143
+n149_s1_cnxb_s0,reg,NK,B,0.028098739495798317
+n149_s1_cnxb_s0,reg,NK,NK,0.5866596638655461
+n149_s1_cnxb_s0,reg,NK,Mono,0.013392857142857142
+n149_s1_cnxb_s0,reg,NK,Neutro,0.0
+n149_s1_cnxb_s0,reg,NK,Baso/pDC,0.03256302521008403
+n149_s1_cnxb_s0,reg,Mono,T,0.005494505494505495
+n149_s1_cnxb_s0,reg,Mono,B,0.0014970059880239522
+n149_s1_cnxb_s0,reg,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_s0,reg,Mono,Mono,0.8929942313175847
+n149_s1_cnxb_s0,reg,Mono,Neutro,0.04110460397885547
+n149_s1_cnxb_s0,reg,Mono,Baso/pDC,0.05707815138952863
+n149_s1_cnxb_s0,reg,Neutro,T,0.031741452110753895
+n149_s1_cnxb_s0,reg,Neutro,B,0.0037507212925562607
+n149_s1_cnxb_s0,reg,Neutro,NK,0.06771963930792552
+n149_s1_cnxb_s0,reg,Neutro,Mono,0.0513497330072633
+n149_s1_cnxb_s0,reg,Neutro,Neutro,0.8271508257082406
+n149_s1_cnxb_s0,reg,Neutro,Baso/pDC,0.018287628573260425
+n149_s1_cnxb_s0,reg,Baso/pDC,T,0.02040816326530612
+n149_s1_cnxb_s0,reg,Baso/pDC,B,0.030204081632653063
+n149_s1_cnxb_s0,reg,Baso/pDC,NK,0.030204081632653063
+n149_s1_cnxb_s0,reg,Baso/pDC,Mono,0.32326530612244897
+n149_s1_cnxb_s0,reg,Baso/pDC,Neutro,0.19122448979591838
+n149_s1_cnxb_s0,reg,Baso/pDC,Baso/pDC,0.40469387755102043
+n149_s1_cnxb_s0 [lin],lin,T,T,0.7504798689138577
+n149_s1_cnxb_s0 [lin],lin,T,B,0.07540964419475656
+n149_s1_cnxb_s0 [lin],lin,T,NK,0.16577715355805245
+n149_s1_cnxb_s0 [lin],lin,T,Mono,0.00625
+n149_s1_cnxb_s0 [lin],lin,T,Neutro,0.0020833333333333333
+n149_s1_cnxb_s0 [lin],lin,T,Baso/pDC,0.0
+n149_s1_cnxb_s0 [lin],lin,B,T,0.2653846153846154
+n149_s1_cnxb_s0 [lin],lin,B,B,0.4064102564102564
+n149_s1_cnxb_s0 [lin],lin,B,NK,0.05
+n149_s1_cnxb_s0 [lin],lin,B,Mono,0.02564102564102564
+n149_s1_cnxb_s0 [lin],lin,B,Neutro,0.18974358974358974
+n149_s1_cnxb_s0 [lin],lin,B,Baso/pDC,0.06282051282051282
+n149_s1_cnxb_s0 [lin],lin,NK,T,0.3214285714285714
+n149_s1_cnxb_s0 [lin],lin,NK,B,0.03702731092436975
+n149_s1_cnxb_s0 [lin],lin,NK,NK,0.5955882352941176
+n149_s1_cnxb_s0 [lin],lin,NK,Mono,0.013392857142857142
+n149_s1_cnxb_s0 [lin],lin,NK,Neutro,0.0
+n149_s1_cnxb_s0 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s1_cnxb_s0 [lin],lin,Mono,T,0.005494505494505495
+n149_s1_cnxb_s0 [lin],lin,Mono,B,0.0014970059880239522
+n149_s1_cnxb_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_s0 [lin],lin,Mono,Mono,0.8903347151850146
+n149_s1_cnxb_s0 [lin],lin,Mono,Neutro,0.03960759799083152
+n149_s1_cnxb_s0 [lin],lin,Mono,Baso/pDC,0.06123467351012261
+n149_s1_cnxb_s0 [lin],lin,Neutro,T,0.027413696773188983
+n149_s1_cnxb_s0 [lin],lin,Neutro,B,0.006762403942150047
+n149_s1_cnxb_s0 [lin],lin,Neutro,NK,0.07031629251046446
+n149_s1_cnxb_s0 [lin],lin,Neutro,Mono,0.04366624991985638
+n149_s1_cnxb_s0 [lin],lin,Neutro,Neutro,0.8244276600811511
+n149_s1_cnxb_s0 [lin],lin,Neutro,Baso/pDC,0.027413696773188983
+n149_s1_cnxb_s0 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s1_cnxb_s0 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s1_cnxb_s0 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_s0 [lin],lin,Baso/pDC,Mono,0.2928571428571428
+n149_s1_cnxb_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s1_cnxb_s0 [lin],lin,Baso/pDC,Baso/pDC,0.43489795918367347
+n149_s1_cnxb_s1,reg,T,T,0.795681179775281
+n149_s1_cnxb_s1,reg,T,B,0.04479166666666667
+n149_s1_cnxb_s1,reg,T,NK,0.1511938202247191
+n149_s1_cnxb_s1,reg,T,Mono,0.00625
+n149_s1_cnxb_s1,reg,T,Neutro,0.0010416666666666667
+n149_s1_cnxb_s1,reg,T,Baso/pDC,0.0010416666666666667
+n149_s1_cnxb_s1,reg,B,T,0.2782051282051282
+n149_s1_cnxb_s1,reg,B,B,0.3307692307692308
+n149_s1_cnxb_s1,reg,B,NK,0.1
+n149_s1_cnxb_s1,reg,B,Mono,0.07564102564102565
+n149_s1_cnxb_s1,reg,B,Neutro,0.18974358974358974
+n149_s1_cnxb_s1,reg,B,Baso/pDC,0.02564102564102564
+n149_s1_cnxb_s1,reg,NK,T,0.33035714285714285
+n149_s1_cnxb_s1,reg,NK,B,0.042804621848739496
+n149_s1_cnxb_s1,reg,NK,NK,0.5674894957983193
+n149_s1_cnxb_s1,reg,NK,Mono,0.013392857142857142
+n149_s1_cnxb_s1,reg,NK,Neutro,0.0
+n149_s1_cnxb_s1,reg,NK,Baso/pDC,0.04595588235294118
+n149_s1_cnxb_s1,reg,Mono,T,0.005494505494505495
+n149_s1_cnxb_s1,reg,Mono,B,0.0
+n149_s1_cnxb_s1,reg,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_s1,reg,Mono,Mono,0.8908282336426049
+n149_s1_cnxb_s1,reg,Mono,Neutro,0.03811059200280757
+n149_s1_cnxb_s1,reg,Mono,Baso/pDC,0.0637351670285802
+n149_s1_cnxb_s1,reg,Neutro,T,0.03215648155780874
+n149_s1_cnxb_s1,reg,Neutro,B,0.0038772337171067697
+n149_s1_cnxb_s1,reg,Neutro,NK,0.06759312688337502
+n149_s1_cnxb_s1,reg,Neutro,Mono,0.05035766951519981
+n149_s1_cnxb_s1,reg,Neutro,Neutro,0.8252932111486642
+n149_s1_cnxb_s1,reg,Neutro,Baso/pDC,0.020722277177845555
+n149_s1_cnxb_s1,reg,Baso/pDC,T,0.03040816326530612
+n149_s1_cnxb_s1,reg,Baso/pDC,B,0.02040816326530612
+n149_s1_cnxb_s1,reg,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_s1,reg,Baso/pDC,Mono,0.32346938775510203
+n149_s1_cnxb_s1,reg,Baso/pDC,Neutro,0.19122448979591838
+n149_s1_cnxb_s1,reg,Baso/pDC,Baso/pDC,0.41428571428571426
+n149_s1_cnxb_s1 [lin],lin,T,T,0.7752574906367041
+n149_s1_cnxb_s1 [lin],lin,T,B,0.06707631086142321
+n149_s1_cnxb_s1 [lin],lin,T,NK,0.14933286516853933
+n149_s1_cnxb_s1 [lin],lin,T,Mono,0.00625
+n149_s1_cnxb_s1 [lin],lin,T,Neutro,0.0020833333333333333
+n149_s1_cnxb_s1 [lin],lin,T,Baso/pDC,0.0
+n149_s1_cnxb_s1 [lin],lin,B,T,0.2653846153846154
+n149_s1_cnxb_s1 [lin],lin,B,B,0.3935897435897436
+n149_s1_cnxb_s1 [lin],lin,B,NK,0.05
+n149_s1_cnxb_s1 [lin],lin,B,Mono,0.07564102564102565
+n149_s1_cnxb_s1 [lin],lin,B,Neutro,0.18974358974358974
+n149_s1_cnxb_s1 [lin],lin,B,Baso/pDC,0.02564102564102564
+n149_s1_cnxb_s1 [lin],lin,NK,T,0.2977941176470588
+n149_s1_cnxb_s1 [lin],lin,NK,B,0.0664390756302521
+n149_s1_cnxb_s1 [lin],lin,NK,NK,0.5898109243697479
+n149_s1_cnxb_s1 [lin],lin,NK,Mono,0.013392857142857142
+n149_s1_cnxb_s1 [lin],lin,NK,Neutro,0.0
+n149_s1_cnxb_s1 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s1_cnxb_s1 [lin],lin,Mono,T,0.005494505494505495
+n149_s1_cnxb_s1 [lin],lin,Mono,B,0.0
+n149_s1_cnxb_s1 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_s1 [lin],lin,Mono,Mono,0.8748546862319317
+n149_s1_cnxb_s1 [lin],lin,Mono,Neutro,0.03960759799083152
+n149_s1_cnxb_s1 [lin],lin,Mono,Baso/pDC,0.0782117084512294
+n149_s1_cnxb_s1 [lin],lin,Neutro,T,0.02898279431026113
+n149_s1_cnxb_s1 [lin],lin,Neutro,B,0.006185369897141392
+n149_s1_cnxb_s1 [lin],lin,Neutro,NK,0.07018978008591395
+n149_s1_cnxb_s1 [lin],lin,Neutro,Mono,0.04225915698073805
+n149_s1_cnxb_s1 [lin],lin,Neutro,Neutro,0.8226965579461252
+n149_s1_cnxb_s1 [lin],lin,Neutro,Baso/pDC,0.029686340779820294
+n149_s1_cnxb_s1 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s1_cnxb_s1 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s1_cnxb_s1 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_s1 [lin],lin,Baso/pDC,Mono,0.27265306122448985
+n149_s1_cnxb_s1 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s1_cnxb_s1 [lin],lin,Baso/pDC,Baso/pDC,0.45510204081632655
+n149_s1_cnxb_s2,reg,T,T,0.7817298689138577
+n149_s1_cnxb_s2,reg,T,B,0.04583333333333333
+n149_s1_cnxb_s2,reg,T,NK,0.163061797752809
+n149_s1_cnxb_s2,reg,T,Mono,0.00625
+n149_s1_cnxb_s2,reg,T,Neutro,0.0010416666666666667
+n149_s1_cnxb_s2,reg,T,Baso/pDC,0.0020833333333333333
+n149_s1_cnxb_s2,reg,B,T,0.2782051282051282
+n149_s1_cnxb_s2,reg,B,B,0.3435897435897436
+n149_s1_cnxb_s2,reg,B,NK,0.1
+n149_s1_cnxb_s2,reg,B,Mono,0.07564102564102565
+n149_s1_cnxb_s2,reg,B,Neutro,0.18974358974358974
+n149_s1_cnxb_s2,reg,B,Baso/pDC,0.01282051282051282
+n149_s1_cnxb_s2,reg,NK,T,0.27284663865546216
+n149_s1_cnxb_s2,reg,NK,B,0.04149159663865546
+n149_s1_cnxb_s2,reg,NK,NK,0.6307773109243697
+n149_s1_cnxb_s2,reg,NK,Mono,0.013392857142857142
+n149_s1_cnxb_s2,reg,NK,Neutro,0.0
+n149_s1_cnxb_s2,reg,NK,Baso/pDC,0.04149159663865546
+n149_s1_cnxb_s2,reg,Mono,T,0.005494505494505495
+n149_s1_cnxb_s2,reg,Mono,B,0.0014970059880239522
+n149_s1_cnxb_s2,reg,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_s2,reg,Mono,Mono,0.8959882432936326
+n149_s1_cnxb_s2,reg,Mono,Neutro,0.03960759799083152
+n149_s1_cnxb_s2,reg,Mono,Baso/pDC,0.05558114540150468
+n149_s1_cnxb_s2,reg,Neutro,T,0.02901828648366444
+n149_s1_cnxb_s2,reg,Neutro,B,0.003462204270051933
+n149_s1_cnxb_s2,reg,Neutro,NK,0.0707313219575193
+n149_s1_cnxb_s2,reg,Neutro,Mono,0.053622377013894613
+n149_s1_cnxb_s2,reg,Neutro,Neutro,0.8258702451936728
+n149_s1_cnxb_s2,reg,Neutro,Baso/pDC,0.017295565081196933
+n149_s1_cnxb_s2,reg,Baso/pDC,T,0.02020408163265306
+n149_s1_cnxb_s2,reg,Baso/pDC,B,0.03040816326530612
+n149_s1_cnxb_s2,reg,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_s2,reg,Baso/pDC,Mono,0.333265306122449
+n149_s1_cnxb_s2,reg,Baso/pDC,Neutro,0.21122448979591835
+n149_s1_cnxb_s2,reg,Baso/pDC,Baso/pDC,0.3846938775510204
+n149_s1_cnxb_s2 [lin],lin,T,T,0.7696395131086142
+n149_s1_cnxb_s2 [lin],lin,T,B,0.06041666666666667
+n149_s1_cnxb_s2 [lin],lin,T,NK,0.16161048689138577
+n149_s1_cnxb_s2 [lin],lin,T,Mono,0.00625
+n149_s1_cnxb_s2 [lin],lin,T,Neutro,0.0010416666666666667
+n149_s1_cnxb_s2 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n149_s1_cnxb_s2 [lin],lin,B,T,0.2653846153846154
+n149_s1_cnxb_s2 [lin],lin,B,B,0.3435897435897436
+n149_s1_cnxb_s2 [lin],lin,B,NK,0.1
+n149_s1_cnxb_s2 [lin],lin,B,Mono,0.07564102564102565
+n149_s1_cnxb_s2 [lin],lin,B,Neutro,0.18974358974358974
+n149_s1_cnxb_s2 [lin],lin,B,Baso/pDC,0.02564102564102564
+n149_s1_cnxb_s2 [lin],lin,NK,T,0.31118697478991597
+n149_s1_cnxb_s2 [lin],lin,NK,B,0.06066176470588235
+n149_s1_cnxb_s2 [lin],lin,NK,NK,0.5821953781512605
+n149_s1_cnxb_s2 [lin],lin,NK,Mono,0.013392857142857142
+n149_s1_cnxb_s2 [lin],lin,NK,Neutro,0.0
+n149_s1_cnxb_s2 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s1_cnxb_s2 [lin],lin,Mono,T,0.005494505494505495
+n149_s1_cnxb_s2 [lin],lin,Mono,B,0.0
+n149_s1_cnxb_s2 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_s2 [lin],lin,Mono,Mono,0.8925007128599943
+n149_s1_cnxb_s2 [lin],lin,Mono,Neutro,0.03811059200280757
+n149_s1_cnxb_s2 [lin],lin,Mono,Baso/pDC,0.0620626878111908
+n149_s1_cnxb_s2 [lin],lin,Neutro,T,0.026133116258621164
+n149_s1_cnxb_s2 [lin],lin,Neutro,B,0.007212925562608194
+n149_s1_cnxb_s2 [lin],lin,Neutro,NK,0.0707313219575193
+n149_s1_cnxb_s2 [lin],lin,Neutro,Mono,0.04721947444105551
+n149_s1_cnxb_s2 [lin],lin,Neutro,Neutro,0.8241391430586469
+n149_s1_cnxb_s2 [lin],lin,Neutro,Baso/pDC,0.024564018721549015
+n149_s1_cnxb_s2 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s1_cnxb_s2 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s1_cnxb_s2 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_s2 [lin],lin,Baso/pDC,Mono,0.3130612244897959
+n149_s1_cnxb_s2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s1_cnxb_s2 [lin],lin,Baso/pDC,Baso/pDC,0.4146938775510204
+n149_s1_cnxb_ens3,reg,T,T,0.7925561797752809
+n149_s1_cnxb_ens3,reg,T,B,0.04791666666666667
+n149_s1_cnxb_ens3,reg,T,NK,0.1511938202247191
+n149_s1_cnxb_ens3,reg,T,Mono,0.00625
+n149_s1_cnxb_ens3,reg,T,Neutro,0.0010416666666666667
+n149_s1_cnxb_ens3,reg,T,Baso/pDC,0.0010416666666666667
+n149_s1_cnxb_ens3,reg,B,T,0.2782051282051282
+n149_s1_cnxb_ens3,reg,B,B,0.3435897435897436
+n149_s1_cnxb_ens3,reg,B,NK,0.1
+n149_s1_cnxb_ens3,reg,B,Mono,0.07564102564102565
+n149_s1_cnxb_ens3,reg,B,Neutro,0.18974358974358974
+n149_s1_cnxb_ens3,reg,B,Baso/pDC,0.01282051282051282
+n149_s1_cnxb_ens3,reg,NK,T,0.33035714285714285
+n149_s1_cnxb_ens3,reg,NK,B,0.03256302521008403
+n149_s1_cnxb_ens3,reg,NK,NK,0.5821953781512605
+n149_s1_cnxb_ens3,reg,NK,Mono,0.013392857142857142
+n149_s1_cnxb_ens3,reg,NK,Neutro,0.0
+n149_s1_cnxb_ens3,reg,NK,Baso/pDC,0.04149159663865546
+n149_s1_cnxb_ens3,reg,Mono,T,0.005494505494505495
+n149_s1_cnxb_ens3,reg,Mono,B,0.0014970059880239522
+n149_s1_cnxb_ens3,reg,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_ens3,reg,Mono,Mono,0.8929942313175847
+n149_s1_cnxb_ens3,reg,Mono,Neutro,0.03960759799083152
+n149_s1_cnxb_ens3,reg,Mono,Baso/pDC,0.05857515737755259
+n149_s1_cnxb_ens3,reg,Neutro,T,0.030172354573681753
+n149_s1_cnxb_ens3,reg,Neutro,B,0.003462204270051933
+n149_s1_cnxb_ens3,reg,Neutro,NK,0.06928873684499767
+n149_s1_cnxb_ens3,reg,Neutro,Mono,0.05333385999139029
+n149_s1_cnxb_ens3,reg,Neutro,Neutro,0.8258702451936728
+n149_s1_cnxb_ens3,reg,Neutro,Baso/pDC,0.01787259912620559
+n149_s1_cnxb_ens3,reg,Baso/pDC,T,0.02040816326530612
+n149_s1_cnxb_ens3,reg,Baso/pDC,B,0.030204081632653063
+n149_s1_cnxb_ens3,reg,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_ens3,reg,Baso/pDC,Mono,0.31326530612244896
+n149_s1_cnxb_ens3,reg,Baso/pDC,Neutro,0.2012244897959184
+n149_s1_cnxb_ens3,reg,Baso/pDC,Baso/pDC,0.4146938775510204
+n149_s1_cnxb_ens3 [lin],lin,T,T,0.7598548689138577
+n149_s1_cnxb_ens3 [lin],lin,T,B,0.07020131086142323
+n149_s1_cnxb_ens3 [lin],lin,T,NK,0.16161048689138577
+n149_s1_cnxb_ens3 [lin],lin,T,Mono,0.00625
+n149_s1_cnxb_ens3 [lin],lin,T,Neutro,0.0020833333333333333
+n149_s1_cnxb_ens3 [lin],lin,T,Baso/pDC,0.0
+n149_s1_cnxb_ens3 [lin],lin,B,T,0.2653846153846154
+n149_s1_cnxb_ens3 [lin],lin,B,B,0.3935897435897436
+n149_s1_cnxb_ens3 [lin],lin,B,NK,0.05
+n149_s1_cnxb_ens3 [lin],lin,B,Mono,0.07564102564102565
+n149_s1_cnxb_ens3 [lin],lin,B,Neutro,0.18974358974358974
+n149_s1_cnxb_ens3 [lin],lin,B,Baso/pDC,0.02564102564102564
+n149_s1_cnxb_ens3 [lin],lin,NK,T,0.2977941176470588
+n149_s1_cnxb_ens3 [lin],lin,NK,B,0.05619747899159663
+n149_s1_cnxb_ens3 [lin],lin,NK,NK,0.6000525210084033
+n149_s1_cnxb_ens3 [lin],lin,NK,Mono,0.013392857142857142
+n149_s1_cnxb_ens3 [lin],lin,NK,Neutro,0.0
+n149_s1_cnxb_ens3 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s1_cnxb_ens3 [lin],lin,Mono,T,0.005494505494505495
+n149_s1_cnxb_ens3 [lin],lin,Mono,B,0.0
+n149_s1_cnxb_ens3 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s1_cnxb_ens3 [lin],lin,Mono,Mono,0.8885032133535128
+n149_s1_cnxb_ens3 [lin],lin,Mono,Neutro,0.03811059200280757
+n149_s1_cnxb_ens3 [lin],lin,Mono,Baso/pDC,0.06606018731767235
+n149_s1_cnxb_ens3 [lin],lin,Neutro,T,0.027413696773188983
+n149_s1_cnxb_ens3 [lin],lin,Neutro,B,0.007050920964654375
+n149_s1_cnxb_ens3 [lin],lin,Neutro,NK,0.07031629251046446
+n149_s1_cnxb_ens3 [lin],lin,Neutro,Mono,0.04366624991985638
+n149_s1_cnxb_ens3 [lin],lin,Neutro,Neutro,0.8244276600811511
+n149_s1_cnxb_ens3 [lin],lin,Neutro,Baso/pDC,0.027125179750684653
+n149_s1_cnxb_ens3 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s1_cnxb_ens3 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s1_cnxb_ens3 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s1_cnxb_ens3 [lin],lin,Baso/pDC,Mono,0.3030612244897959
+n149_s1_cnxb_ens3 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s1_cnxb_ens3 [lin],lin,Baso/pDC,Baso/pDC,0.4246938775510204
+n149_s2_cnxb_s0,reg,T,T,0.799438202247191
+n149_s2_cnxb_s0,reg,T,B,0.04728464419475655
+n149_s2_cnxb_s0,reg,T,NK,0.14598548689138577
+n149_s2_cnxb_s0,reg,T,Mono,0.00625
+n149_s2_cnxb_s0,reg,T,Neutro,0.0010416666666666667
+n149_s2_cnxb_s0,reg,T,Baso/pDC,0.0
+n149_s2_cnxb_s0,reg,B,T,0.2782051282051282
+n149_s2_cnxb_s0,reg,B,B,0.3435897435897436
+n149_s2_cnxb_s0,reg,B,NK,0.1
+n149_s2_cnxb_s0,reg,B,Mono,0.07564102564102565
+n149_s2_cnxb_s0,reg,B,Neutro,0.18974358974358974
+n149_s2_cnxb_s0,reg,B,Baso/pDC,0.01282051282051282
+n149_s2_cnxb_s0,reg,NK,T,0.3379726890756303
+n149_s2_cnxb_s0,reg,NK,B,0.023634453781512604
+n149_s2_cnxb_s0,reg,NK,NK,0.592436974789916
+n149_s2_cnxb_s0,reg,NK,Mono,0.013392857142857142
+n149_s2_cnxb_s0,reg,NK,Neutro,0.0
+n149_s2_cnxb_s0,reg,NK,Baso/pDC,0.03256302521008403
+n149_s2_cnxb_s0,reg,Mono,T,0.005494505494505495
+n149_s2_cnxb_s0,reg,Mono,B,0.0014970059880239522
+n149_s2_cnxb_s0,reg,Mono,NK,0.0033285078195257837
+n149_s2_cnxb_s0,reg,Mono,Mono,0.8951602289925643
+n149_s2_cnxb_s0,reg,Mono,Neutro,0.03960759799083152
+n149_s2_cnxb_s0,reg,Mono,Baso/pDC,0.054912153714548925
+n149_s2_cnxb_s0,reg,Neutro,T,0.031903456708707714
+n149_s2_cnxb_s0,reg,Neutro,B,0.0038772337171067697
+n149_s2_cnxb_s0,reg,Neutro,NK,0.06813466875498035
+n149_s2_cnxb_s0,reg,Neutro,Mono,0.051061215984758976
+n149_s2_cnxb_s0,reg,Neutro,Neutro,0.8268623086857363
+n149_s2_cnxb_s0,reg,Neutro,Baso/pDC,0.018161116148709917
+n149_s2_cnxb_s0,reg,Baso/pDC,T,0.030612244897959183
+n149_s2_cnxb_s0,reg,Baso/pDC,B,0.02
+n149_s2_cnxb_s0,reg,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_s0,reg,Baso/pDC,Mono,0.32326530612244897
+n149_s2_cnxb_s0,reg,Baso/pDC,Neutro,0.19122448979591838
+n149_s2_cnxb_s0,reg,Baso/pDC,Baso/pDC,0.4146938775510204
+n149_s2_cnxb_s0 [lin],lin,T,T,0.7863061797752808
+n149_s2_cnxb_s0 [lin],lin,T,B,0.06082631086142322
+n149_s2_cnxb_s0 [lin],lin,T,NK,0.14453417602996255
+n149_s2_cnxb_s0 [lin],lin,T,Mono,0.00625
+n149_s2_cnxb_s0 [lin],lin,T,Neutro,0.0020833333333333333
+n149_s2_cnxb_s0 [lin],lin,T,Baso/pDC,0.0
+n149_s2_cnxb_s0 [lin],lin,B,T,0.2653846153846154
+n149_s2_cnxb_s0 [lin],lin,B,B,0.35641025641025637
+n149_s2_cnxb_s0 [lin],lin,B,NK,0.1
+n149_s2_cnxb_s0 [lin],lin,B,Mono,0.02564102564102564
+n149_s2_cnxb_s0 [lin],lin,B,Neutro,0.18974358974358974
+n149_s2_cnxb_s0 [lin],lin,B,Baso/pDC,0.06282051282051282
+n149_s2_cnxb_s0 [lin],lin,NK,T,0.290703781512605
+n149_s2_cnxb_s0 [lin],lin,NK,B,0.042804621848739496
+n149_s2_cnxb_s0 [lin],lin,NK,NK,0.6205357142857143
+n149_s2_cnxb_s0 [lin],lin,NK,Mono,0.013392857142857142
+n149_s2_cnxb_s0 [lin],lin,NK,Neutro,0.0
+n149_s2_cnxb_s0 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s2_cnxb_s0 [lin],lin,Mono,T,0.005494505494505495
+n149_s2_cnxb_s0 [lin],lin,Mono,B,0.0014970059880239522
+n149_s2_cnxb_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_s0 [lin],lin,Mono,Mono,0.8888377091969907
+n149_s2_cnxb_s0 [lin],lin,Mono,Neutro,0.03960759799083152
+n149_s2_cnxb_s0 [lin],lin,Mono,Baso/pDC,0.06273167949814656
+n149_s2_cnxb_s0 [lin],lin,Neutro,T,0.029721832953223604
+n149_s2_cnxb_s0 [lin],lin,Neutro,B,0.0058968528746370635
+n149_s2_cnxb_s0 [lin],lin,Neutro,NK,0.06887370739794282
+n149_s2_cnxb_s0 [lin],lin,Neutro,Mono,0.0449468304344242
+n149_s2_cnxb_s0 [lin],lin,Neutro,Neutro,0.8247161771036555
+n149_s2_cnxb_s0 [lin],lin,Neutro,Baso/pDC,0.025844599236116837
+n149_s2_cnxb_s0 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s2_cnxb_s0 [lin],lin,Baso/pDC,B,0.040612244897959185
+n149_s2_cnxb_s0 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_s0 [lin],lin,Baso/pDC,Mono,0.3030612244897959
+n149_s2_cnxb_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s2_cnxb_s0 [lin],lin,Baso/pDC,Baso/pDC,0.4346938775510204
+n149_s2_cnxb_s1,reg,T,T,0.7921465355805244
+n149_s2_cnxb_s1,reg,T,B,0.04624297752808989
+n149_s2_cnxb_s1,reg,T,NK,0.15327715355805244
+n149_s2_cnxb_s1,reg,T,Mono,0.00625
+n149_s2_cnxb_s1,reg,T,Neutro,0.0010416666666666667
+n149_s2_cnxb_s1,reg,T,Baso/pDC,0.0010416666666666667
+n149_s2_cnxb_s1,reg,B,T,0.2782051282051282
+n149_s2_cnxb_s1,reg,B,B,0.3435897435897436
+n149_s2_cnxb_s1,reg,B,NK,0.1
+n149_s2_cnxb_s1,reg,B,Mono,0.07564102564102565
+n149_s2_cnxb_s1,reg,B,Neutro,0.18974358974358974
+n149_s2_cnxb_s1,reg,B,Baso/pDC,0.01282051282051282
+n149_s2_cnxb_s1,reg,NK,T,0.3290441176470588
+n149_s2_cnxb_s1,reg,NK,B,0.028098739495798317
+n149_s2_cnxb_s1,reg,NK,NK,0.6026785714285714
+n149_s2_cnxb_s1,reg,NK,Mono,0.013392857142857142
+n149_s2_cnxb_s1,reg,NK,Neutro,0.0
+n149_s2_cnxb_s1,reg,NK,Baso/pDC,0.026785714285714284
+n149_s2_cnxb_s1,reg,Mono,T,0.005494505494505495
+n149_s2_cnxb_s1,reg,Mono,B,0.0029940119760479044
+n149_s2_cnxb_s1,reg,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_s1,reg,Mono,Mono,0.8941567414621306
+n149_s2_cnxb_s1,reg,Mono,Neutro,0.03811059200280757
+n149_s2_cnxb_s1,reg,Mono,Baso/pDC,0.057412647233006514
+n149_s2_cnxb_s1,reg,Neutro,T,0.03029886699823226
+n149_s2_cnxb_s1,reg,Neutro,B,0.0038772337171067697
+n149_s2_cnxb_s1,reg,Neutro,NK,0.06973925846545581
+n149_s2_cnxb_s1,reg,Neutro,Mono,0.051061215984758976
+n149_s2_cnxb_s1,reg,Neutro,Neutro,0.8258702451936728
+n149_s2_cnxb_s1,reg,Neutro,Baso/pDC,0.019153179640773406
+n149_s2_cnxb_s1,reg,Baso/pDC,T,0.03040816326530612
+n149_s2_cnxb_s1,reg,Baso/pDC,B,0.03040816326530612
+n149_s2_cnxb_s1,reg,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_s1,reg,Baso/pDC,Mono,0.31326530612244896
+n149_s2_cnxb_s1,reg,Baso/pDC,Neutro,0.2012244897959184
+n149_s2_cnxb_s1,reg,Baso/pDC,Baso/pDC,0.4044897959183673
+n149_s2_cnxb_s1 [lin],lin,T,T,0.7677785580524344
+n149_s2_cnxb_s1 [lin],lin,T,B,0.07414559925093633
+n149_s2_cnxb_s1 [lin],lin,T,NK,0.14974250936329586
+n149_s2_cnxb_s1 [lin],lin,T,Mono,0.00625
+n149_s2_cnxb_s1 [lin],lin,T,Neutro,0.0020833333333333333
+n149_s2_cnxb_s1 [lin],lin,T,Baso/pDC,0.0
+n149_s2_cnxb_s1 [lin],lin,B,T,0.25256410256410255
+n149_s2_cnxb_s1 [lin],lin,B,B,0.35641025641025637
+n149_s2_cnxb_s1 [lin],lin,B,NK,0.1
+n149_s2_cnxb_s1 [lin],lin,B,Mono,0.07564102564102565
+n149_s2_cnxb_s1 [lin],lin,B,Neutro,0.18974358974358974
+n149_s2_cnxb_s1 [lin],lin,B,Baso/pDC,0.02564102564102564
+n149_s2_cnxb_s1 [lin],lin,NK,T,0.28755252100840334
+n149_s2_cnxb_s1 [lin],lin,NK,B,0.08114495798319328
+n149_s2_cnxb_s1 [lin],lin,NK,NK,0.5853466386554622
+n149_s2_cnxb_s1 [lin],lin,NK,Mono,0.013392857142857142
+n149_s2_cnxb_s1 [lin],lin,NK,Neutro,0.0
+n149_s2_cnxb_s1 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s2_cnxb_s1 [lin],lin,Mono,T,0.005494505494505495
+n149_s2_cnxb_s1 [lin],lin,Mono,B,0.0
+n149_s2_cnxb_s1 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_s1 [lin],lin,Mono,Mono,0.8815117018709833
+n149_s2_cnxb_s1 [lin],lin,Mono,Neutro,0.03960759799083152
+n149_s2_cnxb_s1 [lin],lin,Mono,Baso/pDC,0.07155469281217784
+n149_s2_cnxb_s1 [lin],lin,Neutro,T,0.031002413467791423
+n149_s2_cnxb_s1 [lin],lin,Neutro,B,0.006185369897141392
+n149_s2_cnxb_s1 [lin],lin,Neutro,NK,0.06817016092838366
+n149_s2_cnxb_s1 [lin],lin,Neutro,Mono,0.04366624991985638
+n149_s2_cnxb_s1 [lin],lin,Neutro,Neutro,0.8221195239011165
+n149_s2_cnxb_s1 [lin],lin,Neutro,Baso/pDC,0.02885628188571062
+n149_s2_cnxb_s1 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s2_cnxb_s1 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s2_cnxb_s1 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_s1 [lin],lin,Baso/pDC,Mono,0.2928571428571428
+n149_s2_cnxb_s1 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s2_cnxb_s1 [lin],lin,Baso/pDC,Baso/pDC,0.43489795918367347
+n149_s2_cnxb_s2,reg,T,T,0.7817298689138577
+n149_s2_cnxb_s2,reg,T,B,0.04791666666666667
+n149_s2_cnxb_s2,reg,T,NK,0.163061797752809
+n149_s2_cnxb_s2,reg,T,Mono,0.00625
+n149_s2_cnxb_s2,reg,T,Neutro,0.0010416666666666667
+n149_s2_cnxb_s2,reg,T,Baso/pDC,0.0
+n149_s2_cnxb_s2,reg,B,T,0.2782051282051282
+n149_s2_cnxb_s2,reg,B,B,0.3435897435897436
+n149_s2_cnxb_s2,reg,B,NK,0.1
+n149_s2_cnxb_s2,reg,B,Mono,0.07564102564102565
+n149_s2_cnxb_s2,reg,B,Neutro,0.18974358974358974
+n149_s2_cnxb_s2,reg,B,Baso/pDC,0.01282051282051282
+n149_s2_cnxb_s2,reg,NK,T,0.258140756302521
+n149_s2_cnxb_s2,reg,NK,B,0.04149159663865546
+n149_s2_cnxb_s2,reg,NK,NK,0.6499474789915967
+n149_s2_cnxb_s2,reg,NK,Mono,0.013392857142857142
+n149_s2_cnxb_s2,reg,NK,Neutro,0.0
+n149_s2_cnxb_s2,reg,NK,Baso/pDC,0.03702731092436975
+n149_s2_cnxb_s2,reg,Mono,T,0.005494505494505495
+n149_s2_cnxb_s2,reg,Mono,B,0.0014970059880239522
+n149_s2_cnxb_s2,reg,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_s2,reg,Mono,Mono,0.8941567414621306
+n149_s2_cnxb_s2,reg,Mono,Neutro,0.03960759799083152
+n149_s2_cnxb_s2,reg,Mono,Baso/pDC,0.057412647233006514
+n149_s2_cnxb_s2,reg,Neutro,T,0.029306803506168766
+n149_s2_cnxb_s2,reg,Neutro,B,0.003462204270051933
+n149_s2_cnxb_s2,reg,Neutro,NK,0.07015428791251065
+n149_s2_cnxb_s2,reg,Neutro,Mono,0.053622377013894613
+n149_s2_cnxb_s2,reg,Neutro,Neutro,0.8255817281711685
+n149_s2_cnxb_s2,reg,Neutro,Baso/pDC,0.01787259912620559
+n149_s2_cnxb_s2,reg,Baso/pDC,T,0.02020408163265306
+n149_s2_cnxb_s2,reg,Baso/pDC,B,0.03040816326530612
+n149_s2_cnxb_s2,reg,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_s2,reg,Baso/pDC,Mono,0.32285714285714284
+n149_s2_cnxb_s2,reg,Baso/pDC,Neutro,0.19122448979591838
+n149_s2_cnxb_s2,reg,Baso/pDC,Baso/pDC,0.4151020408163265
+n149_s2_cnxb_s2 [lin],lin,T,T,0.755688202247191
+n149_s2_cnxb_s2 [lin],lin,T,B,0.07540964419475656
+n149_s2_cnxb_s2 [lin],lin,T,NK,0.16161048689138577
+n149_s2_cnxb_s2 [lin],lin,T,Mono,0.00625
+n149_s2_cnxb_s2 [lin],lin,T,Neutro,0.0010416666666666667
+n149_s2_cnxb_s2 [lin],lin,T,Baso/pDC,0.0
+n149_s2_cnxb_s2 [lin],lin,B,T,0.2653846153846154
+n149_s2_cnxb_s2 [lin],lin,B,B,0.3435897435897436
+n149_s2_cnxb_s2 [lin],lin,B,NK,0.1
+n149_s2_cnxb_s2 [lin],lin,B,Mono,0.07564102564102565
+n149_s2_cnxb_s2 [lin],lin,B,Neutro,0.18974358974358974
+n149_s2_cnxb_s2 [lin],lin,B,Baso/pDC,0.02564102564102564
+n149_s2_cnxb_s2 [lin],lin,NK,T,0.27284663865546216
+n149_s2_cnxb_s2 [lin],lin,NK,B,0.06066176470588235
+n149_s2_cnxb_s2 [lin],lin,NK,NK,0.625
+n149_s2_cnxb_s2 [lin],lin,NK,Mono,0.013392857142857142
+n149_s2_cnxb_s2 [lin],lin,NK,Neutro,0.0
+n149_s2_cnxb_s2 [lin],lin,NK,Baso/pDC,0.028098739495798317
+n149_s2_cnxb_s2 [lin],lin,Mono,T,0.005494505494505495
+n149_s2_cnxb_s2 [lin],lin,Mono,B,0.0
+n149_s2_cnxb_s2 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_s2 [lin],lin,Mono,Mono,0.8906692110284925
+n149_s2_cnxb_s2 [lin],lin,Mono,Neutro,0.03811059200280757
+n149_s2_cnxb_s2 [lin],lin,Mono,Baso/pDC,0.06389418964269264
+n149_s2_cnxb_s2 [lin],lin,Neutro,T,0.029848345377774112
+n149_s2_cnxb_s2 [lin],lin,Neutro,B,0.006924408540103866
+n149_s2_cnxb_s2 [lin],lin,Neutro,NK,0.06817016092838366
+n149_s2_cnxb_s2 [lin],lin,Neutro,Mono,0.04622741094899202
+n149_s2_cnxb_s2 [lin],lin,Neutro,Neutro,0.8226965579461252
+n149_s2_cnxb_s2 [lin],lin,Neutro,Baso/pDC,0.026133116258621164
+n149_s2_cnxb_s2 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s2_cnxb_s2 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s2_cnxb_s2 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_s2 [lin],lin,Baso/pDC,Mono,0.3130612244897959
+n149_s2_cnxb_s2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s2_cnxb_s2 [lin],lin,Baso/pDC,Baso/pDC,0.4146938775510204
+n149_s2_cnxb_ens3,reg,T,T,0.7942298689138576
+n149_s2_cnxb_ens3,reg,T,B,0.04624297752808989
+n149_s2_cnxb_ens3,reg,T,NK,0.15223548689138577
+n149_s2_cnxb_ens3,reg,T,Mono,0.00625
+n149_s2_cnxb_ens3,reg,T,Neutro,0.0010416666666666667
+n149_s2_cnxb_ens3,reg,T,Baso/pDC,0.0
+n149_s2_cnxb_ens3,reg,B,T,0.2782051282051282
+n149_s2_cnxb_ens3,reg,B,B,0.3435897435897436
+n149_s2_cnxb_ens3,reg,B,NK,0.1
+n149_s2_cnxb_ens3,reg,B,Mono,0.07564102564102565
+n149_s2_cnxb_ens3,reg,B,Neutro,0.18974358974358974
+n149_s2_cnxb_ens3,reg,B,Baso/pDC,0.01282051282051282
+n149_s2_cnxb_ens3,reg,NK,T,0.2804621848739496
+n149_s2_cnxb_ens3,reg,NK,B,0.028098739495798317
+n149_s2_cnxb_ens3,reg,NK,NK,0.6410189075630253
+n149_s2_cnxb_ens3,reg,NK,Mono,0.013392857142857142
+n149_s2_cnxb_ens3,reg,NK,Neutro,0.0
+n149_s2_cnxb_ens3,reg,NK,Baso/pDC,0.03702731092436975
+n149_s2_cnxb_ens3,reg,Mono,T,0.005494505494505495
+n149_s2_cnxb_ens3,reg,Mono,B,0.0014970059880239522
+n149_s2_cnxb_ens3,reg,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_ens3,reg,Mono,Mono,0.8963227391371105
+n149_s2_cnxb_ens3,reg,Mono,Neutro,0.03960759799083152
+n149_s2_cnxb_ens3,reg,Mono,Baso/pDC,0.0552466495580268
+n149_s2_cnxb_ens3,reg,Neutro,T,0.030587384020736588
+n149_s2_cnxb_ens3,reg,Neutro,B,0.0028851702250432777
+n149_s2_cnxb_ens3,reg,Neutro,NK,0.06916222442044716
+n149_s2_cnxb_ens3,reg,Neutro,Mono,0.05234179649932679
+n149_s2_cnxb_ens3,reg,Neutro,Neutro,0.8258702451936728
+n149_s2_cnxb_ens3,reg,Neutro,Baso/pDC,0.019153179640773406
+n149_s2_cnxb_ens3,reg,Baso/pDC,T,0.03040816326530612
+n149_s2_cnxb_ens3,reg,Baso/pDC,B,0.02020408163265306
+n149_s2_cnxb_ens3,reg,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_ens3,reg,Baso/pDC,Mono,0.31326530612244896
+n149_s2_cnxb_ens3,reg,Baso/pDC,Neutro,0.2012244897959184
+n149_s2_cnxb_ens3,reg,Baso/pDC,Baso/pDC,0.4146938775510204
+n149_s2_cnxb_ens3 [lin],lin,T,T,0.7692298689138577
+n149_s2_cnxb_ens3 [lin],lin,T,B,0.06603464419475655
+n149_s2_cnxb_ens3 [lin],lin,T,NK,0.1574438202247191
+n149_s2_cnxb_ens3 [lin],lin,T,Mono,0.00625
+n149_s2_cnxb_ens3 [lin],lin,T,Neutro,0.0010416666666666667
+n149_s2_cnxb_ens3 [lin],lin,T,Baso/pDC,0.0
+n149_s2_cnxb_ens3 [lin],lin,B,T,0.25256410256410255
+n149_s2_cnxb_ens3 [lin],lin,B,B,0.35641025641025637
+n149_s2_cnxb_ens3 [lin],lin,B,NK,0.1
+n149_s2_cnxb_ens3 [lin],lin,B,Mono,0.07564102564102565
+n149_s2_cnxb_ens3 [lin],lin,B,Neutro,0.18974358974358974
+n149_s2_cnxb_ens3 [lin],lin,B,Baso/pDC,0.02564102564102564
+n149_s2_cnxb_ens3 [lin],lin,NK,T,0.28308823529411764
+n149_s2_cnxb_ens3 [lin],lin,NK,B,0.05619747899159663
+n149_s2_cnxb_ens3 [lin],lin,NK,NK,0.6147584033613445
+n149_s2_cnxb_ens3 [lin],lin,NK,Mono,0.013392857142857142
+n149_s2_cnxb_ens3 [lin],lin,NK,Neutro,0.0
+n149_s2_cnxb_ens3 [lin],lin,NK,Baso/pDC,0.03256302521008403
+n149_s2_cnxb_ens3 [lin],lin,Mono,T,0.005494505494505495
+n149_s2_cnxb_ens3 [lin],lin,Mono,B,0.0
+n149_s2_cnxb_ens3 [lin],lin,Mono,NK,0.0018315018315018315
+n149_s2_cnxb_ens3 [lin],lin,Mono,Mono,0.8870062073654889
+n149_s2_cnxb_ens3 [lin],lin,Mono,Neutro,0.03811059200280757
+n149_s2_cnxb_ens3 [lin],lin,Mono,Baso/pDC,0.06755719330569629
+n149_s2_cnxb_ens3 [lin],lin,Neutro,T,0.029848345377774112
+n149_s2_cnxb_ens3 [lin],lin,Neutro,B,0.005481823427582228
+n149_s2_cnxb_ens3 [lin],lin,Neutro,NK,0.06845867795088799
+n149_s2_cnxb_ens3 [lin],lin,Neutro,Mono,0.04565037690398337
+n149_s2_cnxb_ens3 [lin],lin,Neutro,Neutro,0.8247161771036555
+n149_s2_cnxb_ens3 [lin],lin,Neutro,Baso/pDC,0.025844599236116837
+n149_s2_cnxb_ens3 [lin],lin,Baso/pDC,T,0.01020408163265306
+n149_s2_cnxb_ens3 [lin],lin,Baso/pDC,B,0.05061224489795918
+n149_s2_cnxb_ens3 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n149_s2_cnxb_ens3 [lin],lin,Baso/pDC,Mono,0.3030612244897959
+n149_s2_cnxb_ens3 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n149_s2_cnxb_ens3 [lin],lin,Baso/pDC,Baso/pDC,0.4246938775510204
+n151_sbl_s0,reg,T,T,0.7935978464419475
+n151_sbl_s0,reg,T,B,0.03686797752808989
+n151_sbl_s0,reg,T,NK,0.16015917602996255
+n151_sbl_s0,reg,T,Mono,0.00625
+n151_sbl_s0,reg,T,Neutro,0.0010416666666666667
+n151_sbl_s0,reg,T,Baso/pDC,0.0020833333333333333
+n151_sbl_s0,reg,B,T,0.25256410256410255
+n151_sbl_s0,reg,B,B,0.35641025641025637
+n151_sbl_s0,reg,B,NK,0.1
+n151_sbl_s0,reg,B,Mono,0.07564102564102565
+n151_sbl_s0,reg,B,Neutro,0.18974358974358974
+n151_sbl_s0,reg,B,Baso/pDC,0.02564102564102564
+n151_sbl_s0,reg,NK,T,0.33035714285714285
+n151_sbl_s0,reg,NK,B,0.013392857142857142
+n151_sbl_s0,reg,NK,NK,0.5866596638655461
+n151_sbl_s0,reg,NK,Mono,0.013392857142857142
+n151_sbl_s0,reg,NK,Neutro,0.0
+n151_sbl_s0,reg,NK,Baso/pDC,0.05619747899159663
+n151_sbl_s0,reg,Mono,T,0.007326007326007326
+n151_sbl_s0,reg,Mono,B,0.0
+n151_sbl_s0,reg,Mono,NK,0.003663003663003663
+n151_sbl_s0,reg,Mono,Mono,0.8888377091969907
+n151_sbl_s0,reg,Mono,Neutro,0.04143909982233336
+n151_sbl_s0,reg,Mono,Baso/pDC,0.058734179991665025
+n151_sbl_s0,reg,Neutro,T,0.030875901043240915
+n151_sbl_s0,reg,Neutro,B,0.004742784784619753
+n151_sbl_s0,reg,Neutro,NK,0.06775513148132882
+n151_sbl_s0,reg,Neutro,Mono,0.05019566491724599
+n151_sbl_s0,reg,Neutro,Neutro,0.8261587622161771
+n151_sbl_s0,reg,Neutro,Baso/pDC,0.02027175555738741
+n151_sbl_s0,reg,Baso/pDC,T,0.01020408163265306
+n151_sbl_s0,reg,Baso/pDC,B,0.030612244897959183
+n151_sbl_s0,reg,Baso/pDC,NK,0.05061224489795918
+n151_sbl_s0,reg,Baso/pDC,Mono,0.36367346938775513
+n151_sbl_s0,reg,Baso/pDC,Neutro,0.19122448979591838
+n151_sbl_s0,reg,Baso/pDC,Baso/pDC,0.3536734693877551
+n151_sbl_s0 [lin],lin,T,T,0.7527855805243446
+n151_sbl_s0 [lin],lin,T,B,0.07143024344569288
+n151_sbl_s0 [lin],lin,T,NK,0.16536750936329586
+n151_sbl_s0 [lin],lin,T,Mono,0.00625
+n151_sbl_s0 [lin],lin,T,Neutro,0.0020833333333333333
+n151_sbl_s0 [lin],lin,T,Baso/pDC,0.0020833333333333333
+n151_sbl_s0 [lin],lin,B,T,0.1141025641025641
+n151_sbl_s0 [lin],lin,B,B,0.44487179487179485
+n151_sbl_s0 [lin],lin,B,NK,0.15
+n151_sbl_s0 [lin],lin,B,Mono,0.07564102564102565
+n151_sbl_s0 [lin],lin,B,Neutro,0.18974358974358974
+n151_sbl_s0 [lin],lin,B,Baso/pDC,0.02564102564102564
+n151_sbl_s0 [lin],lin,NK,T,0.27284663865546216
+n151_sbl_s0 [lin],lin,NK,B,0.03256302521008403
+n151_sbl_s0 [lin],lin,NK,NK,0.6160714285714286
+n151_sbl_s0 [lin],lin,NK,Mono,0.013392857142857142
+n151_sbl_s0 [lin],lin,NK,Neutro,0.013392857142857142
+n151_sbl_s0 [lin],lin,NK,Baso/pDC,0.05173319327731092
+n151_sbl_s0 [lin],lin,Mono,T,0.007326007326007326
+n151_sbl_s0 [lin],lin,Mono,B,0.0
+n151_sbl_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n151_sbl_s0 [lin],lin,Mono,Mono,0.8587221162071461
+n151_sbl_s0 [lin],lin,Mono,Neutro,0.03811059200280757
+n151_sbl_s0 [lin],lin,Mono,Baso/pDC,0.09400978263253712
+n151_sbl_s0 [lin],lin,Neutro,T,0.026295120856574983
+n151_sbl_s0 [lin],lin,Neutro,B,0.007339437987158703
+n151_sbl_s0 [lin],lin,Neutro,NK,0.07130835600252797
+n151_sbl_s0 [lin],lin,Neutro,Mono,0.0428006988523434
+n151_sbl_s0 [lin],lin,Neutro,Neutro,0.8251666987241136
+n151_sbl_s0 [lin],lin,Neutro,Baso/pDC,0.027089687577281342
+n151_sbl_s0 [lin],lin,Baso/pDC,T,0.01020408163265306
+n151_sbl_s0 [lin],lin,Baso/pDC,B,0.05102040816326531
+n151_sbl_s0 [lin],lin,Baso/pDC,NK,0.040612244897959185
+n151_sbl_s0 [lin],lin,Baso/pDC,Mono,0.24265306122448982
+n151_sbl_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n151_sbl_s0 [lin],lin,Baso/pDC,Baso/pDC,0.4642857142857143
+n151_sbl_s1,reg,T,T,0.7894311797752809
+n151_sbl_s1,reg,T,B,0.05394428838951311
+n151_sbl_s1,reg,T,NK,0.144124531835206
+n151_sbl_s1,reg,T,Mono,0.00625
+n151_sbl_s1,reg,T,Neutro,0.003125
+n151_sbl_s1,reg,T,Baso/pDC,0.003125
+n151_sbl_s1,reg,B,T,0.2782051282051282
+n151_sbl_s1,reg,B,B,0.31794871794871793
+n151_sbl_s1,reg,B,NK,0.05
+n151_sbl_s1,reg,B,Mono,0.07564102564102565
+n151_sbl_s1,reg,B,Neutro,0.18974358974358974
+n151_sbl_s1,reg,B,Baso/pDC,0.08846153846153847
+n151_sbl_s1,reg,NK,T,0.3539915966386555
+n151_sbl_s1,reg,NK,B,0.013392857142857142
+n151_sbl_s1,reg,NK,NK,0.5585609243697479
+n151_sbl_s1,reg,NK,Mono,0.013392857142857142
+n151_sbl_s1,reg,NK,Neutro,0.008928571428571428
+n151_sbl_s1,reg,NK,Baso/pDC,0.05173319327731092
+n151_sbl_s1,reg,Mono,T,0.005494505494505495
+n151_sbl_s1,reg,Mono,B,0.0
+n151_sbl_s1,reg,Mono,NK,0.005494505494505495
+n151_sbl_s1,reg,Mono,Mono,0.8926597354741067
+n151_sbl_s1,reg,Mono,Neutro,0.04443311179838126
+n151_sbl_s1,reg,Mono,Baso/pDC,0.051918141738501025
+n151_sbl_s1,reg,Neutro,T,0.03343706207237655
+n151_sbl_s1,reg,Neutro,B,0.00647388691964572
+n151_sbl_s1,reg,Neutro,NK,0.06387789776422206
+n151_sbl_s1,reg,Neutro,Mono,0.04821153793311901
+n151_sbl_s1,reg,Neutro,Neutro,0.8287199232453127
+n151_sbl_s1,reg,Neutro,Baso/pDC,0.019279692065323917
+n151_sbl_s1,reg,Baso/pDC,T,0.01020408163265306
+n151_sbl_s1,reg,Baso/pDC,B,0.040612244897959185
+n151_sbl_s1,reg,Baso/pDC,NK,0.06061224489795918
+n151_sbl_s1,reg,Baso/pDC,Mono,0.33346938775510204
+n151_sbl_s1,reg,Baso/pDC,Neutro,0.2012244897959184
+n151_sbl_s1,reg,Baso/pDC,Baso/pDC,0.3538775510204082
+n151_sbl_s1 [lin],lin,T,T,0.7794241573033708
+n151_sbl_s1 [lin],lin,T,B,0.07061095505617977
+n151_sbl_s1 [lin],lin,T,NK,0.13954822097378278
+n151_sbl_s1 [lin],lin,T,Mono,0.00625
+n151_sbl_s1 [lin],lin,T,Neutro,0.003125
+n151_sbl_s1 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n151_sbl_s1 [lin],lin,B,T,0.2012820512820513
+n151_sbl_s1 [lin],lin,B,B,0.43205128205128207
+n151_sbl_s1 [lin],lin,B,NK,0.05
+n151_sbl_s1 [lin],lin,B,Mono,0.07564102564102565
+n151_sbl_s1 [lin],lin,B,Neutro,0.18974358974358974
+n151_sbl_s1 [lin],lin,B,Baso/pDC,0.05128205128205128
+n151_sbl_s1 [lin],lin,NK,T,0.31433823529411764
+n151_sbl_s1 [lin],lin,NK,B,0.04726890756302521
+n151_sbl_s1 [lin],lin,NK,NK,0.5598739495798319
+n151_sbl_s1 [lin],lin,NK,Mono,0.013392857142857142
+n151_sbl_s1 [lin],lin,NK,Neutro,0.017857142857142856
+n151_sbl_s1 [lin],lin,NK,Baso/pDC,0.04726890756302521
+n151_sbl_s1 [lin],lin,Mono,T,0.0069915114825294476
+n151_sbl_s1 [lin],lin,Mono,B,0.0
+n151_sbl_s1 [lin],lin,Mono,NK,0.003663003663003663
+n151_sbl_s1 [lin],lin,Mono,Mono,0.8746956636178193
+n151_sbl_s1 [lin],lin,Mono,Neutro,0.03811059200280757
+n151_sbl_s1 [lin],lin,Mono,Baso/pDC,0.07653922923384002
+n151_sbl_s1 [lin],lin,Neutro,T,0.03343706207237655
+n151_sbl_s1 [lin],lin,Neutro,B,0.009485569569239505
+n151_sbl_s1 [lin],lin,Neutro,NK,0.060866215114628267
+n151_sbl_s1 [lin],lin,Neutro,Mono,0.04379276234440689
+n151_sbl_s1 [lin],lin,Neutro,Neutro,0.8270243132836901
+n151_sbl_s1 [lin],lin,Neutro,Baso/pDC,0.025394077615658688
+n151_sbl_s1 [lin],lin,Baso/pDC,T,0.01020408163265306
+n151_sbl_s1 [lin],lin,Baso/pDC,B,0.06102040816326531
+n151_sbl_s1 [lin],lin,Baso/pDC,NK,0.050816326530612244
+n151_sbl_s1 [lin],lin,Baso/pDC,Mono,0.32346938775510203
+n151_sbl_s1 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n151_sbl_s1 [lin],lin,Baso/pDC,Baso/pDC,0.363265306122449
+n151_sbl_ens2,reg,T,T,0.7977645131086142
+n151_sbl_ens2,reg,T,B,0.03999297752808989
+n151_sbl_ens2,reg,T,NK,0.15286750936329588
+n151_sbl_ens2,reg,T,Mono,0.00625
+n151_sbl_ens2,reg,T,Neutro,0.0020833333333333333
+n151_sbl_ens2,reg,T,Baso/pDC,0.0010416666666666667
+n151_sbl_ens2,reg,B,T,0.2782051282051282
+n151_sbl_ens2,reg,B,B,0.31794871794871793
+n151_sbl_ens2,reg,B,NK,0.1
+n151_sbl_ens2,reg,B,Mono,0.07564102564102565
+n151_sbl_ens2,reg,B,Neutro,0.18974358974358974
+n151_sbl_ens2,reg,B,Baso/pDC,0.038461538461538464
+n151_sbl_ens2,reg,NK,T,0.3392857142857143
+n151_sbl_ens2,reg,NK,B,0.008928571428571428
+n151_sbl_ens2,reg,NK,NK,0.5777310924369747
+n151_sbl_ens2,reg,NK,Mono,0.013392857142857142
+n151_sbl_ens2,reg,NK,Neutro,0.0
+n151_sbl_ens2,reg,NK,Baso/pDC,0.06066176470588235
+n151_sbl_ens2,reg,Mono,T,0.007326007326007326
+n151_sbl_ens2,reg,Mono,B,0.0
+n151_sbl_ens2,reg,Mono,NK,0.003663003663003663
+n151_sbl_ens2,reg,Mono,Mono,0.8921662170165164
+n151_sbl_ens2,reg,Mono,Neutro,0.04143909982233336
+n151_sbl_ens2,reg,Mono,Baso/pDC,0.055405672172139236
+n151_sbl_ens2,reg,Neutro,T,0.03257151100486357
+n151_sbl_ens2,reg,Neutro,B,0.005608335852132736
+n151_sbl_ens2,reg,Neutro,NK,0.06461693640718454
+n151_sbl_ens2,reg,Neutro,Mono,0.04821153793311901
+n151_sbl_ens2,reg,Neutro,Neutro,0.8268623086857363
+n151_sbl_ens2,reg,Neutro,Baso/pDC,0.022129370116963885
+n151_sbl_ens2,reg,Baso/pDC,T,0.01020408163265306
+n151_sbl_ens2,reg,Baso/pDC,B,0.02040816326530612
+n151_sbl_ens2,reg,Baso/pDC,NK,0.04040816326530612
+n151_sbl_ens2,reg,Baso/pDC,Mono,0.38367346938775515
+n151_sbl_ens2,reg,Baso/pDC,Neutro,0.19122448979591838
+n151_sbl_ens2,reg,Baso/pDC,Baso/pDC,0.35408163265306125
+n151_sbl_ens2 [lin],lin,T,T,0.7769311797752809
+n151_sbl_ens2 [lin],lin,T,B,0.06893726591760299
+n151_sbl_ens2 [lin],lin,T,NK,0.14371488764044943
+n151_sbl_ens2 [lin],lin,T,Mono,0.00625
+n151_sbl_ens2 [lin],lin,T,Neutro,0.003125
+n151_sbl_ens2 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n151_sbl_ens2 [lin],lin,B,T,0.2012820512820513
+n151_sbl_ens2 [lin],lin,B,B,0.4076923076923077
+n151_sbl_ens2 [lin],lin,B,NK,0.1
+n151_sbl_ens2 [lin],lin,B,Mono,0.07564102564102565
+n151_sbl_ens2 [lin],lin,B,Neutro,0.18974358974358974
+n151_sbl_ens2 [lin],lin,B,Baso/pDC,0.02564102564102564
+n151_sbl_ens2 [lin],lin,NK,T,0.3009453781512605
+n151_sbl_ens2 [lin],lin,NK,B,0.03256302521008403
+n151_sbl_ens2 [lin],lin,NK,NK,0.5879726890756303
+n151_sbl_ens2 [lin],lin,NK,Mono,0.013392857142857142
+n151_sbl_ens2 [lin],lin,NK,Neutro,0.013392857142857142
+n151_sbl_ens2 [lin],lin,NK,Baso/pDC,0.05173319327731092
+n151_sbl_ens2 [lin],lin,Mono,T,0.005494505494505495
+n151_sbl_ens2 [lin],lin,Mono,B,0.0
+n151_sbl_ens2 [lin],lin,Mono,NK,0.0018315018315018315
+n151_sbl_ens2 [lin],lin,Mono,Mono,0.8761926696058433
+n151_sbl_ens2 [lin],lin,Mono,Neutro,0.03811059200280757
+n151_sbl_ens2 [lin],lin,Mono,Baso/pDC,0.07837073106534184
+n151_sbl_ens2 [lin],lin,Neutro,T,0.02770221379569331
+n151_sbl_ens2 [lin],lin,Neutro,B,0.009070540122184669
+n151_sbl_ens2 [lin],lin,Neutro,NK,0.06759312688337502
+n151_sbl_ens2 [lin],lin,Neutro,Mono,0.04379276234440689
+n151_sbl_ens2 [lin],lin,Neutro,Neutro,0.8267357962611858
+n151_sbl_ens2 [lin],lin,Neutro,Baso/pDC,0.025105560593154358
+n151_sbl_ens2 [lin],lin,Baso/pDC,T,0.01020408163265306
+n151_sbl_ens2 [lin],lin,Baso/pDC,B,0.05102040816326531
+n151_sbl_ens2 [lin],lin,Baso/pDC,NK,0.040612244897959185
+n151_sbl_ens2 [lin],lin,Baso/pDC,Mono,0.293469387755102
+n151_sbl_ens2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n151_sbl_ens2 [lin],lin,Baso/pDC,Baso/pDC,0.413469387755102
+n156_lymph_s0,reg,T,T,0.8021535580524344
+n156_lymph_s0,reg,T,B,0.03790964419475656
+n156_lymph_s0,reg,T,NK,0.14847846441947565
+n156_lymph_s0,reg,T,Mono,0.00625
+n156_lymph_s0,reg,T,Neutro,0.0010416666666666667
+n156_lymph_s0,reg,T,Baso/pDC,0.004166666666666667
+n156_lymph_s0,reg,B,T,0.25256410256410255
+n156_lymph_s0,reg,B,B,0.36923076923076925
+n156_lymph_s0,reg,B,NK,0.1
+n156_lymph_s0,reg,B,Mono,0.07564102564102565
+n156_lymph_s0,reg,B,Neutro,0.18974358974358974
+n156_lymph_s0,reg,B,Baso/pDC,0.01282051282051282
+n156_lymph_s0,reg,NK,T,0.3321953781512605
+n156_lymph_s0,reg,NK,B,0.019170168067226892
+n156_lymph_s0,reg,NK,NK,0.6071428571428572
+n156_lymph_s0,reg,NK,Mono,0.013392857142857142
+n156_lymph_s0,reg,NK,Neutro,0.0
+n156_lymph_s0,reg,NK,Baso/pDC,0.028098739495798317
+n156_lymph_s0,reg,Mono,T,0.008823013314031278
+n156_lymph_s0,reg,Mono,B,0.0
+n156_lymph_s0,reg,Mono,NK,0.0033285078195257837
+n156_lymph_s0,reg,Mono,Mono,0.8806836875699151
+n156_lymph_s0,reg,Mono,Neutro,0.04293610581035731
+n156_lymph_s0,reg,Mono,Baso/pDC,0.06422868548617051
+n156_lymph_s0,reg,Neutro,T,0.03606920744831882
+n156_lymph_s0,reg,Neutro,B,0.0031736872475476054
+n156_lymph_s0,reg,Neutro,NK,0.0643839474624241
+n156_lymph_s0,reg,Neutro,Mono,0.050646186537704134
+n156_lymph_s0,reg,Neutro,Neutro,0.8285934108207622
+n156_lymph_s0,reg,Neutro,Baso/pDC,0.017133560483243115
+n156_lymph_s0,reg,Baso/pDC,T,0.03040816326530612
+n156_lymph_s0,reg,Baso/pDC,B,0.02020408163265306
+n156_lymph_s0,reg,Baso/pDC,NK,0.03040816326530612
+n156_lymph_s0,reg,Baso/pDC,Mono,0.33346938775510204
+n156_lymph_s0,reg,Baso/pDC,Neutro,0.21122448979591835
+n156_lymph_s0,reg,Baso/pDC,Baso/pDC,0.3742857142857143
+n156_lymph_s0 [lin],lin,T,T,0.7723548689138577
+n156_lymph_s0 [lin],lin,T,B,0.06019428838951311
+n156_lymph_s0 [lin],lin,T,NK,0.15807584269662922
+n156_lymph_s0 [lin],lin,T,Mono,0.00625
+n156_lymph_s0 [lin],lin,T,Neutro,0.0010416666666666667
+n156_lymph_s0 [lin],lin,T,Baso/pDC,0.0020833333333333333
+n156_lymph_s0 [lin],lin,B,T,0.2141025641025641
+n156_lymph_s0 [lin],lin,B,B,0.4076923076923077
+n156_lymph_s0 [lin],lin,B,NK,0.1
+n156_lymph_s0 [lin],lin,B,Mono,0.07564102564102565
+n156_lymph_s0 [lin],lin,B,Neutro,0.18974358974358974
+n156_lymph_s0 [lin],lin,B,Baso/pDC,0.01282051282051282
+n156_lymph_s0 [lin],lin,NK,T,0.2862394957983193
+n156_lymph_s0 [lin],lin,NK,B,0.04726890756302521
+n156_lymph_s0 [lin],lin,NK,NK,0.6294642857142857
+n156_lymph_s0 [lin],lin,NK,Mono,0.013392857142857142
+n156_lymph_s0 [lin],lin,NK,Neutro,0.0
+n156_lymph_s0 [lin],lin,NK,Baso/pDC,0.023634453781512604
+n156_lymph_s0 [lin],lin,Mono,T,0.0069915114825294476
+n156_lymph_s0 [lin],lin,Mono,B,0.0
+n156_lymph_s0 [lin],lin,Mono,NK,0.0018315018315018315
+n156_lymph_s0 [lin],lin,Mono,Mono,0.8592156346647365
+n156_lymph_s0 [lin],lin,Mono,Neutro,0.03960759799083152
+n156_lymph_s0 [lin],lin,Mono,Baso/pDC,0.09235375403040075
+n156_lymph_s0 [lin],lin,Neutro,T,0.031037905641194734
+n156_lymph_s0 [lin],lin,Neutro,B,0.006600399344196228
+n156_lymph_s0 [lin],lin,Neutro,NK,0.06627705419540388
+n156_lymph_s0 [lin],lin,Neutro,Mono,0.04011302539865725
+n156_lymph_s0 [lin],lin,Neutro,Neutro,0.8267357962611858
+n156_lymph_s0 [lin],lin,Neutro,Baso/pDC,0.029235819159362148
+n156_lymph_s0 [lin],lin,Baso/pDC,T,0.02040816326530612
+n156_lymph_s0 [lin],lin,Baso/pDC,B,0.050408163265306116
+n156_lymph_s0 [lin],lin,Baso/pDC,NK,0.03040816326530612
+n156_lymph_s0 [lin],lin,Baso/pDC,Mono,0.26285714285714284
+n156_lymph_s0 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n156_lymph_s0 [lin],lin,Baso/pDC,Baso/pDC,0.4446938775510204
+n156_lymph_s1,reg,T,T,0.8106741573033708
+n156_lymph_s1,reg,T,B,0.03125
+n156_lymph_s1,reg,T,NK,0.14661750936329587
+n156_lymph_s1,reg,T,Mono,0.00625
+n156_lymph_s1,reg,T,Neutro,0.0010416666666666667
+n156_lymph_s1,reg,T,Baso/pDC,0.004166666666666667
+n156_lymph_s1,reg,B,T,0.25256410256410255
+n156_lymph_s1,reg,B,B,0.36923076923076925
+n156_lymph_s1,reg,B,NK,0.05
+n156_lymph_s1,reg,B,Mono,0.07564102564102565
+n156_lymph_s1,reg,B,Neutro,0.18974358974358974
+n156_lymph_s1,reg,B,Baso/pDC,0.06282051282051282
+n156_lymph_s1,reg,NK,T,0.2925420168067227
+n156_lymph_s1,reg,NK,B,0.038340336134453784
+n156_lymph_s1,reg,NK,NK,0.6276260504201681
+n156_lymph_s1,reg,NK,Mono,0.013392857142857142
+n156_lymph_s1,reg,NK,Neutro,0.0
+n156_lymph_s1,reg,NK,Baso/pDC,0.028098739495798317
+n156_lymph_s1,reg,Mono,T,0.0069915114825294476
+n156_lymph_s1,reg,Mono,B,0.0
+n156_lymph_s1,reg,Mono,NK,0.0033285078195257837
+n156_lymph_s1,reg,Mono,Mono,0.8925007128599943
+n156_lymph_s1,reg,Mono,Neutro,0.04443311179838126
+n156_lymph_s1,reg,Mono,Baso/pDC,0.05274615603956921
+n156_lymph_s1,reg,Neutro,T,0.03462662233579718
+n156_lymph_s1,reg,Neutro,B,0.0028851702250432777
+n156_lymph_s1,reg,Neutro,NK,0.06653007904450489
+n156_lymph_s1,reg,Neutro,Mono,0.052918830544335445
+n156_lymph_s1,reg,Neutro,Neutro,0.8283048937982579
+n156_lymph_s1,reg,Neutro,Baso/pDC,0.014734404052061292
+n156_lymph_s1,reg,Baso/pDC,T,0.01020408163265306
+n156_lymph_s1,reg,Baso/pDC,B,0.0
+n156_lymph_s1,reg,Baso/pDC,NK,0.040612244897959185
+n156_lymph_s1,reg,Baso/pDC,Mono,0.3436734693877551
+n156_lymph_s1,reg,Baso/pDC,Neutro,0.2012244897959184
+n156_lymph_s1,reg,Baso/pDC,Baso/pDC,0.40428571428571425
+n156_lymph_s1 [lin],lin,T,T,0.7652855805243446
+n156_lymph_s1 [lin],lin,T,B,0.07455524344569289
+n156_lymph_s1 [lin],lin,T,NK,0.14974250936329586
+n156_lymph_s1 [lin],lin,T,Mono,0.00625
+n156_lymph_s1 [lin],lin,T,Neutro,0.0020833333333333333
+n156_lymph_s1 [lin],lin,T,Baso/pDC,0.0020833333333333333
+n156_lymph_s1 [lin],lin,B,T,0.1512820512820513
+n156_lymph_s1 [lin],lin,B,B,0.4076923076923077
+n156_lymph_s1 [lin],lin,B,NK,0.15
+n156_lymph_s1 [lin],lin,B,Mono,0.07564102564102565
+n156_lymph_s1 [lin],lin,B,Neutro,0.18974358974358974
+n156_lymph_s1 [lin],lin,B,Baso/pDC,0.02564102564102564
+n156_lymph_s1 [lin],lin,NK,T,0.27022058823529416
+n156_lymph_s1 [lin],lin,NK,B,0.0664390756302521
+n156_lymph_s1 [lin],lin,NK,NK,0.626313025210084
+n156_lymph_s1 [lin],lin,NK,Mono,0.013392857142857142
+n156_lymph_s1 [lin],lin,NK,Neutro,0.004464285714285714
+n156_lymph_s1 [lin],lin,NK,Baso/pDC,0.019170168067226892
+n156_lymph_s1 [lin],lin,Mono,T,0.0084885174705534
+n156_lymph_s1 [lin],lin,Mono,B,0.0
+n156_lymph_s1 [lin],lin,Mono,NK,0.0018315018315018315
+n156_lymph_s1 [lin],lin,Mono,Mono,0.8657136276896755
+n156_lymph_s1 [lin],lin,Mono,Neutro,0.03811059200280757
+n156_lymph_s1 [lin],lin,Mono,Baso/pDC,0.0858557610054616
+n156_lymph_s1 [lin],lin,Neutro,T,0.03446461773784336
+n156_lymph_s1 [lin],lin,Neutro,B,0.0063118823216919
+n156_lymph_s1 [lin],lin,Neutro,NK,0.06557350772584472
+n156_lymph_s1 [lin],lin,Neutro,Mono,0.0416821229357294
+n156_lymph_s1 [lin],lin,Neutro,Neutro,0.8248781817016093
+n156_lymph_s1 [lin],lin,Neutro,Baso/pDC,0.027089687577281342
+n156_lymph_s1 [lin],lin,Baso/pDC,T,0.01020408163265306
+n156_lymph_s1 [lin],lin,Baso/pDC,B,0.03040816326530612
+n156_lymph_s1 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n156_lymph_s1 [lin],lin,Baso/pDC,Mono,0.293469387755102
+n156_lymph_s1 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n156_lymph_s1 [lin],lin,Baso/pDC,Baso/pDC,0.45448979591836736
+n156_lymph_ens2,reg,T,T,0.8144311797752809
+n156_lymph_ens2,reg,T,B,0.028125
+n156_lymph_ens2,reg,T,NK,0.1480688202247191
+n156_lymph_ens2,reg,T,Mono,0.00625
+n156_lymph_ens2,reg,T,Neutro,0.0010416666666666667
+n156_lymph_ens2,reg,T,Baso/pDC,0.0020833333333333333
+n156_lymph_ens2,reg,B,T,0.25256410256410255
+n156_lymph_ens2,reg,B,B,0.36923076923076925
+n156_lymph_ens2,reg,B,NK,0.1
+n156_lymph_ens2,reg,B,Mono,0.07564102564102565
+n156_lymph_ens2,reg,B,Neutro,0.18974358974358974
+n156_lymph_ens2,reg,B,Baso/pDC,0.01282051282051282
+n156_lymph_ens2,reg,NK,T,0.29831932773109243
+n156_lymph_ens2,reg,NK,B,0.038340336134453784
+n156_lymph_ens2,reg,NK,NK,0.626313025210084
+n156_lymph_ens2,reg,NK,Mono,0.013392857142857142
+n156_lymph_ens2,reg,NK,Neutro,0.0
+n156_lymph_ens2,reg,NK,Baso/pDC,0.023634453781512604
+n156_lymph_ens2,reg,Mono,T,0.0069915114825294476
+n156_lymph_ens2,reg,Mono,B,0.0
+n156_lymph_ens2,reg,Mono,NK,0.0033285078195257837
+n156_lymph_ens2,reg,Mono,Mono,0.8873407032089666
+n156_lymph_ens2,reg,Mono,Neutro,0.04143909982233336
+n156_lymph_ens2,reg,Mono,Baso/pDC,0.06090017766664474
+n156_lymph_ens2,reg,Neutro,T,0.03689926634242849
+n156_lymph_ens2,reg,Neutro,B,0.0028851702250432777
+n156_lymph_ens2,reg,Neutro,NK,0.06355388856831443
+n156_lymph_ens2,reg,Neutro,Mono,0.05163825002976763
+n156_lymph_ens2,reg,Neutro,Neutro,0.8285934108207622
+n156_lymph_ens2,reg,Neutro,Baso/pDC,0.01643001401368395
+n156_lymph_ens2,reg,Baso/pDC,T,0.03040816326530612
+n156_lymph_ens2,reg,Baso/pDC,B,0.0
+n156_lymph_ens2,reg,Baso/pDC,NK,0.03040816326530612
+n156_lymph_ens2,reg,Baso/pDC,Mono,0.31326530612244896
+n156_lymph_ens2,reg,Baso/pDC,Neutro,0.2012244897959184
+n156_lymph_ens2,reg,Baso/pDC,Baso/pDC,0.4246938775510204
+n156_lymph_ens2 [lin],lin,T,T,0.7765215355805244
+n156_lymph_ens2 [lin],lin,T,B,0.058110955056179775
+n156_lymph_ens2 [lin],lin,T,NK,0.1559925093632959
+n156_lymph_ens2 [lin],lin,T,Mono,0.00625
+n156_lymph_ens2 [lin],lin,T,Neutro,0.0020833333333333333
+n156_lymph_ens2 [lin],lin,T,Baso/pDC,0.0010416666666666667
+n156_lymph_ens2 [lin],lin,B,T,0.2141025641025641
+n156_lymph_ens2 [lin],lin,B,B,0.3948717948717949
+n156_lymph_ens2 [lin],lin,B,NK,0.1
+n156_lymph_ens2 [lin],lin,B,Mono,0.07564102564102565
+n156_lymph_ens2 [lin],lin,B,Neutro,0.18974358974358974
+n156_lymph_ens2 [lin],lin,B,Baso/pDC,0.02564102564102564
+n156_lymph_ens2 [lin],lin,NK,T,0.289390756302521
+n156_lymph_ens2 [lin],lin,NK,B,0.042804621848739496
+n156_lymph_ens2 [lin],lin,NK,NK,0.6307773109243697
+n156_lymph_ens2 [lin],lin,NK,Mono,0.013392857142857142
+n156_lymph_ens2 [lin],lin,NK,Neutro,0.0
+n156_lymph_ens2 [lin],lin,NK,Baso/pDC,0.023634453781512604
+n156_lymph_ens2 [lin],lin,Mono,T,0.0069915114825294476
+n156_lymph_ens2 [lin],lin,Mono,B,0.0
+n156_lymph_ens2 [lin],lin,Mono,NK,0.0018315018315018315
+n156_lymph_ens2 [lin],lin,Mono,Mono,0.8665416419907438
+n156_lymph_ens2 [lin],lin,Mono,Neutro,0.03960759799083152
+n156_lymph_ens2 [lin],lin,Mono,Baso/pDC,0.08502774670439342
+n156_lymph_ens2 [lin],lin,Neutro,T,0.03231848615576255
+n156_lymph_ens2 [lin],lin,Neutro,B,0.00759246283625972
+n156_lymph_ens2 [lin],lin,Neutro,NK,0.06486996125628555
+n156_lymph_ens2 [lin],lin,Neutro,Mono,0.041105088890720745
+n156_lymph_ens2 [lin],lin,Neutro,Neutro,0.8267357962611858
+n156_lymph_ens2 [lin],lin,Neutro,Baso/pDC,0.027378204599785672
+n156_lymph_ens2 [lin],lin,Baso/pDC,T,0.01020408163265306
+n156_lymph_ens2 [lin],lin,Baso/pDC,B,0.04040816326530612
+n156_lymph_ens2 [lin],lin,Baso/pDC,NK,0.02020408163265306
+n156_lymph_ens2 [lin],lin,Baso/pDC,Mono,0.273265306122449
+n156_lymph_ens2 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+n156_lymph_ens2 [lin],lin,Baso/pDC,Baso/pDC,0.46469387755102043
+N148-ConvNeXt3,reg,T,T,0.811306179775281
+N148-ConvNeXt3,reg,T,B,0.03895131086142322
+N148-ConvNeXt3,reg,T,NK,0.13724250936329588
+N148-ConvNeXt3,reg,T,Mono,0.00625
+N148-ConvNeXt3,reg,T,Neutro,0.0020833333333333333
+N148-ConvNeXt3,reg,T,Baso/pDC,0.004166666666666667
+N148-ConvNeXt3,reg,B,T,0.2653846153846154
+N148-ConvNeXt3,reg,B,B,0.36923076923076925
+N148-ConvNeXt3,reg,B,NK,0.1
+N148-ConvNeXt3,reg,B,Mono,0.07564102564102565
+N148-ConvNeXt3,reg,B,Neutro,0.17692307692307693
+N148-ConvNeXt3,reg,B,Baso/pDC,0.01282051282051282
+N148-ConvNeXt3,reg,NK,T,0.3277310924369748
+N148-ConvNeXt3,reg,NK,B,0.019170168067226892
+N148-ConvNeXt3,reg,NK,NK,0.6026785714285714
+N148-ConvNeXt3,reg,NK,Mono,0.013392857142857142
+N148-ConvNeXt3,reg,NK,Neutro,0.0
+N148-ConvNeXt3,reg,NK,Baso/pDC,0.03702731092436975
+N148-ConvNeXt3,reg,Mono,T,0.0069915114825294476
+N148-ConvNeXt3,reg,Mono,B,0.0
+N148-ConvNeXt3,reg,Mono,NK,0.0018315018315018315
+N148-ConvNeXt3,reg,Mono,Mono,0.901482748788138
+N148-ConvNeXt3,reg,Mono,Neutro,0.04143909982233336
+N148-ConvNeXt3,reg,Mono,Baso/pDC,0.04825513807549736
+N148-ConvNeXt3,reg,Neutro,T,0.03462662233579718
+N148-ConvNeXt3,reg,Neutro,B,0.0038772337171067697
+N148-ConvNeXt3,reg,Neutro,NK,0.06598853717289954
+N148-ConvNeXt3,reg,Neutro,Mono,0.053622377013894613
+N148-ConvNeXt3,reg,Neutro,Neutro,0.8277278597532493
+N148-ConvNeXt3,reg,Neutro,Baso/pDC,0.014157370007052639
+N148-ConvNeXt3,reg,Baso/pDC,T,0.02040816326530612
+N148-ConvNeXt3,reg,Baso/pDC,B,0.01
+N148-ConvNeXt3,reg,Baso/pDC,NK,0.03040816326530612
+N148-ConvNeXt3,reg,Baso/pDC,Mono,0.33285714285714285
+N148-ConvNeXt3,reg,Baso/pDC,Neutro,0.2012244897959184
+N148-ConvNeXt3,reg,Baso/pDC,Baso/pDC,0.4051020408163265
+N148-ConvNeXt3 [lin],lin,T,T,0.7877574906367042
+N148-ConvNeXt3 [lin],lin,T,B,0.07061095505617977
+N148-ConvNeXt3 [lin],lin,T,NK,0.1322565543071161
+N148-ConvNeXt3 [lin],lin,T,Mono,0.00625
+N148-ConvNeXt3 [lin],lin,T,Neutro,0.0020833333333333333
+N148-ConvNeXt3 [lin],lin,T,Baso/pDC,0.0010416666666666667
+N148-ConvNeXt3 [lin],lin,B,T,0.1641025641025641
+N148-ConvNeXt3 [lin],lin,B,B,0.44487179487179485
+N148-ConvNeXt3 [lin],lin,B,NK,0.1
+N148-ConvNeXt3 [lin],lin,B,Mono,0.07564102564102565
+N148-ConvNeXt3 [lin],lin,B,Neutro,0.18974358974358974
+N148-ConvNeXt3 [lin],lin,B,Baso/pDC,0.02564102564102564
+N148-ConvNeXt3 [lin],lin,NK,T,0.2773109243697479
+N148-ConvNeXt3 [lin],lin,NK,B,0.042804621848739496
+N148-ConvNeXt3 [lin],lin,NK,NK,0.6339285714285714
+N148-ConvNeXt3 [lin],lin,NK,Mono,0.013392857142857142
+N148-ConvNeXt3 [lin],lin,NK,Neutro,0.004464285714285714
+N148-ConvNeXt3 [lin],lin,NK,Baso/pDC,0.028098739495798317
+N148-ConvNeXt3 [lin],lin,Mono,T,0.005494505494505495
+N148-ConvNeXt3 [lin],lin,Mono,B,0.0018315018315018315
+N148-ConvNeXt3 [lin],lin,Mono,NK,0.0018315018315018315
+N148-ConvNeXt3 [lin],lin,Mono,Mono,0.8846811870763966
+N148-ConvNeXt3 [lin],lin,Mono,Neutro,0.03811059200280757
+N148-ConvNeXt3 [lin],lin,Mono,Baso/pDC,0.06805071176328661
+N148-ConvNeXt3 [lin],lin,Neutro,T,0.03145293508824957
+N148-ConvNeXt3 [lin],lin,Neutro,B,0.005608335852132736
+N148-ConvNeXt3 [lin],lin,Neutro,NK,0.06800815633042984
+N148-ConvNeXt3 [lin],lin,Neutro,Mono,0.04097857646617023
+N148-ConvNeXt3 [lin],lin,Neutro,Neutro,0.8264472792386814
+N148-ConvNeXt3 [lin],lin,Neutro,Baso/pDC,0.02750471702433618
+N148-ConvNeXt3 [lin],lin,Baso/pDC,T,0.01020408163265306
+N148-ConvNeXt3 [lin],lin,Baso/pDC,B,0.06081632653061224
+N148-ConvNeXt3 [lin],lin,Baso/pDC,NK,0.02020408163265306
+N148-ConvNeXt3 [lin],lin,Baso/pDC,Mono,0.27285714285714285
+N148-ConvNeXt3 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+N148-ConvNeXt3 [lin],lin,Baso/pDC,Baso/pDC,0.4446938775510204
+N148 + N156 (50/50),reg,T,T,0.8165145131086142
+N148 + N156 (50/50),reg,T,B,0.034784644194756555
+N148 + N156 (50/50),reg,T,NK,0.13828417602996254
+N148 + N156 (50/50),reg,T,Mono,0.00625
+N148 + N156 (50/50),reg,T,Neutro,0.0010416666666666667
+N148 + N156 (50/50),reg,T,Baso/pDC,0.003125
+N148 + N156 (50/50),reg,B,T,0.2653846153846154
+N148 + N156 (50/50),reg,B,B,0.35641025641025637
+N148 + N156 (50/50),reg,B,NK,0.1
+N148 + N156 (50/50),reg,B,Mono,0.07564102564102565
+N148 + N156 (50/50),reg,B,Neutro,0.18974358974358974
+N148 + N156 (50/50),reg,B,Baso/pDC,0.01282051282051282
+N148 + N156 (50/50),reg,NK,T,0.3085609243697479
+N148 + N156 (50/50),reg,NK,B,0.023634453781512604
+N148 + N156 (50/50),reg,NK,NK,0.6218487394957983
+N148 + N156 (50/50),reg,NK,Mono,0.013392857142857142
+N148 + N156 (50/50),reg,NK,Neutro,0.0
+N148 + N156 (50/50),reg,NK,Baso/pDC,0.03256302521008403
+N148 + N156 (50/50),reg,Mono,T,0.0069915114825294476
+N148 + N156 (50/50),reg,Mono,B,0.0
+N148 + N156 (50/50),reg,Mono,NK,0.0033285078195257837
+N148 + N156 (50/50),reg,Mono,Mono,0.8951602289925643
+N148 + N156 (50/50),reg,Mono,Neutro,0.04143909982233336
+N148 + N156 (50/50),reg,Mono,Baso/pDC,0.0530806518830471
+N148 + N156 (50/50),reg,Neutro,T,0.036322232297419835
+N148 + N156 (50/50),reg,Neutro,B,0.0028851702250432777
+N148 + N156 (50/50),reg,Neutro,NK,0.06384240559081875
+N148 + N156 (50/50),reg,Neutro,Mono,0.052053279476822464
+N148 + N156 (50/50),reg,Neutro,Neutro,0.8283048937982579
+N148 + N156 (50/50),reg,Neutro,Baso/pDC,0.016592018611637768
+N148 + N156 (50/50),reg,Baso/pDC,T,0.02040816326530612
+N148 + N156 (50/50),reg,Baso/pDC,B,0.01
+N148 + N156 (50/50),reg,Baso/pDC,NK,0.02020408163265306
+N148 + N156 (50/50),reg,Baso/pDC,Mono,0.3130612244897959
+N148 + N156 (50/50),reg,Baso/pDC,Neutro,0.2012244897959184
+N148 + N156 (50/50),reg,Baso/pDC,Baso/pDC,0.43510204081632653
+N148 + N156 (50/50) [lin],lin,T,T,0.7877574906367042
+N148 + N156 (50/50) [lin],lin,T,B,0.06748595505617977
+N148 + N156 (50/50) [lin],lin,T,NK,0.1353815543071161
+N148 + N156 (50/50) [lin],lin,T,Mono,0.00625
+N148 + N156 (50/50) [lin],lin,T,Neutro,0.0020833333333333333
+N148 + N156 (50/50) [lin],lin,T,Baso/pDC,0.0010416666666666667
+N148 + N156 (50/50) [lin],lin,B,T,0.2012820512820513
+N148 + N156 (50/50) [lin],lin,B,B,0.4076923076923077
+N148 + N156 (50/50) [lin],lin,B,NK,0.1
+N148 + N156 (50/50) [lin],lin,B,Mono,0.07564102564102565
+N148 + N156 (50/50) [lin],lin,B,Neutro,0.18974358974358974
+N148 + N156 (50/50) [lin],lin,B,Baso/pDC,0.02564102564102564
+N148 + N156 (50/50) [lin],lin,NK,T,0.290703781512605
+N148 + N156 (50/50) [lin],lin,NK,B,0.04726890756302521
+N148 + N156 (50/50) [lin],lin,NK,NK,0.625
+N148 + N156 (50/50) [lin],lin,NK,Mono,0.013392857142857142
+N148 + N156 (50/50) [lin],lin,NK,Neutro,0.0
+N148 + N156 (50/50) [lin],lin,NK,Baso/pDC,0.023634453781512604
+N148 + N156 (50/50) [lin],lin,Mono,T,0.005494505494505495
+N148 + N156 (50/50) [lin],lin,Mono,B,0.0
+N148 + N156 (50/50) [lin],lin,Mono,NK,0.0018315018315018315
+N148 + N156 (50/50) [lin],lin,Mono,Mono,0.8746956636178193
+N148 + N156 (50/50) [lin],lin,Mono,Neutro,0.03811059200280757
+N148 + N156 (50/50) [lin],lin,Mono,Baso/pDC,0.07986773705336579
+N148 + N156 (50/50) [lin],lin,Neutro,T,0.03302203262532172
+N148 + N156 (50/50) [lin],lin,Neutro,B,0.0058968528746370635
+N148 + N156 (50/50) [lin],lin,Neutro,NK,0.06586202474834904
+N148 + N156 (50/50) [lin],lin,Neutro,Mono,0.042097152382784234
+N148 + N156 (50/50) [lin],lin,Neutro,Neutro,0.8270243132836901
+N148 + N156 (50/50) [lin],lin,Neutro,Baso/pDC,0.026097624085217853
+N148 + N156 (50/50) [lin],lin,Baso/pDC,T,0.01020408163265306
+N148 + N156 (50/50) [lin],lin,Baso/pDC,B,0.04040816326530612
+N148 + N156 (50/50) [lin],lin,Baso/pDC,NK,0.02020408163265306
+N148 + N156 (50/50) [lin],lin,Baso/pDC,Mono,0.26285714285714284
+N148 + N156 (50/50) [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+N148 + N156 (50/50) [lin],lin,Baso/pDC,Baso/pDC,0.47510204081632657
+N148 + SBL + N156,reg,T,T,0.8154728464419476
+N148 + SBL + N156,reg,T,B,0.03270131086142322
+N148 + SBL + N156,reg,T,NK,0.14245084269662922
+N148 + SBL + N156,reg,T,Mono,0.00625
+N148 + SBL + N156,reg,T,Neutro,0.0010416666666666667
+N148 + SBL + N156,reg,T,Baso/pDC,0.0020833333333333333
+N148 + SBL + N156,reg,B,T,0.2653846153846154
+N148 + SBL + N156,reg,B,B,0.35641025641025637
+N148 + SBL + N156,reg,B,NK,0.1
+N148 + SBL + N156,reg,B,Mono,0.07564102564102565
+N148 + SBL + N156,reg,B,Neutro,0.18974358974358974
+N148 + SBL + N156,reg,B,Baso/pDC,0.01282051282051282
+N148 + SBL + N156,reg,NK,T,0.31880252100840334
+N148 + SBL + N156,reg,NK,B,0.004464285714285714
+N148 + SBL + N156,reg,NK,NK,0.6218487394957983
+N148 + SBL + N156,reg,NK,Mono,0.013392857142857142
+N148 + SBL + N156,reg,NK,Neutro,0.0
+N148 + SBL + N156,reg,NK,Baso/pDC,0.04149159663865546
+N148 + SBL + N156,reg,Mono,T,0.0069915114825294476
+N148 + SBL + N156,reg,Mono,B,0.0
+N148 + SBL + N156,reg,Mono,NK,0.0018315018315018315
+N148 + SBL + N156,reg,Mono,Mono,0.8954947248360422
+N148 + SBL + N156,reg,Mono,Neutro,0.04143909982233336
+N148 + SBL + N156,reg,Mono,Baso/pDC,0.05424316202759316
+N148 + SBL + N156,reg,Neutro,T,0.032480490753716375
+N148 + SBL + N156,reg,Neutro,B,0.00259665320253895
+N148 + SBL + N156,reg,Neutro,NK,0.06698060066496303
+N148 + SBL + N156,reg,Neutro,Mono,0.05275682594638163
+N148 + SBL + N156,reg,Neutro,Neutro,0.8280163767757536
+N148 + SBL + N156,reg,Neutro,Baso/pDC,0.017169052656646422
+N148 + SBL + N156,reg,Baso/pDC,T,0.02040816326530612
+N148 + SBL + N156,reg,Baso/pDC,B,0.0
+N148 + SBL + N156,reg,Baso/pDC,NK,0.02020408163265306
+N148 + SBL + N156,reg,Baso/pDC,Mono,0.343265306122449
+N148 + SBL + N156,reg,Baso/pDC,Neutro,0.2012244897959184
+N148 + SBL + N156,reg,Baso/pDC,Baso/pDC,0.41489795918367345
+N148 + SBL + N156 [lin],lin,T,T,0.7877574906367042
+N148 + SBL + N156 [lin],lin,T,B,0.06540262172284644
+N148 + SBL + N156 [lin],lin,T,NK,0.13746488764044945
+N148 + SBL + N156 [lin],lin,T,Mono,0.00625
+N148 + SBL + N156 [lin],lin,T,Neutro,0.0020833333333333333
+N148 + SBL + N156 [lin],lin,T,Baso/pDC,0.0010416666666666667
+N148 + SBL + N156 [lin],lin,B,T,0.2012820512820513
+N148 + SBL + N156 [lin],lin,B,B,0.4076923076923077
+N148 + SBL + N156 [lin],lin,B,NK,0.1
+N148 + SBL + N156 [lin],lin,B,Mono,0.07564102564102565
+N148 + SBL + N156 [lin],lin,B,Neutro,0.18974358974358974
+N148 + SBL + N156 [lin],lin,B,Baso/pDC,0.02564102564102564
+N148 + SBL + N156 [lin],lin,NK,T,0.27153361344537813
+N148 + SBL + N156 [lin],lin,NK,B,0.03256302521008403
+N148 + SBL + N156 [lin],lin,NK,NK,0.6544117647058824
+N148 + SBL + N156 [lin],lin,NK,Mono,0.013392857142857142
+N148 + SBL + N156 [lin],lin,NK,Neutro,0.004464285714285714
+N148 + SBL + N156 [lin],lin,NK,Baso/pDC,0.023634453781512604
+N148 + SBL + N156 [lin],lin,Mono,T,0.005494505494505495
+N148 + SBL + N156 [lin],lin,Mono,B,0.0
+N148 + SBL + N156 [lin],lin,Mono,NK,0.0018315018315018315
+N148 + SBL + N156 [lin],lin,Mono,Mono,0.8840121953894409
+N148 + SBL + N156 [lin],lin,Mono,Neutro,0.03811059200280757
+N148 + SBL + N156 [lin],lin,Mono,Baso/pDC,0.0705512052817442
+N148 + SBL + N156 [lin],lin,Neutro,T,0.02889177405911393
+N148 + SBL + N156 [lin],lin,Neutro,B,0.0068889163667005555
+N148 + SBL + N156 [lin],lin,Neutro,NK,0.068711702799989
+N148 + SBL + N156 [lin],lin,Neutro,Mono,0.04081657186821642
+N148 + SBL + N156 [lin],lin,Neutro,Neutro,0.8273128303061944
+N148 + SBL + N156 [lin],lin,Neutro,Baso/pDC,0.027378204599785672
+N148 + SBL + N156 [lin],lin,Baso/pDC,T,0.01020408163265306
+N148 + SBL + N156 [lin],lin,Baso/pDC,B,0.040612244897959185
+N148 + SBL + N156 [lin],lin,Baso/pDC,NK,0.02020408163265306
+N148 + SBL + N156 [lin],lin,Baso/pDC,Mono,0.29326530612244894
+N148 + SBL + N156 [lin],lin,Baso/pDC,Neutro,0.19122448979591838
+N148 + SBL + N156 [lin],lin,Baso/pDC,Baso/pDC,0.44448979591836735

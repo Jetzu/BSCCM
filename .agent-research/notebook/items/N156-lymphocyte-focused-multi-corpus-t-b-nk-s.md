@@ -1,7 +1,7 @@
 # N156 · Lymphocyte-focused multi-corpus T/B/NK supervision with LymphoMNIST, S-BIAD452, and Cleanet A8
 
 type: exp · date: 2026-12-14 · status: open
-goal_effect: pending · scale: paradigm
+goal_effect: flat · scale: paradigm · value: 0.4406
 project: BSCCM
 
 ## Goal
@@ -22,11 +22,31 @@ Address the main failure mode identified on BSCCM and external cohorts — B-cel
 - **Novelty vs prior work:** First integration of `80,000` pure label-free brightfield `LymphoMNIST` (`T` vs `B`) images with simultaneous-stain `S-BIAD452` and 7-marker `Cleanet A8` to directly target lymphocyte subtype morphology (`B`, `T`, `NK`).
 
 ## Changes
+- Downloaded and packed `LymphoMNIST` (`80,000` brightfield B/CD4+ T/CD8+ T images: `64,000` train, `16,000` test) into `/p/scratch/hai_1421/bsccm/external/lymphomnist_pack/` via `BSCCM_pack_lymphomnist_cc.py`.
+- Wired `lymphomnist` (`active_cols=(0,1)`, `use_split=True`) and `dryad_tb` into `bsccm/ext_lineage.py` and `scripts/train_lf.py` (with ViT support + backward-compatible dynamic `DatasetAdapter` slots), verified in `tests/test_n156_lymph_packs.py` (`4 passed`).
+- Also verified `S-BIAD505` intact scenes `0..71` belong to Panel A (`CD45, CD3, CD4`) and extracted labels into `/p/scratch/hai_1421/bsccm/external/sbiad505_pack/labels.npz`; inspected Dryad `exp1.zip` (`18.2 GiB`) and declined it for supervised training (`395` manually annotated singlets, EBV lymphoblastoid B cell lines rather than resting primary B cells).
 
 ## Evidence
+- SLURM job `16007883` (`BSCCM_n156_lymph`, `COMPLETED 0:0`, `01:04:02`): `n156_cnxb_lymph_s{0,1}_{b10,b01}`.
+- BSCCM held-out cross-draw (`BSCCM_n156_bsccm_scores.csv`):
+  - `n156_lymph_ens2 [lin]` (Stage-1 multi-corpus without BSCCM polish): `min8 = 0.4245` (`+0.0233` vs Stage-1 `n149_s1_cnxb_ens3` `0.4012` and `+0.0144` vs Stage-2 `n149_s2_cnxb_ens3` `0.4101`), `mean8 = 0.6667`, `GOAL = 0.6963`, `HLA-DR = 0.4833` (`> N148-ConvNeXt3` `0.4782`), `CD123 = 0.5948`, `bal_raw = 0.6600` (`> N149-S1` `0.6485` and `N149-S2` `0.6461`), `macro_prauc = 0.6904`, `rec_NK = 0.6308`, `rec_Baso/pDC = 0.4647`.
+  - Cross-family combination `N148 + SBL + N156 [lin]`: `min8 = 0.4406` (`< 0.4478` GOAL bar -> `flat`), `mean8 = 0.6804`, `GOAL = 0.7072`, `HLA-DR = 0.4933`, `CD56 = 0.5427`, `CD123 = 0.6435`, `bal_raw = 0.6676`, `rec_NK = 0.6544` (`macro_prec [reg] = 0.6962`).
+- External held-out validation (`BSCCM_n156_ext_summary.csv`):
+  - **`LymphoMNIST` (`test`, `n = 16,000`, `T vs B`):** `bal_acc = 95.28%` (`Draw-1 arm`) / `95.11%` (`All-4 Ens.`), `macro_prauc = 0.9865`, `rec_T = 95.83%`, `rec_B = 94.95%`.
+  - **`S-BIAD452` (`sample2`, `n = 53,010` markers / `48,872` 5-lin):** **new all-time high `r_mean_9 = 0.7227`** (beats Single-Dataset Baseline `0.7203` and `N149` `0.7080`), **`CD19 = 0.4896`** (`+0.0715` vs `N149` `0.4181`; Draw-0 `0.4962`), `5-lineage bal_acc = 79.36%` (`Draw-1` vs `75.34%` `N149`), `rec_NK = 86.11%`, `rec_T = 71.73%`.
+  - **`Cleanet A8` (`HD BM 2`, `n = 5,215`, 7 markers):** `r_mean_7 = 0.4501` (beats `N149` ConvNeXt `0.4424` and Single-Dataset `0.4167`).
+- `plot-compare`: `.agent-research/plots/min8_2026-12-14_2025.png`
 
 ## Outcome
+FLAT on primary BSCCM `GOAL.md` `min8` (`0.4406` combined / `0.4245` standalone Stage-1 `< 0.4478` bar), yet sets new external `S-BIAD452` marker record (`r_mean_9 = 0.7227`, beating even the single-dataset specialist, with `CD19 +0.0715`), `95.28%` held-out `LymphoMNIST` `T vs B` accuracy, and strongly beats `N149-S1` on BSCCM + all 3 external cohorts — justifying a Stage-2 BSCCM polish (`N157`).
 
 ## Outputs
+- Code & tests: `bsccm/ext_lineage.py`, `scripts/train_lf.py`, `tests/test_n156_lymph_packs.py`
+- `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_{pack_lymphomnist,label_sbiad505}_cc.py`
+- `.agent-research/results/N156-lymphocyte-focused-multi-corpus-t-b-nk-s/BSCCM_n156_cnxb_lymph_cc.cmds`
+- `.agent-research/results/N156-lymphocyte-focused-multi-corpus-t-b-nk-s/BSCCM_score_n156_cc.py`
+- `.agent-research/results/N156-lymphocyte-focused-multi-corpus-t-b-nk-s/BSCCM_n156_{bsccm_scores,bsccm_confusion,bsccm_per_lineage,ext_summary,ext_markers,ext_confusion,plot}.csv`
+- `.agent-research/plots/min8_2026-12-14_2025.png`
 
 ## Next
+- Stage-2 BSCCM polish of `n156_cnxb_lymph` (`N157`) and full integration into the `N153`–`N155` Cross-Family Super-Ensemble once `N154` (`16006937`) completes.

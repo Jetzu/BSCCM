@@ -1,0 +1,163 @@
+dataset,model,true,pred,recall
+S-BIAD452,Single-Dataset Baseline,T,T,0.7843462628776879
+S-BIAD452,Single-Dataset Baseline,T,B,0.17548226509023024
+S-BIAD452,Single-Dataset Baseline,T,NK,0.036230380972135795
+S-BIAD452,Single-Dataset Baseline,T,Mono,0.003042245730484685
+S-BIAD452,Single-Dataset Baseline,T,Neutro,0.0008988453294613842
+S-BIAD452,Single-Dataset Baseline,B,T,0.08072100313479624
+S-BIAD452,Single-Dataset Baseline,B,B,0.572884012539185
+S-BIAD452,Single-Dataset Baseline,B,NK,0.30799373040752354
+S-BIAD452,Single-Dataset Baseline,B,Mono,0.0384012539184953
+S-BIAD452,Single-Dataset Baseline,B,Neutro,0.0
+S-BIAD452,Single-Dataset Baseline,NK,T,0.06311992786293959
+S-BIAD452,Single-Dataset Baseline,NK,B,0.059513074842200184
+S-BIAD452,Single-Dataset Baseline,NK,NK,0.8394950405770965
+S-BIAD452,Single-Dataset Baseline,NK,Mono,0.03787195671776375
+S-BIAD452,Single-Dataset Baseline,NK,Neutro,0.0
+S-BIAD452,Single-Dataset Baseline,Mono,T,0.0005274261603375527
+S-BIAD452,Single-Dataset Baseline,Mono,B,0.006856540084388186
+S-BIAD452,Single-Dataset Baseline,Mono,NK,0.003691983122362869
+S-BIAD452,Single-Dataset Baseline,Mono,Mono,0.9683544303797469
+S-BIAD452,Single-Dataset Baseline,Mono,Neutro,0.020569620253164556
+S-BIAD452,Single-Dataset Baseline,Neutro,T,6.638343069569835e-05
+S-BIAD452,Single-Dataset Baseline,Neutro,B,3.3191715347849174e-05
+S-BIAD452,Single-Dataset Baseline,Neutro,NK,3.3191715347849174e-05
+S-BIAD452,Single-Dataset Baseline,Neutro,Mono,0.006107275624004248
+S-BIAD452,Single-Dataset Baseline,Neutro,Neutro,0.9937599575146043
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),T,T,0.6054760423148724
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),T,B,0.26944617299315493
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),T,NK,0.11830187374680219
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),T,Mono,0.005185646131507986
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),T,Neutro,0.001590264813662449
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),B,T,0.16300940438871472
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),B,B,0.3894984326018809
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),B,NK,0.4036050156739812
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),B,Mono,0.04310344827586207
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),B,Neutro,0.0007836990595611285
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),NK,T,0.12984670874661858
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),NK,B,0.018034265103697024
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),NK,NK,0.8205590622182146
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),NK,Mono,0.030658250676284943
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),NK,Neutro,0.0009017132551848512
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Mono,T,0.002109704641350211
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Mono,B,0.002109704641350211
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Mono,NK,0.003691983122362869
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Mono,Mono,0.9588607594936709
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Mono,Neutro,0.03322784810126582
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Neutro,T,0.0
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Neutro,B,0.0
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Neutro,NK,9.957514604354753e-05
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Neutro,Mono,0.007069835369091874
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Neutro,Neutro,0.9928305894848646
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),T,T,0.4896632787111941
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),T,B,0.3022885984927055
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),T,NK,0.20424531563299453
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),T,Mono,0.003457097421005324
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),T,Neutro,0.00034570974210053237
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),B,T,0.10344827586206896
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),B,B,0.44905956112852663
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),B,NK,0.4106583072100313
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),B,Mono,0.03605015673981191
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),B,Neutro,0.0007836990595611285
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),NK,T,0.0721370604147881
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),NK,B,0.018034265103697024
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),NK,NK,0.8890892696122633
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),NK,Mono,0.020739404869251576
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),NK,Neutro,0.0
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Mono,T,0.0005274261603375527
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Mono,B,0.0026371308016877636
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Mono,NK,0.003691983122362869
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Mono,Mono,0.9825949367088608
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Mono,Neutro,0.010548523206751054
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Neutro,T,0.0
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Neutro,B,0.0
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Neutro,NK,6.638343069569835e-05
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Neutro,Mono,0.004812798725438131
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Neutro,Neutro,0.9951208178438662
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),T,T,0.70130678282514
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),T,B,0.19332088778261772
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),T,NK,0.0991495540344327
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),T,Mono,0.00470165249256724
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),T,Neutro,0.0015211228652423426
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),B,T,0.14184952978056425
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),B,B,0.44592476489028215
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),B,NK,0.3777429467084639
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),B,Mono,0.03369905956112853
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),B,Neutro,0.0007836990595611285
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),NK,T,0.09467989179440937
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),NK,B,0.020739404869251576
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),NK,NK,0.8602344454463481
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),NK,Mono,0.024346257889990983
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),NK,Neutro,0.0
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Mono,T,0.0015822784810126582
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Mono,B,0.0031645569620253164
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Mono,NK,0.003691983122362869
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Mono,Mono,0.9662447257383966
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Mono,Neutro,0.02531645569620253
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Neutro,T,0.0
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Neutro,B,6.638343069569835e-05
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Neutro,NK,6.638343069569835e-05
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Neutro,Mono,0.005443441317047265
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Neutro,Neutro,0.9944237918215614
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-1),T,T,0.9582786885245902
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-1),T,B,0.041721311475409834
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-1),B,T,0.05263157894736842
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-1),B,B,0.9473684210526315
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),T,T,0.7089123971513517
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),T,B,0.14851690520638872
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),T,NK,0.13482679941920764
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),T,Mono,0.006015349512549264
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),T,Neutro,0.001728548710502662
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),B,T,0.16379310344827586
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),B,B,0.3550156739811912
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),B,NK,0.43573667711598746
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),B,Mono,0.04467084639498432
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),B,Neutro,0.0007836990595611285
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),NK,T,0.109107303877367
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),NK,B,0.02164111812443643
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),NK,NK,0.8250676284941388
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),NK,Mono,0.04147880973850315
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),NK,Neutro,0.002705139765554554
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Mono,T,0.002109704641350211
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Mono,B,0.002109704641350211
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Mono,NK,0.004219409282700422
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Mono,Mono,0.9530590717299579
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Mono,Neutro,0.03850210970464135
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Neutro,T,3.3191715347849174e-05
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Neutro,B,0.0
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Neutro,NK,3.3191715347849174e-05
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Neutro,Mono,0.006538767923526288
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Neutro,Neutro,0.993394848645778
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-0),T,T,0.9278688524590164
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-0),T,B,0.07213114754098361
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-0),B,T,0.0581578947368421
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 Draw-0),B,B,0.9418421052631579
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),T,T,0.7172785729101846
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),T,B,0.1643504113945931
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),T,NK,0.11194081449215239
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),T,Mono,0.004770794440987347
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),T,Neutro,0.0016594067620825555
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),B,T,0.15047021943573669
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),B,B,0.3957680250783699
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),B,NK,0.4122257053291536
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),B,Mono,0.04075235109717868
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),B,Neutro,0.0007836990595611285
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),NK,T,0.08926961226330027
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),NK,B,0.017132551848512173
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),NK,NK,0.8611361587015329
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),NK,Mono,0.031559963931469794
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),NK,Neutro,0.0009017132551848512
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Mono,T,0.0010548523206751054
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Mono,B,0.0026371308016877636
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Mono,NK,0.003691983122362869
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Mono,Mono,0.9678270042194093
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Mono,Neutro,0.024789029535864978
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Neutro,T,3.3191715347849174e-05
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Neutro,B,0.0
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Neutro,NK,6.638343069569835e-05
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Neutro,Mono,0.005543016463090813
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Neutro,Neutro,0.9943574083908656
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 All 4),T,T,0.9527049180327869
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 All 4),T,B,0.04729508196721312
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 All 4),B,T,0.05052631578947368
+LymphoMNIST,Lymph-Focused Multi-Corpus (N156 All 4),B,B,0.9494736842105264

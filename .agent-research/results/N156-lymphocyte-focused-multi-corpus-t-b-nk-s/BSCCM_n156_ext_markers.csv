@@ -1,0 +1,97 @@
+dataset,model,marker,r
+S-BIAD452,Single-Dataset Baseline,CD15,0.949481760690049
+S-BIAD452,Single-Dataset Baseline,Siglec8,0.7163847525967058
+S-BIAD452,Single-Dataset Baseline,CD14,0.8005669506952781
+S-BIAD452,Single-Dataset Baseline,CD19,0.5296575997074476
+S-BIAD452,Single-Dataset Baseline,CD3,0.9016117887158759
+S-BIAD452,Single-Dataset Baseline,CD45,0.9453256306733773
+S-BIAD452,Single-Dataset Baseline,CD4,0.5814688432625593
+S-BIAD452,Single-Dataset Baseline,CD56,0.5795025265313131
+S-BIAD452,Single-Dataset Baseline,CD8,0.47899987812678724
+Cleanet A8,Single-Dataset Baseline,CD45,0.5504864850532103
+Cleanet A8,Single-Dataset Baseline,CD123,0.4060843065709993
+Cleanet A8,Single-Dataset Baseline,CD19,0.2696557466812719
+Cleanet A8,Single-Dataset Baseline,CD56,0.24167686045333556
+Cleanet A8,Single-Dataset Baseline,CD14,0.4381705411602049
+Cleanet A8,Single-Dataset Baseline,HLA-DR,0.5764701828218971
+Cleanet A8,Single-Dataset Baseline,CD3,0.4341956634409051
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD15,0.9436726133840414
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),Siglec8,0.6950203633165314
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD14,0.7829821335998648
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD19,0.41809461631530465
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD3,0.8555799861887659
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD45,0.9448203048701475
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD4,0.6570952549231311
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD56,0.5336489056063826
+S-BIAD452,Unified 5-Dataset ConvNeXt (N149),CD8,0.5410272617525906
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),CD45,0.5539084990968087
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),CD123,0.4413656981923764
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),CD19,0.2739494915595208
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),CD56,0.24165839558173144
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),CD14,0.5178669340138325
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),HLA-DR,0.6121372679952342
+Cleanet A8,Unified 5-Dataset ConvNeXt (N149),CD3,0.4556939104099952
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD15,0.953171002294601
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),Siglec8,0.7311162892862472
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD14,0.8042274175887231
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD19,0.3176269313014963
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD3,0.7858383666855463
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD45,0.9435887173440008
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD4,0.5517892048263263
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD56,0.5477456479993352
+S-BIAD452,SuperBloom-L Multi-Corpus (N151),CD8,0.48968330968411566
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),CD45,0.6568739637567796
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),CD123,0.4334534913299669
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),CD19,0.25952631229316836
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),CD56,0.2736973112736279
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),CD14,0.5689416039506378
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),HLA-DR,0.632510398383316
+Cleanet A8,SuperBloom-L Multi-Corpus (N151),CD3,0.5064279221946437
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD15,0.9463075989205425
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),Siglec8,0.706232768724244
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD14,0.800937988340183
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD19,0.45194546170128225
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD3,0.8793489051818121
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD45,0.9467142388717916
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD4,0.6321038069234866
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD56,0.5515380638262896
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-1),CD8,0.5304489932968266
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),CD45,0.5903516470453114
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),CD123,0.43749507385349773
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),CD19,0.2671517613991112
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),CD56,0.22560451629103873
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),CD14,0.5118280783092817
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),HLA-DR,0.6219094268737619
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-1),CD3,0.4713194675857881
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD15,0.9407750257642427
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),Siglec8,0.6626183847006213
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD14,0.7728327171436868
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD19,0.4961553528490434
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD3,0.8699822499298626
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD45,0.9395116820711215
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD4,0.6765301643729749
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD56,0.4986665707940791
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 Draw-0),CD8,0.5293082376406181
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),CD45,0.473478899673343
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),CD123,0.4298946310657144
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),CD19,0.19892006707693194
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),CD56,0.24302483642735778
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),CD14,0.516439990320099
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),HLA-DR,0.5964590114988293
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 Draw-0),CD3,0.39797900078215676
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD15,0.9454319819056248
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),Siglec8,0.688138091834299
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD14,0.794924954030711
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD19,0.489624164814118
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD3,0.8824930309567308
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD45,0.9458559182405064
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD4,0.6781320780090573
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD56,0.5390514154692693
+S-BIAD452,Lymph-Focused Multi-Corpus (N156 All 4),CD8,0.54089607728472
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),CD45,0.5701376781266609
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),CD123,0.451634035695769
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),CD19,0.2592639203142921
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),CD56,0.24184001667130367
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),CD14,0.5328438708030446
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),HLA-DR,0.6286674672054393
+Cleanet A8,Lymph-Focused Multi-Corpus (N156 All 4),CD3,0.4666367241427505
