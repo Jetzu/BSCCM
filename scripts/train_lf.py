@@ -109,6 +109,8 @@ ap.add_argument('--ext-anneal-min', type=float, default=0.15, help='N149: final 
 ap.add_argument('--save-ext-eval', type=int, default=0, help='N149: evaluate and save held-out validation predictions across all external datasets')
 ap.add_argument('--init-trunk-from', default='', help='N149: ckpt.pt from Stage-1 multi-corpus run -> load matching enc/reg/lin/c3/c10/dataset_adapter EMA weights')
 ap.add_argument('--grad-ckpt', type=int, default=0, help='N151: enable gradient checkpointing on timm backbone (0 = off)')
+ap.add_argument('--vit-img-size', type=int, default=0, help='N154: override native img_size for RoPE DINOv3/SuperBloom ViT backbones (0 = default)')
+ap.add_argument('--wf-gar-targets', default='', help='N155: comma-separated target names to apply --wf-gar to ("" = all targets)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -167,6 +169,12 @@ if WF_GAR:
     if not (np.isfinite(a.wf_cos) and a.wf_cos >= 0.0): ap.error('--wf-cos must be finite and nonnegative')
     if a.fov_batch <= 0 or a.head != 'mse' or a.panel_head or a.fov_re > 0:
         ap.error('--wf-gar requires --fov-batch > 0 and plain --head mse without --panel-head / --fov-re')
+if a.wf_gar_targets and not WF_GAR:
+    ap.error('--wf-gar-targets requires --wf-gar > 0')
+if a.vit_img_size < 0:
+    ap.error('--vit-img-size must be >= 0')
+if a.vit_img_size > 0 and (a.arch not in ('superbloom_l', 'dinov3_s', 'dinov3_b') or a.vit_img_size % 16 != 0):
+    ap.error('--vit-img-size > 0 requires superbloom_l|dinov3_s|dinov3_b and must be divisible by 16')
 if not (np.isfinite(a.timm_drop_path) and 0.0 <= a.timm_drop_path < 1.0):
     ap.error('--timm-drop-path must be in [0, 1)')
 if not (np.isfinite(a.led_drop) and 0.0 <= a.led_drop < 0.8):
@@ -324,6 +332,14 @@ if NNEW:
     FOV_INDEX = torch.full((len(Y),), -1, dtype=torch.long, device=DEVICE)
     FOV_INDEX[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(_fi, device=DEVICE)
     TARGET_WEIGHT = torch.ones(K, device=DEVICE); TARGET_WEIGHT[names.index('autofl')] = a.w_autofl
+WF_GAR_MASK = None
+if WF_GAR and a.wf_gar_targets:
+    _wft = [t.strip() for t in a.wf_gar_targets.split(',') if t.strip()]
+    _unknown_wft = [t for t in _wft if t not in names]
+    if _unknown_wft:
+        ap.error(f'--wf-gar-targets unknown targets: {_unknown_wft}')
+    WF_GAR_MASK = torch.tensor([n in _wft for n in names], dtype=torch.bool, device=DEVICE)
+    print(f'N155 selective wf_gar targets: {_wft}', flush=True)
 nin = len(chan_list(a.channels)) + a.phase
 Wt_ = np.ones(Y.shape, np.float32)
 if a.tail_weight > 0:   # fine-grained: up-weight rare marker values (density^-alpha in 60 bins over [-4, 4], per batch x target, clipped [.2, 10], mean 1)
@@ -647,7 +663,7 @@ SSL = bool(a.init_ssl)
 from bsccm.encoders import ARCHS as _N053, LFBackbone
 if a.arch in _N053:   # N053: pretrained ViT/ConvNeXt with a learned per-LED gate and a 24-channel patch embedding
     if SSL or a.stem != 'std' or a.adabn: ap.error('N053 archs: no --init-ssl / --stem / --adabn')
-    net = LFBackbone(a.arch, nin, a.drop_path)
+    net = LFBackbone(a.arch, nin, a.drop_path, img_size=a.vit_img_size)
 else: net = timm.create_model(a.arch, pretrained=False, num_classes=0, in_chans=48 if SSL else nin, **({'drop_path_rate': a.timm_drop_path} if a.timm_drop_path > 0 else {}))
 if SSL:
     assert a.channels == 'all' and a.phase == 1, 'SSL init expects all 23 LED + phase'
@@ -1208,10 +1224,13 @@ def _run_args():
     if not a.save_ext_eval: args.pop('save_ext_eval')
     if not a.init_trunk_from: args.pop('init_trunk_from')
     if not a.grad_ckpt: args.pop('grad_ckpt')
+    if not a.vit_img_size: args.pop('vit_img_size')
     if not COEXP:   # N132
         for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
     if not WF_GAR:
-        for key in ('wf_gar', 'wf_cos'): args.pop(key)
+        for key in ('wf_gar', 'wf_cos', 'wf_gar_targets'): args.pop(key)
+    elif not a.wf_gar_targets:
+        args.pop('wf_gar_targets')
     if a.timm_drop_path == 0.0: args.pop('timm_drop_path')
     if a.led_drop == 0.0: args.pop('led_drop')
     if a.ema == 0.0: args.pop('ema')
@@ -1252,7 +1271,8 @@ _NEW_DEFAULTS.update(head_mlp=0)   # N144
 _NEW_DEFAULTS.update(pair_mode='', pair_bag='1')   # N145
 _NEW_DEFAULTS.update(ext_lin_packs='', ext_lin_packs_w=0.0)   # N146
 _NEW_DEFAULTS.update(ext_cleanet_test_donors='', ext_bbbc_val_donors='', dataset_film=0, dataset_film_l2=1e-3,
-                     ext_anneal='', ext_anneal_min=0.15, save_ext_eval=0, init_trunk_from='', grad_ckpt=0)   # N149/N151
+                     ext_anneal='', ext_anneal_min=0.15, save_ext_eval=0, init_trunk_from='', grad_ckpt=0,
+                     vit_img_size=0, wf_gar_targets='')   # N149/N151/N154/N155
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1359,11 +1379,22 @@ for ep in range(ep0, a.epochs):
             if 'readout' in model: fit_p = model['readout'](p, l3, FOV_INDEX[gg], SLIDE_INDEX[gg])
             mse = (fit_p - y).square()
             value = model['reg'].cell_loss(_last_h[3], y) + a.hl_mse * mse if a.head == 'hlgauss' else mse
-            reg = masked_mean(value, m, wt, TARGET_WEIGHT)
-            if WF_GAR:   # N134/N137: blend global MSE anchor with O(N) within-FOV GAR centered MSE (+ optional cosine)
-                _wf = within_fov_gar_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT, cos_w=a.wf_cos)
-                reg = (1.0 - a.wf_gar) * reg + a.wf_gar * _wf
-                wf_sum += float(_wf.detach())
+            if WF_GAR and WF_GAR_MASK is not None:   # N155: selective within-FOV GAR on noisy targets only; global MSE on clean targets
+                _mw = m * wt
+                _mse_k = (value * _mw).sum(0) / _mw.sum(0).clamp_min(1e-6)
+                _wf_k, _wf_ok = within_fov_gar_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT, cos_w=a.wf_cos, return_per_target=True)
+                _use_wf = WF_GAR_MASK & _wf_ok
+                _comb_k = torch.where(_use_wf, (1.0 - a.wf_gar) * _mse_k + a.wf_gar * _wf_k, _mse_k)
+                _act_w = m.any(0).to(p.dtype) * TARGET_WEIGHT.to(p.dtype)
+                reg = (_comb_k * _act_w).sum() / _act_w.sum().clamp_min(1e-6)
+                if _use_wf.any():
+                    wf_sum += float(_wf_k[_use_wf].mean().detach())
+            else:
+                reg = masked_mean(value, m, wt, TARGET_WEIGHT)
+                if WF_GAR:   # N134/N137: blend global MSE anchor with O(N) within-FOV GAR centered MSE (+ optional cosine)
+                    _wf = within_fov_gar_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT, cos_w=a.wf_cos)
+                    reg = (1.0 - a.wf_gar) * reg + a.wf_gar * _wf
+                    wf_sum += float(_wf.detach())
             if a.head == 'twopart': reg = reg + a.gate_w * model['reg'].gate_loss(_last_h[3], y, m, wt, TARGET_WEIGHT)
             if 'readout' in model: reg = reg + model['readout'].penalty(a.fov_re, a.re_shrink, TARGET_WEIGHT)
             if a.pair_loss: reg = reg + a.pair_loss * pair_difference_loss(p, y, m, FOV_INDEX[gg], TARGET_WEIGHT, gg)

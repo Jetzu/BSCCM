@@ -35,15 +35,19 @@ class LEDGate(nn.Module):
 
 
 class LFBackbone(nn.Module):
-    def __init__(s, arch, in_chans=24, drop_path=0.1):
+    def __init__(s, arch, in_chans=24, drop_path=0.1, img_size=0):
         super().__init__()
         if arch not in ARCHS: raise SystemExit(f'unknown N053 arch {arch}')
+        if img_size and arch not in ('dinov3_s', 'dinov3_b', 'superbloom_l'):
+            raise ValueError(f'img_size override is only supported for RoPE DINOv3/SuperBloom backbones, got {arch}')
         s.arch, s.gate = arch, LEDGate(in_chans)
         s._orig_patch_proj_w = None
         s._orig_patch_proj_b = None
         if arch in ('dinov3_s', 'dinov3_b'):
             repo = {'dinov3_s': 'vit_small_patch16_dinov3.lvd1689m', 'dinov3_b': 'vit_base_patch16_dinov3.lvd1689m'}[arch]
-            s.size = 256
+            s.size = int(img_size) if img_size else 256
+            if s.size <= 0 or s.size % 16 != 0:
+                raise ValueError(f'{arch} img_size must be a positive multiple of 16, got {s.size}')
             s.net = timm.create_model(repo.split('.')[0], pretrained=True, num_classes=0, in_chans=in_chans, img_size=s.size,
                                       drop_path_rate=drop_path, pretrained_cfg_overlay=dict(file=_snapshot(repo)))
         elif arch == 'dinobloom_b':
@@ -56,8 +60,10 @@ class LFBackbone(nn.Module):
             missing, unexpected = s.net.load_state_dict(sd, strict=False)
             if missing or unexpected: raise SystemExit(f'DinoBloom-B load mismatch: missing {missing} unexpected {unexpected}')
         elif arch == 'superbloom_l':
-            s.size = 224
-            s.net = timm.create_model('vit_large_patch16_dinov3', pretrained=False, num_classes=0, img_size=224, in_chans=in_chans,
+            s.size = int(img_size) if img_size else 224
+            if s.size <= 0 or s.size % 16 != 0:
+                raise ValueError(f'superbloom_l img_size must be a positive multiple of 16, got {s.size}')
+            s.net = timm.create_model('vit_large_patch16_dinov3', pretrained=False, num_classes=0, img_size=s.size, in_chans=in_chans,
                                       drop_path_rate=drop_path)
             raw = torch.load(SUPERBLOOM_L_CKPT, map_location='cpu', weights_only=False)['teacher']
             sd = {}

@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 
-def within_fov_gar_loss(p, y, mask, fov, target_weight, min_n=4, cos_w=0.5):
+def within_fov_gar_loss(p, y, mask, fov, target_weight, min_n=4, cos_w=0.5, return_per_target=False):
     """O(B*K) within-FOV centered MSE + cos_w * within-FOV cosine direction loss (GAR, ICML 2025).
 
     Analytically invariant to arbitrary per-FOV additive label offsets b_{f,k}.
@@ -53,6 +53,8 @@ def within_fov_gar_loss(p, y, mask, fov, target_weight, min_n=4, cos_w=0.5):
         cos_k = ((1.0 - cos_f) * ok_cos).sum(0) / ok_cos.sum(0).clamp_min(1.0)
         has_cos = (ok_cos.sum(0) > 0).to(dtype=p.dtype)
         per_k = per_k + float(cos_w) * cos_k * has_cos
+    if return_per_target:
+        return per_k, (n_ok_k > 0)
     active = (n_ok_k > 0).to(dtype=p.dtype) * target_weight.to(dtype=p.dtype)
     denom = active.sum()
     if float(denom.detach()) <= 0.0:
