@@ -1,0 +1,17 @@
+# N152 Review 3 Diagnosis: Where the Gap Lives (Red-Team Audited)
+
+## Verified Root Causes Across `N146–N151`
+1. **Label-noise ceiling on BSCCM `CD19` (`K054` / `K049`) bounds the `min8` objective:** Unstained-null reliability (`K054`) caps single-marker `CD19` `r` at `~0.75` (`conservative ~0.42`), per-FOV background disagreement leaves `CD19` agreement at `r = 0.24–0.43`, and `b01 CD19` contains only `n = 10/722` (`1.39%`) uncensored gated B cells (`35%` antibody dilution, `K049`). Across `N148-ConvNeXt3`, `100%` of the `9` misclassified `B -> Neutro` cells (`7/39` on `b10`, `2/10` on `b01`, mean `19.0%` rate) come from just `5` FOVs. Meanwhile `HLA-DR` (`0.499` vs ceiling `0.962`) and `CD123` (`0.654` vs ceiling `0.980`) remain genuinely model-limited, and on clean-label `Cleanet A8` (`HD BM 2`) `SuperBloom-L Multi-Corpus` surged `+0.0592` (`0.4167 -> 0.4759`).
+
+2. **Coarse `14×14` patch grid, missing cross-slide regularization, and batch-unstable `LED119` weighting limit `SuperBloom-L` (`agents/red_team.md`):**
+   - Verified in `timm` (`Eva`): `SuperBloom-L` (`vit_large_patch16_dinov3`, `img_size=224`) **already** mean-pools all `196` patch tokens (`global_pool='avg'`, `num_prefix_tokens=5`), NOT `[CLS]`-only (earlier draft corrected). Its apparent `w_cv = 0.080–0.121` vs `Cytoland` `0.340` is largely a `122x` init-norm ratio (`1.6012` vs `0.0131`), and `SBL` already learned `(DF_90, DF_85, LED119)` as top-3 channels; blindly raising stem LR risks overfitting draw-varying `LED119` (`N053` `enc_lr=1.0` hurt `GOAL -0.0207`).
+   - Instead, `SuperBloom-L`'s weaker `b01 CD123` (`0.524` vs `N148-L 0.640`) and weaker `lin` head (`macro_prauc 0.6528`, `ap_B 0.3831`, `ap_Baso 0.2901` vs `N148` `0.6931`/`0.4675`/`0.4095`) stem from: (a) coarse `16×16` patches over `224px` (`14×14` tokens) blurring small granules, (b) zero `--fft-mix` / `--slide-coral` / `--diag-aug` (`slide_ctrl` jumped to `0.0489`), and (c) top-3 reliance on batch-varying `LED119` (`K049`).
+
+3. **Transductive vs Inductive Ensembling (`agents/red_team.md`):**
+   - `SuperBloom-L` provides real orthogonal errors vs `ConvNeXt-B` (`resid_r = 0.9092`), lifting `ConvNeXt3 + SBL (50/50)` to `min8 = 0.4383` and `Plain-5 + CrossFamily-ViTL` to `mean8 = 0.6827` / `GOAL = 0.7090`.
+   - Crucially, the initial diagnostic sweep's `0.6869 bal_raw` jump relied on per-test-draw Z-scoring (`z_col(P)`). Under **strictly source-draw `Y[tr]` normalization** (`fuse_srcY_normP`), `N148 + SBL (w_vit=0.35)` reaches `bal_raw = 0.6709` (`0.6957` `macro_prauc`, `min8 = 0.4402`) — proving why strictly **source-draw-only (`oof_preds` / `train_preds`)** stacking + Stage-2 `SuperBloom-L` adaptation (`N153`) are needed rather than test-batch Z-scoring.
+
+## What Would Falsify This Diagnosis
+1. **High-res + Slide-Regularized `SuperBloom-L` (`N154`):** Increasing token resolution `224 -> 448` (`28×28` = 4× tokens) + `--drop-led LED119` + `--fft-mix 0.5 --slide-coral 0.02 --drop-path 0.25` (with `--led-drop 0.0`) fails to raise `b01 CD123` / `Baso/pDC` / `B` AP and single-model `mean8` (`> 0.6560`).
+2. **Stage-2 Multi-Corpus Polish + Source-Calibrated Blending (`N153`):** Warm-starting from `n151_sbl_mc` and source-calibrating `ConvNeXt + SBL` fails to beat `N148-ConvNeXt3` on BSCCM `macro_prauc` (`0.6931`), `min8` (`0.4335`), and `N142-A` `bal_raw` (`0.6747`).
+3. **FOV-Noise-Invariant Loss + Cleanet `HLA-DR` Prior (`N155`):** Splitting `within-FOV GAR` on noisy `CD19`/`CD56` + Cleanet `HLA-DR` co-expression prior fails to lift `CD19`/`min8` or `HLA-DR` beyond `N148`/`N151`.

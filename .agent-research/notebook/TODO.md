@@ -91,3 +91,9 @@
 - Split `[z_shared, z_LF-only]` 3-instrument encoder across multi-donor S-BIAD452 + PBMC-gated Cleanet + BSCCM (~4.0 GPU-h).
 - Cross-optical-modality masked high-NA DF / phase Laplacian reconstruction SSL (~7.0 GPU-h; contingent on N129 final score).
 - **Goal re-scoping decision for user (Review #2):** `min8 >= 0.80` is blocked unconditionally on raw v10 `CD19`/`CD56` (`N126` `r_max <= 0.749/0.763`) and cross-donor `S-BIAD452` (`0.451-0.540`). Present 3 re-scoping options: (1) cross-donor jointly-measured `S-BIAD452` + `Cleanet` marker alignment + BSCCM 6-lineage classification (`bal_acc`, `PR-AUC`, `pair_mean`), (2) `min` over model-limited BSCCM markers (`HLA-DR, CD123, CD45, CD3`) + `wf_min8` (`> 0.52`), or (3) explicit v11 local-background relabeling of `CD19`/`CD56` validated against unstained null + external flow.
+
+## Parked by review N152 (2026-12-14; results/N152-review-3-min8-and-6-lineage-classificati/ideas.md)
+- Cross-family (`ConvNeXt <-> SuperBloom-L`) unlabeled-source distillation restricted to clean targets (`HLA-DR`, `CD123`, `CD45`, `CD3`, `CD14`, `CD16`, `lin`) (~4 GPU-h).
+- Physics-aligned 3-ch optical basis `[BF, DF, |DPC|]` + DOFA illumination-coordinate optical adapter / radial-shell pooling (`~8 GPU-h`).
+- Cross-Illumination Optical Transfer (CIOT) + `S-BIAD4278` Remoscope 22-donor whole-blood SSL (`~12+ GPU-h`).
+- Prototype-anchored GMM-MoE unified marker/lineage decoder initialized from Cleanet/S-BIAD452 cluster means (`~3 GPU-h`).
