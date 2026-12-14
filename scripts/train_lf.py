@@ -852,10 +852,18 @@ if a.init_trunk_from:   # N149: warm-start Stage-2 BSCCM fine-tune from Stage-1 
         raise AssertionError(f'Inductive guard: Stage-1 checkpoint protocol {_tk_proto!r} != Stage-2 {a.protocol!r}')
     _tk_sd = _tk['ema']['shadow'] if ('ema' in _tk and isinstance(_tk['ema'], dict) and 'shadow' in _tk['ema']) else _tk['m']
     _msd = model.state_dict()
-    _load = {k: v for k, v in _tk_sd.items() if k.startswith(('enc.', 'reg.', 'lin.', 'c3.', 'c10.', 'dataset_adapter.')) and k in _msd and tuple(v.shape) == tuple(_msd[k].shape)}
+    _load = {}
+    for k, v in _tk_sd.items():
+        if not k.startswith(('enc.', 'reg.', 'lin.', 'c3.', 'c10.', 'dataset_adapter.')) or k not in _msd:
+            continue
+        if tuple(v.shape) == tuple(_msd[k].shape):
+            _load[k] = v
+        elif k.startswith('dataset_adapter.') and v.ndim == 2 and _msd[k].ndim == 2 and tuple(v.shape[1:]) == tuple(_msd[k].shape[1:]) and v.shape[0] >= _msd[k].shape[0]:
+            _load[k] = v[:_msd[k].shape[0]]
     _loaded_prefixes = {k.split('.')[0] for k in _load}
     assert 'enc' in _loaded_prefixes and 'reg' in _loaded_prefixes, f'init-trunk-from missing core weights: {_loaded_prefixes}'
     if LIN: assert 'lin' in _loaded_prefixes, 'init-trunk-from missing lin head weights'
+    if a.dataset_film: assert 'dataset_adapter' in _loaded_prefixes, 'init-trunk-from missing dataset_adapter weights'
     model.load_state_dict(_load, strict=False)
     print(f'N149 init-trunk-from {a.init_trunk_from}: loaded {len(_load)}/{len(_msd)} tensors (prefixes={sorted(_loaded_prefixes)})', flush=True)
 if a.head == 'hlgauss': model['reg'] = HLGauss(NF, Y[tr], Mk[tr]).to(DEVICE)
