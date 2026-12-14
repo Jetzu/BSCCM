@@ -1,0 +1,147 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_0959.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_0959.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_0959.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_0959.md",
+ "created": "2026-12-14T09:59:55",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--csv",
+  ".agent-research/results/N150-cross-family-calibrated-foundation-backb/BSCCM_n150_plot.csv",
+  "--metric",
+  "min8",
+  "--baseline",
+  "n148_cnxb_lin",
+  "--item",
+  "N150"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N150-cross-family-calibrated-foundation-backb/BSCCM_n150_plot.csv",
+ "notes": {
+  "item": "N150",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n148_cnxb_lin",
+    "n142a_lin",
+    "n150_cyt_lin",
+    "n150_dv3_lin",
+    "n150_dbl_lin"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F"
+   ],
+   "n": [
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.4119834319980849,
+    0.39198449140664104,
+    0.31383961181237185,
+    0.30524523728321895,
+    0.2669089000873889
+   ],
+   "sd": [
+    0.027543799585622166,
+    0.0030161331276130584,
+    0.0035277335289757112,
+    0.020788175066005676,
+    0.011902527780374863
+   ],
+   "median": [
+    0.41875944387331554,
+    0.39353515622455193,
+    0.31383961181237185,
+    0.30524523728321895,
+    0.2669089000873889
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.335171339030461,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Hedges g",
+     "effect": -0.8165820191991,
+     "p_holm": 0.335171339030461,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n142a_lin",
+     "reference": "n148_cnxb_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.023056639191777653,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -3.160882026802801,
+     "p_holm": 0.056569835978199576,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n150_cyt_lin",
+     "reference": "n148_cnxb_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.018856611992733193,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -3.0452258148688793,
+     "p_holm": 0.056569835978199576,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n150_dv3_lin",
+     "reference": "n148_cnxb_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.004897081651042891,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -4.486699328047998,
+     "p_holm": 0.019588326604171563,
+     "stars": "*",
+     "a": "n148_cnxb_lin",
+     "b": "n150_dbl_lin",
+     "reference": "n148_cnxb_lin"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

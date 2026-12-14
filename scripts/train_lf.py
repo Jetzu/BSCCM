@@ -108,6 +108,7 @@ ap.add_argument('--ext-anneal', default='', choices=['', 'cosine'], help='N149: 
 ap.add_argument('--ext-anneal-min', type=float, default=0.15, help='N149: final multiplier for --ext-anneal cosine')
 ap.add_argument('--save-ext-eval', type=int, default=0, help='N149: evaluate and save held-out validation predictions across all external datasets')
 ap.add_argument('--init-trunk-from', default='', help='N149: ckpt.pt from Stage-1 multi-corpus run -> load matching enc/reg/lin/c3/c10/dataset_adapter EMA weights')
+ap.add_argument('--grad-ckpt', type=int, default=0, help='N151: enable gradient checkpointing on timm backbone (0 = off)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -136,11 +137,12 @@ if DENSE:
     if not (a.arch.startswith('resnet') or a.arch == 'cytoland'):
         ap.error('--dense-aux requires a supported NCHW pre-pool spatial map (resnet family or cytoland); token-only dinov3/dinobloom unsupported')
     from bsccm.dense_aux import DenseDecoder, DenseTargets, pooled_with_spatial, roll_batch, align_target, dense_mse
+_EXT_VIT_ARCHS = ('superbloom_l', 'dinobloom_l')
 EXT = bool(a.ext_ifc)
 if EXT:
     if a.adabn: ap.error('--ext-ifc is incompatible with --adabn (source-specific BN statistics)')
-    if a.arch not in ('resnet50', 'convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:   # N128/N132: + convnext_base/large
-        ap.error('--ext-ifc requires --arch resnet50|convnext_base|convnext_large --init-ssl PATH --channels all --phase 1')
+    if not ((a.arch in ('resnet50', 'convnext_base', 'convnext_large') and a.init_ssl) or a.arch in _EXT_VIT_ARCHS) or a.channels != 'all' or a.phase != 1:   # N128/N132/N151
+        ap.error('--ext-ifc requires --arch resnet50|convnext_base|convnext_large --init-ssl PATH (or superbloom_l|dinobloom_l) --channels all --phase 1')
     if a.head != 'mse' or a.panel_head:
         ap.error('--ext-ifc requires the unchanged linear --head mse without --panel-head')
     if not np.isfinite(a.ext_w) or a.ext_w < 0: ap.error('--ext-w must be finite and nonnegative')
@@ -148,8 +150,8 @@ EXT_CL = bool(a.ext_cleanet)   # N132
 if EXT_CL:
     if a.adabn or a.include_gs or a.dann > 0 or a.decomp_sources or a.shared_latent:
         ap.error('--ext-cleanet is incompatible with --adabn/--include-gs/--dann/--decomp-sources/--shared-latent')
-    if a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
-        ap.error('--ext-cleanet requires --arch convnext_base|convnext_large --init-ssl PATH --channels all --phase 1')
+    if not ((a.arch in ('convnext_base', 'convnext_large') and a.init_ssl) or a.arch in _EXT_VIT_ARCHS) or a.channels != 'all' or a.phase != 1:
+        ap.error('--ext-cleanet requires --arch convnext_base|convnext_large --init-ssl PATH (or superbloom_l|dinobloom_l) --channels all --phase 1')
     if a.head != 'mse' or a.panel_head or a.dual_zoom > 1:
         ap.error('--ext-cleanet requires plain linear or ResMLP --head mse without --panel-head / --dual-zoom')
     if not np.isfinite(a.ext_cleanet_w) or a.ext_cleanet_w < 0: ap.error('--ext-cleanet-w must be finite and nonnegative')
@@ -650,6 +652,8 @@ else: net = timm.create_model(a.arch, pretrained=False, num_classes=0, in_chans=
 if SSL:
     assert a.channels == 'all' and a.phase == 1, 'SSL init expects all 23 LED + phase'
     net.load_state_dict(torch.load(a.init_ssl, map_location='cpu', weights_only=True), strict=True); print('init from SSL', a.init_ssl, flush=True)
+if a.grad_ckpt:
+    (net.net if a.arch in _N053 else net).set_grad_checkpointing(True); print('N151 grad_ckpt enabled', flush=True)
 if a.stem == 'nomaxpool': net.maxpool = nn.Identity()   # stride 2 instead of 4 before layer1 (weights unchanged)
 NF = net.num_features * (2 if a.dual_zoom > 1 else 1)
 if a.bottleneck or a.bottleneck_init:   # N087 D2: low-dimensional projection layer before the heads
@@ -687,6 +691,8 @@ if EXT:
     with torch.random.fork_rng(devices=[]):
         torch.set_rng_state(_ext_init_gen.get_state())
         if a.arch == 'resnet50': model['ifc_stem'] = nn.Conv2d(3, 64, kernel_size=7, stride=2, padding=3, bias=False).to(DEVICE)
+        elif a.arch in _EXT_VIT_ARCHS:
+            model['ifc_stem'] = net.make_ext_patch_embed(3).to(DEVICE)
         else:   # N128: ConvNeXt patchify stem (bsccm/decomp.py)
             from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
             model['ifc_stem'] = convnext_ifc_stem(net).to(DEVICE)
@@ -697,6 +703,8 @@ if EXT:
     with torch.no_grad():
         _bf_rows = [i for i, c in enumerate(CH) if c == 0]
         if a.arch == 'resnet50': model['ifc_stem'].weight.copy_(net.conv1.weight[:, _bf_rows].mean(1, keepdim=True).expand(-1, 3, -1, -1))
+        elif a.arch in _EXT_VIT_ARCHS:
+            ifc.identity['stem_init'] = f'native pretrained 3-ch {a.arch} PatchEmbed (no rescaling)'
         else: init_convnext_ifc_stem(model['ifc_stem'], net, _bf_rows); ifc.identity['stem_init'] += '; ConvNeXt patchify conv: bias copied (N128)'
     IFC_SHARED = ['CD14', 'CD19', 'CD3', 'CD45', 'CD56']
     IFC_ONLY = ['CD15', 'Siglec8', 'CD4', 'CD8']
@@ -738,14 +746,20 @@ if EXT:
                 for key in BN_KEYS:
                     bn._buffers[key], bn._buffers['ifc_' + key] = bn._buffers['ifc_' + key], bn._buffers[key]
 if EXT_CL:   # N132: Cleanet A8 3-ch stem (LightLoss, FSC, SSC) + 7-marker per-dataset affine on shared model['reg']
-    from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
     with torch.random.fork_rng(devices=[]):
         torch.set_rng_state(_cl_init_gen.get_state())
-        model['cleanet_stem'] = convnext_ifc_stem(net).to(DEVICE)
+        if a.arch in _EXT_VIT_ARCHS:
+            model['cleanet_stem'] = net.make_ext_patch_embed(3).to(DEVICE)
+        else:
+            from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
+            model['cleanet_stem'] = convnext_ifc_stem(net).to(DEVICE)
         _cl_init_gen.set_state(torch.get_rng_state())
     with torch.no_grad():
-        _bf_rows_cl = [i for i, c in enumerate(CH) if c == 0]
-        init_convnext_ifc_stem(model['cleanet_stem'], net, _bf_rows_cl)
+        if a.arch in _EXT_VIT_ARCHS:
+            cl_data.identity['stem_init'] = f'native pretrained 3-ch {a.arch} PatchEmbed'
+        else:
+            _bf_rows_cl = [i for i, c in enumerate(CH) if c == 0]
+            init_convnext_ifc_stem(model['cleanet_stem'], net, _bf_rows_cl)
     CL_REG_ROWS = [names.index('single:' + n) for n in CLEANET_MARKERS]
     _cl_affine = []
     for _ij, (_marker, _j) in enumerate(zip(CLEANET_MARKERS, CL_REG_ROWS)):
@@ -929,6 +943,7 @@ if EXT:
     def fwd_ifc(x, src=None, return_h=False):   # N128/N140: src = IFC source ids (-1 / None = unseen sample)
         def features(xx):
             enc = model['enc']
+            if a.arch in _EXT_VIT_ARCHS: return enc.forward_ext(xx, model['ifc_stem'])
             if a.arch != 'resnet50': return convnext_ifc_features(enc, model['ifc_stem'], xx)   # N128
             h = model['ifc_stem'](xx.contiguous(memory_format=torch.channels_last))
             h = enc.maxpool(enc.act1(enc.bn1(h)))
@@ -1039,7 +1054,7 @@ if EXT_CL:   # N132: Cleanet A8 prep + forward + masked MSE on 7 overlapping BSC
 
     def fwd_cleanet(x):
         with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
-            h = convnext_ifc_features(model['enc'], model['cleanet_stem'], x)
+            h = model['enc'].forward_ext(x, model['cleanet_stem']) if a.arch in _EXT_VIT_ARCHS else convnext_ifc_features(model['enc'], model['cleanet_stem'], x)
         h = h.float()
         if a.dataset_film: h = model['dataset_adapter'].film(h, 'cleanet')
         shared = (F.linear(h, model['reg'].weight[CL_REG_ROWS], model['reg'].bias[CL_REG_ROWS])
@@ -1192,6 +1207,7 @@ def _run_args():
         for key in ('ext_anneal', 'ext_anneal_min'): args.pop(key)
     if not a.save_ext_eval: args.pop('save_ext_eval')
     if not a.init_trunk_from: args.pop('init_trunk_from')
+    if not a.grad_ckpt: args.pop('grad_ckpt')
     if not COEXP:   # N132
         for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
     if not WF_GAR:
@@ -1236,7 +1252,7 @@ _NEW_DEFAULTS.update(head_mlp=0)   # N144
 _NEW_DEFAULTS.update(pair_mode='', pair_bag='1')   # N145
 _NEW_DEFAULTS.update(ext_lin_packs='', ext_lin_packs_w=0.0)   # N146
 _NEW_DEFAULTS.update(ext_cleanet_test_donors='', ext_bbbc_val_donors='', dataset_film=0, dataset_film_l2=1e-3,
-                     ext_anneal='', ext_anneal_min=0.15, save_ext_eval=0, init_trunk_from='')   # N149
+                     ext_anneal='', ext_anneal_min=0.15, save_ext_eval=0, init_trunk_from='', grad_ckpt=0)   # N149/N151
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
