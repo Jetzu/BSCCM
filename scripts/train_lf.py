@@ -214,10 +214,11 @@ if LIN:
 EXT_LP = bool(a.ext_lin_packs)   # N146 / N149
 if not np.isfinite(a.ext_lin_packs_w) or a.ext_lin_packs_w < 0: ap.error('--ext-lin-packs-w must be finite and nonnegative')
 if EXT_LP:
-    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or not LIN or a.decomp_sources or a.dual_zoom > 1 or a.head != 'mse' or a.panel_head or a.arch not in ('convnext_base', 'convnext_large') or not a.init_ssl or a.channels != 'all' or a.phase != 1:
-        ap.error('--ext-lin-packs requires ConvNeXt+SSL single-draw LIN recipe (no gs/dann/adabn/decomp-sources/dual-zoom)')
-    from bsccm.ext_lineage import ExtLineagePack, prep_and_augment, masked_ext_lineage_ce
-    from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
+    if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or not LIN or a.decomp_sources or a.dual_zoom > 1 or a.head != 'mse' or a.panel_head or not ((a.arch in ('convnext_base', 'convnext_large') and a.init_ssl) or a.arch in _EXT_VIT_ARCHS) or a.channels != 'all' or a.phase != 1:
+        ap.error('--ext-lin-packs requires ConvNeXt+SSL or superbloom_l/dinobloom_l single-draw LIN recipe (no gs/dann/adabn/decomp-sources/dual-zoom)')
+    from bsccm.ext_lineage import PACK_SPECS, ExtLineagePack, prep_and_augment, masked_ext_lineage_ce
+    if a.arch not in _EXT_VIT_ARCHS:
+        from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
 if a.dataset_film:
     if a.decomp_sources or a.shared_latent or a.panel_head:
         ap.error('--dataset-film cannot be combined with --decomp-sources / --shared-latent / --panel-head')
@@ -799,8 +800,8 @@ if EXT_LP:   # N146 / N149: external multi-donor lineage packs (e.g. bbbc045,guc
         for pn in _extlp_names:
             if pn == 'bbbc045' and _bbbc_val_donors:
                 _extlp_eval_packs.append(ExtLineagePack('bbbc045', only_donors=_bbbc_val_donors))
-            elif pn == 'guck':
-                _extlp_eval_packs.append(ExtLineagePack('guck', eval_split=True))
+            elif PACK_SPECS[pn]['use_split']:
+                _extlp_eval_packs.append(ExtLineagePack(pn, eval_split=True))
     _extlp_scales = {pk.name: pk.chan_scale.to(DEVICE) for pk in _extlp_packs}
     _extlp_init_gen = torch.Generator().manual_seed(a.seed + 14600)
     _extlp_aug_gen = torch.Generator().manual_seed(a.seed + 14601)
@@ -810,17 +811,25 @@ if EXT_LP:   # N146 / N149: external multi-donor lineage packs (e.g. bbbc045,guc
         torch.set_rng_state(_extlp_init_gen.get_state())
         for pk in _extlp_packs:
             _sk = f'extlp_stem_{pk.name}'
-            model[_sk] = convnext_ifc_stem(net).to(DEVICE)
-            with torch.no_grad():
-                init_convnext_ifc_stem(model[_sk], net, _bf_rows_lp)
+            if a.arch in _EXT_VIT_ARCHS:
+                model[_sk] = net.make_ext_patch_embed(3).to(DEVICE)
+            else:
+                model[_sk] = convnext_ifc_stem(net).to(DEVICE)
+                with torch.no_grad():
+                    init_convnext_ifc_stem(model[_sk], net, _bf_rows_lp)
         _extlp_init_gen.set_state(torch.get_rng_state())
     print('N146/N149 ext lineage packs:', {pk.name: pk.class_counts for pk in _extlp_packs},
           'eval_packs:', {pk.name: len(pk.rows) for pk in _extlp_eval_packs}, flush=True)
 if a.dataset_film:   # N149: per-dataset pooled-feature FiLM + lineage logit prior offset (one slot per dataset, zero slide/draw leakage)
+    _ds_slots = ['bsccm', 'sbiad452', 'cleanet', 'bbbc045', 'guck']
+    if EXT_LP:
+        for _pn in _extlp_names:
+            if _pn not in _ds_slots:
+                _ds_slots.append(_pn)
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(a.seed + 149)
-        model['dataset_adapter'] = DatasetAdapter(NF, ['bsccm', 'sbiad452', 'cleanet', 'bbbc045', 'guck'], n_lin=(7 if a.lin_compl_w > 0 else 6)).to(DEVICE)
-    print('N149 dataset_adapter active (5 datasets, zero init)', flush=True)
+        model['dataset_adapter'] = DatasetAdapter(NF, _ds_slots, n_lin=(7 if a.lin_compl_w > 0 else 6)).to(DEVICE)
+    print(f'N149 dataset_adapter active ({len(_ds_slots)} datasets, zero init)', flush=True)
 if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('bs') + S-BIAD452 training samples ('ifc'); private RNG
     from bsccm.decomp import SourceDecomposed, bsccm_heads
     DEC_SLIDES = np.unique(T['slide'][tr]); DEC_SAMPLES = sorted(set(ifc.sample[ifc.tr]))
@@ -1132,7 +1141,7 @@ def evaluate_lin_packs(save=False):
         for x_b, y_b, r_b in epk.iter_eval_batches(a.bs):
             xd = prep_and_augment(x_b.to(DEVICE, non_blocking=True), _sc, _extlp_aug_gen, train=False, target_size=128)
             with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
-                hp = convnext_ifc_features(model['enc'], _stem, xd)
+                hp = model['enc'].forward_ext(xd, _stem) if a.arch in _EXT_VIT_ARCHS else convnext_ifc_features(model['enc'], _stem, xd)
             hp = hp.float()
             if a.dataset_film: hp = model['dataset_adapter'].film(hp, epk.name)
             logits = model['lin'](hp)[:, :6] + _lb
@@ -1497,7 +1506,7 @@ for ep in range(ep0, a.epochs):
                     _xp, _yp = pk.sample_batch(a.bs, _extlp_rngs[pk.name])
                     _xp_dev = prep_and_augment(_xp.to(DEVICE, non_blocking=True), _extlp_scales[pk.name], _extlp_aug_gen, train=True, target_size=128)
                     with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
-                        _hp = convnext_ifc_features(model['enc'], model[f'extlp_stem_{pk.name}'], _xp_dev)
+                        _hp = model['enc'].forward_ext(_xp_dev, model[f'extlp_stem_{pk.name}']) if a.arch in _EXT_VIT_ARCHS else convnext_ifc_features(model['enc'], model[f'extlp_stem_{pk.name}'], _xp_dev)
                     _hpf = _hp.float()
                     if a.dataset_film: _hpf = model['dataset_adapter'].film(_hpf, pk.name)
                     _lb_pk = model['dataset_adapter'].lin_bias_for(pk.name)[:6] if a.dataset_film else 0
@@ -1544,7 +1553,7 @@ for ep in range(ep0, a.epochs):
                     _xp, _yp = pk.sample_batch(a.bs, _extlp_rngs[pk.name])
                     _xp_dev = prep_and_augment(_xp.to(DEVICE, non_blocking=True), _extlp_scales[pk.name], _extlp_aug_gen, train=True, target_size=128)
                     with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
-                        _hp = convnext_ifc_features(model['enc'], model[f'extlp_stem_{pk.name}'], _xp_dev)
+                        _hp = model['enc'].forward_ext(_xp_dev, model[f'extlp_stem_{pk.name}']) if a.arch in _EXT_VIT_ARCHS else convnext_ifc_features(model['enc'], model[f'extlp_stem_{pk.name}'], _xp_dev)
                     _lp_loss = masked_ext_lineage_ce(model['lin'](_hp.float())[:, :6], _yp.to(DEVICE), pk.active_cols)
                     (_w_pk * _lp_loss).backward()
                     el_lin += float(_lp_loss.detach())

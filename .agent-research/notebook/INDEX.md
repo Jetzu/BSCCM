@@ -82,3 +82,4 @@
 | N153 | 2026-12-14 | exp | Stage-2 BSCCM polish of Multi-Corpus SuperBloom-L and inductive cross-family ensemble calibration | open |  | .agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/ |  |
 | N154 | 2026-12-14 | exp | High-resolution 448px 28x28-token and cross-slide regularized SuperBloom-L | open |  | .agent-research/results/N154-high-resolution-448px-28x28-token-and-cr/ |  |
 | N155 | 2026-12-14 | exp | FOV-noise-invariant CD19/CD56 loss and Cleanet HLA-DR prior training objective | open |  | .agent-research/results/N155-fov-noise-invariant-cd19-cd56-loss-and-c/ |  |
+| N156 | 2026-12-14 | exp | Lymphocyte-focused multi-corpus T/B/NK supervision with LymphoMNIST, S-BIAD452, and Cleanet A8 | open |  | .agent-research/results/N156-lymphocyte-focused-multi-corpus-t-b-nk-s/ |  |

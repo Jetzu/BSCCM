@@ -28,6 +28,18 @@ PACK_SPECS = {
         "active_cols": (0, 1, 2, 3, 4, 5),
         "use_split": True,
     },
+    "lymphomnist": {
+        "subdir": "lymphomnist_pack",
+        # LymphoMNIST brightfield B/T4/T8 lymphocytes mapped to T(0) vs B(1); official train(0)/test(1) split
+        "active_cols": (0, 1),
+        "use_split": True,
+    },
+    "dryad_tb": {
+        "subdir": "dryad_synapse_pack",
+        # Dryad 10.5061/dryad.ht76hdrk7 ImageStreamX brightfield human T_cell(0) & B_cell(1) singlets
+        "active_cols": (0, 1),
+        "use_split": True,
+    },
 }
 
 
