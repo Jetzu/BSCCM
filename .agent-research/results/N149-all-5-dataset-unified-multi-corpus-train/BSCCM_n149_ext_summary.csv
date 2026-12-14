@@ -1,0 +1,26 @@
+dataset,model,n_eval,primary_metric,primary_val,secondary_metric,secondary_val,macro_prec,macro_f1
+"S-BIAD452 (markers, sample2)",Single-Dataset Baseline,53010,r_mean_9,0.720333303444377,r_overlap_5,0.7513328992646584,,
+"S-BIAD452 (5-lineage, sample2)",Single-Dataset Baseline,48872,bal_acc,0.8317679407776641,macro_prauc,0.7893291821161587,0.7109702150602935,0.7439477029044681
+"S-BIAD452 (markers, sample2)",Unified 5-Dataset (ConvNeXt-B),53010,r_mean_9,0.7052940557914353,r_overlap_5,0.7040792764005783,,
+"S-BIAD452 (5-lineage, sample2)",Unified 5-Dataset (ConvNeXt-B),48872,bal_acc,0.7503142437408067,macro_prauc,0.7198358165941412,0.6344920963908232,0.6424392546826061
+"S-BIAD452 (markers, sample2)",Unified 5-Dataset (Draw-1 BSCCM arm),53010,r_mean_9,0.6986344742774496,r_overlap_5,0.7006463878620854,,
+"S-BIAD452 (5-lineage, sample2)",Unified 5-Dataset (Draw-1 BSCCM arm),48872,bal_acc,0.7591402062664376,macro_prauc,0.7315073127144508,0.6431853636114907,0.6494817057212154
+"S-BIAD452 (markers, sample2)",Unified 5-Dataset (Draw-0 BSCCM arm),53010,r_mean_9,0.6968851812292889,r_overlap_5,0.692887879924844,,
+"S-BIAD452 (5-lineage, sample2)",Unified 5-Dataset (Draw-0 BSCCM arm),48872,bal_acc,0.734580841873274,macro_prauc,0.6987885530907599,0.6196079800486174,0.6272088638454492
+"S-BIAD452 (markers, sample2)",Unified 5-Dataset (All 8 Ens.),53010,r_mean_9,0.7079934933285289,r_overlap_5,0.707025189316093,,
+"S-BIAD452 (5-lineage, sample2)",Unified 5-Dataset (All 8 Ens.),48872,bal_acc,0.7534449772227008,macro_prauc,0.7245975412749422,0.6375996296273552,0.6457800560449437
+"Cleanet A8 (7 markers, HD BM 2)",Single-Dataset Baseline,5215,r_mean_7,0.4166771123116892,CD19_r,0.2696557466812719,,
+"Cleanet A8 (7 markers, HD BM 2)",Unified 5-Dataset (ConvNeXt-B),5215,r_mean_7,0.4400003084901346,CD19_r,0.26739159948981656,,
+"Cleanet A8 (7 markers, HD BM 2)",Unified 5-Dataset (Draw-1 BSCCM arm),5215,r_mean_7,0.4394355336247024,CD19_r,0.2833434139668004,,
+"Cleanet A8 (7 markers, HD BM 2)",Unified 5-Dataset (Draw-0 BSCCM arm),5215,r_mean_7,0.4021815220739356,CD19_r,0.22211335083314485,,
+"Cleanet A8 (7 markers, HD BM 2)",Unified 5-Dataset (All 8 Ens.),5215,r_mean_7,0.44236859954992847,CD19_r,0.2739494915595208,,
+"BBBC045 (4-lineage, 2 donors)",Single-Dataset Baseline,17784,bal_acc,0.9683937505231928,macro_prauc,0.9783345783066744,0.9349484371814973,0.9500116102239371
+"BBBC045 (4-lineage, 2 donors)",Unified 5-Dataset (ConvNeXt-B),17784,bal_acc,0.9700376629927798,macro_prauc,0.9765296948092553,0.9243658246528186,0.9442048361925822
+"BBBC045 (4-lineage, 2 donors)",Unified 5-Dataset (Draw-1 BSCCM arm),17784,bal_acc,0.9707640034023545,macro_prauc,0.9787718916467941,0.9311531241005735,0.9488839009563377
+"BBBC045 (4-lineage, 2 donors)",Unified 5-Dataset (Draw-0 BSCCM arm),17784,bal_acc,0.9666062759603551,macro_prauc,0.9708083307233453,0.9083253041713018,0.9321081550398038
+"BBBC045 (4-lineage, 2 donors)",Unified 5-Dataset (All 8 Ens.),17784,bal_acc,0.9721668678837336,macro_prauc,0.977078513700725,0.92435281814192,0.9449647189675416
+"Guck RT-DC (6-lineage, split 1)",Single-Dataset Baseline,1457,bal_acc,0.7041480518583202,macro_prauc,0.7140182508908465,0.6526232849473464,0.6214235250910377
+"Guck RT-DC (6-lineage, split 1)",Unified 5-Dataset (ConvNeXt-B),1457,bal_acc,0.7245893655357879,macro_prauc,0.7541052929255855,0.7181366673158749,0.7073327502717902
+"Guck RT-DC (6-lineage, split 1)",Unified 5-Dataset (Draw-1 BSCCM arm),1457,bal_acc,0.7305169109929172,macro_prauc,0.7514147497597516,0.7325188742661042,0.7213109185001528
+"Guck RT-DC (6-lineage, split 1)",Unified 5-Dataset (Draw-0 BSCCM arm),1457,bal_acc,0.7433593524129299,macro_prauc,0.7560986026680716,0.6979058679905866,0.6883907434142656
+"Guck RT-DC (6-lineage, split 1)",Unified 5-Dataset (All 8 Ens.),1457,bal_acc,0.7261053300462486,macro_prauc,0.767892899374325,0.7231493753140043,0.7101337223650845

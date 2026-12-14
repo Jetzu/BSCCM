@@ -18,15 +18,16 @@ import pfig
 ROOT = Path("/p/project1/hai_1421/gerstung1/code/BSCCM")
 SC143 = ROOT / ".agent-research/results/N143-strict-source-oof-plain-5-dense-distilla/BSCCM_n143_scores.csv"
 SC148 = ROOT / ".agent-research/results/N148-multi-architecture-calibrated-lineage-an/BSCCM_n148_scores.csv"
+SC149 = ROOT / ".agent-research/results/N149-all-5-dataset-unified-multi-corpus-train/BSCCM_n149_bsccm_scores.csv"
 OUT = Path("/p/home/jusers/gerstung1/jureca/BSCCM_figures")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
 def main():
     sc143 = pd.read_csv(SC143).set_index("arm")
+    sc149 = pd.read_csv(SC149).set_index("arm")
     sc = pd.read_csv(SC148).set_index("arm")
-    # Ensure OOF distillation row is present alongside N148 rows
-    sc = pd.concat([sc, sc143.loc[["n143_ens3 [lin]"]]])
+    sc = pd.concat([sc, sc143.loc[["n143_ens3 [lin]"]], sc149.loc[["N149-S2-Blend [lin]", "N149-S2 + N148 [lin]"]]])
 
     models = [
         ("E14-wcls0", "14-model baseline"),
@@ -37,6 +38,8 @@ def main():
         ("n143_ens3 [lin]", "OOF distillation"),
         ("N148-ConvNeXt3 [lin]", "3-ConvNeXt MLP"),
         ("Calib-All (N142+N144+N148) [lin]", "Calib. combined"),
+        ("N149-S2-Blend [lin]", "5-DS -> BSCCM adapted"),
+        ("N149-S2 + N148 [lin]", "5-DS + BSCCM ens."),
     ]
     arm_keys = [k for k, _ in models]
     arm_lbls = [lbl for _, lbl in models]
@@ -106,7 +109,7 @@ def main():
         stem=str(OUT / "BSCCM_lineage_progress_summary"),
         venue="nature",
         fig_no="13",
-        source=[str(SC143.relative_to(ROOT)), str(SC148.relative_to(ROOT))],
+        source=[str(SC143.relative_to(ROOT)), str(SC148.relative_to(ROOT)), str(SC149.relative_to(ROOT))],
         title="Calibrated multi-label and multi-backbone residual MLP models raise unseen-draw six-lineage balanced accuracy to 67.5% and macro PR-AUC to 0.695.",
         claim=(
             "Evaluated without target-draw calibration on unseen blood-draw slides, the logit-adjusted multi-label ensemble "
@@ -121,8 +124,8 @@ def main():
             "spikes). Predictions take uncalibrated argmax over six lineage outputs without target-batch Z-scoring."
         ),
         params={
-            "6-lineage balanced accuracy": "14-model baseline 65.1%, 5-model plain 66.4%, Reg. ConvNeXt-B 64.3%, Logit-adj. multi-label 67.5%, 3-ConvNeXt MLP 67.0%, Calib. combined 65.5%",
-            "Macro PR-AUC (6 lineages)": "Calib. combined 0.695, 3-ConvNeXt MLP 0.693, 5-model plain 0.685, Dual-zoom+ResMLP 0.683, 14-model baseline 0.681",
+            "6-lineage balanced accuracy": "14-model baseline 65.1%, 5-model plain 66.4%, Reg. ConvNeXt-B 64.3%, Logit-adj. multi-label 67.5%, 3-ConvNeXt MLP 67.0%, Calib. combined 65.5%, 5-DS -> BSCCM adapted 65.1%, 5-DS + BSCCM ens. 65.6%",
+            "Macro PR-AUC (6 lineages)": "Calib. combined 0.695, 3-ConvNeXt MLP 0.693, 5-DS + BSCCM ens. 0.690, 5-model plain 0.685, Dual-zoom+ResMLP 0.683, 14-model baseline 0.681",
             "Per-lineage recall shift (pp)": f"T {deltas_pp[0]:+.1f}, B {deltas_pp[1]:+.1f}, NK {deltas_pp[2]:+.1f}, Mono {deltas_pp[3]:+.1f}, Neutro {deltas_pp[4]:+.1f}, Baso/pDC {deltas_pp[5]:+.1f}",
         },
         panels={

@@ -1,0 +1,386 @@
+dataset,model,true,pred,recall
+S-BIAD452,Single-Dataset Baseline,T,T,0.7843462628776879
+S-BIAD452,Single-Dataset Baseline,T,B,0.17548226509023024
+S-BIAD452,Single-Dataset Baseline,T,NK,0.036230380972135795
+S-BIAD452,Single-Dataset Baseline,T,Mono,0.003042245730484685
+S-BIAD452,Single-Dataset Baseline,T,Neutro,0.0008988453294613842
+S-BIAD452,Single-Dataset Baseline,B,T,0.08072100313479624
+S-BIAD452,Single-Dataset Baseline,B,B,0.572884012539185
+S-BIAD452,Single-Dataset Baseline,B,NK,0.30799373040752354
+S-BIAD452,Single-Dataset Baseline,B,Mono,0.0384012539184953
+S-BIAD452,Single-Dataset Baseline,B,Neutro,0.0
+S-BIAD452,Single-Dataset Baseline,NK,T,0.06311992786293959
+S-BIAD452,Single-Dataset Baseline,NK,B,0.059513074842200184
+S-BIAD452,Single-Dataset Baseline,NK,NK,0.8394950405770965
+S-BIAD452,Single-Dataset Baseline,NK,Mono,0.03787195671776375
+S-BIAD452,Single-Dataset Baseline,NK,Neutro,0.0
+S-BIAD452,Single-Dataset Baseline,Mono,T,0.0005274261603375527
+S-BIAD452,Single-Dataset Baseline,Mono,B,0.006856540084388186
+S-BIAD452,Single-Dataset Baseline,Mono,NK,0.003691983122362869
+S-BIAD452,Single-Dataset Baseline,Mono,Mono,0.9683544303797469
+S-BIAD452,Single-Dataset Baseline,Mono,Neutro,0.020569620253164556
+S-BIAD452,Single-Dataset Baseline,Neutro,T,6.638343069569835e-05
+S-BIAD452,Single-Dataset Baseline,Neutro,B,3.3191715347849174e-05
+S-BIAD452,Single-Dataset Baseline,Neutro,NK,3.3191715347849174e-05
+S-BIAD452,Single-Dataset Baseline,Neutro,Mono,0.006107275624004248
+S-BIAD452,Single-Dataset Baseline,Neutro,Neutro,0.9937599575146043
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),T,T,0.6016040932033465
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),T,B,0.27020673442577614
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),T,NK,0.12092926778676623
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),T,Mono,0.005531355873608518
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),T,Neutro,0.001728548710502662
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),B,T,0.1724137931034483
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),B,B,0.3879310344827586
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),B,NK,0.3942006269592476
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),B,Mono,0.04467084639498432
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),B,Neutro,0.0007836990595611285
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),NK,T,0.13345356176735798
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),NK,B,0.016230838593327322
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),NK,NK,0.8160504959422904
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),NK,Mono,0.032461677186654644
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),NK,Neutro,0.0018034265103697023
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Mono,T,0.002109704641350211
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Mono,B,0.0026371308016877636
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Mono,NK,0.003691983122362869
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Mono,Mono,0.9535864978902954
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Mono,Neutro,0.0379746835443038
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Neutro,T,3.3191715347849174e-05
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Neutro,B,0.0
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Neutro,NK,6.638343069569835e-05
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Neutro,Mono,0.007501327668613914
+S-BIAD452,Unified 5-Dataset (ConvNeXt-B),Neutro,Neutro,0.9923990971853426
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),T,T,0.587637419622485
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),T,B,0.2998686302980018
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),T,NK,0.10620203277328355
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),T,Mono,0.004978220286247666
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),T,Neutro,0.0013136970199820232
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),B,T,0.15438871473354232
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),B,B,0.41379310344827586
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),B,NK,0.39184952978056425
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),B,Mono,0.0384012539184953
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),B,Neutro,0.001567398119122257
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),NK,T,0.11361587015329125
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),NK,B,0.019837691614066726
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),NK,NK,0.830477908025248
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),NK,Mono,0.03606853020739405
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),NK,Neutro,0.0
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,T,0.0015822784810126582
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,B,0.0015822784810126582
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,NK,0.0026371308016877636
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Mono,0.9704641350210971
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Neutro,0.023734177215189875
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,T,0.0
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,B,0.0
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,NK,6.638343069569835e-05
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Mono,0.006605151354221986
+S-BIAD452,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Neutro,0.9933284652150823
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),T,T,0.5976630021434004
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),T,B,0.2554794994122934
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),T,NK,0.13779990320127222
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),T,Mono,0.006914194842010648
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),T,Neutro,0.0021434004010233007
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),B,T,0.1865203761755486
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),B,B,0.365987460815047
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),B,NK,0.4004702194357367
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),B,Mono,0.0438871473354232
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),B,Neutro,0.003134796238244514
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),NK,T,0.1532912533814247
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),NK,B,0.017132551848512173
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),NK,NK,0.7862939585211902
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),NK,Mono,0.03967538322813345
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),NK,Neutro,0.0036068530207394047
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,T,0.0031645569620253164
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,B,0.0010548523206751054
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,NK,0.003691983122362869
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Mono,0.9330168776371308
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Neutro,0.05907172995780591
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,T,3.3191715347849174e-05
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,B,0.0
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,NK,6.638343069569835e-05
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Mono,0.009957514604354753
+S-BIAD452,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Neutro,0.9899429102496017
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),T,T,0.6054760423148724
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),T,B,0.26944617299315493
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),T,NK,0.11830187374680219
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),T,Mono,0.005185646131507986
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),T,Neutro,0.001590264813662449
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),B,T,0.16300940438871472
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),B,B,0.3894984326018809
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),B,NK,0.4036050156739812
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),B,Mono,0.04310344827586207
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),B,Neutro,0.0007836990595611285
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),NK,T,0.12984670874661858
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),NK,B,0.018034265103697024
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),NK,NK,0.8205590622182146
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),NK,Mono,0.030658250676284943
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),NK,Neutro,0.0009017132551848512
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Mono,T,0.002109704641350211
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Mono,B,0.002109704641350211
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Mono,NK,0.003691983122362869
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Mono,Mono,0.9588607594936709
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Mono,Neutro,0.03322784810126582
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Neutro,T,0.0
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Neutro,B,0.0
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Neutro,NK,9.957514604354753e-05
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Neutro,Mono,0.007069835369091874
+S-BIAD452,Unified 5-Dataset (All 8 Ens.),Neutro,Neutro,0.9928305894848646
+bbbc045,Single-Dataset Baseline,T,T,0.9570605187319885
+bbbc045,Single-Dataset Baseline,T,B,0.03861671469740634
+bbbc045,Single-Dataset Baseline,T,Mono,0.00345821325648415
+bbbc045,Single-Dataset Baseline,T,Neutro,0.0008645533141210375
+bbbc045,Single-Dataset Baseline,B,T,0.05056179775280899
+bbbc045,Single-Dataset Baseline,B,B,0.9325842696629213
+bbbc045,Single-Dataset Baseline,B,Mono,0.016853932584269662
+bbbc045,Single-Dataset Baseline,B,Neutro,0.0
+bbbc045,Single-Dataset Baseline,Mono,T,0.0032599837000814994
+bbbc045,Single-Dataset Baseline,Mono,B,0.0016299918500407497
+bbbc045,Single-Dataset Baseline,Mono,Mono,0.9845150774246129
+bbbc045,Single-Dataset Baseline,Mono,Neutro,0.010594947025264874
+bbbc045,Single-Dataset Baseline,Neutro,T,0.00023394549070066676
+bbbc045,Single-Dataset Baseline,Neutro,B,0.00011697274535033338
+bbbc045,Single-Dataset Baseline,Neutro,Mono,0.00023394549070066676
+bbbc045,Single-Dataset Baseline,Neutro,Neutro,0.9994151362732483
+bbbc045,Unified 5-Dataset (ConvNeXt-B),T,T,0.9455331412103747
+bbbc045,Unified 5-Dataset (ConvNeXt-B),T,B,0.0484149855907781
+bbbc045,Unified 5-Dataset (ConvNeXt-B),T,Mono,0.004610951008645533
+bbbc045,Unified 5-Dataset (ConvNeXt-B),T,Neutro,0.001440922190201729
+bbbc045,Unified 5-Dataset (ConvNeXt-B),B,T,0.03651685393258427
+bbbc045,Unified 5-Dataset (ConvNeXt-B),B,B,0.9438202247191011
+bbbc045,Unified 5-Dataset (ConvNeXt-B),B,Mono,0.019662921348314606
+bbbc045,Unified 5-Dataset (ConvNeXt-B),B,Neutro,0.0
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Mono,T,0.0
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Mono,B,0.0
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Mono,Mono,0.9918500407497962
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Mono,Neutro,0.008149959250203748
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Neutro,T,0.0008188092174523336
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Neutro,B,0.0
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Neutro,Mono,0.00023394549070066676
+bbbc045,Unified 5-Dataset (ConvNeXt-B),Neutro,Neutro,0.998947245291847
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),T,T,0.9528818443804035
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),T,B,0.04106628242074928
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),T,Mono,0.004610951008645533
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),T,Neutro,0.001440922190201729
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),B,T,0.03838951310861423
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),B,B,0.9400749063670412
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),B,Mono,0.02153558052434457
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),B,Neutro,0.0
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,T,0.0
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,B,0.0
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Mono,0.9910350448247759
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Neutro,0.008964955175224124
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,T,0.0007018364721020002
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,B,0.0
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Mono,0.00023394549070066676
+bbbc045,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Neutro,0.9990642180371974
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),T,T,0.9296829971181556
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),T,B,0.06397694524495677
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),T,Mono,0.00547550432276657
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),T,Neutro,0.0008645533141210375
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),B,T,0.024344569288389514
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),B,B,0.950374531835206
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),B,Mono,0.025280898876404494
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),B,Neutro,0.0
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,T,0.0
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,B,0.0024449877750611247
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Mono,0.9885900570497147
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Neutro,0.008964955175224124
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,T,0.0019885366709556673
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,B,0.0
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Mono,0.00023394549070066676
+bbbc045,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Neutro,0.9977775178383437
+bbbc045,Unified 5-Dataset (All 8 Ens.),T,T,0.9453890489913545
+bbbc045,Unified 5-Dataset (All 8 Ens.),T,B,0.049135446685878964
+bbbc045,Unified 5-Dataset (All 8 Ens.),T,Mono,0.004755043227665706
+bbbc045,Unified 5-Dataset (All 8 Ens.),T,Neutro,0.0007204610951008645
+bbbc045,Unified 5-Dataset (All 8 Ens.),B,T,0.028089887640449437
+bbbc045,Unified 5-Dataset (All 8 Ens.),B,B,0.952247191011236
+bbbc045,Unified 5-Dataset (All 8 Ens.),B,Mono,0.019662921348314606
+bbbc045,Unified 5-Dataset (All 8 Ens.),B,Neutro,0.0
+bbbc045,Unified 5-Dataset (All 8 Ens.),Mono,T,0.0
+bbbc045,Unified 5-Dataset (All 8 Ens.),Mono,B,0.0008149959250203749
+bbbc045,Unified 5-Dataset (All 8 Ens.),Mono,Mono,0.9918500407497962
+bbbc045,Unified 5-Dataset (All 8 Ens.),Mono,Neutro,0.007334963325183374
+bbbc045,Unified 5-Dataset (All 8 Ens.),Neutro,T,0.0005848637267516669
+bbbc045,Unified 5-Dataset (All 8 Ens.),Neutro,B,0.0
+bbbc045,Unified 5-Dataset (All 8 Ens.),Neutro,Mono,0.00023394549070066676
+bbbc045,Unified 5-Dataset (All 8 Ens.),Neutro,Neutro,0.9991811907825476
+guck,Single-Dataset Baseline,T,T,0.23076923076923078
+guck,Single-Dataset Baseline,T,B,0.7165991902834008
+guck,Single-Dataset Baseline,T,NK,0.04048582995951417
+guck,Single-Dataset Baseline,T,Mono,0.0
+guck,Single-Dataset Baseline,T,Neutro,0.0
+guck,Single-Dataset Baseline,T,Baso/pDC,0.012145748987854251
+guck,Single-Dataset Baseline,B,T,0.05
+guck,Single-Dataset Baseline,B,B,0.8611111111111112
+guck,Single-Dataset Baseline,B,NK,0.06666666666666667
+guck,Single-Dataset Baseline,B,Mono,0.0
+guck,Single-Dataset Baseline,B,Neutro,0.0
+guck,Single-Dataset Baseline,B,Baso/pDC,0.022222222222222223
+guck,Single-Dataset Baseline,NK,T,0.1
+guck,Single-Dataset Baseline,NK,B,0.3
+guck,Single-Dataset Baseline,NK,NK,0.4
+guck,Single-Dataset Baseline,NK,Mono,0.0
+guck,Single-Dataset Baseline,NK,Neutro,0.0
+guck,Single-Dataset Baseline,NK,Baso/pDC,0.2
+guck,Single-Dataset Baseline,Mono,T,0.0015432098765432098
+guck,Single-Dataset Baseline,Mono,B,0.0030864197530864196
+guck,Single-Dataset Baseline,Mono,NK,0.0030864197530864196
+guck,Single-Dataset Baseline,Mono,Mono,0.9259259259259259
+guck,Single-Dataset Baseline,Mono,Neutro,0.0015432098765432098
+guck,Single-Dataset Baseline,Mono,Baso/pDC,0.06481481481481481
+guck,Single-Dataset Baseline,Neutro,T,0.0
+guck,Single-Dataset Baseline,Neutro,B,0.0
+guck,Single-Dataset Baseline,Neutro,NK,0.0
+guck,Single-Dataset Baseline,Neutro,Mono,0.009868421052631578
+guck,Single-Dataset Baseline,Neutro,Neutro,0.9835526315789473
+guck,Single-Dataset Baseline,Neutro,Baso/pDC,0.006578947368421052
+guck,Single-Dataset Baseline,Baso/pDC,T,0.0
+guck,Single-Dataset Baseline,Baso/pDC,B,0.058823529411764705
+guck,Single-Dataset Baseline,Baso/pDC,NK,0.04411764705882353
+guck,Single-Dataset Baseline,Baso/pDC,Mono,0.04411764705882353
+guck,Single-Dataset Baseline,Baso/pDC,Neutro,0.029411764705882353
+guck,Single-Dataset Baseline,Baso/pDC,Baso/pDC,0.8235294117647058
+guck,Unified 5-Dataset (ConvNeXt-B),T,T,0.5222672064777328
+guck,Unified 5-Dataset (ConvNeXt-B),T,B,0.46153846153846156
+guck,Unified 5-Dataset (ConvNeXt-B),T,NK,0.016194331983805668
+guck,Unified 5-Dataset (ConvNeXt-B),T,Mono,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),T,Neutro,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),T,Baso/pDC,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),B,T,0.06111111111111111
+guck,Unified 5-Dataset (ConvNeXt-B),B,B,0.9111111111111111
+guck,Unified 5-Dataset (ConvNeXt-B),B,NK,0.022222222222222223
+guck,Unified 5-Dataset (ConvNeXt-B),B,Mono,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),B,Neutro,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),B,Baso/pDC,0.005555555555555556
+guck,Unified 5-Dataset (ConvNeXt-B),NK,T,0.4
+guck,Unified 5-Dataset (ConvNeXt-B),NK,B,0.5
+guck,Unified 5-Dataset (ConvNeXt-B),NK,NK,0.1
+guck,Unified 5-Dataset (ConvNeXt-B),NK,Mono,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),NK,Neutro,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),NK,Baso/pDC,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Mono,T,0.004629629629629629
+guck,Unified 5-Dataset (ConvNeXt-B),Mono,B,0.007716049382716049
+guck,Unified 5-Dataset (ConvNeXt-B),Mono,NK,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Mono,Mono,0.9645061728395061
+guck,Unified 5-Dataset (ConvNeXt-B),Mono,Neutro,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Mono,Baso/pDC,0.023148148148148147
+guck,Unified 5-Dataset (ConvNeXt-B),Neutro,T,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Neutro,B,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Neutro,NK,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Neutro,Mono,0.003289473684210526
+guck,Unified 5-Dataset (ConvNeXt-B),Neutro,Neutro,0.9967105263157895
+guck,Unified 5-Dataset (ConvNeXt-B),Neutro,Baso/pDC,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Baso/pDC,T,0.04411764705882353
+guck,Unified 5-Dataset (ConvNeXt-B),Baso/pDC,B,0.04411764705882353
+guck,Unified 5-Dataset (ConvNeXt-B),Baso/pDC,NK,0.0
+guck,Unified 5-Dataset (ConvNeXt-B),Baso/pDC,Mono,0.04411764705882353
+guck,Unified 5-Dataset (ConvNeXt-B),Baso/pDC,Neutro,0.014705882352941176
+guck,Unified 5-Dataset (ConvNeXt-B),Baso/pDC,Baso/pDC,0.8529411764705882
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),T,T,0.5870445344129555
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),T,B,0.3967611336032389
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),T,NK,0.016194331983805668
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),T,Mono,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),T,Neutro,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),T,Baso/pDC,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),B,T,0.1
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),B,B,0.8888888888888888
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),B,NK,0.005555555555555556
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),B,Mono,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),B,Neutro,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),B,Baso/pDC,0.005555555555555556
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),NK,T,0.4
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),NK,B,0.5
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),NK,NK,0.1
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),NK,Mono,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),NK,Neutro,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),NK,Baso/pDC,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,T,0.0030864197530864196
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,B,0.004629629629629629
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,NK,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Mono,0.9722222222222222
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Neutro,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Mono,Baso/pDC,0.020061728395061727
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,T,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,B,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,NK,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Mono,0.003289473684210526
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Neutro,0.9967105263157895
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Neutro,Baso/pDC,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Baso/pDC,T,0.029411764705882353
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Baso/pDC,B,0.029411764705882353
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Baso/pDC,NK,0.0
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Baso/pDC,Mono,0.04411764705882353
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Baso/pDC,Neutro,0.058823529411764705
+guck,Unified 5-Dataset (Draw-1 BSCCM arm),Baso/pDC,Baso/pDC,0.8382352941176471
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),T,T,0.41700404858299595
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),T,B,0.5425101214574899
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),T,NK,0.04048582995951417
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),T,Mono,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),T,Neutro,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),T,Baso/pDC,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),B,T,0.03333333333333333
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),B,B,0.9111111111111111
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),B,NK,0.044444444444444446
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),B,Mono,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),B,Neutro,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),B,Baso/pDC,0.011111111111111112
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),NK,T,0.2
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),NK,B,0.5
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),NK,NK,0.3
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),NK,Mono,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),NK,Neutro,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),NK,Baso/pDC,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,T,0.004629629629629629
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,B,0.004629629629629629
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,NK,0.0015432098765432098
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Mono,0.9382716049382716
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Neutro,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Mono,Baso/pDC,0.05092592592592592
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,T,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,B,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,NK,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Mono,0.003289473684210526
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Neutro,0.9967105263157895
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Neutro,Baso/pDC,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Baso/pDC,T,0.014705882352941176
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Baso/pDC,B,0.029411764705882353
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Baso/pDC,NK,0.014705882352941176
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Baso/pDC,Mono,0.04411764705882353
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Baso/pDC,Neutro,0.0
+guck,Unified 5-Dataset (Draw-0 BSCCM arm),Baso/pDC,Baso/pDC,0.8970588235294118
+guck,Unified 5-Dataset (All 8 Ens.),T,T,0.5263157894736842
+guck,Unified 5-Dataset (All 8 Ens.),T,B,0.4534412955465587
+guck,Unified 5-Dataset (All 8 Ens.),T,NK,0.020242914979757085
+guck,Unified 5-Dataset (All 8 Ens.),T,Mono,0.0
+guck,Unified 5-Dataset (All 8 Ens.),T,Neutro,0.0
+guck,Unified 5-Dataset (All 8 Ens.),T,Baso/pDC,0.0
+guck,Unified 5-Dataset (All 8 Ens.),B,T,0.05
+guck,Unified 5-Dataset (All 8 Ens.),B,B,0.9277777777777778
+guck,Unified 5-Dataset (All 8 Ens.),B,NK,0.016666666666666666
+guck,Unified 5-Dataset (All 8 Ens.),B,Mono,0.0
+guck,Unified 5-Dataset (All 8 Ens.),B,Neutro,0.0
+guck,Unified 5-Dataset (All 8 Ens.),B,Baso/pDC,0.005555555555555556
+guck,Unified 5-Dataset (All 8 Ens.),NK,T,0.4
+guck,Unified 5-Dataset (All 8 Ens.),NK,B,0.5
+guck,Unified 5-Dataset (All 8 Ens.),NK,NK,0.1
+guck,Unified 5-Dataset (All 8 Ens.),NK,Mono,0.0
+guck,Unified 5-Dataset (All 8 Ens.),NK,Neutro,0.0
+guck,Unified 5-Dataset (All 8 Ens.),NK,Baso/pDC,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Mono,T,0.004629629629629629
+guck,Unified 5-Dataset (All 8 Ens.),Mono,B,0.006172839506172839
+guck,Unified 5-Dataset (All 8 Ens.),Mono,NK,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Mono,Mono,0.9675925925925926
+guck,Unified 5-Dataset (All 8 Ens.),Mono,Neutro,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Mono,Baso/pDC,0.021604938271604937
+guck,Unified 5-Dataset (All 8 Ens.),Neutro,T,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Neutro,B,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Neutro,NK,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Neutro,Mono,0.003289473684210526
+guck,Unified 5-Dataset (All 8 Ens.),Neutro,Neutro,0.9967105263157895
+guck,Unified 5-Dataset (All 8 Ens.),Neutro,Baso/pDC,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Baso/pDC,T,0.029411764705882353
+guck,Unified 5-Dataset (All 8 Ens.),Baso/pDC,B,0.04411764705882353
+guck,Unified 5-Dataset (All 8 Ens.),Baso/pDC,NK,0.0
+guck,Unified 5-Dataset (All 8 Ens.),Baso/pDC,Mono,0.04411764705882353
+guck,Unified 5-Dataset (All 8 Ens.),Baso/pDC,Neutro,0.04411764705882353
+guck,Unified 5-Dataset (All 8 Ens.),Baso/pDC,Baso/pDC,0.8382352941176471
