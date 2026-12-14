@@ -1,0 +1,16 @@
+dataset,model,n_eval,primary_metric,primary_val,secondary_metric,secondary_val,macro_prec,macro_f1
+"S-BIAD452 (markers, sample2)",Single-Dataset Baseline,53010,r_mean_9,0.720333303444377,r_overlap_5,0.7513328992646583,,
+"S-BIAD452 (5-lineage, sample2)",Single-Dataset Baseline,48872,bal_acc,0.8317679407776641,macro_prauc,0.7893291821161587,0.7109702150602935,0.7439477029044681
+"S-BIAD452 (markers, sample2)",Unified 5-Dataset ConvNeXt (N149),53010,r_mean_9,0.7079934933285289,r_overlap_5,0.707025189316093,,
+"S-BIAD452 (5-lineage, sample2)",Unified 5-Dataset ConvNeXt (N149),48872,bal_acc,0.7534449772227008,macro_prauc,0.7245975412749422,0.6375996296273552,0.6457800560449437
+"S-BIAD452 (markers, sample2)",SuperBloom-L Multi-Corpus (Draw-1 BSCCM arm),53010,r_mean_9,0.658558560904505,r_overlap_5,0.6575448478351028,,
+"S-BIAD452 (5-lineage, sample2)",SuperBloom-L Multi-Corpus (Draw-1 BSCCM arm),48872,bal_acc,0.7473919839703231,macro_prauc,0.7177073481539135,0.6300960956823906,0.5937514272139157
+"S-BIAD452 (markers, sample2)",SuperBloom-L Multi-Corpus (Draw-0 BSCCM arm),53010,r_mean_9,0.6852725599023356,r_overlap_5,0.6854977379020689,,
+"S-BIAD452 (5-lineage, sample2)",SuperBloom-L Multi-Corpus (Draw-0 BSCCM arm),48872,bal_acc,0.765831033812913,macro_prauc,0.7207128524296815,0.6409868354134991,0.6451462691919984
+"S-BIAD452 (markers, sample2)",SuperBloom-L Multi-Corpus (All 4 Ens.),53010,r_mean_9,0.6805318763344881,r_overlap_5,0.6798054161838203,,
+"S-BIAD452 (5-lineage, sample2)",SuperBloom-L Multi-Corpus (All 4 Ens.),48872,bal_acc,0.7611055728009422,macro_prauc,0.7234856370982691,0.6363084883595521,0.6222064813821866
+"Cleanet A8 (7 markers, HD BM 2)",Single-Dataset Baseline,5215,r_mean_7,0.4166771123116892,CD19_r,0.26965574668127196,,
+"Cleanet A8 (7 markers, HD BM 2)",Unified 5-Dataset ConvNeXt (N149),5215,r_mean_7,0.4423685995499285,CD19_r,0.2739494915595208,,
+"Cleanet A8 (7 markers, HD BM 2)",SuperBloom-L Multi-Corpus (Draw-1 BSCCM arm),5215,r_mean_7,0.47322162278423663,CD19_r,0.2609398697474712,,
+"Cleanet A8 (7 markers, HD BM 2)",SuperBloom-L Multi-Corpus (Draw-0 BSCCM arm),5215,r_mean_7,0.46723968672215505,CD19_r,0.24619091314946498,,
+"Cleanet A8 (7 markers, HD BM 2)",SuperBloom-L Multi-Corpus (All 4 Ens.),5215,r_mean_7,0.4759187147403057,CD19_r,0.25952631229316836,,

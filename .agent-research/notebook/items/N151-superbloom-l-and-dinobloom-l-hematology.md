@@ -1,7 +1,7 @@
 # N151 · SuperBloom-L and DinoBloom-L hematology ViT-Large for calibrated LF-marker alignment
 
-type: exp · date: 2026-12-14 · status: open
-goal_effect: pending · scale: ?
+type: exp · date: 2026-12-14 · status: done
+goal_effect: flat · scale: paradigm · value: 0.4383
 project: BSCCM
 
 ## Goal
@@ -23,14 +23,30 @@ Integrate and evaluate 304M hematology-pretrained ViT-Large backbones — **Supe
 ## Changes
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- SLURM jobs (all `dc-hwai`, `exit 0:0`, all 12 runs `eval_preds.npz` + `result.json`):
+  - `16004893` (`BSCCM_n151_sbl`, `02:05:27`): `SuperBloom-L` (`n151_sbl_s{0,1}_{b10,b01}`) -> `n151_sbl_ens2 [lin]`: `min8 = 0.4127`, `mean8 = 0.6560`, `GOAL = 0.6832`, `CD19 = 0.4127`, `HLADR = 0.4784`, `CD56 = 0.5275`, `CD123 = 0.5642`, `bal_raw = 0.6482`, `macro_prec = 0.6578`, `macro_prauc = 0.6528`, `resid_N148 = 0.9289` (`vs ConvNeXt-B` `0.9092`).
+  - `16004894` (`BSCCM_n151_dbl`, `01:49:27`): `DinoBloom-L` (`n151_dbl_s{0,1}_{b10,b01}`) -> `n151_dbl_ens2 [lin]`: `min8 = 0.3814`, `mean8 = 0.6503`, `GOAL = 0.6781`, `CD19 = 0.3814`, `HLADR = 0.4743`, `CD56 = 0.5201`, `CD123 = 0.5683` (`+0.2928` vs `N150 DinoBloom-B` `0.2755`), `bal_raw = 0.6468`, `Baso/pDC rec = 45.4%`, `resid_N148 = 0.9339` (`vs ConvNeXt-B` `0.9134`).
+  - `16004895` (`BSCCM_n151_sblmc`, `04:19:49`): `SuperBloom-L Multi-Corpus` (`n151_sbl_mc_s{0,1}_{b10,b01}`, BSCCM + S-BIAD452 + Cleanet A8) -> `n151_sbl_mc_ens2 [lin]`: `min8 = 0.3415`, `mean8 = 0.6466`, `GOAL = 0.6774`, `CD56 = 0.5324`, `CD45 = 0.7807`, `CD3 = 0.7665`, `bal_raw = 0.6316`, `ap_NK = 0.4470`.
+- Cross-family BSCCM ensembles (`BSCCM_n151_scores.csv`):
+  - **`ConvNeXt3 + SBL (50/50)`**: **`min8 = 0.4383`** (new all-time `min8`/`CD19` high vs `N148-ConvNeXt3` `0.4335`; `< 0.4478` bar -> primary verdict `flat`), `mean8 = 0.6793`, `GOAL = 0.7056`, `HLADR = 0.4907`, `bal_raw [lin] = 0.6668` (`B rec = 45.8%`, `Baso/pDC rec = 45.4%`).
+  - **`Plain-5 + CrossFamily-ViTL`**: `min8 = 0.4337`, **`mean8 = 0.6827`**, **`GOAL = 0.7090`** (new all-time inductive `mean8` & `GOAL` records vs `E14-wcls0` `0.6766`/`0.7070` and `Plain-5` `0.6787`/`0.7061`), `CD56 = 0.5471`, `CD123 = 0.6543`, `macro_prec = 0.6984`.
+  - **`N148 + N149-S2 + N151-ViTL2 [lin]`**: `min8 = 0.4290`, `mean8 = 0.6796`, `GOAL = 0.7068`, `CD123 = 0.6533`, `bal_raw = 0.6622`, `macro_prauc = 0.6913`.
+- **Held-out external cohorts (`BSCCM_n151_ext_summary.csv`, `BSCCM_n151_ext_markers.csv`):**
+  - **Cleanet A8 (`HD BM 2`, `n = 5,215`, 7 markers):** `SuperBloom-L Multi-Corpus (All 4 Ens.)` reaches **`r_mean_7 = 0.4759`** (`+0.0592` over Single-Dataset `ConvNeXt-B` `0.4167`, `+0.0335` over `N149` Unified 5-Dataset ConvNeXt `0.4424`; `CD45 0.6569`, `HLA-DR 0.6325`, `CD14 0.5689`, `CD3 0.5064`).
+  - **S-BIAD452 (`sample2`, `n = 53,010`, 9 markers / `n = 48,872`, 5 lineages):** `r_mean_9 = 0.6805` (`CD15 0.9532`, `Siglec8 0.7311`, `CD14 0.8042`, `CD19 0.3176`), 5-lineage balanced accuracy **`76.11%`** (Draw-0 arm `76.58%` > `N149` ConvNeXt `75.34%`).
+- `plot-compare`: `.agent-research/plots/min8_2026-12-14_1553.png`
 
 ## Outcome
-<!-- on close: bin/effect.sh N151 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N151 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+FLAT on primary `GOAL.md` `min8` (`0.4383` cross-family `ConvNeXt3 + SBL (50/50)` and `0.4127` standalone `SuperBloom-L`, both `< 0.4478` statistical bar), while setting new cross-family inductive alignment records across BSCCM (`min8 0.4383`, `mean8 0.6827`, `GOAL 0.7090`) and Cleanet A8 (`0.4759`, `+0.0592` over single-dataset baseline), and confirming that removing blind channel dropout rescues ViT `CD123` (`0.2755 -> 0.5683`).
 
 ## Outputs
-<!-- files in .agent-research/results/N151-slug/ + external absolute paths -->
+- Code & tests: `bsccm/encoders.py`, `scripts/train_lf.py`, `tests/test_n151_superbloom.py`
+- `.agent-research/results/N151-superbloom-l-and-dinobloom-l-hematology/BSCCM_n151_{sbl,dbl,sblmc}_cc.cmds`
+- `.agent-research/results/N151-superbloom-l-and-dinobloom-l-hematology/BSCCM_n151_{scores,confusion,per_lineage,diversity,ext_summary,ext_markers,ext_confusion,plot}.csv`
+- `.agent-research/results/N151-superbloom-l-and-dinobloom-l-hematology/BSCCM_{score_n151,make_n151_alignment_fig,make_n151_cm_fig}_cc.py`
+- `.agent-research/plots/min8_2026-12-14_1553.png`
+- `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N151_superbloom_alignment/` (fig_no 23)
+- `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N151_superbloom_confusion_matrices/` (fig_no 24)
 
 ## Next
+- `STALL` reaches `5/5` (`REVIEW DUE`): next session should run autonomous `work-review` (focusing on label-side `CD19`/`CD56` ceiling vs external marker alignment & SSL on `S-BIAD4278` Remoscope 22-donor whole blood).

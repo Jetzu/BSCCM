@@ -1,0 +1,128 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_1553.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_1553.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_1553.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_1553.md",
+ "created": "2026-12-14T15:53:36",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--csv",
+  ".agent-research/results/N151-superbloom-l-and-dinobloom-l-hematology/BSCCM_n151_plot.csv",
+  "--metric",
+  "min8",
+  "--baseline",
+  "n148_cnxb_lin",
+  "--item",
+  "N151"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N151-superbloom-l-and-dinobloom-l-hematology/BSCCM_n151_plot.csv",
+ "notes": {
+  "item": "N151",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n148_cnxb_lin",
+    "n151_sbl_lin",
+    "n151_dbl_lin",
+    "n151_sbl_mc_lin"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.4119834319980849,
+    0.39722018258548997,
+    0.3736922100231391,
+    0.3306060133342701
+   ],
+   "sd": [
+    0.027543799585622166,
+    0.00126341064448927,
+    0.016242885822718826,
+    0.0064052711632775535
+   ],
+   "median": [
+    0.41875944387331554,
+    0.39722018258548997,
+    0.3736922100231391,
+    0.3306060133342701
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.45130266431168525,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -0.47716955010317325,
+     "p_holm": 0.45130266431168525,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n151_sbl_lin",
+     "reference": "n148_cnxb_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.14602503358719474,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -1.1428955083725099,
+     "p_holm": 0.29205006717438947,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n151_dbl_lin",
+     "reference": "n148_cnxb_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.028938129561133688,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -2.596745783827978,
+     "p_holm": 0.08681438868340106,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n151_sbl_mc_lin",
+     "reference": "n148_cnxb_lin"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}
