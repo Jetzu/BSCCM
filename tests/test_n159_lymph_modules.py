@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 import torch
+from bsccm.ext_lineage import masked_ext_lineage_ce
 from bsccm.lineage import (
     LINEAGE_MARKERS,
     LINEAGE_NAMES,
@@ -145,3 +147,25 @@ def test_hard_neg_auc_and_fov_af_decorr_and_cleanet_labels():
     assert set(np.unique(y_cls6[y_cls6 >= 0]).tolist()).issubset({0, 1, 2, 3, 5})
     assert sum(meta["counts"].values()) > 200
     assert len(w) == 5 and np.isfinite(w).all()
+
+
+def test_masked_ext_lineage_ce_ignores_minus_one_and_uses_weights():
+    logits = torch.randn((6, 6), dtype=torch.float32, requires_grad=True)
+    y_bsccm = torch.tensor([0, -1, 2, 5, -1, 1], dtype=torch.long)
+    w = torch.tensor([1.0, 2.0, 1.5, 1.0, 2.5], dtype=torch.float32)
+    loss = masked_ext_lineage_ce(logits, y_bsccm, (0, 1, 2, 3, 5), class_weights=w)
+    assert torch.isfinite(loss) and float(loss.item()) > 0.0
+    g = torch.autograd.grad(loss, logits)[0]
+    assert float(g[:, 4].abs().max()) == 0.0
+    assert float(g[[1, 4], :].abs().max()) == 0.0
+    assert float(g[[0, 2, 3, 5], :].abs().max()) > 0.0
+
+    # All-(-1) batch yields differentiable zero
+    z_loss = masked_ext_lineage_ce(logits, torch.full((6,), -1, dtype=torch.long), (0, 1, 2, 3, 5), class_weights=w)
+    assert float(z_loss.item()) == 0.0
+    gz = torch.autograd.grad(z_loss, logits)[0]
+    assert torch.isfinite(gz).all() and float(gz.abs().max()) == 0.0
+
+    # Valid label outside active_cols raises ValueError
+    with pytest.raises(ValueError):
+        masked_ext_lineage_ce(logits, torch.tensor([0, 4, -1, 1, 2, 5]), (0, 1, 2, 3, 5), class_weights=w)

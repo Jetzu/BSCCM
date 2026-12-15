@@ -175,13 +175,21 @@ def masked_ext_lineage_ce(
     logits_6: torch.Tensor,
     y_bsccm: torch.Tensor,
     active_cols: tuple[int, ...],
+    class_weights: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    """Cross-entropy strictly over `logits_6[:, active_cols]`, yielding zero gradient on inactive logits."""
-    sub = logits_6[:, active_cols]
+    """Cross-entropy strictly over `logits_6[:, active_cols]` on `y_bsccm >= 0`, yielding zero gradient on inactive logits."""
+    valid = y_bsccm >= 0
+    if not bool(valid.any().item()):
+        return logits_6.sum() * 0.0
+    sub = logits_6[valid][:, active_cols]
+    yv = y_bsccm[valid]
     lut = torch.full((6,), -1, dtype=torch.long, device=y_bsccm.device)
     for local_idx, col in enumerate(active_cols):
         lut[col] = local_idx
-    local_y = lut[y_bsccm]
+    local_y = lut[yv]
     if (local_y < 0).any():
         raise ValueError("y_bsccm contains class outside active_cols")
-    return F.cross_entropy(sub, local_y)
+    w = None
+    if class_weights is not None:
+        w = class_weights.to(device=sub.device, dtype=sub.dtype)
+    return F.cross_entropy(sub, local_y, weight=w)
