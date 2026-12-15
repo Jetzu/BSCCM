@@ -23,6 +23,7 @@ class CleanetData:
             self.sample = z['sample'].astype(str)
             y = z['Y'].astype(np.float32)
             self.scale = z['chan_scale'].astype(np.float32)
+            self.i_raw = z['I_raw'].astype(np.float32) if 'I_raw' in z else y.copy()
             self.mask = np.isfinite(y)
             if 'mask' in z:
                 self.mask &= z['mask'].astype(bool)
