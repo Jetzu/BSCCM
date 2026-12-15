@@ -1,0 +1,166 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-15_0710.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-15_0710.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-15_0710.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-15_0710.md",
+ "created": "2026-12-15T07:10:08",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "min8",
+  "--csv",
+  ".agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_n153_n155_plot.csv",
+  "--item",
+  "N153",
+  "--baseline",
+  "n151_sbl_lin"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_n153_n155_plot.csv",
+ "notes": {
+  "item": "N153",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n151_sbl_lin",
+    "n157_s2_lymph_lin",
+    "n148_cnxb_lin",
+    "n155_cnxb_lin",
+    "n153_s2_sbl_lin",
+    "n154_sbl352_lin"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A",
+    "#CF832F",
+    "#B94A58"
+   ],
+   "n": [
+    2,
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.39722018258548997,
+    0.43287844977028334,
+    0.4119834319980849,
+    0.36736030336064707,
+    0.357631738719909,
+    0.34644213241136057
+   ],
+   "sd": [
+    0.00126341064448927,
+    0.00027543349800180186,
+    0.027543799585622166,
+    0.02962985626946656,
+    0.0030675779245976026,
+    0.006662703328898221
+   ],
+   "median": [
+    0.39722018258548997,
+    0.43287844977028334,
+    0.41875944387331554,
+    0.36736030336064707,
+    0.357631738719909,
+    0.34644213241136057
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.011777630592884414,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": 22.284861925765927,
+     "p_holm": 0.05888815296442207,
+     "stars": "ns",
+     "a": "n151_sbl_lin",
+     "b": "n157_s2_lymph_lin",
+     "reference": "n151_sbl_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.45130266431168525,
+     "n_i": 2,
+     "n_j": 3,
+     "effect_name": "Hedges g",
+     "effect": 0.47716955010317325,
+     "p_holm": 0.7783332481389023,
+     "stars": "ns",
+     "a": "n151_sbl_lin",
+     "b": "n148_cnxb_lin",
+     "reference": "n151_sbl_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.38916662406945113,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -0.8136563218791882,
+     "p_holm": 0.7783332481389023,
+     "stars": "ns",
+     "a": "n151_sbl_lin",
+     "b": "n155_cnxb_lin",
+     "reference": "n151_sbl_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.016332548398175172,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -9.643304387354897,
+     "p_holm": 0.06533019359270069,
+     "stars": "ns",
+     "a": "n151_sbl_lin",
+     "b": "n153_s2_sbl_lin",
+     "reference": "n151_sbl_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.05136575537708843,
+     "n_i": 2,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": -6.051061239006013,
+     "p_holm": 0.1540972661312653,
+     "stars": "ns",
+     "a": "n151_sbl_lin",
+     "b": "n154_sbl352_lin",
+     "reference": "n151_sbl_lin"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

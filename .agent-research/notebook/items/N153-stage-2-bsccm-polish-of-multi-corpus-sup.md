@@ -1,7 +1,7 @@
 # N153 · Stage-2 BSCCM polish of Multi-Corpus SuperBloom-L and inductive cross-family ensemble calibration
 
-type: exp · date: 2026-12-14 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-14 · status: done
+goal_effect: flat · scale: module · value: 0.4353
 project: BSCCM
 
 ## Goal
@@ -24,11 +24,31 @@ project: BSCCM
 - **Novelty vs prior work:** First Stage-2 BSCCM polish of Multi-Corpus `SuperBloom-L` combined with Red-Team-verified strictly inductive source-only (`Y[tr]`) cross-family ensemble calibration.
 
 ## Changes
+- Executed 4 Stage-2 BSCCM polish runs (`n153_s2_sbl_s{0,1}_{b10,b01}`, SLURM job `16006936`, walltime `01:21:41`, `exit 0:0`) initialized from `n151_sbl_mc_s{s}_{d}/ckpt.pt`.
+- Implemented strictly inductive source-draw standardization (`Y[tr]` mean/SD; zero target-draw leakage) and evaluated cross-family combinations (`CrossFam-Calib`, `CrossFam-Full`, `CrossFam-Clean50`, `CrossFam-CleanFull`, and `CrossFam-CleanFull + Cleanet HLADR`) in `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_score_n153_n155_cc.py`.
+- Delivered two Nature-style multi-panel figures (`BSCCM_N153_N157_cross_family_alignment` and `BSCCM_N153_N157_cross_family_confusion`) to `/p/home/jusers/gerstung1/jureca/BSCCM_figures/`.
 
 ## Evidence
+- **Stage-2 vs Stage-1 MC-SBL (`n153_s2_sbl_ens2 [lin]` vs `n151_sbl_mc_ens2 [lin]`):**
+  - `min8`: `0.3692` vs `0.3415` (`+0.0278`, 2,000-FOV bootstrap CI `[+0.0063, +0.0533]`, `p=0.995`)
+  - `mean8`: `0.6596` vs `0.6466` (`+0.0128`, CI `[+0.0061, +0.0198]`, `p=1.000`); `GOAL 0.6854`
+  - `CD123`: `0.6207` vs `0.5496` (`+0.0710`, CI `[+0.0255, +0.1183]`, `p=0.997`)
+  - `CD19`: `0.3692` (`+0.0270`, `p=0.996`); `HLA-DR`: `0.4777`; `CD56`: `0.5298`; `bal_raw`: `0.6377` (`macro_prauc 0.6595`); `slide_ctrl`: `0.0336` (down from `0.0370`); `resid_ConvNeXtB`: `0.9228`.
+- **Strictly inductive Cross-Family Super-Ensembles:**
+  - `CrossFam-Clean50 [src-reg+lin]` (`Conv3+N157 + SBL2`): `min8 0.4353`, `mean8 0.6804`, `GOAL 0.7065`, `bal_raw 0.6687`, `macro_prec 0.6853`, `macro_f1 0.6562`, `macro_prauc 0.6965` (B AP `0.4686`, NK AP `0.4599`, Baso/pDC AP `0.4053`, NK rec `0.6308`). vs `N148-ConvNeXt3`: `HLA-DR +0.0160` (CI `[+0.0081, +0.0240]`, `p=1.000`).
+  - `CrossFam-CleanFull [src-reg+lin]`: `min8 0.4293`, `mean8 0.6832`, `GOAL 0.7096`, `CD56 0.5481`, `CD123 0.6558`, `CD14 0.8457`, `CD16 0.9068`, `bal_raw 0.6657`, `macro_prauc 0.6970` (`CrossFam-Full [src-reg+lin] 0.6973`). vs `N148-ConvNeXt3`: `mean8 +0.0082` (CI `[+0.0024, +0.0142]`, `p=0.9995`), `HLA-DR +0.0196` (CI `[+0.0129, +0.0267]`, `p=1.000`).
+  - `CrossFam-CleanFull + Cleanet HLADR`: `min8 0.4293`, **`mean8 0.6842`**, **`GOAL 0.7103`**, **`HLADR 0.5056`**, `bal_raw 0.6657`. vs `E14-wcls0`: `min8 +0.0380` (CI `[+0.0110, +0.0676]`, `p=0.9995`), `mean8 +0.0077` (CI `[+0.0031, +0.0128]`, `p=1.000`), `bal_raw +0.0148` (CI `[+0.0010, +0.0305]`, `p=0.9825`).
+- Plot compare: `.agent-research/plots/min8_2026-12-15_0710.png` (vs `n151_sbl_lin`).
 
 ## Outcome
+- Stage-2 BSCCM polish cleanly passes the Stage-2-vs-Stage-1 criterion (`CD123 +0.0710`, `min8 +0.0278`, `mean8 +0.0128`), and strictly inductive source-calibrated cross-family fusion sets new highs on `mean8` (`0.6842`), `GOAL` (`0.7103`), `HLA-DR` (`0.5056`), and `macro_prauc` (`0.6973`), while `min8` remains `flat` relative to `GOAL.md` (`0.4353 < 0.4478`).
 
 ## Outputs
+- Runs: `/p/scratch/hai_1421/bsccm/runs/n153_s2_sbl_s{0,1}_{b10,b01}`
+- Tables: `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_n153_n155_{scores,confusion,per_lineage,diversity,bootstrap,plot}.csv`
+- Scripts: `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_score_n153_n155_cc.py`, `BSCCM_make_n153_n157_alignment_fig_cc.py`, `BSCCM_make_n153_n157_cm_fig_cc.py`
+- Figures: `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N153_N157_cross_family_alignment/`, `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_N153_N157_cross_family_confusion/`
+- Plot: `.agent-research/plots/min8_2026-12-15_0710.png`
 
 ## Next
+- Use `CrossFam-Clean50` (`min8 0.4353`, `bal_raw 0.6687`, `PR-AUC 0.6965`) / `CrossFam-CleanFull + Cleanet HLADR` (`mean8 0.6842`, `GOAL 0.7103`, `HLA-DR 0.5056`) as the strictly inductive portfolio reference; address `REVIEW DUE` before opening new experiments.

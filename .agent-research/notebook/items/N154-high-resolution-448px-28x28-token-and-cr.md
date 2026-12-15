@@ -1,7 +1,7 @@
 # N154 · High-resolution 352px 22x22-token and cross-slide regularized SuperBloom-L
 
-type: exp · date: 2026-12-14 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-14 · status: done
+goal_effect: worse · scale: paradigm · value: 0.3520
 project: BSCCM
 
 ## Goal
@@ -18,11 +18,26 @@ Overcome `SuperBloom-L`'s `224px` (`14x14 = 196` tokens) coarse spatial resoluti
 - **Novelty vs prior work:** First high-resolution (`352px`, `484`-token) DINOv3 RoPE scaling of `SuperBloom-L` paired with BSCCM LED119-free anti-diagonal equivariance and cross-slide regularization.
 
 ## Changes
+- Added `--vit-img-size` support to `bsccm/encoders.py` and `scripts/train_lf.py` (verified via `pytest -q tests/test_n154_n155_modules.py tests/test_n151_superbloom.py` -> `7 passed`).
+- Executed 4 `352px` (`22x22 = 484` RoPE tokens) `SuperBloom-L` runs (`n154_sbl352_s{0,1}_{b10,b01}`, SLURM job `16006937`, walltime `03:53:14`, `exit 0:0`).
 
 ## Evidence
+- **`n154_sbl352_ens2 [lin]` vs `n151_sbl_ens2 [lin]` (`224px` `SuperBloom-L`):**
+  - `min8`: `0.3520` (`s0=0.3417`, `s1=0.3512`) vs `0.4127` (`-0.0629`, CI `[-0.1197, -0.0154]`, `p=0.0025`)
+  - `mean8`: `0.6303` vs `0.6560` (`-0.0251`, CI `[-0.0410, -0.0097]`, `p=0.0005`); `GOAL 0.6659`
+  - `CD19`: `0.3520` (`-0.0610`, `p=0.0005`); `HLA-DR`: `0.4662` (`-0.0117`, `p=0.080`); `CD56`: `0.5167`; `CD123`: `0.4245` (`-0.1350`, CI `[-0.2458, -0.0291]`, `p=0.0045`)
+  - `bal_raw`: `0.6338` (`-0.0138`, `p=0.1645`); `macro_prauc`: `0.6400`; `resid_ConvNeXtB`: `0.9098`.
+  - Cross-slide leak `slide_ctrl` decreased from `0.0390`/`0.0489` to `0.0323` (`[lin]`) / `0.0406` (`[reg]`), confirming `LED119` removal + `FFT/CORAL` reduced slide leakage while `bs=64` + 6 epochs + bilinear `128->352px` upsampling under-converged on rare `CD123`.
+- Plot compare: `.agent-research/plots/min8_2026-12-15_0710-2.png` (vs `n151_sbl_lin`).
 
 ## Outcome
+- **KILL (`worse` on `GOAL.md`, `0.3520 < 0.4128 - 2 * 0.0175 = 0.3778`):** `352px` RoPE scaling with `bs=64` over 6 epochs triggered the pre-registered kill criterion across `min8`, `mean8`, `CD123`, and `bal_raw`, even though cross-slide leakage improved.
 
 ## Outputs
+- Code/tests: `bsccm/encoders.py`, `scripts/train_lf.py`, `tests/test_n154_n155_modules.py`
+- Runs: `/p/scratch/hai_1421/bsccm/runs/n154_sbl352_s{0,1}_{b10,b01}`
+- Scores: `.agent-research/results/N154-high-resolution-448px-28x28-token-and-cr/BSCCM_n154_plot.csv`, `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_n153_n155_{scores,bootstrap}.csv`
+- Plot: `.agent-research/plots/min8_2026-12-15_0710-2.png`
 
 ## Next
+- Retain `224px` `SuperBloom-L` (`N151`/`N153`) for cross-family ensembling; do not pursue naive `128->352px` short-schedule RoPE ViT fine-tuning.

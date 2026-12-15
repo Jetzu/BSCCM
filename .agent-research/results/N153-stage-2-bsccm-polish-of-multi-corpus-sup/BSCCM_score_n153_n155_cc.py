@@ -195,6 +195,8 @@ def main():
         ("n153_s2_sbl", "n153_s2_sbl_s{s}_{d}", 2),
         ("n154_sbl352", "n154_sbl352_s{s}_{d}", 2),
         ("n155_cnxb", "n155_cnxb_gar_coexp_s{s}_{d}", 2),
+        ("n156_lymph", "n156_cnxb_lymph_s{s}_{d}", 2),
+        ("n157_s2_lymph", "n157_s2_lymph_s{s}_{d}", 2),
     ]
 
     for d in ("b10", "b01"):
@@ -243,21 +245,29 @@ def main():
         sbl_s2 = preds_P[d]["n153_s2_sbl_ens2"]
         sbl352 = preds_P[d]["n154_sbl352_ens2"]
         n155_c = preds_P[d]["n155_cnxb_ens2"]
+        n157_c = preds_P[d]["n157_s2_lymph_ens2"]
 
         sbl224_l = preds_L[d]["n151_sbl_ens2"]
         dbl224_l = preds_L[d]["n151_dbl_ens2"]
         sbl_s2_l = preds_L[d]["n153_s2_sbl_ens2"]
         sbl352_l = preds_L[d]["n154_sbl352_ens2"]
         n155_l = preds_L[d]["n155_cnxb_ens2"]
+        n157_l = preds_L[d]["n157_s2_lymph_ens2"]
 
         # N151 reference cross-family baselines
         preds_P[d]["N151 ConvNeXt3 + SBL"] = 0.5 * (preds_P[d]["N148-ConvNeXt3"] + sbl224)
         preds_L[d]["N151 ConvNeXt3 + SBL"] = 0.5 * (preds_L[d]["N148-ConvNeXt3"] + sbl224_l)
         preds_P[d]["N151 Plain-5 + ViTL"] = np.mean([preds_P[d]["Plain-5"], preds_P[d]["N148-ConvNeXt3"], 0.5 * (sbl224 + dbl224)], 0)
 
-        # New ViT-L aggregates
+        # New ViT-L aggregates (all 4 incl. failed N154 vs Clean3 excluding failed N154)
         preds_P[d]["ViTL-SBL3 (224+S2+352)"] = np.mean([sbl224, sbl_s2, sbl352], 0)
         preds_L[d]["ViTL-SBL3 (224+S2+352)"] = np.mean([sbl224_l, sbl_s2_l, sbl352_l], 0)
+
+        preds_P[d]["ViTL-Clean3 (224+S2MC+DBL)"] = np.mean([sbl224, sbl_s2, dbl224], 0)
+        preds_L[d]["ViTL-Clean3 (224+S2MC+DBL)"] = np.mean([sbl224_l, sbl_s2_l, dbl224_l], 0)
+
+        preds_P[d]["ViTL-Clean2 (224+S2MC)"] = 0.5 * (sbl224 + sbl_s2)
+        preds_L[d]["ViTL-Clean2 (224+S2MC)"] = 0.5 * (sbl224_l + sbl_s2_l)
 
         preds_P[d]["ViTL-All4 (SBL3+DBL)"] = np.mean([sbl224, sbl_s2, sbl352, dbl224], 0)
         preds_L[d]["ViTL-All4 (SBL3+DBL)"] = np.mean([sbl224_l, sbl_s2_l, sbl352_l, dbl224_l], 0)
@@ -293,15 +303,21 @@ def main():
             w_reg=0.25,
         )
 
-        # Full Cross-Family Super-Ensemble (excluding N155, plus explicit +N155 ablation)
-        calib_all_p = np.mean([preds_P[d]["n142a_ens3"], preds_P[d]["N148-ConvNeXt3"], preds_P[d]["N149-S2-Blend"]], 0)
-        calib_all_l = np.mean([preds_L[d]["n142a_ens3"], preds_L[d]["N148-ConvNeXt3"], preds_L[d]["N149-S2-Blend"]], 0)
+        # Full Cross-Family Super-Ensemble (including N157 Stage-2 Lymph, excluding N155, plus explicit +N155 ablation)
+        calib_all_p = np.mean([preds_P[d]["n142a_ens3"], preds_P[d]["N148-ConvNeXt3"], preds_P[d]["N149-S2-Blend"], n157_c], 0)
+        calib_all_l = np.mean([preds_L[d]["n142a_ens3"], preds_L[d]["N148-ConvNeXt3"], preds_L[d]["N149-S2-Blend"], n157_l], 0)
         preds_P[d]["CrossFam-Full (Plain5+Calib+ViTL4)"] = (
             0.35 * preds_P[d]["Plain-5"] + 0.35 * calib_all_p + 0.30 * preds_P[d]["ViTL-All4 (SBL3+DBL)"]
         )
         preds_L[d]["CrossFam-Full (Plain5+Calib+ViTL4)"] = (
             0.70 * calib_all_l + 0.30 * preds_L[d]["ViTL-All4 (SBL3+DBL)"]
         )
+
+        # Equal 50/50 Calibrated ConvNeXt (+N157) + Hematology ViT-L4
+        calib_conv157_p = 0.5 * (preds_P[d]["N148-ConvNeXt3"] + n157_c)
+        calib_conv157_l = 0.5 * (preds_L[d]["N148-ConvNeXt3"] + n157_l)
+        preds_P[d]["CrossFam-Calib+N157 (Conv+N157 + ViTL4)"] = 0.5 * (calib_conv157_p + preds_P[d]["ViTL-All4 (SBL3+DBL)"])
+        preds_L[d]["CrossFam-Calib+N157 (Conv+N157 + ViTL4)"] = 0.5 * (calib_conv157_l + preds_L[d]["ViTL-All4 (SBL3+DBL)"])
 
         calib_with155_p = np.mean([preds_P[d]["n142a_ens3"], preds_P[d]["N148-ConvNeXt3"], preds_P[d]["N149-S2-Blend"], n155_c], 0)
         calib_with155_l = np.mean([preds_L[d]["n142a_ens3"], preds_L[d]["N148-ConvNeXt3"], preds_L[d]["N149-S2-Blend"], n155_l], 0)
@@ -318,6 +334,33 @@ def main():
             preds_L[d]["CrossFam-Full (Plain5+Calib+ViTL4)"],
             w_reg=0.25,
         )
+
+        # Pre-registered Cross-Family Clean Super-Ensemble (excluding killed N154 & N155, ZERO test-draw stats!)
+        preds_P[d]["CrossFam-Clean50 (Conv3+N157 + SBL2)"] = 0.5 * (calib_conv157_p + preds_P[d]["ViTL-Clean2 (224+S2MC)"])
+        preds_L[d]["CrossFam-Clean50 (Conv3+N157 + SBL2)"] = 0.5 * (calib_conv157_l + preds_L[d]["ViTL-Clean2 (224+S2MC)"])
+        preds_P[d]["CrossFam-Clean50 [src-reg+lin]"] = preds_P[d]["CrossFam-Clean50 (Conv3+N157 + SBL2)"]
+        preds_L[d]["CrossFam-Clean50 [src-reg+lin]"] = make_src_reglin(
+            preds_P[d]["CrossFam-Clean50 (Conv3+N157 + SBL2)"],
+            preds_L[d]["CrossFam-Clean50 (Conv3+N157 + SBL2)"],
+            w_reg=0.25,
+        )
+
+        preds_P[d]["CrossFam-CleanFull (Plain5+Calib157+ViTL3)"] = (
+            0.35 * preds_P[d]["Plain-5"] + 0.35 * calib_all_p + 0.30 * preds_P[d]["ViTL-Clean3 (224+S2MC+DBL)"]
+        )
+        preds_L[d]["CrossFam-CleanFull (Plain5+Calib157+ViTL3)"] = (
+            0.70 * calib_all_l + 0.30 * preds_L[d]["ViTL-Clean3 (224+S2MC+DBL)"]
+        )
+        preds_P[d]["CrossFam-CleanFull [src-reg+lin]"] = preds_P[d]["CrossFam-CleanFull (Plain5+Calib157+ViTL3)"]
+        preds_L[d]["CrossFam-CleanFull [src-reg+lin]"] = make_src_reglin(
+            preds_P[d]["CrossFam-CleanFull (Plain5+Calib157+ViTL3)"],
+            preds_L[d]["CrossFam-CleanFull (Plain5+Calib157+ViTL3)"],
+            w_reg=0.25,
+        )
+        preds_P[d]["CrossFam-CleanFull + Cleanet HLADR"] = apply_inductive_hladr_prior(
+            preds_P[d]["CrossFam-CleanFull (Plain5+Calib157+ViTL3)"], d, w=0.35
+        )
+        preds_L[d]["CrossFam-CleanFull + Cleanet HLADR"] = preds_L[d]["CrossFam-CleanFull [src-reg+lin]"]
 
         # Strictly inductive Cleanet HLA-DR Prior extension (zero test-draw stats)
         preds_P[d]["CrossFam-Full + Cleanet HLADR (w=0.35)"] = apply_inductive_hladr_prior(
@@ -400,6 +443,7 @@ def main():
         ("n151_sbl_ens2", "SuperBloom-L 224"),
         ("n153_s2_sbl_ens2", "SuperBloom-L S2-MC"),
         ("n154_sbl352_ens2", "SuperBloom-L 352"),
+        ("n157_s2_lymph_ens2", "ConvNeXt-B Lymph S2"),
     ]
     div_rows = []
     for k1, l1 in fams:
@@ -431,10 +475,15 @@ def main():
         ("n153_s2_sbl_ens2", "lin", "n151_sbl_mc_ens2", "lin", "N153 S2-MC-SBL vs N151 MC-SBL"),
         ("n154_sbl352_ens2", "lin", "n151_sbl_ens2", "lin", "N154 SBL-352 vs N151 SBL-224"),
         ("n155_cnxb_ens2", "lin", "n148_cnxb_ens3", "lin", "N155 GAR+Prior vs N148 ConvNeXt-B"),
+        ("n157_s2_lymph_ens2", "lin", "n156_lymph_ens2", "lin", "N157 S2-Lymph vs N156 S1-Lymph"),
+        ("n157_s2_lymph_ens2", "lin", "n148_cnxb_ens3", "lin", "N157 S2-Lymph vs N148 ConvNeXt-B"),
         ("CrossFam-Calib [src-reg+lin]", "lin", "N148-ConvNeXt3", "lin", "CrossFam-Calib [src] vs N148 ConvNeXt3"),
         ("CrossFam-Full (Plain5+Calib+ViTL4)", "lin", "N151 ConvNeXt3 + SBL", "lin", "CrossFam-Full vs N151 ConvNeXt3+SBL"),
         ("CrossFam-Full [src-reg+lin]", "lin", "N148-ConvNeXt3", "lin", "CrossFam-Full [src] vs N148 ConvNeXt3"),
         ("CrossFam-Full [src-reg+lin]", "lin", "n142a_ens3", "lin", "CrossFam-Full [src] vs N142-A"),
+        ("CrossFam-Clean50 (Conv3+N157 + SBL2)", "lin", "N148-ConvNeXt3", "lin", "CrossFam-Clean50 vs N148 ConvNeXt3"),
+        ("CrossFam-CleanFull + Cleanet HLADR", "lin", "E14-wcls0", "reg", "CrossFam-CleanFull+Prior vs E14-wcls0"),
+        ("CrossFam-CleanFull [src-reg+lin]", "lin", "N148-ConvNeXt3", "lin", "CrossFam-CleanFull [src] vs N148 ConvNeXt3"),
     ]
     boot_rows = []
     n_boot = 2000
@@ -488,6 +537,7 @@ def main():
         ("n153_s2_sbl_lin", "n153_s2_sbl_s{s}", "lin", 2),
         ("n154_sbl352_lin", "n154_sbl352_s{s}", "lin", 2),
         ("n155_cnxb_lin", "n155_cnxb_s{s}", "lin", 2),
+        ("n157_s2_lymph_lin", "n157_s2_lymph_s{s}", "lin", 2),
     ]:
         for s in range(n_s):
             k = f"{tmpl.format(s=s)} [{hk}]"

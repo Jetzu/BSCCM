@@ -1,0 +1,111 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_2025.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_2025.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_2025.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-14_2025.md",
+ "created": "2026-12-14T20:25:51",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--metric",
+  "min8",
+  "--csv",
+  ".agent-research/results/N156-lymphocyte-focused-multi-corpus-t-b-nk-s/BSCCM_n156_plot.csv",
+  "--item",
+  "N156",
+  "--baseline",
+  "n148_cnxb_lin",
+  "--title",
+  "N156 LymphoMNIST + S-BIAD452 + Cleanet Multi-Corpus"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N156-lymphocyte-focused-multi-corpus-t-b-nk-s/BSCCM_n156_plot.csv",
+ "notes": {
+  "item": "N156",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": null
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n148_cnxb_lin",
+    "n156_lymph_lin",
+    "n149_s1_cnxb_lin"
+   ],
+   "colors": [
+    "#767E86",
+    "#3A6C9E",
+    "#55BDB2"
+   ],
+   "n": [
+    3,
+    2,
+    3
+   ],
+   "mean": [
+    0.4119834319980849,
+    0.41664637894616824,
+    0.3969049695645082
+   ],
+   "sd": [
+    0.027543799585622166,
+    0.0006499472149246798,
+    0.008327980186853504
+   ],
+   "median": [
+    0.41875944387331554,
+    0.41664637894616824,
+    0.39723756042668223
+   ],
+   "whisker": "sd",
+   "stats": [
+    {
+     "test": "Welch t-test",
+     "p": 0.7970189036816338,
+     "n_i": 3,
+     "n_j": 2,
+     "effect_name": "Hedges g",
+     "effect": 0.15077144924360403,
+     "p_holm": 0.8938992918827824,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n156_lymph_lin",
+     "reference": "n148_cnxb_lin"
+    },
+    {
+     "test": "Welch t-test",
+     "p": 0.4469496459413912,
+     "n_i": 3,
+     "n_j": 3,
+     "effect_name": "Hedges g",
+     "effect": -0.5928470176829,
+     "p_holm": 0.8938992918827824,
+     "stars": "ns",
+     "a": "n148_cnxb_lin",
+     "b": "n149_s1_cnxb_lin",
+     "reference": "n148_cnxb_lin"
+    }
+   ],
+   "no_stats_reason": null,
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

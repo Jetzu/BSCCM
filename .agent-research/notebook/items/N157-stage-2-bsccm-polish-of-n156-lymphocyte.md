@@ -1,7 +1,7 @@
 # N157 · Stage-2 BSCCM polish of N156 lymphocyte-focused multi-corpus ConvNeXt-B
 
-type: exp · date: 2026-12-14 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-14 · status: done
+goal_effect: flat · scale: module · value: 0.4400
 project: BSCCM
 
 ## Goal
@@ -23,11 +23,27 @@ Complete the 2-stage curriculum (`N149` pattern) for `N156` (`ConvNeXt-B` jointl
 - **Novelty vs prior work:** Stage-2 BSCCM equivariant adaptation of a `LymphoMNIST`-enriched multi-corpus encoder with prefix-sliced `DatasetAdapter` inheritance.
 
 ## Changes
+- Executed 4 Stage-2 BSCCM equivariant polish runs (`n157_s2_lymph_s{0,1}_{b10,b01}`, SLURM job `16008268`, walltime `00:17:04`, `exit 0:0`) initialized via `--init-trunk-from` from `n156_cnxb_lymph_s{s}_{d}/ckpt.pt` (inheriting `bsccm` `DatasetAdapter` slice and Stage-1 lymphocyte weights).
+- Also audited external candidate datasets during `N156`/`N157`:
+  - `Dryad 10.5061/dryad.ht76hdrk7` (`exp1.zip`, `18.2 GiB`): scanned all `240,000` `-SEA/+SEA` `.h5` entries; contained only `395` manually annotated `B_cell` (`201`) + `T_cell` (`194`) singlets and EBV lymphoblastoid lines -> declined for primary training; skipped `exp2.zip`.
+  - `S-BIAD505` CZI XML audit: intact scenes `0..71` (`12,950` WBCs) belong exclusively to Panel A (`CD45, CD3, CD4`; Panel C `CD19` starts at scene `250`, past upstream `4.15 GB` truncation); per-cell Panel A fluorescence extracted to `/p/scratch/hai_1421/bsccm/external/sbiad505_pack/labels.npz`.
 
 ## Evidence
+- **`n157_s2_lymph_ens2 [lin]` (2-seed ensemble):**
+  - `min8`: **`0.4400`** (`s0=0.4331`, `s1=0.4327`, **new single-architecture and 2-seed high**, beating `N148 ConvNeXt-B 0.4258` and `N148-ConvNeXt3 0.4335`)
+  - `mean8`: `0.6702` (`> N156 S1 0.6667` and `> N148 ConvNeXt-B 0.6691`), `GOAL 0.6986` (`N157 [lin]`)
+  - `CD19`: `0.4400`; `HLA-DR`: `0.4883` (**`+0.0093`, CI `[+0.0015, +0.0169]`, `p=0.989` vs `N148 ConvNeXt-B`**; `+0.0051`, `p=0.9535` vs `N156 S1`); `CD56`: `0.5271`; `CD123`: `0.5953` (`+0.0010`, `p=0.520` vs `N156 S1`, below `0.635` target)
+  - `bal_raw [lin]`: `0.6624` (`[reg] 0.6591`; `macro_prec [reg] 0.6931`; `macro_prauc [lin] 0.6912`; `slide_ctrl [lin] 0.0349`; `resid_ConvNeXtB 0.9787`).
+- Integration into `CrossFam-Clean50` (`N153`) lifts `min8` to `0.4353` and `macro_prauc` to `0.6965`, and `CrossFam-CleanFull` reaches `mean8 0.6832` / `GOAL 0.7096` / `macro_prauc 0.6970`.
+- Plot compare: `.agent-research/plots/min8_2026-12-15_0710-4.png` (vs `n148_cnxb_lin`).
 
 ## Outcome
+- **KEEP (beats `N156` Stage-1 on `min8`/`mean8`/`HLA-DR`/`bal_raw` and sets new single-architecture 2-seed high `min8 0.4400`, `HLA-DR +0.0093 p=0.989`; `flat` on `GOAL.md` `< 0.4478`):** `LymphoMNIST`-enriched Stage-1 followed by equivariant Stage-2 BSCCM polish consistently strengthens lymphocyte (`CD19`/`HLA-DR`) representations without regressing other markers.
 
 ## Outputs
+- Runs: `/p/scratch/hai_1421/bsccm/runs/n157_s2_lymph_s{0,1}_{b10,b01}`
+- Scores & scripts: `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_n153_n155_{scores,confusion,per_lineage,diversity,bootstrap,plot}.csv`, `.agent-research/results/N153-stage-2-bsccm-polish-of-multi-corpus-sup/BSCCM_label_sbiad505_cc.py`
+- Plot: `.agent-research/plots/min8_2026-12-15_0710-4.png`
 
 ## Next
+- Retain `n157_s2_lymph` as a core member of `CrossFam-Clean50`/`CrossFam-CleanFull`; address `REVIEW DUE` next (`5/5` stall reached).
