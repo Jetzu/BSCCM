@@ -88,3 +88,6 @@
 | N159 | 2026-12-15 | exp | Marker-selective FOV gating, cosine-weight head, hard-negative ranking, and Healthy Cleanet 5-lineage ConvNeXt-B | open |  | .agent-research/results/N159-marker-selective-fov-gating-cosine-weigh/ |  |
 | N160 | 2026-12-15 | exp | Dual-zoom 64px core-context and hierarchical P(Lymph)*P(T,B,NK/Lymph) multi-corpus ConvNeXt-B | open |  | .agent-research/results/N160-dual-zoom-64px-core-context-and-hierarch/ |  |
 | N161 | 2026-12-15 | exp | Multi-corpus lymphocyte-focused SuperBloom-L with consensus gates, cosine head, and Healthy Cleanet 5-lineage supervision | open |  | .agent-research/results/N161-multi-corpus-lymphocyte-focused-superblo/ |  |
+| N162 | 2026-12-15 | exp | Bayes-balanced 5-corpus lymphocyte ConvNeXt-Large | open |  | .agent-research/results/N162-bayes-balanced-5-corpus-lymphocyte-convn/ |  |
+| N163 | 2026-12-15 | exp | Bayes-balanced 5-corpus lymphocyte DinoBloom-Large | open |  | .agent-research/results/N163-bayes-balanced-5-corpus-lymphocyte-dinob/ |  |
+| N164 | 2026-12-15 | exp | Bayes-balanced 5-corpus lymphocyte ConvNeXt-B fix double prior | open |  | .agent-research/results/N164-bayes-balanced-5-corpus-lymphocyte-convn/ |  |
