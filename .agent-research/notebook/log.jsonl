@@ -161,3 +161,4 @@
 {"ts":"2026-12-15T07:12:20+01:00","event":"goal_effect","item":"N155","effect":"flat","value":"0.3807","scale":"paradigm","why":""}
 {"ts":"2026-12-15T07:12:21+01:00","event":"goal_effect","item":"N157","effect":"flat","value":"0.4400","scale":"module","why":""}
 {"ts":"2026-12-15T07:12:52+01:00","event":"goal_effect","item":"N154","effect":"worse","value":"0.3520","scale":"paradigm","why":""}
+{"ts":"2026-12-15T07:36:01+01:00","event":"review_closed","item":"N158"}
