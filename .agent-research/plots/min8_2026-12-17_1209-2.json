@@ -1,0 +1,80 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1209-2.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1209-2.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1209-2.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1209-2.md",
+ "created": "2026-12-17T12:09:58",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--item",
+  "N160",
+  "--metric",
+  "min8",
+  "--csv",
+  ".agent-research/results/N160-dual-zoom-64px-core-context-and-hierarch/BSCCM_n160_plot.csv"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N160-dual-zoom-64px-core-context-and-hierarch/BSCCM_n160_plot.csv",
+ "notes": {
+  "item": "N160",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": "no --baseline: no significance test drawn"
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n144_dz",
+    "n160_s2_dz",
+    "n160_s1_dz"
+   ],
+   "colors": [
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    3,
+    2,
+    2
+   ],
+   "mean": [
+    0.41281465713162363,
+    0.4050306002156263,
+    0.35445628768039494
+   ],
+   "sd": [
+    0.01814509068421081,
+    0.016249311912026446,
+    0.010625907864336752
+   ],
+   "median": [
+    0.4181521168125044,
+    0.4050306002156263,
+    0.35445628768039494
+   ],
+   "whisker": "sd",
+   "stats": [],
+   "no_stats_reason": "no --baseline: no significance test drawn",
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

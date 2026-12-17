@@ -1,0 +1,80 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210-3.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210-3.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210-3.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210-3.md",
+ "created": "2026-12-17T12:10:05",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--item",
+  "N163",
+  "--metric",
+  "min8",
+  "--csv",
+  ".agent-research/results/N163-bayes-balanced-5-corpus-lymphocyte-dinob/BSCCM_n163_plot.csv"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N163-bayes-balanced-5-corpus-lymphocyte-dinob/BSCCM_n163_plot.csv",
+ "notes": {
+  "item": "N163",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": "no --baseline: no significance test drawn"
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n163_s2_dbl",
+    "n151_dbl",
+    "n163_s1_dbl"
+   ],
+   "colors": [
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.38759747412276596,
+    0.3736922100231391,
+    0.35463282441735444
+   ],
+   "sd": [
+    0.004163592232213154,
+    0.016242885822718826,
+    0.01629210746677972
+   ],
+   "median": [
+    0.38759747412276596,
+    0.3736922100231391,
+    0.35463282441735444
+   ],
+   "whisker": "sd",
+   "stats": [],
+   "no_stats_reason": "no --baseline: no significance test drawn",
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}

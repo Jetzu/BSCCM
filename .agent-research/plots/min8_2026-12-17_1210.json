@@ -1,0 +1,80 @@
+{
+ "png": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210.png",
+ "svg": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210.svg",
+ "json": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210.json",
+ "md": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/plots/min8_2026-12-17_1210.md",
+ "created": "2026-12-17T12:10:00",
+ "command": [
+  "/p/project1/hai_1421/gerstung1/venv/bin/python",
+  "/p/home/jusers/gerstung1/jureca/.claude/skills/work-log/bin/plot_compare.py",
+  "--item",
+  "N161",
+  "--metric",
+  "min8",
+  "--csv",
+  ".agent-research/results/N161-multi-corpus-lymphocyte-focused-superblo/BSCCM_n161_plot.csv"
+ ],
+ "cwd": "/p/project1/hai_1421/gerstung1/code/BSCCM",
+ "source": "/p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N161-multi-corpus-lymphocyte-focused-superblo/BSCCM_n161_plot.csv",
+ "notes": {
+  "item": "N161",
+  "metric": "min8",
+  "direction": "higher",
+  "noise_sd": 0.0175,
+  "stats": "no --baseline: no significance test drawn"
+ },
+ "venue": null,
+ "draft": true,
+ "page": "letter",
+ "width_in": 8.5,
+ "height_in": 2.5591,
+ "png_px": [
+  3840,
+  1156
+ ],
+ "significance": "two-sided; Holm-corrected over all comparisons of a panel (one family per panel); * <0.05 ** <0.01 *** <0.001 **** <0.0001",
+ "panels": [
+  {
+   "panel": "a",
+   "kind": "bar",
+   "groups": [
+    "n161_s2_sbl",
+    "n153_s2_sbl",
+    "n161_s1_sbl"
+   ],
+   "colors": [
+    "#3A6C9E",
+    "#55BDB2",
+    "#A1CA8A"
+   ],
+   "n": [
+    2,
+    2,
+    2
+   ],
+   "mean": [
+    0.3628453106778995,
+    0.357631738719909,
+    0.32642502911281696
+   ],
+   "sd": [
+    0.007832513784257752,
+    0.0030675779245976026,
+    0.007481564063775255
+   ],
+   "median": [
+    0.3628453106778995,
+    0.357631738719909,
+    0.32642502911281696
+   ],
+   "whisker": "sd",
+   "stats": [],
+   "no_stats_reason": "no --baseline: no significance test drawn",
+   "xlabel": "",
+   "ylabel": "min8",
+   "stat_notes": [],
+   "correlation": []
+  }
+ ],
+ "matplotlib": "3.11.2"
+}
