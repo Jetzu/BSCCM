@@ -91,3 +91,5 @@
 | N162 | 2026-12-15 | exp | Bayes-balanced 5-corpus lymphocyte ConvNeXt-Large | open |  | .agent-research/results/N162-bayes-balanced-5-corpus-lymphocyte-convn/ |  |
 | N163 | 2026-12-15 | exp | Bayes-balanced 5-corpus lymphocyte DinoBloom-Large | open |  | .agent-research/results/N163-bayes-balanced-5-corpus-lymphocyte-dinob/ |  |
 | N164 | 2026-12-15 | exp | Bayes-balanced 5-corpus lymphocyte ConvNeXt-B fix double prior | open |  | .agent-research/results/N164-bayes-balanced-5-corpus-lymphocyte-convn/ |  |
+| N165 | 2026-12-17 | exp | Slide-safe lymphocyte SupCon and within-slide hard-neg contrast ConvNeXt-B | open |  | .agent-research/results/N165-slide-safe-lymphocyte-supcon-and-within/ |  |
+| N166 | 2026-12-17 | exp | Slide-safe lymphocyte SupCon and within-slide hard-neg contrast SuperBloom-L | open |  | .agent-research/results/N166-slide-safe-lymphocyte-supcon-and-within/ |  |

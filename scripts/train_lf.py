@@ -118,6 +118,10 @@ ap.add_argument('--lin-hard-neg-tau', type=float, default=0.0, help='N159: tempe
 ap.add_argument('--lin-af-decorr', type=float, default=0.0, help='N159: weight on FOV-mean autofluorescence negative decorrelation loss for lymphocytes (0 = off)')
 ap.add_argument('--lin-hier-w', type=float, default=0.0, help='N160: hierarchical coarse-to-fine HierLymphHead + external hierarchical CE weight (0 = off)')
 ap.add_argument('--ext-cleanet-lin-w', type=float, default=0.0, help='N159: Cleanet A8 5-lineage mutually exclusive CE weight on model[lin] (requires --ext-cleanet; 0 = off)')
+ap.add_argument('--lymph-supcon-w', type=float, default=0.0, help='N165: slide-safe multi-corpus lymphocyte SupCon weight (masks BSCCM-vs-BSCCM cross-class negatives; 0 = off)')
+ap.add_argument('--lymph-ws-contrast-w', type=float, default=0.0, help='N165: within-slide hard-negative lymphocyte InfoNCE weight (0 = off)')
+ap.add_argument('--lymph-con-tau', type=float, default=0.10, help='N165: cosine temperature tau for lymphocyte contrastive losses')
+ap.add_argument('--lymph-queue-size', type=int, default=768, help='N165: ring buffer queue size for cross-batch lymphocyte contrastive anchors')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -241,6 +245,15 @@ if a.dataset_film:
     if a.decomp_sources or a.shared_latent or a.panel_head:
         ap.error('--dataset-film cannot be combined with --decomp-sources / --shared-latent / --panel-head')
     from bsccm.dataset_adapter import DatasetAdapter
+LYMPH_CON = (a.lymph_supcon_w > 0) or (a.lymph_ws_contrast_w > 0)
+if LYMPH_CON:
+    if not LIN:
+        ap.error('--lymph-supcon-w / --lymph-ws-contrast-w require --lineage-w / LIN recipe')
+    if a.lymph_supcon_w > 0 and ((EXT and a.ext_lin_w <= 0) or (EXT_CL and a.ext_cleanet_lin_w <= 0)):
+        ap.error('--lymph-supcon-w > 0 with external datasets requires --ext-lin-w > 0 and --ext-cleanet-lin-w > 0')
+    from bsccm.lymph_contrast import (
+        LymphProjHead, LymphFeatureQueue, cross_corpus_lymph_supcon, within_slide_lymph_contrast,
+    )
 DECOMP = bool(a.decomp_sources)   # N128 stage 2
 if DECOMP:
     if not EXT or a.protocol not in ('b1to0', 'b0to1') or a.include_gs: ap.error('--decomp-sources requires --ext-ifc, a single source draw (b1to0/b0to1) and --include-gs 0')
@@ -874,6 +887,12 @@ if a.dataset_film:   # N149: per-dataset pooled-feature FiLM + lineage logit pri
         torch.manual_seed(a.seed + 149)
         model['dataset_adapter'] = DatasetAdapter(NF, _ds_slots, n_lin=(7 if a.lin_compl_w > 0 else 6)).to(DEVICE)
     print(f'N149 dataset_adapter active ({len(_ds_slots)} datasets, zero init)', flush=True)
+if LYMPH_CON:   # N165/N166: slide-safe lymphocyte contrastive head + feature queue (never modifies h for reg)
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(a.seed + 165)
+        model['lymph_proj'] = LymphProjHead(NF, hidden=512, out_dim=128).to(DEVICE)
+    LYMPH_Q = LymphFeatureQueue(a.lymph_queue_size, 128, device=DEVICE)
+    print(f'N165 lymph_contrast active: supcon_w={a.lymph_supcon_w} ws_w={a.lymph_ws_contrast_w} tau={a.lymph_con_tau} q={a.lymph_queue_size}', flush=True)
 if DECOMP:   # N128: sources = BSCCM source-draw slides of the training rows ('bs') + S-BIAD452 training samples ('ifc'); private RNG
     from bsccm.decomp import SourceDecomposed, bsccm_heads
     DEC_SLIDES = np.unique(T['slide'][tr]); DEC_SAMPLES = sorted(set(ifc.sample[ifc.tr]))
@@ -898,7 +917,7 @@ if a.init_trunk_from:   # N149: warm-start Stage-2 BSCCM fine-tune from Stage-1 
     _msd = model.state_dict()
     _load = {}
     for k, v in _tk_sd.items():
-        if not k.startswith(('enc.', 'reg.', 'lin.', 'c3.', 'c10.', 'dataset_adapter.')) or k not in _msd:
+        if not k.startswith(('enc.', 'reg.', 'lin.', 'c3.', 'c10.', 'dataset_adapter.', 'lymph_proj.')) or k not in _msd:
             continue
         if tuple(v.shape) == tuple(_msd[k].shape):
             _load[k] = v
@@ -908,6 +927,7 @@ if a.init_trunk_from:   # N149: warm-start Stage-2 BSCCM fine-tune from Stage-1 
     assert 'enc' in _loaded_prefixes and 'reg' in _loaded_prefixes, f'init-trunk-from missing core weights: {_loaded_prefixes}'
     if LIN: assert 'lin' in _loaded_prefixes, 'init-trunk-from missing lin head weights'
     if a.dataset_film: assert 'dataset_adapter' in _loaded_prefixes, 'init-trunk-from missing dataset_adapter weights'
+    if LYMPH_CON: assert 'lymph_proj' in _loaded_prefixes, 'init-trunk-from missing lymph_proj weights'
     model.load_state_dict(_load, strict=False)
     print(f'N149 init-trunk-from {a.init_trunk_from}: loaded {len(_load)}/{len(_msd)} tensors (prefixes={sorted(_loaded_prefixes)})', flush=True)
 if a.head == 'hlgauss': model['reg'] = HLGauss(NF, Y[tr], Mk[tr]).to(DEVICE)
@@ -1370,7 +1390,8 @@ _NEW_DEFAULTS.update(ext_cleanet_test_donors='', ext_bbbc_val_donors='', dataset
                      ext_anneal='', ext_anneal_min=0.15, save_ext_eval=0, init_trunk_from='', grad_ckpt=0,
                      vit_img_size=0, wf_gar_targets='',
                      lin_consensus_gate=0, lin_reclaim_cd56=0, lin_cosine_scale=0.0, lin_hard_neg_tau=0.0,
-                     lin_af_decorr=0.0, lin_hier_w=0.0, ext_cleanet_lin_w=0.0)   # N149/N151/N154/N155/N159/N160
+                     lin_af_decorr=0.0, lin_hier_w=0.0, ext_cleanet_lin_w=0.0,
+                     lymph_supcon_w=0.0, lymph_ws_contrast_w=0.0, lymph_con_tau=0.10, lymph_queue_size=768)   # N149/N151/N154/N155/N159/N160/N165
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1443,7 +1464,7 @@ for ep in range(ep0, a.epochs):
         _cl_aug_gen.manual_seed(a.seed + 13202 + ep)
     if COEXP:
         co_sum = 0.0; co_cnt = 0
-    wf_sum = 0.0; sc_sum = 0.0; lin_sum = 0.0; el_lin = 0.0   # N134/N136/N140
+    wf_sum = 0.0; sc_sum = 0.0; lin_sum = 0.0; el_lin = 0.0; lcon_sum = 0.0   # N134/N136/N140/N165
     if EXT_LP:
         _extlp_aug_gen.manual_seed(a.seed + 14601 + ep)
         _extlp_rngs = {pk.name: np.random.default_rng(a.seed + 14610 + idx + ep * 31) for idx, pk in enumerate(_extlp_packs)}
@@ -1571,31 +1592,61 @@ for ep in range(ep0, a.epochs):
                     _lloss = _lloss + (a.lineage_auc_w * a.lin_reg_auc_mult) * within_slide_pairwise_auc_loss(p[:, LIN_REG_COLS], _lyb, _lmb, hard_neg_tau=a.lin_hard_neg_tau)
             if a.lin_af_decorr > 0 and AF_FOV_TR is not None:
                 _lloss = _lloss + a.lin_af_decorr * neg_autofl_decorr_loss(_llog6, _lyb, _lmb, AF_FOV_TR[_gg_lin])
+            _bs_con_z = _bs_con_y = None
+            if LYMPH_CON:
+                _z_bs = model['lymph_proj'](_last_h[3])
+                _lcon = _z_bs.sum() * 0.0
+                if a.lymph_ws_contrast_w > 0:
+                    _lcon = _lcon + a.lymph_ws_contrast_w * within_slide_lymph_contrast(
+                        _z_bs, _llog6, _lyb, _lmb, queue=LYMPH_Q, tau=a.lymph_con_tau,
+                    )
+                _bp_m = _lmb[:, :3] & (_lyb[:, :3] > 0.5)
+                _bp_ok = _bp_m.sum(1) == 1
+                if bool(_bp_ok.any().item()):
+                    _bs_con_z = _z_bs[_bp_ok]
+                    _bs_con_y = _bp_m[_bp_ok].to(dtype=torch.long).argmax(dim=1)
+                    if a.lymph_supcon_w > 0:
+                        _lcon = _lcon + a.lymph_supcon_w * cross_corpus_lymph_supcon(
+                            _bs_con_z, _bs_con_y, True, queue=LYMPH_Q, tau=a.lymph_con_tau,
+                        )
+                _lloss = _lloss + _lcon
+                lcon_sum += float(_lcon.detach())
             loss = loss + _lloss; lin_sum += float(_lloss.detach())
         if DECOMP: _dl2 = model['decomp'].l2(); loss = loss + a.delta_l2 * _dl2; dl2_sum += float(_dl2.detach())   # N128: all delta heads, in the BSCCM loss term
         if a.dataset_film: _dfl2 = model['dataset_adapter'].l2(); loss = loss + a.dataset_film_l2 * _dfl2; dl2_sum += float(_dfl2.detach())   # N149
-        if EXT_CL or (EXT and EXT_LP):   # N132 / N149 / N159 / N160: sequential per-source backward keeps peak VRAM = 1 source
+        if EXT_CL or (EXT and EXT_LP):   # N132 / N149 / N159 / N160 / N165: sequential per-source backward keeps peak VRAM = 1 source
             _ext_mult = float(a.ext_anneal_min + 0.5 * (1.0 - a.ext_anneal_min) * (1.0 + np.cos(np.pi * ep / max(a.epochs - 1, 1)))) if a.ext_anneal == 'cosine' else 1.0
             opt.zero_grad(set_to_none=True)
             loss.backward()
+            if LYMPH_CON and _bs_con_z is not None:
+                LYMPH_Q.enqueue(_bs_con_z, _bs_con_y, True)
             step_loss = float(loss.detach())
             if EXT:
                 ext_x, ext_y, ext_m, ext_g = next_ext_batch()
                 if a.ext_lin_w > 0:
                     ext_p, ext_h = fwd_ifc(prep_ifc(ext_x, True), src=None, return_h=True)
+                    _ey_b = IFC_LIN_Y[ext_g.to(DEVICE)]
                     if a.lin_hier_w > 0:
                         _, _ec4, _ef3 = model['lin'].forward_parts(ext_h)
-                        ext_lin_ce = a.lin_hier_w * hier_ext_loss(_ec4, _ef3, IFC_LIN_Y[ext_g.to(DEVICE)], (0, 1, 2, 3, 4), IFC_LIN_W)
+                        ext_lin_ce = a.lin_hier_w * hier_ext_loss(_ec4, _ef3, _ey_b, (0, 1, 2, 3, 4), IFC_LIN_W)
                     else:
                         _lin_ifc = model['lin'](ext_h)[:, :6] + (model['dataset_adapter'].lin_bias_for('sbiad452')[:6] if a.dataset_film else 0)
-                        ext_lin_ce = ext_lineage_ce(_lin_ifc, IFC_LIN_Y[ext_g.to(DEVICE)], IFC_LIN_W)
+                        ext_lin_ce = ext_lineage_ce(_lin_ifc, _ey_b, IFC_LIN_W)
                     el_lin += float(ext_lin_ce.detach())
+                    if LYMPH_CON and a.lymph_supcon_w > 0:
+                        _ze_ifc = model['lymph_proj'](ext_h)
+                        _sce_ifc = cross_corpus_lymph_supcon(_ze_ifc, _ey_b, False, queue=LYMPH_Q, tau=a.lymph_con_tau)
+                        lcon_sum += float(_sce_ifc.detach())
+                    else:
+                        _ze_ifc = None; _sce_ifc = 0.0
                 else:
                     ext_p = fwd_ifc(prep_ifc(ext_x, True), src=None)
-                    ext_lin_ce = ext_p.sum() * 0.0
+                    ext_lin_ce = ext_p.sum() * 0.0; _ze_ifc = None; _sce_ifc = 0.0
                 ext_loss = ifc_mse(ext_p, ext_y.to(DEVICE), ext_m.to(DEVICE))
-                _ext_tot = _ext_mult * (a.ext_w * ext_loss + a.ext_lin_w * ext_lin_ce)
+                _ext_tot = _ext_mult * (a.ext_w * ext_loss + a.ext_lin_w * ext_lin_ce + (a.lymph_supcon_w * _sce_ifc if LYMPH_CON and a.lymph_supcon_w > 0 else 0.0))
                 _ext_tot.backward()
+                if LYMPH_CON and _ze_ifc is not None:
+                    LYMPH_Q.enqueue(_ze_ifc, _ey_b, False)
                 el += float(ext_loss.detach()); step_loss += float(_ext_tot.detach())
             if EXT_CL:
                 cl_x, cl_y, cl_m, _cl_g = next_cl_batch()
@@ -1609,30 +1660,49 @@ for ep in range(ep0, a.epochs):
                         _lin_cl = model['lin'](cl_h)[:, :6] + (model['dataset_adapter'].lin_bias_for('cleanet')[:6] if a.dataset_film else 0)
                         cl_lin_ce = masked_ext_lineage_ce(_lin_cl, _cy_b, CL_LIN_COLS, class_weights=CL_LIN_W)
                     el_lin += float(cl_lin_ce.detach())
+                    if LYMPH_CON and a.lymph_supcon_w > 0:
+                        _ze_cl = model['lymph_proj'](cl_h)
+                        _sce_cl = cross_corpus_lymph_supcon(_ze_cl, _cy_b, False, queue=LYMPH_Q, tau=a.lymph_con_tau)
+                        lcon_sum += float(_sce_cl.detach())
+                    else:
+                        _ze_cl = None; _sce_cl = 0.0
                 else:
                     cl_p = fwd_cleanet(prep_cleanet(cl_x, True))
-                    cl_lin_ce = cl_p.sum() * 0.0
+                    cl_lin_ce = cl_p.sum() * 0.0; _ze_cl = None; _sce_cl = 0.0
                 cl_loss = cleanet_mse(cl_p, cl_y.to(DEVICE), cl_m.to(DEVICE))
-                _cl_tot = _ext_mult * (a.ext_cleanet_w * cl_loss + a.ext_cleanet_lin_w * cl_lin_ce)
+                _cl_tot = _ext_mult * (a.ext_cleanet_w * cl_loss + a.ext_cleanet_lin_w * cl_lin_ce + (a.lymph_supcon_w * _sce_cl if LYMPH_CON and a.lymph_supcon_w > 0 else 0.0))
                 _cl_tot.backward()
+                if LYMPH_CON and _ze_cl is not None:
+                    LYMPH_Q.enqueue(_ze_cl, _cy_b, False)
                 cl_el += float(cl_loss.detach()); step_loss += float(_cl_tot.detach())
             if EXT_LP and a.ext_lin_packs_w > 0:
                 _w_pk = float(_ext_mult * a.ext_lin_packs_w) / len(_extlp_packs)
                 for pk in _extlp_packs:
                     _xp, _yp = pk.sample_batch(a.bs, _extlp_rngs[pk.name])
                     _xp_dev = prep_and_augment(_xp.to(DEVICE, non_blocking=True), _extlp_scales[pk.name], _extlp_aug_gen, train=True, target_size=128)
+                    _yp_dev = _yp.to(DEVICE)
                     with torch.autocast(DEVICE, torch.bfloat16, enabled=DEVICE == 'cuda'):
                         _hp = _ext_zoom_features(model[f'extlp_stem_{pk.name}'], _xp_dev)
                     _hpf = _hp.float()
                     if a.dataset_film: _hpf = model['dataset_adapter'].film(_hpf, pk.name)
                     if a.lin_hier_w > 0:
                         _, _pc4, _pf3 = model['lin'].forward_parts(_hpf)
-                        _lp_loss = a.lin_hier_w * hier_ext_loss(_pc4, _pf3, _yp.to(DEVICE), pk.active_cols)
+                        _lp_loss = a.lin_hier_w * hier_ext_loss(_pc4, _pf3, _yp_dev, pk.active_cols)
                     else:
                         _lb_pk = model['dataset_adapter'].lin_bias_for(pk.name)[:6] if a.dataset_film else 0
-                        _lp_loss = masked_ext_lineage_ce(model['lin'](_hpf)[:, :6] + _lb_pk, _yp.to(DEVICE), pk.active_cols)
-                    (_w_pk * _lp_loss).backward()
-                    el_lin += float(_lp_loss.detach()); step_loss += float((_w_pk * _lp_loss).detach())
+                        _lp_loss = masked_ext_lineage_ce(model['lin'](_hpf)[:, :6] + _lb_pk, _yp_dev, pk.active_cols)
+                    _lp_tot = _w_pk * _lp_loss
+                    if LYMPH_CON and a.lymph_supcon_w > 0:
+                        _ze_pk = model['lymph_proj'](_hpf)
+                        _sce_pk = cross_corpus_lymph_supcon(_ze_pk, _yp_dev, False, queue=LYMPH_Q, tau=a.lymph_con_tau)
+                        _lp_tot = _lp_tot + float(_ext_mult * a.lymph_supcon_w) / len(_extlp_packs) * _sce_pk
+                        lcon_sum += float(_sce_pk.detach())
+                    else:
+                        _ze_pk = None
+                    _lp_tot.backward()
+                    if LYMPH_CON and _ze_pk is not None:
+                        LYMPH_Q.enqueue(_ze_pk, _yp_dev, False)
+                    el_lin += float(_lp_loss.detach()); step_loss += float(_lp_tot.detach())
             gj = float(nn.utils.clip_grad_norm_(model.parameters(), 2.0))
             if EXT: gj_sum += gj; clip_count += int(gj > 2.0)
             opt.step(); sched.step()
@@ -1662,7 +1732,10 @@ for ep in range(ep0, a.epochs):
             gj = float(nn.utils.clip_grad_norm_(model.parameters(), 2.0))
             gb_sum += gb; gi_sum += gi; gj_sum += gj; clip_count += int(gj > 2.0)
             if DENSE: dl += float(dense_loss.detach())
-        else: loss.backward()
+        else:
+            loss.backward()
+            if LYMPH_CON and LIN and _bs_con_z is not None:
+                LYMPH_Q.enqueue(_bs_con_z, _bs_con_y, True)
         if DENSE and not EXT:   # N074 red-team MINOR-2: clip decoder separately so the scalar path keeps the control's effective step size
             nn.utils.clip_grad_norm_([q for k_, q in model.named_parameters() if not k_.startswith('dense.')], 2.0); nn.utils.clip_grad_norm_(model['dense'].parameters(), 2.0)
             dl += float(dense_loss.detach())
@@ -1721,6 +1794,7 @@ for ep in range(ep0, a.epochs):
     if WF_GAR: r['wf_gar_loss'] = wf_sum / max(n, 1)
     if a.slide_coral > 0: r['slide_coral_loss'] = sc_sum / max(n, 1)
     if LIN: r['lin_loss'] = lin_sum / max(n, 1)
+    if LYMPH_CON: r['lymph_con_loss'] = lcon_sum / max(n, 1)
     if a.ext_lin_w > 0 or a.ext_cleanet_lin_w > 0 or EXT_LP: r['ext_lin_ce'] = el_lin / max(n, 1)
     log.append(r); print(json.dumps(r, default=float), flush=True)
     if run: run.log({f'eval/{k}': v for k, v in r.items() if not isinstance(v, dict)}, step=step)
