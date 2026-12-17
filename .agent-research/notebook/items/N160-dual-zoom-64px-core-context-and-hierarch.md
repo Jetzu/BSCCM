@@ -1,7 +1,7 @@
 # N160 · Dual-zoom 64px core-context and hierarchical P(Lymph)*P(T,B,NK/Lymph) multi-corpus ConvNeXt-B
 
-type: exp · date: 2026-12-15 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-15 · status: done
+goal_effect: flat · scale: paradigm · value: 0.4160
 project: BSCCM
 
 ## Goal
@@ -21,16 +21,21 @@ Test whether central-nuclear/granule spatial magnification (`--dual-zoom 2`: ful
 - **Novelty vs prior work:** First cross-corpus `dual-zoom=2` core-context integration paired with a factorized `P(Lymph)*P(T,B,NK|Lymph)` cosine hierarchy that isolates partial-label `(T,B)` datasets from `NK`/`Neutro` logits and reclaims dim `CD56` `ONLY_WF` lymphocytes.
 
 ## Changes
+- Implemented `HierLymphHead`, `hier_ext_loss`, `reclaim_cd56` option in `bsccm/lineage.py`, and extended `--dual-zoom 2` across external datasets (`EXT`, `EXT_CL`, `EXT_LP`) in `scripts/train_lf.py`.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **SLURM runs:** Stage-1 `16010015` (`01:59:01`) -> Stage-2 `16010566` (`00:27:14`), `/p/scratch/hai_1421/bsccm/runs/n160_s{1,2}_dz_hier_s{0,1}_{b10,b01}`.
+- **Stage-2 per-seed & 2-seed ensemble vs `N144` dual-zoom (`BSCCM_n159_n164_scores.csv`, `BSCCM_n160_plot.csv`):**
+  - `s0`: `min8 = 0.3935`, `mean8 = 0.6400`, `bal = 0.6413`; `s1`: `min8 = 0.4165`, `mean8 = 0.6467`, `bal = 0.6394`.
+  - **2-seed `n160_s2_dz_ens2`:** `min8 = 0.4160` (`< N144 0.4211`), `mean8 = 0.6476` (`< 0.6653`), `CD123 = 0.5584`, `bal = 0.6414` (`< 0.6511`), `macro_prauc = 0.6332` (`< 0.6826`), `bal3 = 0.6480` (`CLEAN bal = 0.6747`).
+  - **vs `N144` (2,000-FOV bootstrap):** `mean8 -0.0180` `[-.0284, -.0071]`, `p = 0.0000`; `bal3_raw -0.0629` `[-.1428, +.0158]`.
+- Plot: ![min8 comparison](.agent-research/plots/min8_2026-12-17_1209-2.png)
 
 ## Outcome
-<!-- on close: bin/effect.sh N160 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N160 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KILL (`WORSE` / below `N144` & `N159`):** Dual-zoom + factorized hierarchical head + `CD56 ONLY_WF` reclaim hurt multi-class PR-AUC (`0.6332` vs `0.6969`), `mean8` (`-0.0180` vs `N144`), and 3-way `T/B/NK bal3` (`0.6480` vs `0.7301` `N159`). Excluded from final ensembles.
 
 ## Outputs
-<!-- files in .agent-research/results/N160-slug/ + external absolute paths -->
+- [BSCCM_n160_plot.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N160-dual-zoom-64px-core-context-and-hierarch/BSCCM_n160_plot.csv)
+- `.agent-research/plots/min8_2026-12-17_1209-2.png`
 
 ## Next

@@ -1,7 +1,7 @@
 # N161 · Multi-corpus lymphocyte-focused SuperBloom-L with consensus gates, cosine head, and Healthy Cleanet 5-lineage supervision
 
-type: exp · date: 2026-12-15 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-15 · status: done
+goal_effect: flat · scale: module · value: 0.3721
 project: BSCCM
 
 ## Goal
@@ -22,16 +22,22 @@ Equip the 304M-parameter hematology ViT-Large backbone (`SuperBloom-L`, `224px`,
 - **Novelty vs prior work:** First joint multi-corpus lymphocyte (`LymphoMNIST + S-BIAD452 + Healthy Cleanet 5-lineage`) supervision of 304M `SuperBloom-L` with marker-selective FOV gating and calibrated cosine lineage optimization.
 
 ## Changes
+- Ran `SuperBloom-L` (304M ViT-Large, `224 px`) with `N159` lymphocyte-focused multi-corpus supervision (`LymphoMNIST + S-BIAD452 + Healthy Cleanet 5-lin`, consensus FOV gates, cosine `lin` head, hard-negative ranking, FOV-mean autofl decorrelation) and 5-epoch Stage-2 BSCCM polish.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **SLURM runs:** Stage-1 `16010426` (`4h30m`, finished `b01` + `b10` ep 4) -> resume `16012173` (`01:58:41`) -> Stage-2 `16013596` (`01:22:14`), `/p/scratch/hai_1421/bsccm/runs/n161_s{1,2}_sbl_lymph_s{0,1}_{b10,b01}` (Stage-1 external held-out: `LymphoMNIST = 97.09%`, PR-AUC `0.9875`; `Cleanet r7 = 0.4502`, `Cleanet 5-lin = 41.45%`; `S-BIAD452 r9 = 0.6690`).
+- **Stage-2 per-seed & 2-seed ensemble vs `N153 S2-MC-SBL` (`BSCCM_n159_n164_scores.csv`, `BSCCM_n161_plot.csv`):**
+  - `s0`: `min8 = 0.3573`, `bal = 0.6428`, `clean_bal = 0.6655`; `s1`: `min8 = 0.3684`, `bal = 0.6532`, `clean_bal = 0.6923` (`CLEAN B = 73.7%`).
+  - **2-seed `n161_s2_sbl_ens2`:** `min8 = 0.3721` (`> N153 0.3692`), `mean8 = 0.6521`, `CD123 = 0.5562`, `bal = 0.6549` (`> N153 0.6377` & `N151 0.6482`), `macro_f1 = 0.6501`, `macro_prauc = 0.6662` (`> N153 0.6595`), `bal3 = 0.7145` (`> 0.6521`), `CLEAN bal = 0.6834` (`T/B/NK = 63.5 / 63.5 / 72.2%`), `slide_ctrl = 0.0384`.
+  - **vs `N153 S2` (2,000-FOV bootstrap):** `bal3_raw +0.0637` (`p = 0.9950`), `bal3_clean +0.0914` (`p = 0.9950`), `rec_B_raw +0.1542` (`p = 0.9855`), `rec_NK_raw +0.1293` (`p = 1.0000`).
+  - Blended with `N159`: `N159 + N161 + N163` raises `NK` recall to **`72.6%` global / `73.2%` clean** (`bal_clean = 0.7171`).
+- Plot: ![min8 comparison](.agent-research/plots/min8_2026-12-17_1210.png)
 
 ## Outcome
-<!-- on close: bin/effect.sh N161 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N161 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KEEP (strong ViT lymphocyte upgrade; FLAT on strict `min8` GOAL):** Pre-registered Keep criterion satisfied — beats `N153 S2-MC-SBL` across all classification metrics (`bal_raw 0.6549 > 0.6377`, `bal3_clean +0.0914`, `NK +12.9 pp`, `B +15.4 pp`, `LymphoMNIST 97.1%`).
 
 ## Outputs
-<!-- files in .agent-research/results/N161-slug/ + external absolute paths -->
+- [BSCCM_n161_plot.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N161-multi-corpus-lymphocyte-focused-superblo/BSCCM_n161_plot.csv)
+- `.agent-research/plots/min8_2026-12-17_1210.png`
 
 ## Next

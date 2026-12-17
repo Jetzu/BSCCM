@@ -1,7 +1,7 @@
 # N162 · Bayes-balanced 5-corpus lymphocyte ConvNeXt-Large
 
-type: exp · date: 2026-12-15 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-15 · status: done
+goal_effect: flat · scale: paradigm · value: 0.4199
 project: BSCCM
 
 ## Goal
@@ -22,16 +22,21 @@ Eliminate `N159`'s minority-prior double-shift (`--lin-pos-w-cap 35.0` stacked w
 - **Novelty vs prior work:** First Bayes-balanced 5-corpus (`BSCCM + S-BIAD452 + Cleanet A8 + LymphoMNIST + BBBC045`) Stage-1 -> Stage-2 pipeline on 198M `ConvNeXt-Large` eliminating the `pos_w + la_tau` double prior shift.
 
 ## Changes
+- Ran 198M `ConvNeXt-Large` (`n110_ssl_cnxl_200`) across 5 corpora (`BSCCM + S-BIAD452 + Healthy Cleanet 5-lin + LymphoMNIST + BBBC045 CRF186,CRF59`) with `--lin-pos-w-cap 2.0 --lin-la-tau 1.0`, Stage-1 -> Stage-2 BSCCM polish.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **SLURM runs:** Stage-1 `16013523` (`01:45:06`) -> Stage-2 `16016903` (`00:21:26`), `/p/scratch/hai_1421/bsccm/runs/n162_s{1,2}_cnxl_s{0,1}_{b10,b01}` (Stage-1 external held-out: `BBBC045 = 96.78%`, `LymphoMNIST = 91.54%`, `Cleanet r7 = 0.4237`, `S-BIAD452 r9 = 0.6693`).
+- **Stage-2 per-seed & 2-seed ensemble vs `N148 ConvNeXt-L` (`BSCCM_n159_n164_scores.csv`, `BSCCM_n162_plot.csv`):**
+  - `s0`: `min8 = 0.4202`, `bal = 0.6465`, `clean_bal = 0.6824`; `s1`: `min8 = 0.4072`, `bal = 0.6620`, `clean_bal = 0.6998`.
+  - **2-seed `n162_s2_cnxl_ens2`:** `min8 = 0.4199` (`< N148-L 0.4257`), `mean8 = 0.6619`, `bal = 0.6579` (`< 0.6667`), `macro_prauc = 0.6846`, `bal3 = 0.6925` (`CLEAN bal = 0.6911`, `T/B/NK = 69.8 / 57.1 / 67.8%`).
+  - However, combining `N162` with `N163 DinoBloom-L` + `N164` (`Bayes5c-3Arch`) yields `bal = 0.6775`, `CLEAN bal = 0.7183`, and **49.6% global / 67.3% clean `B` recall**.
+- Plot: ![min8 comparison](.agent-research/plots/min8_2026-12-17_1210-2.png)
 
 ## Outcome
-<!-- on close: bin/effect.sh N162 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N162 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KILL standalone / FLAT on GOAL (`min8 = 0.4199`):** Reducing `--lin-pos-w-cap` from `35.0` to `2.0` under-weighted rare `B`/`NK`/`CD123` gradients (`N148-ConvNeXtL` `bal = 0.6667` vs `0.6579`). Superseded by keeping `pos_w_cap=35.0` in `N165`/`N166`.
 
 ## Outputs
-<!-- files in .agent-research/results/N162-slug/ + external absolute paths -->
+- [BSCCM_n162_plot.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N162-bayes-balanced-5-corpus-lymphocyte-convn/BSCCM_n162_plot.csv)
+- `.agent-research/plots/min8_2026-12-17_1210-2.png`
 
 ## Next

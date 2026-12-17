@@ -1,7 +1,7 @@
 # N163 · Bayes-balanced 5-corpus lymphocyte DinoBloom-Large
 
-type: exp · date: 2026-12-15 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-15 · status: done
+goal_effect: flat · scale: paradigm · value: 0.3928
 project: BSCCM
 
 ## Goal
@@ -21,16 +21,22 @@ Equip the self-supervised pathology/hematology **`DinoBloom-Large` (304M ViT-Lar
 - **Novelty vs prior work:** First 5-corpus (`BSCCM + S-BIAD452 + Cleanet A8 + LymphoMNIST + BBBC045`) lymphocyte supervision of the 304M `DinoBloom-Large` backbone with Bayes-balanced FOV consensus gates and cosine-weight calibration.
 
 ## Changes
+- Trained 304M `DinoBloom-Large` (`224 px`, `--led-drop 0.0 --grad-ckpt 1`) across all 5 WBC/lymphocyte corpora (`BSCCM + S-BIAD452 + Healthy Cleanet 5-lin + LymphoMNIST + BBBC045 CRF186,CRF59`) with FOV consensus gating + cosine `lin` head + hard-negative ranking + FOV-mean `autofl` decorrelation (`pos_w_cap=2.0`), followed by 5-epoch Stage-2 BSCCM polish.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **SLURM runs:** Stage-1 `16013524` (`06:09:49`) -> Stage-2 `16017276` (`01:13:02`), `/p/scratch/hai_1421/bsccm/runs/n163_s{1,2}_dbl_lymph_s{0,1}_{b10,b01}` (**Stage-1 external held-out highs:** `LymphoMNIST = 97.14%`, PR-AUC `0.9897`; **`BBBC045 = 97.44%`**; `S-BIAD452 r9 = 0.6966`, `5-lin = 76.83%`; `Cleanet r7 = 0.4215`).
+- **Stage-2 per-seed & 2-seed ensemble vs `N151 DinoBloom-L` (`BSCCM_n159_n164_scores.csv`, `BSCCM_n163_plot.csv`):**
+  - `s0`: `min8 = 0.3905`, `bal = 0.6582`, `clean_bal = 0.6956`; `s1`: `min8 = 0.3847`, `bal = 0.6520`, `clean_bal = 0.6896`.
+  - **2-seed `n163_s2_dbl_ens2`:** `min8 = 0.3928` (`> N151 0.3814`), `mean8 = 0.6558` (`> 0.6503`), `CD123 = 0.5868`, `bal = 0.6600` (`> 0.6468`), `macro_f1 = 0.6539`, `macro_prauc = 0.6648` (`> 0.6377`), `bal3 = 0.7090` (`CLEAN bal = 0.6971`, **`CLEAN B = 65.4%`**, `RAW B = 48.3%`).
+  - **vs `N151 DinoBloom-L` (2,000-FOV bootstrap):** `bal_clean +0.0212` (`p = 0.9130`), `rec_B_raw +0.0793` (`p = 0.9465`), `rec_NK_raw +0.0560` (`p = 0.9600`).
+  - In `Bayes5c-3Arch (N162+N163+N164)`: reaches **`49.6%` global / `67.3%` clean `B` recall** (`clean_bal = 0.7183`, `clean_bal3 = 0.7341`); in `N159 + N161 + N163`: `NK` recall hits **`72.6%` global / `73.2%` clean**.
+- Plot: ![min8 comparison](.agent-research/plots/min8_2026-12-17_1210-3.png)
 
 ## Outcome
-<!-- on close: bin/effect.sh N163 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N163 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KEEP (Pre-registered Keep met — orthogonal ViT specialist; FLAT on strict `min8` GOAL):** Improves over `N151 DinoBloom-L` across every BSCCM metric (`bal 0.6600 >= 0.660` bar, `PR-AUC 0.6648 > 0.6377`, `CLEAN bal 0.6971`, `B` `65.4%`) and leads all models on held-out `LymphoMNIST` (`97.14%`) and `BBBC045` (`97.44%`).
 
 ## Outputs
-<!-- files in .agent-research/results/N163-slug/ + external absolute paths -->
+- [BSCCM_n163_plot.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N163-bayes-balanced-5-corpus-lymphocyte-dinob/BSCCM_n163_plot.csv)
+- `.agent-research/plots/min8_2026-12-17_1210-3.png`
 
 ## Next

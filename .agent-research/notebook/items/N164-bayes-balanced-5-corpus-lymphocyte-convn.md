@@ -1,7 +1,7 @@
 # N164 · Bayes-balanced 5-corpus lymphocyte ConvNeXt-B fix double prior
 
-type: exp · date: 2026-12-15 · status: open
-goal_effect: pending · scale: module
+type: exp · date: 2026-12-15 · status: done
+goal_effect: flat · scale: module · value: 0.4379
 project: BSCCM
 
 ## Goal
@@ -20,16 +20,22 @@ Directly test the ablation + expansion on `N159`'s exact `ConvNeXt-Base` (`B400`
 - **Novelty vs prior work:** Controlled ablation removing the double prior adjustment (`pos_w_cap 35 -> 2` under `la_tau=1.0`) plus 11-donor `BBBC045` expansion on identical `N159` `ConvNeXt-B`.
 
 ## Changes
+- Ran controlled ablation vs `N159` on `ConvNeXt-Base` (`B400` SSL), changing `--lin-pos-w-cap 35.0 -> 2.0` (with `--lin-la-tau 1.0`) and adding 11-donor `BBBC045` (`CRF186,CRF59` held out) across Stage-1 -> Stage-2.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **SLURM runs:** Stage-1 `16013525` (`01:17:10`) -> Stage-2 `16016904` (`00:17:24`), `/p/scratch/hai_1421/bsccm/runs/n164_s{1,2}_cnxb_s{0,1}_{b10,b01}` (Stage-1 external held-out: `BBBC045 = 96.77%`, `LymphoMNIST = 92.06%`, `S-BIAD452 r9 = 0.6924`, `Cleanet r7 = 0.4191`).
+- **Stage-2 per-seed & 2-seed ensemble vs `N159` (`BSCCM_n159_n164_scores.csv`, `BSCCM_n164_plot.csv`):**
+  - `s0`: `min8 = 0.4373`, `bal = 0.6671`, `clean_bal = 0.7045`; `s1`: `min8 = 0.4277`, `bal = 0.6641`, `clean_bal = 0.6973`.
+  - **2-seed `n164_s2_cnxb_ens2`:** `min8 = 0.4379` (`< N159 0.4426`), `mean8 = 0.6708`, `bal = 0.6604` (`< 0.6680`), `macro_f1 = 0.6514`, `macro_prauc = 0.6964`, `bal3 = 0.7050` (`CLEAN bal = 0.6952`, `T/B/NK = 72.5 / 57.1 / 69.9%`).
+  - **vs `N159` (2,000-FOV bootstrap):** `NK rec -0.0448` `[-.1051, +.0043]` (`p = 0.0385`), confirming that dropping `pos_w_cap 35 -> 2` slightly helps `T` precision (`70.7% -> 72.5%`) at the cost of `B` (`63.5% -> 57.1%`) and `NK` (`73.1% -> 69.9%`) recall.
+  - Ensemble value: combining `N159+N162+N164` (`Lymph-Conv3`) sets clean PR-AUC `0.7670` and `clean_bal = 0.7141`, and full `CrossFam-All6 + Cleanet HLADR` sets `macro PR-AUC = 0.7035` (`0.7671` clean).
+- Plot: ![min8 comparison](.agent-research/plots/min8_2026-12-17_1210-4.png)
 
 ## Outcome
-<!-- on close: bin/effect.sh N164 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N164 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KILL standalone / FLAT on GOAL (`min8 = 0.4379`):** Decisively resolves the `pos_w_cap` ablation in favor of `N159`'s `pos_w_cap = 35.0` (needed under focal BCE + multi-corpus training to preserve rare `B`/`NK` recall), while retaining `BBBC045` in `N165`/`N166`.
 
 ## Outputs
-<!-- files in .agent-research/results/N164-slug/ + external absolute paths -->
+- [BSCCM_n164_plot.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N164-bayes-balanced-5-corpus-lymphocyte-convn/BSCCM_n164_plot.csv)
+- `.agent-research/plots/min8_2026-12-17_1210-4.png`
 
 ## Next

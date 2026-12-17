@@ -1,7 +1,7 @@
 # N159 · Marker-selective FOV gating, cosine-weight head, hard-negative ranking, and Healthy Cleanet 5-lineage ConvNeXt-B
 
-type: exp · date: 2026-12-15 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-15 · status: done
+goal_effect: flat · scale: paradigm · value: 0.4426
 project: BSCCM
 
 ## Goal
@@ -22,16 +22,27 @@ Test whether fixing all four `N158`-diagnosed lymphocyte bottlenecks simultaneou
 - **Novelty vs prior work:** Combines marker-selective consensus FOV gating, FOV-mean (not per-cell) `autofl` decorrelation preserving LGL NK biology, L2-cosine minority stabilization in `lin` only, uncapped prior calibration, hard-negative ranking, and Healthy Cleanet 5-lineage supervision.
 
 ## Changes
+- Implemented marker-selective consensus FOV gating in `bsccm/lineage.py` (`compute_bsccm_lineage_gates(..., consensus_fov_mask=True)`), `CosineResMLPHead`, hard-negative within-slide pairwise AUROC ranking (`hard_neg_tau=0.5`), FOV-mean `autofl` negative decorrelation (`neg_autofl_decorr_loss`), and `compute_cleanet_lineage_labels` (`Healthy Cleanet A8` 5-lineage supervision).
+- Fixed `masked_ext_lineage_ce` in `bsccm/ext_lineage.py` to skip `-1` ambiguous labels and accept `class_weights` (`13/13` unit tests passed in `tests/test_n159_lymph_modules.py`).
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **SLURM runs:** Stage-1 `16010425` (`01:04:59`) -> Stage-2 `16010760` (`00:16:47`), `/p/scratch/hai_1421/bsccm/runs/n159_s{1,2}_cnxb_s{0,1}_{b10,b01}` (Stage-1 external held-out: `S-BIAD452 r9 = 0.6967`, `5-lin = 76.26%`, `Cleanet r7 = 0.4205`, `Cleanet 5-lin = 40.53%`, `LymphoMNIST = 93.46%`).
+- **Stage-2 per-seed & 2-seed ensemble vs `N157` (`BSCCM_n159_n164_scores.csv`, `BSCCM_n159_plot.csv`):**
+  - `s0`: `min8 = 0.4394`, `mean8 = 0.6679`, `bal = 0.6601`, `clean_bal = 0.6957`; `s1`: `min8 = 0.4298`, `mean8 = 0.6707`, `bal = 0.6706`, `clean_bal = 0.7114`.
+  - **2-seed `n159_s2_cnxb_ens2`:** **new single-arch record `min8 = 0.4426`** (`> N157 0.4400`), `mean8 = 0.6728`, `GOAL = 0.7004`, `CD123 = 0.6076`, `bal = 0.6680`, `macro_f1 = 0.6618`, `macro_prauc = 0.6969`, `bal3 = 0.7301` (`CLEAN bal = 0.7057`, `CLEAN bal3 = 0.7276`, `CLEAN T/B/NK = 70.7 / 63.5 / 73.1%`), `slide_ctrl = 0.0330`.
+  - **vs `N157 S2` (2,000-FOV bootstrap):** `NK rec +0.0960` `[+.0226, +.1739]`, `p = 0.9960`.
+  - **Best cross-family classifier (`N159 + N151/N153 SBL2`, 50/50):** `bal = 0.6865`, `macro_f1 = 0.6792`, `macro_prauc = 0.7002` (`0.7665` clean), `bal3 = 0.7471` (`CLEAN bal = 0.7252`, `CLEAN bal3 = 0.7474`, `T/B/NK = 73.8 / 65.4 / 72.4%`, `B -> Neutro` `19.0% -> 3.8%` on clean gates); vs `CrossFam-Clean50`: `NK +0.0872` `[+.0433, +.1432]` (`p = 1.0000`), `bal3_clean +0.0620` `[+.0132, +.1349]` (`p = 0.9985`).
+- Plot: ![min8 comparison](.agent-research/plots/min8_2026-12-17_1209.png)
 
 ## Outcome
-<!-- on close: bin/effect.sh N159 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N159 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KEEP (landmark lymphocyte & alignment advance; FLAT on strict `0.4478` `min8` GOAL bar):** New single-architecture `min8 = 0.4426` and transforms `NK` (`+9.6 pp`) and `B` (`63.5%` clean) recall without raising slide leakage (`slide_ctrl 0.0330`). Diagnosed remaining bottleneck: stacking `pos_w_cap=35` with `la_tau=1.0` shifts `b01` `L_NK` positive (`~20% T -> NK`) and `pair_T_NK` stays `0.8718` -> addressed in `N164`/`N165`.
 
 ## Outputs
-<!-- files in .agent-research/results/N159-slug/ + external absolute paths -->
+- [BSCCM_n159_n164_scores.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N159-marker-selective-fov-gating-cosine-weigh/BSCCM_n159_n164_scores.csv)
+- [BSCCM_n159_n164_confusion.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N159-marker-selective-fov-gating-cosine-weigh/BSCCM_n159_n164_confusion.csv)
+- [BSCCM_n159_n164_bootstrap.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N159-marker-selective-fov-gating-cosine-weigh/BSCCM_n159_n164_bootstrap.csv)
+- [BSCCM_n159_n164_external.csv](file:///p/project1/hai_1421/gerstung1/code/BSCCM/.agent-research/results/N159-marker-selective-fov-gating-cosine-weigh/BSCCM_n159_n164_external.csv)
+- [BSCCM_best_lymphocyte_confusion_paper.png](file:///p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_best_lymphocyte_confusion/BSCCM_best_lymphocyte_confusion_paper.png)
+- `.agent-research/plots/min8_2026-12-17_1209.png`
 
 ## Next
