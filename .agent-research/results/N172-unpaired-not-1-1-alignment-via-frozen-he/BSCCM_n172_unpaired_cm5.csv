@@ -1,0 +1,701 @@
+arm,label,donor,true,pred,row_pct
+paired_ssl,Paired LODO (DinoBloom-L),0,T,T,85.42765273311898
+paired_ssl,Paired LODO (DinoBloom-L),0,T,B,4.585209003215434
+paired_ssl,Paired LODO (DinoBloom-L),0,T,NK,9.832797427652734
+paired_ssl,Paired LODO (DinoBloom-L),0,T,Mono,0.15434083601286175
+paired_ssl,Paired LODO (DinoBloom-L),0,T,Neutro,0.0
+paired_ssl,Paired LODO (DinoBloom-L),0,B,T,23.568136932192232
+paired_ssl,Paired LODO (DinoBloom-L),0,B,B,44.50296247531271
+paired_ssl,Paired LODO (DinoBloom-L),0,B,NK,29.032258064516128
+paired_ssl,Paired LODO (DinoBloom-L),0,B,Mono,2.8966425279789334
+paired_ssl,Paired LODO (DinoBloom-L),0,B,Neutro,0.0
+paired_ssl,Paired LODO (DinoBloom-L),0,NK,T,45.89483394833948
+paired_ssl,Paired LODO (DinoBloom-L),0,NK,B,10.747232472324724
+paired_ssl,Paired LODO (DinoBloom-L),0,NK,NK,42.02029520295203
+paired_ssl,Paired LODO (DinoBloom-L),0,NK,Mono,1.3376383763837638
+paired_ssl,Paired LODO (DinoBloom-L),0,NK,Neutro,0.0
+paired_ssl,Paired LODO (DinoBloom-L),0,Mono,T,0.6314390162844798
+paired_ssl,Paired LODO (DinoBloom-L),0,Mono,B,11.066799601196411
+paired_ssl,Paired LODO (DinoBloom-L),0,Mono,NK,6.613492854769026
+paired_ssl,Paired LODO (DinoBloom-L),0,Mono,Mono,80.9238949817215
+paired_ssl,Paired LODO (DinoBloom-L),0,Mono,Neutro,0.7643735460285809
+paired_ssl,Paired LODO (DinoBloom-L),0,Neutro,T,1.312852829197847
+paired_ssl,Paired LODO (DinoBloom-L),0,Neutro,B,11.474333727189181
+paired_ssl,Paired LODO (DinoBloom-L),0,Neutro,NK,9.041804985089742
+paired_ssl,Paired LODO (DinoBloom-L),0,Neutro,Mono,12.987865488850128
+paired_ssl,Paired LODO (DinoBloom-L),0,Neutro,Neutro,65.1831429696731
+paired_ssl,Paired LODO (DinoBloom-L),1,T,T,75.55389536105339
+paired_ssl,Paired LODO (DinoBloom-L),1,T,B,7.6109541708495785
+paired_ssl,Paired LODO (DinoBloom-L),1,T,NK,16.716083393645086
+paired_ssl,Paired LODO (DinoBloom-L),1,T,Mono,0.11673242593327575
+paired_ssl,Paired LODO (DinoBloom-L),1,T,Neutro,0.002334648518665515
+paired_ssl,Paired LODO (DinoBloom-L),1,B,T,12.298850574712644
+paired_ssl,Paired LODO (DinoBloom-L),1,B,B,61.39573070607553
+paired_ssl,Paired LODO (DinoBloom-L),1,B,NK,16.96223316912972
+paired_ssl,Paired LODO (DinoBloom-L),1,B,Mono,9.113300492610838
+paired_ssl,Paired LODO (DinoBloom-L),1,B,Neutro,0.22988505747126436
+paired_ssl,Paired LODO (DinoBloom-L),1,NK,T,5.293926599545307
+paired_ssl,Paired LODO (DinoBloom-L),1,NK,B,21.59792140305294
+paired_ssl,Paired LODO (DinoBloom-L),1,NK,NK,71.41929197791491
+paired_ssl,Paired LODO (DinoBloom-L),1,NK,Mono,1.6888600194868464
+paired_ssl,Paired LODO (DinoBloom-L),1,NK,Neutro,0.0
+paired_ssl,Paired LODO (DinoBloom-L),1,Mono,T,0.0
+paired_ssl,Paired LODO (DinoBloom-L),1,Mono,B,0.39389463318562284
+paired_ssl,Paired LODO (DinoBloom-L),1,Mono,NK,1.03397341211226
+paired_ssl,Paired LODO (DinoBloom-L),1,Mono,Mono,98.52289512555392
+paired_ssl,Paired LODO (DinoBloom-L),1,Mono,Neutro,0.049236829148202856
+paired_ssl,Paired LODO (DinoBloom-L),1,Neutro,T,0.5246528546944772
+paired_ssl,Paired LODO (DinoBloom-L),1,Neutro,B,5.0180130813445105
+paired_ssl,Paired LODO (DinoBloom-L),1,Neutro,NK,4.295158037098786
+paired_ssl,Paired LODO (DinoBloom-L),1,Neutro,Mono,4.277669608608971
+paired_ssl,Paired LODO (DinoBloom-L),1,Neutro,Neutro,85.88450641825325
+paired_ssl,Paired LODO (DinoBloom-L),2,T,T,87.71468144044321
+paired_ssl,Paired LODO (DinoBloom-L),2,T,B,2.3614958448753463
+paired_ssl,Paired LODO (DinoBloom-L),2,T,NK,9.570637119113574
+paired_ssl,Paired LODO (DinoBloom-L),2,T,Mono,0.3254847645429363
+paired_ssl,Paired LODO (DinoBloom-L),2,T,Neutro,0.027700831024930747
+paired_ssl,Paired LODO (DinoBloom-L),2,B,T,25.611382836816365
+paired_ssl,Paired LODO (DinoBloom-L),2,B,B,33.303690529124054
+paired_ssl,Paired LODO (DinoBloom-L),2,B,NK,37.5277901289462
+paired_ssl,Paired LODO (DinoBloom-L),2,B,Mono,3.5126722987994663
+paired_ssl,Paired LODO (DinoBloom-L),2,B,Neutro,0.044464206313917294
+paired_ssl,Paired LODO (DinoBloom-L),2,NK,T,16.14853195164076
+paired_ssl,Paired LODO (DinoBloom-L),2,NK,B,4.66321243523316
+paired_ssl,Paired LODO (DinoBloom-L),2,NK,NK,76.59758203799655
+paired_ssl,Paired LODO (DinoBloom-L),2,NK,Mono,2.5043177892918824
+paired_ssl,Paired LODO (DinoBloom-L),2,NK,Neutro,0.08635578583765112
+paired_ssl,Paired LODO (DinoBloom-L),2,Mono,T,0.06150061500615006
+paired_ssl,Paired LODO (DinoBloom-L),2,Mono,B,11.31611316113161
+paired_ssl,Paired LODO (DinoBloom-L),2,Mono,NK,1.968019680196802
+paired_ssl,Paired LODO (DinoBloom-L),2,Mono,Mono,84.93234932349324
+paired_ssl,Paired LODO (DinoBloom-L),2,Mono,Neutro,1.7220172201722017
+paired_ssl,Paired LODO (DinoBloom-L),2,Neutro,T,0.12407352989192542
+paired_ssl,Paired LODO (DinoBloom-L),2,Neutro,B,15.39491298527443
+paired_ssl,Paired LODO (DinoBloom-L),2,Neutro,NK,1.3256277141084665
+paired_ssl,Paired LODO (DinoBloom-L),2,Neutro,Mono,12.857935808273746
+paired_ssl,Paired LODO (DinoBloom-L),2,Neutro,Neutro,70.29744996245144
+paired_ssl,Paired LODO (DinoBloom-L),-1,T,T,80.07360311989343
+paired_ssl,Paired LODO (DinoBloom-L),-1,T,B,5.92395259739368
+paired_ssl,Paired LODO (DinoBloom-L),-1,T,NK,13.829422023261882
+paired_ssl,Paired LODO (DinoBloom-L),-1,T,Mono,0.16615629677437074
+paired_ssl,Paired LODO (DinoBloom-L),-1,T,Neutro,0.00686596267662689
+paired_ssl,Paired LODO (DinoBloom-L),-1,B,T,17.07242848447961
+paired_ssl,Paired LODO (DinoBloom-L),-1,B,B,52.38385067965105
+paired_ssl,Paired LODO (DinoBloom-L),-1,B,NK,23.513897342260094
+paired_ssl,Paired LODO (DinoBloom-L),-1,B,Mono,6.877662811929397
+paired_ssl,Paired LODO (DinoBloom-L),-1,B,Neutro,0.15216068167985392
+paired_ssl,Paired LODO (DinoBloom-L),-1,NK,T,20.9992193598751
+paired_ssl,Paired LODO (DinoBloom-L),-1,NK,B,14.863387978142077
+paired_ssl,Paired LODO (DinoBloom-L),-1,NK,NK,62.404371584699454
+paired_ssl,Paired LODO (DinoBloom-L),-1,NK,Mono,1.7174082747853239
+paired_ssl,Paired LODO (DinoBloom-L),-1,NK,Neutro,0.0156128024980484
+paired_ssl,Paired LODO (DinoBloom-L),-1,Mono,T,0.3000300030003
+paired_ssl,Paired LODO (DinoBloom-L),-1,Mono,B,7.875787578757876
+paired_ssl,Paired LODO (DinoBloom-L),-1,Mono,NK,3.7803780378037803
+paired_ssl,Paired LODO (DinoBloom-L),-1,Mono,Mono,87.26372637263727
+paired_ssl,Paired LODO (DinoBloom-L),-1,Mono,Neutro,0.7800780078007801
+paired_ssl,Paired LODO (DinoBloom-L),-1,Neutro,T,0.6999888048928511
+paired_ssl,Paired LODO (DinoBloom-L),-1,Neutro,B,8.918965100726503
+paired_ssl,Paired LODO (DinoBloom-L),-1,Neutro,NK,5.2505052528621174
+paired_ssl,Paired LODO (DinoBloom-L),-1,Neutro,Mono,8.562489320456995
+paired_ssl,Paired LODO (DinoBloom-L),-1,Neutro,Neutro,76.56805152106153
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,T,T,41.569131832797424
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,T,B,26.868167202572348
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,T,NK,19.05466237942122
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,T,Mono,6.411575562700965
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,T,Neutro,6.096463022508039
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,B,T,21.658986175115206
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,B,B,48.38709677419355
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,B,NK,19.88150098749177
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,B,Mono,5.859117840684661
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,B,Neutro,4.213298222514813
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,NK,T,24.861623616236162
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,NK,B,33.85608856088561
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,NK,NK,19.78782287822878
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,NK,Mono,5.765682656826568
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,NK,Neutro,15.728782287822877
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Mono,T,28.747092057161847
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Mono,B,21.30275839149219
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Mono,NK,22.56563642406115
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Mono,Mono,12.662013958125623
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Mono,Neutro,14.722499169159189
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Neutro,T,10.395918903205237
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Neutro,B,20.6961871002832
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Neutro,NK,8.282225848196703
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Neutro,Mono,19.325193645792307
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",0,Neutro,Neutro,41.300474502522555
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,T,T,24.13092708892676
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,T,B,31.947330329418907
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,T,NK,17.281068335162143
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,T,Mono,19.795484789764902
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,T,Neutro,6.845189456727289
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,B,T,20.70607553366174
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,B,B,28.998357963875204
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,B,NK,22.216748768472907
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,B,Mono,19.950738916256157
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,B,Neutro,8.12807881773399
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,NK,T,11.919454368301396
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,NK,B,42.35141279636245
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,NK,NK,10.100682039623255
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,NK,Mono,19.032153296524847
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,NK,Neutro,16.596297499188047
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Mono,T,1.7725258493353029
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Mono,B,17.134416543574595
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Mono,NK,7.730182176267848
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Mono,Mono,18.857705563761694
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Mono,Neutro,54.50516986706056
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Neutro,T,31.852257756118036
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Neutro,B,2.8319595201175223
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Neutro,NK,10.840493873220552
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Neutro,Mono,8.766366254328386
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",1,Neutro,Neutro,45.7089225962155
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,T,T,29.20360110803324
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,T,B,0.9764542936288089
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,T,NK,9.563711911357341
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,T,Mono,22.777008310249307
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,T,Neutro,37.4792243767313
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,B,T,27.790128946198312
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,B,B,1.778568252556692
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,B,NK,12.094264117385505
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,B,Mono,13.65051133837261
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,B,Neutro,44.68652734548688
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,NK,T,18.825561312607945
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,NK,B,1.8998272884283247
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,NK,NK,9.153713298791018
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,NK,Mono,10.449050086355786
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,NK,Neutro,59.67184801381693
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Mono,T,56.0270602706027
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Mono,B,2.890528905289053
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Mono,NK,12.915129151291513
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Mono,Mono,1.168511685116851
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Mono,Neutro,26.998769987699877
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Neutro,T,26.72478532014236
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Neutro,B,20.991282201978645
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Neutro,NK,9.854050347732393
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Neutro,Mono,6.48447448329905
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",2,Neutro,Neutro,35.945407646847556
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,T,T,28.860387514933468
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,T,B,24.72158521346278
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,T,NK,16.12951951993189
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,T,Mono,17.52880271342845
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,T,Neutro,12.759705038243412
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,B,T,22.46906066139176
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,B,B,25.776019476567257
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,B,NK,19.547575573138566
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,B,Mono,16.34205721241631
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,B,Neutro,15.865287076486103
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,NK,T,17.548790007806403
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,NK,B,32.1623731459797
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,NK,NK,13.208430913348947
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,NK,Mono,12.989851678376269
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,NK,Neutro,24.09055425448868
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Mono,T,27.182718271827184
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Mono,B,15.541554155415541
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Mono,NK,15.691569156915692
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Mono,Mono,11.746174617461746
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Mono,Neutro,29.837983798379838
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Neutro,T,24.186145171078913
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Neutro,B,11.721277184960847
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Neutro,NK,9.858764885073386
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Neutro,Mono,11.67178302703913
+gw_k1,"Unpaired K=1 (GW+SWD, 0% anc.)",-1,Neutro,Neutro,42.56202973184772
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,T,T,79.73633440514469
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,T,B,6.951768488745981
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,T,NK,12.893890675241158
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,T,Mono,0.2829581993569132
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,T,Neutro,0.13504823151125403
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,B,T,18.762343647136273
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,B,B,30.283080974325213
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,B,NK,46.93877551020408
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,B,Mono,3.1599736668861094
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,B,Neutro,0.8558262014483212
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,NK,T,34.87084870848709
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,NK,B,16.83579335793358
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,NK,NK,45.98708487084871
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,NK,Mono,1.6605166051660516
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,NK,Neutro,0.6457564575645757
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Mono,T,1.3293452974410103
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Mono,B,13.293452974410103
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Mono,NK,5.749418411432369
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Mono,Mono,78.09903622465936
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Mono,Neutro,1.5287470920571617
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Neutro,T,9.636339766312197
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Neutro,B,11.95258725782554
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Neutro,NK,11.444325662521802
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Neutro,Mono,25.790056077570846
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",0,Neutro,Neutro,41.17669123576961
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,T,T,72.81301800014008
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,T,B,13.02967338267224
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,T,NK,13.902831928653141
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,T,Mono,0.2498073914972101
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,T,Neutro,0.00466929703733103
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,B,T,13.760262725779967
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,B,B,61.70771756978654
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,B,NK,10.394088669950738
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,B,Mono,13.990147783251231
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,B,Neutro,0.1477832512315271
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,NK,T,6.5930496914582655
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,NK,B,31.82851575186749
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,NK,NK,59.24001299123092
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,NK,Mono,2.338421565443326
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,NK,Neutro,0.0
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Mono,T,0.19694731659281142
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Mono,B,0.6893156080748399
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Mono,NK,0.9354997538158543
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Mono,Mono,97.93205317577548
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Mono,Neutro,0.24618414574101427
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Neutro,T,0.8149607676254211
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Neutro,B,6.054493943174267
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Neutro,NK,6.242203075631624
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Neutro,Mono,16.24441827657367
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",1,Neutro,Neutro,70.64392393699502
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,T,T,82.5207756232687
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,T,B,3.4833795013850417
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,T,NK,12.24376731301939
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,T,Mono,1.7243767313019391
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,T,Neutro,0.027700831024930747
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,B,T,31.39172965762561
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,B,B,25.122276567363272
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,B,NK,34.37083148065807
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,B,Mono,8.848377056469541
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,B,Neutro,0.2667852378835038
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,NK,T,27.54749568221071
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,NK,B,14.162348877374784
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,NK,NK,51.122625215889464
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,NK,Mono,7.081174438687392
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,NK,Neutro,0.08635578583765112
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Mono,T,0.4920049200492005
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Mono,B,3.936039360393604
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Mono,NK,10.76260762607626
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Mono,Mono,83.64083640836408
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Mono,Neutro,1.168511685116851
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Neutro,T,0.06856695072974826
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Neutro,B,21.84347144676266
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Neutro,NK,5.35475234270415
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Neutro,Mono,14.42844548927417
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",2,Neutro,Neutro,58.30476377052927
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,T,T,76.21630528816445
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,T,B,9.838924515606333
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,T,NK,13.358416983645277
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,T,Mono,0.5492770141301512
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,T,Neutro,0.03707619845378521
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,B,T,18.553459119496857
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,B,B,48.51896936498275
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,B,NK,21.495232298640698
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,B,Mono,11.14830594441063
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,B,Neutro,0.2840332724690607
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,NK,T,19.953161592505854
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,NK,B,23.559718969555036
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,NK,NK,53.286494925839186
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,NK,Mono,2.966432474629196
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,NK,Neutro,0.234192037470726
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Mono,T,0.7800780078007801
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Mono,B,7.170717071707171
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Mono,NK,5.505550555055506
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Mono,Mono,85.4935493549355
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Mono,Neutro,1.05010501050105
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Neutro,T,3.451628298874008
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Neutro,B,10.756730321653105
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Neutro,NK,7.716374906461934
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Neutro,Mono,18.915606568581815
+swd_k16,"Unpaired K=16 (SWD only, 0% anc.)",-1,Neutro,Neutro,59.15965990442914
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,T,T,84.87459807073955
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,T,B,4.572347266881029
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,T,NK,10.192926045016078
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,T,Mono,0.3408360128617363
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,T,Neutro,0.01929260450160772
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,B,T,21.85648452929559
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,B,B,23.633969716919026
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,B,NK,51.283739302172485
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,B,Mono,3.225806451612903
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,B,Neutro,0.0
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,NK,T,38.9760147601476
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,NK,B,15.452029520295204
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,NK,NK,43.957564575645755
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,NK,Mono,1.6143911439114391
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,NK,Neutro,0.0
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Mono,T,0.5982053838484547
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Mono,B,8.075772681954138
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Mono,NK,12.595546693253572
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Mono,Mono,77.53406447324693
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Mono,Neutro,1.1964107676969093
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Neutro,T,4.039835705845946
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Neutro,B,12.8997167988897
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Neutro,NK,10.135223841407377
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Neutro,Mono,22.532305557118477
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",0,Neutro,Neutro,50.3929180967385
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,T,T,66.16627366749935
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,T,B,14.750309340928723
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,T,NK,17.80869890038055
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,T,Mono,1.2700487941540402
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,T,Neutro,0.00466929703733103
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,B,T,14.088669950738916
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,B,B,58.916256157635466
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,B,NK,12.955665024630543
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,B,Mono,13.990147783251231
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,B,Neutro,0.04926108374384237
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,NK,T,6.170834686586554
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,NK,B,34.264371549204284
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,NK,NK,56.28450795712894
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,NK,Mono,3.280285807080221
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,NK,Neutro,0.0
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Mono,T,0.049236829148202856
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Mono,B,0.4431314623338257
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Mono,NK,1.0832102412604627
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Mono,Mono,98.3259478089611
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Mono,Neutro,0.09847365829640571
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Neutro,T,2.3376199414720595
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Neutro,B,3.8124774107798673
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Neutro,NK,8.731389397348755
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Neutro,Mono,14.323022933159226
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",1,Neutro,Neutro,70.7954903172401
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,T,T,80.45706371191136
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,T,B,2.4861495844875345
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,T,NK,12.257617728531857
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,T,Mono,4.667590027700831
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,T,Neutro,0.13157894736842105
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,B,T,37.30546909737661
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,B,B,21.298354824366385
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,B,NK,30.858159181858603
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,B,Mono,9.871053801689639
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,B,Neutro,0.6669630947087595
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,NK,T,39.29188255613126
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,NK,B,16.493955094991364
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,NK,NK,36.78756476683938
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,NK,Mono,6.994818652849741
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,NK,Neutro,0.4317789291882556
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Mono,T,1.168511685116851
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Mono,B,8.548585485854858
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Mono,NK,6.642066420664206
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Mono,Mono,82.22632226322263
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Mono,Neutro,1.4145141451414514
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Neutro,T,0.9436118457570117
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Neutro,B,24.876742743331047
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Neutro,NK,4.894374244947269
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Neutro,Mono,8.277010480948183
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",2,Neutro,Neutro,61.00826068501649
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,T,T,72.99479560029111
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,T,B,10.145146450983892
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,T,NK,15.081773615478626
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,T,Mono,1.7453277123985553
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,T,Neutro,0.03295662084780907
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,B,T,20.582268208561576
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,B,B,44.89754514100223
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,B,NK,22.94583079732197
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,B,Mono,11.391763035098398
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,B,Neutro,0.18259281801582472
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,NK,T,23.263075722092115
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,NK,B,24.68384074941452
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,NK,NK,48.58704137392662
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,NK,Mono,3.387978142076503
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,NK,Neutro,0.078064012490242
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Mono,T,0.57005700570057
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Mono,B,5.865586558655866
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Mono,NK,7.635763576357636
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Mono,Mono,85.01350135013502
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Mono,Neutro,0.9150915091509151
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Neutro,T,2.6208335051880485
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Neutro,B,10.468603616608826
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Neutro,NK,8.479999057254135
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Neutro,Mono,15.81102659132556
+gw_swd_k16,"Unpaired K=16 (GW+SWD, 0% anc.)",-1,Neutro,Neutro,62.61953722962343
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,T,T,67.67202572347267
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,T,B,9.311897106109324
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,T,NK,21.807073954983924
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,T,Mono,0.7138263665594855
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,T,Neutro,0.49517684887459806
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,B,T,63.92363396971692
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,B,B,9.084924292297565
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,B,NK,17.906517445687953
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,B,Mono,4.0157998683344305
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,B,Neutro,5.0691244239631335
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,NK,T,68.86531365313652
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,NK,B,8.717712177121772
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,NK,NK,18.865313653136532
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,NK,Mono,3.044280442804428
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,NK,Neutro,0.507380073800738
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Mono,T,5.550016616816218
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Mono,B,27.783316716517117
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Mono,NK,6.247922897972749
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Mono,Mono,54.0711199734131
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Mono,Neutro,6.347623795280824
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Neutro,T,3.216489431534725
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Neutro,B,18.26178285414205
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Neutro,NK,9.816388154316472
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Neutro,Mono,18.040473377220128
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),0,Neutro,Neutro,50.664866182786625
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,T,T,73.12352625312259
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,T,B,8.444423692013167
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,T,NK,15.702845936544254
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,T,Mono,2.6241449349800385
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,T,Neutro,0.10505918333994817
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,B,T,64.13793103448276
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,B,B,6.814449917898194
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,B,NK,13.645320197044335
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,B,Mono,14.170771756978654
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,B,Neutro,1.2315270935960592
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,NK,T,56.21955180253329
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,NK,B,12.341669373173108
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,NK,NK,24.358557973367976
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,NK,Mono,6.852874309840858
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,NK,Neutro,0.2273465410847678
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Mono,T,3.200393894633186
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Mono,B,0.29542097488921715
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Mono,NK,27.326440177252586
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Mono,Mono,66.42048252092565
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Mono,Neutro,2.7572624322993597
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Neutro,T,1.365263317438295
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Neutro,B,16.860010959415188
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Neutro,NK,9.434424222639354
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Neutro,Mono,13.959263620571056
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),1,Neutro,Neutro,58.38103787993611
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,T,T,74.18975069252078
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,T,B,3.677285318559557
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,T,NK,19.757617728531855
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,T,Mono,2.209141274238227
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,T,Neutro,0.16620498614958448
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,B,T,51.845264562027566
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,B,B,11.071587372165407
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,B,NK,28.32369942196532
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,B,Mono,8.492663405958204
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,B,Neutro,0.2667852378835038
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,NK,T,42.487046632124354
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,NK,B,5.526770293609672
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,NK,NK,46.200345423143354
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,NK,Mono,5.526770293609672
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,NK,Neutro,0.25906735751295334
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Mono,T,4.059040590405904
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Mono,B,13.345633456334564
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Mono,NK,20.29520295202952
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Mono,Mono,57.50307503075031
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Mono,Neutro,4.797047970479705
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Neutro,T,0.1273386227838182
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Neutro,B,20.080321285140563
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Neutro,NK,5.217618441244653
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Neutro,Mono,16.988278316518105
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),2,Neutro,Neutro,57.58644333431286
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,T,T,72.1708800790959
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,T,B,7.684385427680815
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,T,NK,17.810307183170153
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,T,Mono,2.1339411998956375
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,T,Neutro,0.20048611015750517
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,B,T,61.30046662609048
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,B,B,8.135524447149523
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,B,NK,17.650639074863054
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,B,Mono,11.310610671535809
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,B,Neutro,1.602759180361128
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,NK,T,58.01717408274785
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,NK,B,9.882903981264636
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,NK,NK,26.44808743169399
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,NK,Mono,5.323965651834504
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,NK,Neutro,0.32786885245901637
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Mono,T,4.47044704470447
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Mono,B,15.886588658865886
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Mono,NK,16.096609660966095
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Mono,Mono,58.67086708670867
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Mono,Neutro,4.875487548754876
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Neutro,T,1.723457284774065
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Neutro,B,17.881532197717377
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Neutro,NK,8.793462057425007
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Neutro,Mono,15.788047160861906
+fgw_k1_a05,Unpaired K=1 + 0.5% anc. (FGW),-1,Neutro,Neutro,55.81350129922165
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,T,T,69.05466237942122
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,T,B,6.347266881028939
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,T,NK,22.643086816720256
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,T,Mono,1.9356913183279743
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,T,Neutro,0.01929260450160772
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,B,T,64.45029624753127
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,B,B,18.959842001316655
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,B,NK,12.83739302172482
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,B,Mono,3.752468729427255
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,B,Neutro,0.0
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,NK,T,60.88560885608856
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,NK,B,7.333948339483395
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,NK,NK,26.660516605166052
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,NK,Mono,5.119926199261992
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,NK,Neutro,0.0
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Mono,T,1.2628780325689597
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Mono,B,31.405782652043868
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Mono,NK,4.586241276171486
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Mono,Mono,59.58790295779329
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Mono,Neutro,3.1571950814223997
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Neutro,T,1.9899097882555936
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Neutro,B,16.144338791050096
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Neutro,NK,9.660721318854442
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Neutro,Mono,17.352163393912114
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),0,Neutro,Neutro,54.85286670792775
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,T,T,72.80134475754676
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,T,B,5.1175495529148085
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,T,NK,15.579109565054981
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,T,Mono,6.455303154110148
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,T,Neutro,0.0466929703733103
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,B,T,55.35303776683087
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,B,B,14.663382594417078
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,B,NK,11.60919540229885
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,B,Mono,17.783251231527093
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,B,Neutro,0.5911330049261084
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,NK,T,43.650535888275414
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,NK,B,19.16206560571614
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,NK,NK,27.021760311789542
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,NK,Mono,10.100682039623255
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,NK,Neutro,0.06495615459564794
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Mono,T,1.7232890201870998
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Mono,B,6.893156080748399
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Mono,NK,11.964549483013293
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Mono,Mono,76.71097981290005
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Mono,Neutro,2.708025603151157
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Neutro,T,1.3186275081321193
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Neutro,B,17.303051147823858
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Neutro,NK,10.045353324550256
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Neutro,Mono,7.890778934604937
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),1,Neutro,Neutro,63.44218908488883
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,T,T,79.18282548476455
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,T,B,3.5941828254847645
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,T,NK,15.297783933518005
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,T,Mono,1.8282548476454294
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,T,Neutro,0.09695290858725762
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,B,T,51.31169408626056
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,B,B,14.361938639395287
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,B,NK,25.611382836816365
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,B,Mono,8.581591818586038
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,B,Neutro,0.1333926189417519
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,NK,T,46.1139896373057
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,NK,B,9.24006908462867
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,NK,NK,37.99654576856649
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,NK,Mono,6.476683937823834
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,NK,Neutro,0.17271157167530224
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Mono,T,0.5535055350553506
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Mono,B,9.409594095940959
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Mono,NK,13.837638376383763
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Mono,Mono,72.69372693726937
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Mono,Neutro,3.5055350553505535
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Neutro,T,0.09142260097299768
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Neutro,B,19.329349920005225
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Neutro,NK,5.096810004244621
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Neutro,Mono,14.555784112057989
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),2,Neutro,Neutro,60.92663336271917
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,T,T,73.26668772228554
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,T,B,5.0780659956332475
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,T,NK,17.031707015640663
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,T,Mono,4.572731142633509
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,T,Neutro,0.05080812380703899
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,B,T,55.83282613106107
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,B,B,15.256644349766686
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,B,NK,14.992899168188274
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,B,Mono,13.522012578616351
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,B,Neutro,0.3956177723676202
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,NK,T,49.92974238875878
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,NK,B,13.36455893832943
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,NK,NK,28.883684621389538
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,NK,Mono,7.759562841530054
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,NK,Neutro,0.0624512099921936
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Mono,T,1.2301230123012301
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Mono,B,18.57185718571857
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Mono,NK,9.090909090909092
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Mono,Mono,68.00180018001801
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Mono,Neutro,3.1053105310531053
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Neutro,T,1.3080598879310852
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Neutro,B,17.304689571463083
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Neutro,NK,9.031505388381836
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Neutro,Mono,12.06596864191566
+fgw_k1_a1,Unpaired K=1 + 1% anc. (FGW),-1,Neutro,Neutro,60.289776510308336
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,T,T,74.32797427652733
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,T,B,4.668810289389068
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,T,NK,20.514469453376204
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,T,Mono,0.4694533762057878
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,T,Neutro,0.01929260450160772
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,B,T,39.104674127715604
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,B,B,21.658986175115206
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,B,NK,36.07636603028308
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,B,Mono,3.1599736668861094
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,B,Neutro,0.0
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,NK,T,38.92988929889299
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,NK,B,6.549815498154982
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,NK,NK,52.12177121771218
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,NK,Mono,2.3985239852398523
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,NK,Neutro,0.0
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Mono,T,0.6646726487205051
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Mono,B,21.036889332003987
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Mono,NK,4.1542040545031576
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Mono,Mono,72.78165503489531
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Mono,Neutro,1.3625789298770357
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Neutro,T,3.057071587989272
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Neutro,B,13.760573154035146
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Neutro,NK,11.53434985652394
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Neutro,Mono,21.568296479678914
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),0,Neutro,Neutro,50.07970892177273
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,T,T,72.70562416828146
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,T,B,7.6016155767749165
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,T,NK,15.123853103915206
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,T,Mono,4.55489925991642
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,T,Neutro,0.01400789111199309
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,B,T,43.03776683087028
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,B,B,23.43185550082102
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,B,NK,15.960591133004925
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,B,Mono,17.4055829228243
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,B,Neutro,0.16420361247947454
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,NK,T,21.500487171159467
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,NK,B,21.2731406300747
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,NK,NK,53.6537836960052
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,NK,Mono,3.5076323481649885
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,NK,Neutro,0.06495615459564794
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Mono,T,0.5416051206302314
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Mono,B,4.332840965041851
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Mono,NK,1.0832102412604627
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Mono,Mono,93.79615952732644
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Mono,Neutro,0.24618414574101427
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Neutro,T,0.8476058341397442
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Neutro,B,18.75575660771123
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Neutro,NK,7.635447878653625
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Neutro,Mono,9.710741392778445
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),1,Neutro,Neutro,63.05044828671696
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,T,T,82.00831024930748
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,T,B,3.2132963988919667
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,T,NK,13.054016620498615
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,T,Mono,1.6759002770083102
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,T,Neutro,0.04847645429362881
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,B,T,36.594041796353935
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,B,B,18.363717207647845
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,B,NK,37.83903957314362
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,B,Mono,7.06980880391285
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,B,Neutro,0.1333926189417519
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,NK,T,20.379965457685664
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,NK,B,8.635578583765112
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,NK,NK,65.8894645941278
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,NK,Mono,5.094991364421416
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,NK,Neutro,0.0
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Mono,T,0.18450184501845018
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Mono,B,13.038130381303812
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Mono,NK,4.120541205412054
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Mono,Mono,81.54981549815498
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Mono,Neutro,1.1070110701107012
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Neutro,T,0.08815750808110491
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Neutro,B,19.835439318248604
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Neutro,NK,3.852809612433474
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Neutro,Mono,13.821138211382113
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),2,Neutro,Neutro,62.402455349854705
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,T,T,74.89666726171677
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,T,B,6.1052140120566305
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,T,NK,15.864493360614091
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,T,Mono,3.1116542850473063
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,T,Neutro,0.02197108056520605
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,B,T,40.96165550821668
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,B,B,22.00243457090688
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,B,NK,24.051531750862242
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,B,Mono,12.852505579224996
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,B,Neutro,0.13187259078920674
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,NK,T,27.197501951600312
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,NK,B,14.004683840749415
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,NK,NK,55.34738485558157
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,NK,Mono,3.4192037470725993
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,NK,Neutro,0.0312256049960968
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Mono,T,0.51005100510051
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Mono,B,13.996399639963997
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Mono,NK,3.2103210321032103
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Mono,Mono,81.32313231323133
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Mono,Neutro,0.9600960096009601
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Neutro,T,1.4046913391115798
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Neutro,B,17.381287673008597
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Neutro,NK,8.177731164232222
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Neutro,Mono,14.177719379908908
+fgw_k16_a1,Unpaired K=16 + 1% anc. (FGW),-1,Neutro,Neutro,58.85857044373869
