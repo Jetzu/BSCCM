@@ -121,13 +121,14 @@ def _forward_cleanet_ev(mods_list: list[dict], bs: int = 256):
     z = np.load(os.path.join(root, "labels.npz"), allow_pickle=False)
     sample = z["sample"].astype(str)
     ev = np.flatnonzero(sample == "HD BM 2")
-    y_lin = compute_cleanet_lineage_labels(
-        z["Y"][ev].astype(np.float64),
-        z["mask"][ev].astype(bool),
+    y_all_cl, cl_cols, _, _ = compute_cleanet_lineage_labels(
+        z["I_raw"].astype(np.float64),
+        sample,
         [str(n) for n in z["names"]],
-        reference_y=z["Y"][np.isin(sample, ["HD PBMC", "HD BM 1"])].astype(np.float64),
-        reference_mask=z["mask"][np.isin(sample, ["HD PBMC", "HD BM 1"])].astype(bool),
+        ev,
+        seed=0,
     )
+    y_lin = y_all_cl[ev]
     lf = np.load(os.path.join(root, "lf.npy"), mmap_mode="r")
     scale = torch.tensor(z["chan_scale"], dtype=torch.float32, device=DEVICE).view(1, 3, 1, 1)
     keep = y_lin >= 0
@@ -148,7 +149,7 @@ def _forward_cleanet_ev(mods_list: list[dict], bs: int = 256):
                 lb = m["adapter"].lin_bias_for(slot)[:6]
             per_seed.append((m["lin"](h)[:, :6] + lb).cpu().numpy())
         logits_all.append(np.mean(per_seed, axis=0))
-    return np.concatenate(logits_all, axis=0), y_k
+    return np.concatenate(logits_all, axis=0), y_k, tuple(int(c) for c in cl_cols)
 
 
 def _score_subset(logits6: np.ndarray, y_true: np.ndarray, active_cols: tuple[int, ...], names: list[str], arm: str, dataset: str, film_mode: str, seen_flag: str):
@@ -214,8 +215,8 @@ def main():
         print(f"Loaded {arm_nm}: {len(mods)} seeds, stem={mods[0]['used_stem']}", flush=True)
 
         # Cleanet HD BM 2
-        lg_cl, y_cl = _forward_cleanet_ev(mods)
-        r_cl, c_cl = _score_subset(lg_cl, y_cl, (0, 1, 2, 3, 4), lin_names, arm_nm, "Cleanet_HDBM2", "ifc_or_cleanet", seen_map["Cleanet"])
+        lg_cl, y_cl, cl_cols = _forward_cleanet_ev(mods)
+        r_cl, c_cl = _score_subset(lg_cl, y_cl, cl_cols, lin_names, arm_nm, "Cleanet_HDBM2", "ifc_or_cleanet", seen_map["Cleanet"])
         rows.append(r_cl); cm_rows.extend(c_cl)
 
         # Pack benchmarks (evaluate with both raw neutral latent and sbiad452 ImageStream FiLM)
