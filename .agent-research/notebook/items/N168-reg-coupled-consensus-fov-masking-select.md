@@ -1,7 +1,7 @@
 # N168 · Reg-coupled consensus FOV masking, selective CD19/CD56 fov-re, hard-neg reg ranking, and Cleanet HLA-DR prior (ConvNeXt-B)
 
-type: exp · date: 2026-12-18 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-18 · status: done
+goal_effect: flat · scale: paradigm · value: 0.4471
 project: BSCCM
 
 ## Goal
@@ -18,16 +18,29 @@ Coupling `model['reg']` to every `N159` FOV/lymphocyte fix that previously only 
 - **Novelty vs prior work:** First `reg`-coupled consensus-mask + selective zero-decay `--fov-re` + active Cleanet `HLA-DR` Stage-2 polish targeting `N167`'s diagnosed `reg`-decoupling bottleneck.
 
 ## Changes
+- Implemented `TrainAdapters(..., active_cols=...)` filtering and `--fov-re-targets` in `bsccm/heads.py` & `scripts/train_lf.py`, `readout.` zero weight-decay exemption (`or a.fov_re > 0`), and `ONLY_GLOB` regression spike masking (`compute_bsccm_lineage_gates(..., return_only_glob=True)` + `--reg-mask-only-glob 1` in `bsccm/lineage.py` & `scripts/train_lf.py`); unit-tested cleanly (`tests/test_n168_n170_modules.py`, 13 passed).
+- Ran 4 Stage-2 `ConvNeXt-Base` (`B400` SSL, warm-started from `n159_s1_cnxb_s{0,1}_{b10,b01}`) runs (`n168_s2_cnxb_s{0,1}_{b10,b01}`, SLURM `16022674`, `00:17:54`, exit `0:0`, zero tracebacks) coupling `reg` to consensus FOV masking (`--reg-mask-only-glob 1`), `--lin-reg-auc-mult 0.5`, selective `--fov-re 0.5 --fov-re-targets single:CD19,single:CD56`, and active Cleanet `HLA-DR` prior (`--coexp-w 0.25 --coexp-warmup 0`).
+- Scored standalone + ensembles via `.agent-research/results/N168-reg-coupled-consensus-fov-masking-select/BSCCM_score_n168_n170_cc.py`.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **Standalone `n168_s2_cnxb_ens2 [lin]` vs `n159_s2_cnxb_ens2 [lin]` (`BSCCM_n168_n170_scores.csv`, `BSCCM_n168_n170_bootstrap.csv`):**
+  - Seeds: `s0 min8 = 0.4421` (vs `n159 s0 0.4394`), `s1 min8 = 0.4362` (vs `n159 s1 0.4298`); 2-seed ensemble reaches **new single-model `min8 = 0.4471`** (vs `N159 0.4426`), `mean8 = 0.6752` (`+0.0024 [-0.0002, +0.0050] p=0.9630`), `GOAL = 0.7022`.
+  - Targeted markers: `HLA-DR = 0.4968` (`+0.0133` vs `N159 0.4835`), `CD19 = 0.4471` (`0.6410` within-FOV), `CD56 = 0.5339` (`+0.0015 p=0.9325`; `0.6241` within-FOV), `CD123 = 0.6065` (`>= 0.58`), `slide_ctrl = 0.0337` (`<= 0.038`).
+  - Lineage classification: `bal = 0.6696`, `bal3 = 0.7370` (`+0.0068 p=0.8300` vs `N159 0.7301`), `macro_f1 = 0.6637`, `clean_bal = 0.7082`, `clean_bal3 = 0.7312`, `clean_rec_B = 65.4%`, `clean_rec_NK = 73.6%`.
+- **4-seed ConvNeXt pool `N159+N165+N168+N169`:** sets **`min8 = 0.4474`**, `mean8 = 0.6759`, `clean_macro_prauc = 0.7707`, `slide_ctrl = 0.0316`.
+- Plot: `.agent-research/plots/min8_2026-12-18_2018.png`.
 
 ## Outcome
-<!-- on close: bin/effect.sh N168 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N168 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KEEP (passes 3 pre-registered Keep thresholds: `min8 = 0.4471 > 0.445`, `HLA-DR = 0.4968 > 0.495`, `bal3 = 0.7370 > 0.735`, while `CD123 = 0.6065 >= 0.58` and `slide_ctrl = 0.0337 <= 0.038`; FLAT vs GOAL `0.4478` noise bar `+0.0045 < 0.0350`):** Coupling continuous `reg` to `ONLY_GLOB` FOV-spike masking, selective zero-decay `CD19`/`CD56` random effects, and active Cleanet `HLA-DR` prior consistently improves both seeds and every targeted metric over `N159`.
 
 ## Outputs
-<!-- files in .agent-research/results/N168-slug/ + external absolute paths -->
+- `.agent-research/results/N168-reg-coupled-consensus-fov-masking-select/BSCCM_n168_s2_cnxb_cc.cmds`
+- `.agent-research/results/N168-reg-coupled-consensus-fov-masking-select/BSCCM_score_n168_n170_cc.py`
+- `.agent-research/results/N168-reg-coupled-consensus-fov-masking-select/BSCCM_n168_n170_{scores,confusion,per_lineage,within_fov,bootstrap,external}.csv`
+- `.agent-research/results/N168-reg-coupled-consensus-fov-masking-select/BSCCM_n168_plot.csv`
+- `.agent-research/results/N168-reg-coupled-consensus-fov-masking-select/BSCCM_make_n168_n170_breakthrough_fig_cc.py`
+- `.agent-research/plots/min8_2026-12-18_2018.png`
+- `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_cls_token_and_fov_coupled_breakthrough/`
+- `/p/scratch/hai_1421/bsccm/runs/n168_s2_cnxb_s{0,1}_{b10,b01}`
 
 ## Next
