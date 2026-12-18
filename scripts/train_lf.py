@@ -256,6 +256,8 @@ if EXT_LP:
     from bsccm.ext_lineage import PACK_SPECS, ExtLineagePack, prep_and_augment, masked_ext_lineage_ce
     if a.arch not in _EXT_VIT_ARCHS:
         from bsccm.decomp import convnext_ifc_stem, init_convnext_ifc_stem, convnext_ifc_features
+if EXT_CL and a.ext_cleanet_lin_w > 0:
+    from bsccm.ext_lineage import masked_ext_lineage_ce
 if a.dataset_film:
     if a.decomp_sources or a.shared_latent or a.panel_head:
         ap.error('--dataset-film cannot be combined with --decomp-sources / --shared-latent / --panel-head')

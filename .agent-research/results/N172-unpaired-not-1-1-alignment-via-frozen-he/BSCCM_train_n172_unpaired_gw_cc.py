@@ -244,9 +244,10 @@ def run_arm_on_donor(arm_name: str, cfg: dict, feats: np.ndarray, raw: np.ndarra
     te = np.flatnonzero(donor == test_donor)
 
     mode = cfg["mode"]
+    anchor_frac = float(cfg.get("anchor_frac", 0.0))
     pools = None
     if mode == "unpaired":
-        pools = _split_donor_pools(tr, donor, anchor_frac=cfg["anchor_frac"], seed=seed)
+        pools = _split_donor_pools(tr, donor, anchor_frac=anchor_frac, seed=seed)
         _, anc_arr, img_pool, lbl_pool = pools
         stat_rows = np.sort(np.concatenate([lbl_pool, anc_arr])) if len(anc_arr) else lbl_pool
         x_stat_rows = np.sort(np.concatenate([img_pool, anc_arr])) if len(anc_arr) else img_pool
@@ -299,7 +300,7 @@ def run_arm_on_donor(arm_name: str, cfg: dict, feats: np.ndarray, raw: np.ndarra
                 opt.zero_grad(); loss.backward(); opt.step()
             sched.step()
     else:
-        plan = build_b2_donor_bags(tr, raw, y_safe, donor, k_samples=cfg["K"], alpha=cfg.get("alpha", 0.5), anchor_frac=cfg["anchor_frac"], seed=seed, pools=pools)
+        plan = build_b2_donor_bags(tr, raw, y_safe, donor, k_samples=cfg["K"], alpha=cfg.get("alpha", 0.5), anchor_frac=anchor_frac, seed=seed, pools=pools)
         Y_pseudo, W_pseudo = compute_gw_pseudo_targets(
             X_norm, img_pool, lbl_pool, anc_arr, y_safe,
             n_proto=cfg.get("n_proto", 160),
@@ -354,10 +355,11 @@ def get_arms():
     return [
         ("paired_ssl", "Paired LODO (DinoBloom-L)", dict(mode="paired", K=1, anchor_frac=0.0, epochs=25)),
         ("gw_k1", "Unpaired K=1 (GW+SWD, 0% anc.)", dict(mode="unpaired", K=1, anchor_frac=0.0, alpha_fuse=0.0, w_gw=1.0, w_swd=1.0, w_anc=0.0, epochs=35)),
-        ("gw_swd_k16", "Unpaired K=16 (GW+SWD, 0% anc.)", dict(mode="unpaired", K=16, alpha_fuse=0.0, w_gw=0.8, w_swd=1.5, w_anc=0.0, epochs=35)),
+        ("swd_k16", "Unpaired K=16 (SWD only, 0% anc.)", dict(mode="unpaired", K=16, anchor_frac=0.0, alpha_fuse=0.0, w_gw=0.0, w_swd=2.0, w_anc=0.0, epochs=35)),
+        ("gw_swd_k16", "Unpaired K=16 (GW+SWD, 0% anc.)", dict(mode="unpaired", K=16, anchor_frac=0.0, alpha_fuse=0.0, w_gw=0.25, w_swd=2.0, w_anc=0.0, epochs=35)),
         ("fgw_k1_a05", "Unpaired K=1 + 0.5% anc. (FGW)", dict(mode="unpaired", K=1, anchor_frac=0.005, alpha_fuse=0.35, w_gw=1.0, w_swd=1.0, w_anc=2.0, epochs=35)),
         ("fgw_k1_a1", "Unpaired K=1 + 1% anc. (FGW)", dict(mode="unpaired", K=1, anchor_frac=0.01, alpha_fuse=0.45, w_gw=1.0, w_swd=1.0, w_anc=2.5, epochs=35)),
-        ("fgw_k16_a1", "Unpaired K=16 + 1% anc. (FGW)", dict(mode="unpaired", K=16, anchor_frac=0.01, alpha_fuse=0.45, w_gw=0.8, w_swd=1.5, w_anc=2.5, epochs=35)),
+        ("fgw_k16_a1", "Unpaired K=16 + 1% anc. (FGW)", dict(mode="unpaired", K=16, anchor_frac=0.01, alpha_fuse=0.45, w_gw=0.5, w_swd=2.0, w_anc=2.5, epochs=35)),
     ]
 
 
