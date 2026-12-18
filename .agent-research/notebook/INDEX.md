@@ -97,3 +97,5 @@
 | N168 | 2026-12-18 | exp | Reg-coupled consensus FOV masking, selective CD19/CD56 fov-re, hard-neg reg ranking, and Cleanet HLA-DR prior (ConvNeXt-B) | open |  | .agent-research/results/N168-reg-coupled-consensus-fov-masking-select/ |  |
 | N169 | 2026-12-18 | exp | Cross-family ViT-Large lineage logit distillation onto unmeasured source-draw BSCCM cells (ConvNeXt-B) | open |  | .agent-research/results/N169-cross-family-vit-large-lineage-logit-dis/ |  |
 | N170 | 2026-12-18 | exp | SuperBloom-L DINOv3 CLS-token pooling with reg-coupled consensus masking and selective fov-re | open |  | .agent-research/results/N170-superbloom-l-dinov3-cls-token-pooling-wi/ |  |
+| N171 | 2026-12-18 | exp | Zero-shot leave-one-dataset-out ablation across fully held-out cytometry datasets | open |  | .agent-research/results/N171-zero-shot-leave-one-dataset-out-ablation/ |  |
+| N172 | 2026-12-18 | exp | Unpaired not-1:1 alignment via frozen hematology SSL, Gromov-Wasserstein OT, and Sliced Wasserstein matching | open |  | .agent-research/results/N172-unpaired-not-1-1-alignment-via-frozen-he/ |  |
