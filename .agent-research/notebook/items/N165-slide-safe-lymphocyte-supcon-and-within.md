@@ -1,7 +1,7 @@
 # N165 · Slide-safe lymphocyte SupCon and within-slide hard-neg contrast ConvNeXt-B
 
-type: exp · date: 2026-12-17 · status: open
-goal_effect: pending · scale: paradigm
+type: exp · date: 2026-12-17 · status: done
+goal_effect: flat · scale: paradigm · value: 0.4347
 project: BSCCM
 
 ## Goal
@@ -21,16 +21,32 @@ Directly break the `T <-> NK` (`~20%` symmetric swap, `pair_T_NK ~ 0.87–0.88`)
 - **Novelty vs prior work:** First slide-safe multi-corpus lymphocyte metric-learning framework (`cross_corpus_lymph_supcon` masking BSCCM cross-slide pairs + `within_slide_lymph_contrast` with linear-head lymphocyte hard-negative weighting + detached 768-cell queue). Unlike `N119` (`RNC`, continuous markers across all cells), `N165` targets categorical `{T, B, NK}` hard negatives on an independent unit-norm `LymphProjHead`.
 
 ## Changes
+- Implemented slide-safe lymphocyte contrastive metric learning in `bsccm/lymph_contrast.py` (`LymphProjHead`, `LymphFeatureQueue`, `cross_corpus_lymph_supcon` strictly masking `both_bsccm_diff` across slides, `within_slide_lymph_contrast` weighted by hard-negative lymphocyte probabilities) and wired into `scripts/train_lf.py`, unit-tested (`tests/test_n165_lymph_contrast.py`: 9 passed with `test_n159_lymph_modules.py`, `test_n156_lymph_packs.py`).
+- Ran 5-corpus `ConvNeXt-Base` (`B400` SSL) Stage-1 (`n165_s1_cnxb_s{0,1}_{b10,b01}`, SLURM `16018427`, `01:20:21`) with `--lymph-supcon-w 0.25 --lymph-ws-contrast-w 0.20 --lymph-con-tau 0.10 --lymph-queue-size 768` followed by 5-epoch Stage-2 BSCCM equivariant polish (`n165_s2_cnxb_s{0,1}_{b10,b01}`, SLURM `16018715`, `00:28:08`) with within-slide contrast only (`--lymph-ws-contrast-w 0.20`).
+- Scored all runs and ensembles via `.agent-research/results/N165-slide-safe-lymphocyte-supcon-and-within/BSCCM_score_n165_n166_cc.py` and external held-out `.npz` predictions.
 
 ## Evidence
-<!-- exp: each run = job id, config, seed, output dir · results vs baseline -->
+- **Standalone `n165_s2_cnxb_ens2 [lin]` vs `n159_s2_cnxb_ens2 [lin]` (`BSCCM_n165_n166_scores.csv`, `BSCCM_n165_n166_bootstrap.csv`):**
+  - `min8 = 0.4347` (`s0 0.4218`, `s1 0.4313`; `-0.0060 p=0.304` vs `N159 0.4426`), `mean8 = 0.6664` (`-0.0065 p=0.052`), `GOAL = 0.6956`, `bal = 0.6589` (`-0.0092 p=0.102`), `bal3 = 0.7194`, `clean_bal = 0.6947`, `clean_bal3 = 0.7147`.
+  - Pairwise AUROC: highest **`pair_T_B = 0.9067`** (vs `N159 0.8982`), `pair_T_NK = 0.8728` (vs `N159 0.8718`), `pair_B_NK = 0.9188`, **lowest slide shortcut `slide_ctrl = 0.0294`** (global, vs `N159 0.0330`).
+  - Recall (global / clean FOV): `T = 68.0% / 69.1%`, `B = 48.3% / 65.4%`, `NK = 71.2% / 71.8%`.
+- **Complementary 2-arm ConvNeXt ensemble `N159+N165 (Conv2) [lin]` vs `n159_s2_cnxb_ens2`:**
+  - **New single-architecture-family `min8` high `0.4444`** (vs `N159 0.4426`), `mean8 = 0.6729`, `GOAL = 0.7007`, `bal = 0.6709`, `bal3 = 0.7315`, `macro_prauc = 0.6999`, `clean_bal = 0.7105`, `clean_bal3 = 0.7299`, `clean_macro_prauc = 0.7677`.
+  - **Record NK recall `74.2%` global / `75.0%` clean FOV** (`+0.0184 CI [+0.0041, +0.0381], p=0.9845` over `N159`), cutting clean `NK -> T` confusion from `29.9%` (`Prior CrossFam-Clean50`) to **`16.9%`** (and B `48.3% / 65.4%`).
+- **Held-out external Stage-1 (`BSCCM_n165_n166_external.csv`):** `S-BIAD452 r9 = 0.6808`, `5-lin = 75.60%`, `Cleanet r7 = 0.4066`, `Cleanet 5-lin = 39.68%`, `LymphoMNIST = 91.46%` (PR-AUC `0.9296`), `BBBC045 = 96.99%`.
+- **4-Architecture Cross-Family fusion (`CrossFam-Final-All + Cleanet HLADR`):** `GOAL = 0.7085`, `mean8 = 0.6826`, `HLADR = 0.5056`, `min8 = 0.4325`, `bal = 0.6867` (`clean_bal = 0.7243`), `bal3 = 0.7373` (`clean_bal3 = 0.7333`), `macro_prauc = 0.7028` (`clean = 0.7671`).
+- Plot: `.agent-research/plots/min8_2026-12-18_0849.png`.
 
 ## Outcome
-<!-- on close: bin/effect.sh N165 improved|flat|worse --value V | --void  (n/a --why infra|measurement) [--scale knob|module|paradigm] -->
-<!-- then (registered projects with paper/): an `exp` that tried something NEW owes paper.sh si-add N165 (SI entry, <= 1 page, one figure; state.sh lists "SI DUE");
-     a follow-up test of a hypothesis that has an entry: header line `si: merge N###` (small edit there), other item types: no entry (`si: yes` to opt in) -->
+**KILL standalone (misses pre-registered `pair_T_NK > 0.885` / `clean_bal3 > 0.740` and `> 0.755` fusion Keep criteria; FLAT on `min8` GOAL `0.4347 < 0.4478`); KEEP as complementary `N159+N165` member:** achieves top `T vs B` AUROC (`0.9067`), lowest `slide_ctrl` (`0.0294`), and lifts `N159+N165` to new `ConvNeXt` `min8 = 0.4444` and `75.0%` clean `NK` recall (`+1.84 pp, p=0.9845`), while showing resting `T vs NK` morphology AUROC plateaus around `~0.873–0.885`.
 
 ## Outputs
-<!-- files in .agent-research/results/N165-slug/ + external absolute paths -->
+- `.agent-research/results/N165-slide-safe-lymphocyte-supcon-and-within/BSCCM_score_n165_n166_cc.py`
+- `.agent-research/results/N165-slide-safe-lymphocyte-supcon-and-within/BSCCM_n165_n166_{scores,confusion,per_lineage,bootstrap,external}.csv`
+- `.agent-research/results/N165-slide-safe-lymphocyte-supcon-and-within/BSCCM_n165_plot.csv`
+- `.agent-research/results/N165-slide-safe-lymphocyte-supcon-and-within/BSCCM_make_final_{cm,summary}_fig_cc.py`
+- `.agent-research/plots/min8_2026-12-18_0849.png`
+- `/p/home/jusers/gerstung1/jureca/BSCCM_figures/BSCCM_final_{4family_confusion,lymphocyte_alignment_summary}/`
+- `/p/scratch/hai_1421/bsccm/runs/n165_s{1,2}_cnxb_s{0,1}_{b10,b01}`
 
 ## Next
