@@ -35,15 +35,18 @@ def _build_and_load_stage1(run_dir: str, stem_pref: str = "ifc_stem"):
     sd = ck["ema"]["shadow"] if ("ema" in ck and isinstance(ck["ema"], dict) and "shadow" in ck["ema"]) else ck["m"]
     rj = json.load(open(os.path.join(run_dir, "result.json")))
     args = rj["args"]
+    import timm
     arch = args["arch"]
     vit_pool = args.get("vit_pool", "")
-    enc = LFBackbone(arch, in_chans=24, drop_path=0.0, vit_pool=vit_pool)
-    nf = enc.num_features
-
     if arch in ("superbloom_l", "dinobloom_l"):
+        enc = LFBackbone(arch, in_chans=24, drop_path=0.0, vit_pool=vit_pool)
+        nf = enc.num_features
         stem = enc.make_ext_patch_embed(3)
         is_vit = True
     else:
+        in_ch = 48 if args.get("init_ssl") else 24
+        enc = timm.create_model(arch, pretrained=False, num_classes=0, in_chans=in_ch)
+        nf = enc.num_features
         stem = convnext_ifc_stem(enc)
         is_vit = False
 
