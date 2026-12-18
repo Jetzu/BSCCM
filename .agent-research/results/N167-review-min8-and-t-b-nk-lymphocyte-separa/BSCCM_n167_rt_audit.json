@@ -1,0 +1,128 @@
+{
+  "a1_mean": [
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "CD19",
+      "r_pooled": 0.44260967578911137,
+      "r_pooled_ge3": 0.4240093444032195,
+      "r_within_fov": 0.6383268163977547,
+      "r_fov_means": 0.05509751105453253
+    },
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "CD56",
+      "r_pooled": 0.5323033488325937,
+      "r_pooled_ge3": 0.5397534640973198,
+      "r_within_fov": 0.622308278480842,
+      "r_fov_means": 0.37412319562218954
+    },
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "HLA-DR",
+      "r_pooled": 0.48350744274958757,
+      "r_pooled_ge3": 0.48103816185144654,
+      "r_within_fov": 0.501583075176173,
+      "r_fov_means": 0.43328190261665434
+    },
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "CD123",
+      "r_pooled": 0.6075532835706599,
+      "r_pooled_ge3": 0.622836029211973,
+      "r_within_fov": 0.6435679655427864,
+      "r_fov_means": 0.5053942638013027
+    },
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "CD3",
+      "r_pooled": 0.7940898631304746,
+      "r_pooled_ge3": 0.7957040390669324,
+      "r_within_fov": 0.810364372750976,
+      "r_fov_means": 0.7220903301651402
+    },
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "CD14",
+      "r_pooled": 0.8437808723063183,
+      "r_pooled_ge3": 0.8430682983135178,
+      "r_within_fov": 0.8668015899063575,
+      "r_fov_means": 0.7623727549213306
+    },
+    {
+      "arm": "N159 ConvNeXt-B S2",
+      "marker": "CD16",
+      "r_pooled": 0.9016170883946066,
+      "r_pooled_ge3": 0.9042178782116796,
+      "r_within_fov": 0.9087962237137035,
+      "r_fov_means": 0.8795765033486808
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "CD19",
+      "r_pooled": 0.439283970122492,
+      "r_pooled_ge3": 0.41963670734326564,
+      "r_within_fov": 0.6207353546712286,
+      "r_fov_means": 0.10328531592918269
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "CD56",
+      "r_pooled": 0.5265556280525903,
+      "r_pooled_ge3": 0.531879512574817,
+      "r_within_fov": 0.6179636126581942,
+      "r_fov_means": 0.3553970907892503
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "HLA-DR",
+      "r_pooled": 0.4793390635586041,
+      "r_pooled_ge3": 0.4766446603116362,
+      "r_within_fov": 0.4972594404309405,
+      "r_fov_means": 0.4239109088185366
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "CD123",
+      "r_pooled": 0.6065858793426779,
+      "r_pooled_ge3": 0.6183289790009018,
+      "r_within_fov": 0.6372333788898958,
+      "r_fov_means": 0.5207228495858987
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "CD3",
+      "r_pooled": 0.7978224153858364,
+      "r_pooled_ge3": 0.8005398200816589,
+      "r_within_fov": 0.8132065082156793,
+      "r_fov_means": 0.736303995850494
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "CD14",
+      "r_pooled": 0.8411353512347817,
+      "r_pooled_ge3": 0.8412334163732552,
+      "r_within_fov": 0.8640685781687469,
+      "r_fov_means": 0.7626921087018117
+    },
+    {
+      "arm": "N148 ConvNeXt-B",
+      "marker": "CD16",
+      "r_pooled": 0.9027973136363167,
+      "r_pooled_ge3": 0.9049772548696597,
+      "r_within_fov": 0.9095496134333423,
+      "r_fov_means": 0.8772200587754619
+    }
+  ],
+  "a2_annulus_residual_r2": {
+    "CD19": {
+      "n": 285,
+      "err_sd": 0.550386698230654,
+      "cv_r2_annulus_on_err": 0.006404630538018652
+    },
+    "CD56": {
+      "n": 215,
+      "err_sd": 0.5513389272009057,
+      "cv_r2_annulus_on_err": 0.0553588371440763
+    }
+  }
+}

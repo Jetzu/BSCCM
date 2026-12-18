@@ -35,7 +35,7 @@ class LEDGate(nn.Module):
 
 
 class LFBackbone(nn.Module):
-    def __init__(s, arch, in_chans=24, drop_path=0.1, img_size=0):
+    def __init__(s, arch, in_chans=24, drop_path=0.1, img_size=0, vit_pool=''):
         super().__init__()
         if arch not in ARCHS: raise SystemExit(f'unknown N053 arch {arch}')
         if img_size and arch not in ('dinov3_s', 'dinov3_b', 'superbloom_l'):
@@ -63,8 +63,9 @@ class LFBackbone(nn.Module):
             s.size = int(img_size) if img_size else 224
             if s.size <= 0 or s.size % 16 != 0:
                 raise ValueError(f'superbloom_l img_size must be a positive multiple of 16, got {s.size}')
+            _sb_kw = {'global_pool': vit_pool} if vit_pool else {}
             s.net = timm.create_model('vit_large_patch16_dinov3', pretrained=False, num_classes=0, img_size=s.size, in_chans=in_chans,
-                                      drop_path_rate=drop_path)
+                                      drop_path_rate=drop_path, **_sb_kw)
             raw = torch.load(SUPERBLOOM_L_CKPT, map_location='cpu', weights_only=False)['teacher']
             sd = {}
             for k, v in raw.items():

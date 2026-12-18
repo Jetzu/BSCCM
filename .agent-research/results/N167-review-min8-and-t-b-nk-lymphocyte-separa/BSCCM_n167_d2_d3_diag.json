@@ -1,0 +1,35 @@
+{
+  "d2": {
+    "n_cells": 778,
+    "n_slides": 10,
+    "chance_acc": 0.1,
+    "slide_acc_outer_annulus_only": 0.5913068651778329,
+    "slide_acc_core_before_annulus_sub": 0.40496277915632745,
+    "slide_acc_core_after_annulus_sub": 0.32899917287014063
+  },
+  "d3": {
+    "guck_split0": {
+      "Baso/pDC": 199,
+      "Eosinophil": 781,
+      "Mono": 3641,
+      "Neutro": 7904,
+      "B": 1002,
+      "NK": 431,
+      "T": 2883
+    },
+    "guck_split1": {
+      "Baso/pDC": 68,
+      "Eosinophil": 246,
+      "Mono": 648,
+      "Neutro": 304,
+      "B": 180,
+      "NK": 10,
+      "T": 247
+    },
+    "sbiad452_total": 274050,
+    "sbiad452_cd3_pos": 79600,
+    "sbiad452_cd56_pos": 11620,
+    "sbiad452_cd3_cd56_nkt": 4178,
+    "sbiad452_nkt_frac_of_cd56": 0.35955249569707404
+  }
+}

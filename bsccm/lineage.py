@@ -50,6 +50,7 @@ def compute_bsccm_lineage_gates(
     fov=None,
     consensus_fov_mask=False,
     reclaim_cd56=False,
+    return_only_glob=False,
 ):
     """Fit binary positive/negative lineage gates STRICTLY on source-draw rows tr.
 
@@ -69,6 +70,7 @@ def compute_bsccm_lineage_gates(
     reg_cols = [names_l.index("single:" + mk) for mk in LINEAGE_MARKERS]
     y_bin = np.zeros((N, 6), dtype=np.float32)
     m_bin = np.zeros((N, 6), dtype=bool)
+    only_glob_mask = np.zeros((N, 6), dtype=bool)
     pos_w = np.ones(6, dtype=np.float32)
     meta = {}
     for c, (nm, mk, j) in enumerate(zip(LINEAGE_NAMES, LINEAGE_MARKERS, reg_cols)):
@@ -89,6 +91,7 @@ def compute_bsccm_lineage_gates(
             vals_wf = np.where(cnt >= 3, vals - med, vals)
             thr_wf = gmm_valley_threshold(vals_wf, apply_mad_guard=True, seed=seed + 50 + c)
             pw = vals_wf > thr_wf
+            only_glob_mask[rows_c[pg & (~pw)], c] = True
             if nm == "NK" and reclaim_cd56:
                 pos_loc = pw
                 keep = ~(pg & (~pw))
@@ -123,6 +126,8 @@ def compute_bsccm_lineage_gates(
             prev=prev,
             pos_weight=float(pos_w[c]),
         )
+    if return_only_glob:
+        return y_bin, m_bin, pos_w, reg_cols, meta, only_glob_mask
     return y_bin, m_bin, pos_w, reg_cols, meta
 
 

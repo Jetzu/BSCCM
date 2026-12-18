@@ -122,6 +122,12 @@ ap.add_argument('--lymph-supcon-w', type=float, default=0.0, help='N165: slide-s
 ap.add_argument('--lymph-ws-contrast-w', type=float, default=0.0, help='N165: within-slide hard-negative lymphocyte InfoNCE weight (0 = off)')
 ap.add_argument('--lymph-con-tau', type=float, default=0.10, help='N165: cosine temperature tau for lymphocyte contrastive losses')
 ap.add_argument('--lymph-queue-size', type=int, default=768, help='N165: ring buffer queue size for cross-batch lymphocyte contrastive anchors')
+ap.add_argument('--reg-mask-only-glob', type=int, default=0, help='N168: mask ONLY_GLOB sparse-marker FOV spikes out of reg Mk during training (0 = off)')
+ap.add_argument('--fov-re-targets', default='', help='N168: comma-separated target names to apply --fov-re to ("" = all targets)')
+ap.add_argument('--lin-pseudo', default='', help='N169: comma-separated source-draw teacher npz (G, L) for KL distillation into model[lin] ("" = off)')
+ap.add_argument('--lin-pseudo-w', type=float, default=0.35, help='N169: weight on teacher KL distillation into model[lin]')
+ap.add_argument('--lin-pseudo-tau', type=float, default=2.0, help='N169: temperature for teacher-student KL distillation into model[lin]')
+ap.add_argument('--vit-pool', default='', help='N170: override ViT global_pool (e.g. token for DINOv3/SuperBloom-L; "" = default)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); torch.manual_seed(a.seed); np.random.seed(a.seed)
 if not np.isfinite(a.morph_w) or a.morph_w < 0: ap.error('--morph-w must be finite and nonnegative')
 MORPH = a.morph_w > 0
@@ -224,6 +230,15 @@ if a.head_mlp > 0 and (bool(a.decomp_sources) or a.head != 'mse' or a.panel_head
     ap.error('--head-mlp requires --head mse without --panel-head / --decomp-sources')
 if a.head_mlp > 0 or LIN:
     from bsccm.lineage import ResMLPHead
+if a.vit_pool not in ('', 'token', 'avg'): ap.error('--vit-pool must be "", "token", or "avg"')
+if a.reg_mask_only_glob and (not LIN or not a.lin_consensus_gate):
+    ap.error('--reg-mask-only-glob requires --lin-consensus-gate 1 and active lineage head')
+if a.fov_re_targets and a.fov_re <= 0:
+    ap.error('--fov-re-targets requires --fov-re > 0')
+if not np.isfinite(a.lin_pseudo_w) or a.lin_pseudo_w < 0: ap.error('--lin-pseudo-w must be finite and nonnegative')
+if not np.isfinite(a.lin_pseudo_tau) or a.lin_pseudo_tau <= 0: ap.error('--lin-pseudo-tau must be > 0')
+if a.lin_pseudo and (not LIN or a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn):
+    ap.error('--lin-pseudo requires active lineage head and single-draw source-only protocol (b1to0|b0to1)')
 if LIN:
     if a.protocol not in ('b1to0', 'b0to1') or a.include_gs or a.dann > 0 or a.adabn or a.head != 'mse' or a.panel_head:
         ap.error('--lineage-w / --lineage-auc-w / --lin-compl-w require single-draw source-only plain --head mse')
@@ -406,12 +421,25 @@ if SLIDE_INV:   # N136: source-draw-only slide IDs for multi-slide CORAL and cro
     SLIDE_INDEX_TR[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(_si_tr, device=DEVICE)
     FFT_GEN = torch.Generator().manual_seed(a.seed + 13650)
     print(f'N136 slide invariance: {len(_us_tr)} source slides, slide_coral={a.slide_coral}, fft_mix={a.fft_mix} (rad={a.fft_rad})', flush=True)
-LIN_Y = None; LIN_M = None; LIN_PW = None; LIN_PI = None; LIN_PI7 = None; LIN_REG_COLS = None; LIN_META = None; AF_FOV_TR = None
-if LIN:   # N140/N142/N159: strictly source-draw 6-lineage binary gates
-    _ly, _lm, _lpw, _lcols, LIN_META = compute_bsccm_lineage_gates(
+LIN_Y = None; LIN_M = None; LIN_PW = None; LIN_PI = None; LIN_PI7 = None; LIN_REG_COLS = None; LIN_META = None; AF_FOV_TR = None; LIN_PY = None; LIN_PM = None
+if LIN:   # N140/N142/N159/N168: strictly source-draw 6-lineage binary gates
+    _gate_res = compute_bsccm_lineage_gates(
         Y, Mk, tr, names, seed=a.seed, pos_w_cap=a.lin_pos_w_cap,
         fov=T['fov'], consensus_fov_mask=bool(a.lin_consensus_gate), reclaim_cd56=bool(a.lin_reclaim_cd56),
+        return_only_glob=bool(a.reg_mask_only_glob),
     )
+    if a.reg_mask_only_glob:
+        _ly, _lm, _lpw, _lcols, LIN_META, _og_mask = _gate_res
+        Mk = Mk.copy()
+        _og_cnts = {}
+        for _ci, _jreg in enumerate(_lcols):
+            if str(names[_jreg]) in ('single:CD3', 'single:CD19', 'single:CD56', 'single:CD123'):
+                _og_rows = _og_mask[:, _ci]
+                Mk[_og_rows, _jreg] = False
+                _og_cnts[str(names[_jreg])] = int(_og_rows.sum())
+        print('N168 reg_mask_only_glob masked source-draw spikes:', _og_cnts, flush=True)
+    else:
+        _ly, _lm, _lpw, _lcols, LIN_META = _gate_res
     LIN_Y = torch.as_tensor(_ly, dtype=torch.float32, device=DEVICE)
     LIN_M = torch.as_tensor(_lm, dtype=torch.bool, device=DEVICE)
     LIN_PW = torch.as_tensor(_lpw, dtype=torch.float32, device=DEVICE)
@@ -434,6 +462,24 @@ if LIN:   # N140/N142/N159: strictly source-draw 6-lineage binary gates
         _af_fov[_tr_af] = np.where(_cnt_af >= 3, _mean_af, Y[_tr_af, _j_af]).astype(np.float32)
         AF_FOV_TR = torch.as_tensor(_af_fov, dtype=torch.float32, device=DEVICE)
     print('N140/N142/N159 source lineage gates:', {k: (v['n_pos'], v['n_neg'], v.get('n_masked_only_glob', 0), v.get('n_masked_only_wf', 0), round(v['pos_weight'], 2), round(v['prev'], 3)) for k, v in LIN_META.items()}, flush=True)
+    if a.lin_pseudo:   # N169: strictly source-draw teacher logit KL distillation into model['lin']
+        _lps = [np.load(f) for f in a.lin_pseudo.split(',')]
+        _lg0 = _lps[0]['G']
+        for _q in _lps:
+            if _q['G'].ndim != 1 or not np.issubdtype(_q['G'].dtype, np.integer) or len(np.unique(_q['G'])) != len(_q['G']) or _q['G'].min() < 0 or _q['G'].max() >= len(Y):
+                raise SystemExit('lin-pseudo G invalid')
+            if not np.array_equal(_q['G'], _lg0):
+                raise SystemExit('lin-pseudo G sets differ')
+            if _q['L'].shape != (len(_lg0), 6) or not np.isfinite(_q['L']).all():
+                raise SystemExit('lin-pseudo L wrong shape or non-finite')
+        if not (np.isin(tr, _lg0).all() and len(np.unique(b[_lg0])) == 1 and b[_lg0[0]] == b[tr[0]] and (T['hist_row'][_lg0] < 0).all()):
+            raise SystemExit('lin-pseudo must cover tr, single source draw, no Giemsa')
+        _lpy = np.zeros((len(Y), 6), dtype=np.float32)
+        _lpy[_lg0] = np.mean([_q['L'].astype(np.float32) for _q in _lps], axis=0)
+        _lpm = np.zeros(len(Y), dtype=bool); _lpm[_lg0] = True
+        LIN_PY = torch.as_tensor(_lpy, dtype=torch.float32, device=DEVICE)
+        LIN_PM = torch.as_tensor(_lpm, dtype=torch.bool, device=DEVICE)
+        print(f'N169 lin_pseudo: {len(_lps)} teacher(s), {int(_lpm[tr].sum())}/{len(tr)} source rows covered, w={a.lin_pseudo_w}, tau={a.lin_pseudo_tau}', flush=True)
 _Y_tr_lab = Y
 if a.pair_mode == 'b1_disjoint':   # N145: wipe image-row labels in training tensor so only label-half quantiles can enter loss
     _Y_tr_lab = Y.copy(); _Y_tr_lab[tr] = 0.0
@@ -716,7 +762,7 @@ SSL = bool(a.init_ssl)
 from bsccm.encoders import ARCHS as _N053, LFBackbone
 if a.arch in _N053:   # N053: pretrained ViT/ConvNeXt with a learned per-LED gate and a 24-channel patch embedding
     if SSL or a.stem != 'std' or a.adabn: ap.error('N053 archs: no --init-ssl / --stem / --adabn')
-    net = LFBackbone(a.arch, nin, a.drop_path, img_size=a.vit_img_size)
+    net = LFBackbone(a.arch, nin, a.drop_path, img_size=a.vit_img_size, vit_pool=a.vit_pool)
 else: net = timm.create_model(a.arch, pretrained=False, num_classes=0, in_chans=48 if SSL else nin, **({'drop_path_rate': a.timm_drop_path} if a.timm_drop_path > 0 else {}))
 if SSL:
     assert a.channels == 'all' and a.phase == 1, 'SSL init expects all 23 LED + phase'
@@ -934,7 +980,14 @@ if a.head == 'hlgauss': model['reg'] = HLGauss(NF, Y[tr], Mk[tr]).to(DEVICE)
 elif a.head == 'twopart': model['reg'] = TwoPart(NF, names, Y[tr], Mk[tr], a.pos_q).to(DEVICE)
 elif a.panel_head: model['reg'] = PanelHead(NF, names).to(DEVICE)
 if a.fov_re or a.panel_head:
-    model['readout'] = TrainAdapters(T['fov'][tr], T['slide'][tr], K, bool(a.fov_re), a.panel_head).to(DEVICE)
+    _fov_re_cols = None
+    if a.fov_re and a.fov_re_targets:
+        _frt = [t.strip() for t in a.fov_re_targets.split(',') if t.strip()]
+        _unk_frt = [t for t in _frt if t not in names]
+        if _unk_frt: ap.error(f'--fov-re-targets unknown targets: {_unk_frt}')
+        _fov_re_cols = np.array([str(n) in _frt for n in names], dtype=bool)
+        print(f'N168 selective fov-re targets (wd=0.0): {_frt}', flush=True)
+    model['readout'] = TrainAdapters(T['fov'][tr], T['slide'][tr], K, bool(a.fov_re), a.panel_head, active_cols=_fov_re_cols).to(DEVICE)
     SLIDE_INDEX = torch.full((len(Y),), -1, dtype=torch.long, device=DEVICE)
     SLIDE_INDEX[torch.as_tensor(tr, device=DEVICE)] = torch.as_tensor(model['readout'].si, device=DEVICE)
     assert np.array_equal(model['readout'].fi, _fi)
@@ -968,12 +1021,12 @@ if SETUP is not None:
 EMA = ModelEMA(model, a.ema) if a.ema > 0 else None   # N134/N136
 if EMA is not None: print(f'ModelEMA enabled decay={a.ema}', flush=True)
 steps = a.epochs * len(dtr)
-if EXT or EXT_CL or EXT_LP or a.dataset_film:
-    # Separate stem/encoder LR multiplier and zero weight decay on affine/FiLM calibration adapters.
+if EXT or EXT_CL or EXT_LP or a.dataset_film or a.fov_re > 0:
+    # Separate stem/encoder LR multiplier and zero weight decay on affine/FiLM/FOV calibration adapters.
     _groups = {}
     for _name, _p in model.named_parameters():
         _lr = a.lr * a.enc_lr_mult if _name.startswith(('enc.', 'ifc_stem.', 'cleanet_stem.', 'extlp_stem_')) else a.lr
-        _wd = 0.0 if _name.startswith(('ifc_affine.', 'cleanet_affine.', 'dataset_adapter.')) else 0.05
+        _wd = 0.0 if _name.startswith(('ifc_affine.', 'cleanet_affine.', 'dataset_adapter.', 'readout.')) else 0.05
         _groups.setdefault((_lr, _wd), []).append(_p)
     opt = torch.optim.AdamW([dict(params=ps, lr=lr, weight_decay=wd) for (lr, wd), ps in _groups.items()])
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, [lr for lr, _ in _groups], total_steps=steps, pct_start=0.1)
@@ -1339,6 +1392,11 @@ def _run_args():
     if not a.init_trunk_from: args.pop('init_trunk_from')
     if not a.grad_ckpt: args.pop('grad_ckpt')
     if not a.vit_img_size: args.pop('vit_img_size')
+    if not a.vit_pool: args.pop('vit_pool')
+    if not a.reg_mask_only_glob: args.pop('reg_mask_only_glob')
+    if not a.fov_re_targets: args.pop('fov_re_targets')
+    if not a.lin_pseudo:
+        for key in ('lin_pseudo', 'lin_pseudo_w', 'lin_pseudo_tau'): args.pop(key)
     if not COEXP:   # N132
         for key in ('coexp_prior', 'coexp_w', 'coexp_warmup'): args.pop(key)
     if not WF_GAR:
@@ -1391,7 +1449,8 @@ _NEW_DEFAULTS.update(ext_cleanet_test_donors='', ext_bbbc_val_donors='', dataset
                      vit_img_size=0, wf_gar_targets='',
                      lin_consensus_gate=0, lin_reclaim_cd56=0, lin_cosine_scale=0.0, lin_hard_neg_tau=0.0,
                      lin_af_decorr=0.0, lin_hier_w=0.0, ext_cleanet_lin_w=0.0,
-                     lymph_supcon_w=0.0, lymph_ws_contrast_w=0.0, lymph_con_tau=0.10, lymph_queue_size=768)   # N149/N151/N154/N155/N159/N160/N165
+                     lymph_supcon_w=0.0, lymph_ws_contrast_w=0.0, lymph_con_tau=0.10, lymph_queue_size=768,
+                     reg_mask_only_glob=0, fov_re_targets='', lin_pseudo='', lin_pseudo_w=0.35, lin_pseudo_tau=2.0, vit_pool='')   # N149/N151/N154/N155/N159/N160/N165/N168-N170
 def _cfg():
     cfg = {k: v for k, v in _run_args().items() if k not in ('workers', 'out', 'adabn', 'dump_train_preds', 'dump_features') and not (k in _NEW_DEFAULTS and v == _NEW_DEFAULTS[k])}
     if EXT: cfg['ifc_setup'] = ifc.identity
@@ -1425,13 +1484,24 @@ if SETUP is not None and not (a.dump_train_preds or a.dump_features):
     with open(a.out + '/head_setup.json', 'w') as f: json.dump(SETUP, f, indent=2)
 if PHYS and not (a.dump_train_preds or a.dump_features):
     with open(a.out + '/phys_aug_calibration.json', 'w') as f: json.dump(phys_calibration, f, indent=2)
-if a.dump_train_preds:   # N040 teacher pass: needs the finished checkpoint (resumed above); writes P,G for every training row, then exits
+if a.dump_train_preds:   # N040 teacher pass: needs the finished checkpoint (resumed above); writes P,G (+L if LIN) for every training row, then exits
     if not os.path.exists(ck) or ep0 != a.epochs: raise SystemExit('dump-train-preds needs a FINISHED checkpoint in --out (nothing written)')
-    model.eval(); _PP, _GG = [], []
+    model.eval(); _PP, _GG, _LL = [], [], []
     _ctx = EMA.apply_to(model) if EMA is not None else __import__('contextlib').nullcontext()
     with _ctx, torch.no_grad():
-        for raw, ph, g, *_ in mk(tr, False): _p = fwd(prep(raw, ph, g, False))[0]; _PP.append(_p.float().cpu().numpy()); _GG.append(g.numpy())
-    np.savez(a.out + '/train_preds.npz', P=np.concatenate(_PP), G=np.concatenate(_GG), names=np.array([str(n) for n in names])); print('N040: wrote', a.out + '/train_preds.npz', len(tr), flush=True); sys.exit(0)
+        for raw, ph, g, *_ in mk(tr, False):
+            xx = prep(raw, ph, g, False)
+            _p, _, _, _h = fwd(xx)
+            if LIN:
+                _lin = model['lin'](_h) + (model['dataset_adapter'].lin_bias_for('bsccm') if a.dataset_film else 0)
+            if a.diag_tta:
+                _p2, _, _, _h2 = fwd(diag(xx)); _p = (_p + _p2) / 2
+                if LIN: _lin = (_lin + model['lin'](_h2) + (model['dataset_adapter'].lin_bias_for('bsccm') if a.dataset_film else 0)) / 2
+            _PP.append(_p.float().cpu().numpy()); _GG.append(g.numpy())
+            if LIN: _LL.append(_lin[:, :6].float().cpu().numpy())
+    _tp_kw = dict(P=np.concatenate(_PP), G=np.concatenate(_GG), names=np.array([str(n) for n in names]))
+    if LIN: _tp_kw['L'] = np.concatenate(_LL)
+    np.savez(a.out + '/train_preds.npz', **_tp_kw); print('N040: wrote', a.out + '/train_preds.npz', len(tr), 'lin=' + str(LIN), flush=True); sys.exit(0)
 if a.dump_features:   # N087: frozen pooled features of the finished model (decoder sweeps); train rows first, then eval rows
     if not os.path.exists(ck) or ep0 != a.epochs: raise SystemExit('dump-features needs a FINISHED checkpoint in --out (nothing written)')
     model.eval(); _HH, _PP, _GG, _SS = [], [], [], []
@@ -1592,6 +1662,14 @@ for ep in range(ep0, a.epochs):
                     _lloss = _lloss + (a.lineage_auc_w * a.lin_reg_auc_mult) * within_slide_pairwise_auc_loss(p[:, LIN_REG_COLS], _lyb, _lmb, hard_neg_tau=a.lin_hard_neg_tau)
             if a.lin_af_decorr > 0 and AF_FOV_TR is not None:
                 _lloss = _lloss + a.lin_af_decorr * neg_autofl_decorr_loss(_llog6, _lyb, _lmb, AF_FOV_TR[_gg_lin])
+            if LIN_PY is not None and a.lin_pseudo_w > 0:
+                _lp_mask = LIN_PM[_gg_lin]
+                if bool(_lp_mask.any().item()):
+                    _tau_lp = float(a.lin_pseudo_tau)
+                    with torch.no_grad():
+                        _qt_lp = F.softmax(LIN_PY[_gg_lin][_lp_mask] / _tau_lp, dim=-1)
+                    _lkl = F.kl_div(F.log_softmax(_llog6[_lp_mask] / _tau_lp, dim=-1), _qt_lp, reduction='batchmean') * (_tau_lp * _tau_lp)
+                    _lloss = _lloss + a.lin_pseudo_w * _lkl
             _bs_con_z = _bs_con_y = None
             if LYMPH_CON:
                 _z_bs = model['lymph_proj'](_last_h[3])

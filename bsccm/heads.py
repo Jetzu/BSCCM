@@ -135,12 +135,17 @@ class PanelHead(nn.Module):
 
 class TrainAdapters(nn.Module):
     """Tables contain only selected training slides/FOVs; called in loss only."""
-    def __init__(self, fov, slide, k, fov_re=False, panel=False):
+    def __init__(self, fov, slide, k, fov_re=False, panel=False, active_cols=None):
         super().__init__()
         uf, fi = np.unique(np.stack([slide, fov], 1), axis=0, return_inverse=True)
         us, si = np.unique(slide, return_inverse=True)
         self.register_buffer('source_fovs', torch.tensor(uf))
         self.register_buffer('source_slides', torch.tensor(us.astype(np.int64)))
+        if active_cols is not None:
+            am = torch.as_tensor(np.asarray(active_cols, dtype=np.float32)).reshape(1, k)
+            self.register_buffer('active_mask', am)
+        else:
+            self.active_mask = None
         self.fov_re, self.panel = fov_re, panel
         if fov_re:
             self.offset = nn.Parameter(torch.zeros(len(uf), k))
@@ -159,7 +164,10 @@ class TrainAdapters(nn.Module):
             q = torch.cat([q[:, :8], (1 + self.pool_delta[si]) * q[:, 8:12] + self.pool_shift[si], q[:, 12:]], 1)
         if self.fov_re:
             cls = l3.detach().argmax(1)  # predicted class, never true gates
-            q = q + self.offset[fi]   # Claude (red-team N060 P1-1): FOV offsets only; slide x class affine removed
+            off = self.offset[fi]
+            if self.active_mask is not None:
+                off = off * self.active_mask
+            q = q + off   # Claude (red-team N060 P1-1): FOV offsets only; slide x class affine removed
         return q
 
     def penalty(self, fov_weight, shrink, target_weight):
@@ -170,7 +178,8 @@ class TrainAdapters(nn.Module):
         loss = target_weight.sum() * 0
         if self.fov_re:
             # MAP prior per observation: lambda * sum_f,t b_ft^2 / N_train, so shrinkage per FOV ~ lambda / n_fov (red-team P1-1)
-            loss = loss + fov_weight * (self.offset.square() * target_weight).sum() / float(len(self.fi))
+            tw_re = target_weight * self.active_mask.squeeze(0) if self.active_mask is not None else target_weight
+            loss = loss + fov_weight * (self.offset.square() * tw_re).sum() / float(len(self.fi))
         if self.panel:
             loss = loss + shrink * (avg(self.pool_delta, target_weight[8:12]) + avg(self.pool_shift, target_weight[8:12]))
         return loss
