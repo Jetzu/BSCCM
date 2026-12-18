@@ -47,13 +47,13 @@ def main():
         _load_pair_cm(cm_pair, "bag1", lins),
         _load_pair_cm(cm_pair, "bagfov", lins),
         _load_pair_cm(cm_pair, "b1disjoint", lins),
-        _load_new_cm(cm_new, "N168+N169 + ViT-All4 [lin]", lins, gate="clean_fov"),
+        _load_new_cm(cm_new, "N159 + N170 (Conv+ViTtok) [lin]", lins, gate="clean_fov"),
     ]
     bals = [
         100.0 * float(sc_pair.loc["bag1", "helma_rec_sum"]),
         100.0 * float(sc_pair.loc["bagfov", "helma_rec_sum"]),
         100.0 * float(sc_pair.loc["b1disjoint", "helma_rec_sum"]),
-        100.0 * float(sc_new.loc["N168+N169 + ViT-All4 [lin]", "clean_bal"]),
+        100.0 * float(sc_new.loc["N159 + N170 (Conv+ViTtok) [lin]", "clean_bal"]),
     ]
     labels = [
         "Paired (1:1)\nBaseline (Global)",
@@ -107,9 +107,9 @@ def main():
             f"field-of-view bags (~8 cells per bag) modestly lowers six-lineage balanced accuracy from {bals[0]:.1f}% (1:1 paired baseline) "
             f"to {bals[1]:.1f}%, whereas unpaired and non-1:1 disjoint halves collapse to {bals[2]:.1f}% due to single-antibody slide confounds. "
             f"On clean-FOV consensus gates removing spiked-FOV neutrophil labeling artifacts, the newest FOV-coupled cross-family ensemble reaches "
-            f"{bals[3]:.1f}% balanced accuracy (three-way T/B/NK accuracy {100.0 * float(sc_new.loc['N168+N169 + ViT-All4 [lin]', 'clean_bal3']):.1f}%, "
+            f"{bals[3]:.1f}% balanced accuracy (three-way T/B/NK accuracy {100.0 * float(sc_new.loc['N159 + N170 (Conv+ViTtok) [lin]', 'clean_bal3']):.1f}%, "
             f"B recall {mats[3][1,1]:.1f}%, T recall {mats[3][0,0]:.1f}%, NK recall {mats[3][2,2]:.1f}%), with B-to-neutrophil confusion "
-            f"falling from {100.0 * float(cm_new[(cm_new['arm']=='N168+N169 + ViT-All4 [lin]')&(cm_new['gate']=='global')&(cm_new['true']=='B')&(cm_new['pred']=='Neutro')]['recall'].iloc[0]):.1f}% to {mats[3][1,4]:.1f}%."
+            f"falling from {100.0 * float(cm_new[(cm_new['arm']=='N159 + N170 (Conv+ViTtok) [lin]')&(cm_new['gate']=='global')&(cm_new['true']=='B')&(cm_new['pred']=='Neutro')]['recall'].iloc[0]):.1f}% to {mats[3][1,4]:.1f}%."
         ),
         method=(
             "Row-normalized confusion matrices (%) evaluated on held-out blood draws across all six BSCCM WBC lineages without target-draw leakage. "
@@ -122,7 +122,7 @@ def main():
             "Unpaired 1:1 FOV Bags (Global)": f"bal. acc.={bals[1]:.1f}%, T={mats[1][0,0]:.1f}%, B={mats[1][1,1]:.1f}%, NK={mats[1][2,2]:.1f}%",
             "Unpaired Not 1:1 (Global)": f"bal. acc.={bals[2]:.1f}%, collapsed toward majority Neutro column ({mats[2][0,4]:.1f}% of T)",
             "Newest FOV-Coupled + ViT (Clean FOV)": (
-                f"clean bal. acc.={bals[3]:.1f}%, T/B/NK={100.0 * float(sc_new.loc['N168+N169 + ViT-All4 [lin]', 'clean_bal3']):.1f}%, "
+                f"clean bal. acc.={bals[3]:.1f}%, T/B/NK={100.0 * float(sc_new.loc['N159 + N170 (Conv+ViTtok) [lin]', 'clean_bal3']):.1f}%, "
                 f"T={mats[3][0,0]:.1f}%, B={mats[3][1,1]:.1f}%, B->Neutro={mats[3][1,4]:.1f}%, NK={mats[3][2,2]:.1f}%, Mono={mats[3][3,3]:.1f}%, Neutro={mats[3][4,4]:.1f}%"
             ),
         },

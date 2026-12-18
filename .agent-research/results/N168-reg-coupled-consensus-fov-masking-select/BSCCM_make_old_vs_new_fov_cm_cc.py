@@ -31,7 +31,7 @@ def main():
     lins = ["T", "B", "NK", "Mono", "Neutro", "Baso/pDC"]
 
     old_arm = "E14-wcls0 [reg]"
-    new_arm = "N168+N169 + ViT-All4 [lin]"
+    new_arm = "N159 + N170 (Conv+ViTtok) [lin]"
 
     specs = [
         (0, 0, old_arm, "global", "bal", "bal3", "Old Approach — Raw Global FOV"),
@@ -110,7 +110,7 @@ def main():
             },
             "c": {
                 "legend": f"Newest cross-family model on raw global gates ({bals[2]:.1f}% balanced accuracy, B {mats[2][1,1]:.1f}%, B->Neutro {mats[2][1,4]:.1f}%).",
-                "why": "Shows genuine cross-draw model improvements even on uncleaned global gates, while exposing why 19% B->Neutro persists there.",
+                "why": f"Shows genuine cross-draw model improvements even on uncleaned global gates, while exposing why {mats[2][1,4]:.1f}% B->Neutro persists there.",
             },
             "d": {
                 "legend": f"Newest cross-family model on cleaned FOV gates ({bals[3]:.1f}% balanced accuracy, B {mats[3][1,1]:.1f}%, B->Neutro {mats[3][1,4]:.1f}%).",
